@@ -69,3 +69,7 @@ work/venv/bin/python outputs/prototype/backfill_absolute_positions.py
 ```
 
 The final backfill initializes any new metadata-editor controls. Absolute pixels are whole numbers; Details grid edits intentionally move them onto the Java grid. Existing initialized web coordinates are preserved on rerun. The earlier checkpoint dump is unchanged; these scripts apply the subsequent metadata/schema changes.
+
+### LAN access
+
+The app listens on all IPv4 interfaces at port 8766 by default, so other machines can use `http://<server-LAN-IP>:8766`. Set `ERP_BIND_HOST=127.0.0.1` before starting the server to restrict it to this machine. Browser writes must have an Origin matching the Host used to access the app; authentication and CSRF checks remain in place.

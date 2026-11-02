@@ -1,0 +1,9 @@
+{
+  "bind": "0.0.0.0:8766",
+  "verifiedURL": "http://10.67.24.47:8766",
+  "pageHTTP": 200,
+  "sameOriginLoginAndCsrfLogout": "passed",
+  "crossOriginWriteHTTP": 403,
+  "originUnitTests": 2,
+  "firewall": "inactive; unchanged"
+}

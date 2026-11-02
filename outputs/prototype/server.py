@@ -1,11 +1,18 @@
 """Local metadata UI/API on the established preview port 8766."""
-import hashlib,json,re,traceback,uuid
+import hashlib,json,re,traceback,uuid,os
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs,unquote
 from erp.db import ROOT,query,connect
 from erp import metadata as m
 from erp import app_surfaces,frame_variants,beans,lifecycle,login_actions,temporary_objects
 from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded
+def allowed_origin(origin,host):
+ if origin is None:return True
+ try:
+  parsed=urlsplit(origin)
+  return bool(host and parsed.scheme in ['http','https'] and not parsed.username and not parsed.password and not parsed.path and not parsed.query and not parsed.fragment and parsed.netloc.casefold()==host.casefold())
+ except ValueError:return False
+
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(ROOT/'web'),**kw)
  def end_headers(self):
@@ -106,8 +113,8 @@ class Handler(SimpleHTTPRequestHandler):
  def do_POST(self):
   native.begin_request()
   if (ROOT.parents[1]/'work/sql-table-migration.lock').exists():return self.reply({'error':'SQL table migration is in progress. Record writes are temporarily paused; your edits have not been submitted.'},503)
-  # Local-only write API: reject cross-origin requests and non-JSON submissions.
-  if self.headers.get('Origin') not in [None,'http://127.0.0.1:8766','http://localhost:8766']:return self.reply({'error':'Origin rejected'},403)
+  # Browser writes must originate from the same address used to reach the app.
+  if not allowed_origin(self.headers.get('Origin'),self.headers.get('Host')):return self.reply({'error':'Origin rejected'},403)
   if self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.reply({'error':'JSON required'},415)
   try:
    length=int(self.headers.get('Content-Length','0'))
@@ -277,4 +284,6 @@ if __name__=='__main__':
  with connect() as c,c.cursor() as q:
   q.execute("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='prototype_drafts' AND COLUMN_NAME='owner_user'")
   if not q.fetchone():q.execute('ALTER TABLE prototype_drafts ADD COLUMN owner_user VARCHAR(64) NULL')
- print('BDK metadata runtime: http://127.0.0.1:8766/',flush=True);ThreadingHTTPServer(('127.0.0.1',8766),Handler).serve_forever()
+ bind_host=os.environ.get('ERP_BIND_HOST','0.0.0.0')
+ print('BDK metadata runtime listening on '+bind_host+':8766 (local: http://127.0.0.1:8766/)',flush=True)
+ ThreadingHTTPServer((bind_host,8766),Handler).serve_forever()
