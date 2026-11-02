@@ -117,3 +117,12 @@ The source audit covered 1,373 entries across 15 local Java menu classes; `valid
 `validation/editor-save-unit-tests.log`: 27 focused tests passed for whole-pixel/grid reconciliation, native SQL writes on both axes, embedded scope/security and Studio screen authorization. `test_editor_switcher.cjs` passed context round-trip, save/dirty guards and checkbox/radio preservation checks.
 
 `validation/editor-save-browser.log`: Chromium passed GUI Save → Details → row/column Save → GUI, nested field Edit/Save → GUI, refresh persistence, second-tab selection retention and fresh Details values. Save requests are deliberately held to verify switches are disabled while saving. Disposable metadata/accounts are removed afterwards; native SQL asserts column/row and absolute X/Y. Run with `NODE`, `PLAYWRIGHT_MODULE`, `ERP_DB_CONFIG` and `PYTHONPATH=outputs/prototype` using `tools/run_editor_save_check.py`.
+
+## Class callers, field help and grouped Details (2026-11-02)
+
+- `validation/menu-caller-tests.log`: 37 menu/designer/native-storage regressions passed, including source-regeneration preservation.
+- `validation/help-caller-focused-tests.log`: 32 focused tests passed after grouping, covering all 160 field and 44 object properties exactly once, native help storage, generator explanations, class authorization, authoring, positioning and editor saves.
+- `validation/menu-caller-browser.log`: Chromium launched all three editor shortcuts through their AZ1036 callers and verified the caller destination UI.
+- `validation/editor-save-browser.log`: Chromium passed grouped-tab selection, property hover help, both save/switch directions, nested record editing, rendered help on/off/focus/Escape/plain-text handling, refresh and a second content screen. Final SQL assertions verified both grid and pixel coordinates.
+
+The screenshot `docs/images/details-position-help.png` was visually checked against the running grouped editor. Browser fixture records and accounts were removed after validation. The earlier caller browser timeout occurred during concurrent metadata/menu rebuilding; the isolated rerun passed.

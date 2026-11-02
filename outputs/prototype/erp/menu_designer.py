@@ -1,6 +1,6 @@
 """Visual menu authoring through registered AZ1790 and browser catalogs."""
 import copy,hashlib,json,re,uuid
-from . import metadata as m,native,production
+from . import metadata as m,native,production,menu_callers
 from .db import connect,query
 from .controls import text
 
@@ -37,14 +37,14 @@ def document(page,rows=None):
  groupmap={g['id']:g for g in groups}
  for r in active:
   if r['node_kind'] in ['page','group']:continue
-  if r['parent_id'] in groupmap:groupmap[r['parent_id']]['buttons'].append({**common(r),'kind':r['node_kind'],'target':r['target_menu_id'] if r['node_kind']=='menu' else browser_target(r) if r['node_kind']=='browser' else (r.get('container_module') or '')+str(r.get('container_table') or '').zfill(4)+(r.get('container_id') or '') if r['node_kind']=='frame' else '', 'parameters':decode(r['parameters'])})
+  if r['parent_id'] in groupmap:groupmap[r['parent_id']]['buttons'].append({**common(r),'kind':r['node_kind'],'target':r['target_menu_id'] if r['node_kind']=='menu' else browser_target(r) if r['node_kind']=='browser' else (r.get('container_module') or '')+str(r.get('container_table') or '').zfill(4)+(r.get('container_id') or '') if r['node_kind']=='frame' else r.get('caller_class') or '' if r['node_kind']=='caller' else '', 'parameters':decode(r['parameters'])})
  return {'id':page,'title':root['title'],'requiredGroup':root['required_group'],'stored':{**copy.deepcopy(root),'parameters':decode(root['parameters'])},'groups':groups,'base':token(owned),'new':False}
 
 def library():
  rules={}
  for r in m.records('AZ1504'):
   rules.setdefault(r['key_text'][:12].strip(),[]).append({'id':r['key_text'],'field':text(r,2),'operator':text(r,3),'value':text(r,4),'hidden':bool(float(r['numbers'][4] or 0))})
- return {'productionItems':[{'group':r['key_text'][:12].strip(),'item':r['key_text'][12:].strip(),'browser':''.join(v.strip() for v in r['strings'][2:5]),'title':text(r,1),'index':text(r,7),'join':text(r,5),'where':text(r,6),'order':text(r,8),'hidden':bool(float(r['numbers'][28] or 0)),'feature':text(r,10)} for r in m.records('MF4317')],
+ return {'callers':menu_callers.library(),'productionItems':[{'group':r['key_text'][:12].strip(),'item':r['key_text'][12:].strip(),'browser':''.join(v.strip() for v in r['strings'][2:5]),'title':text(r,1),'index':text(r,7),'join':text(r,5),'where':text(r,6),'order':text(r,8),'hidden':bool(float(r['numbers'][28] or 0)),'feature':text(r,10)} for r in m.records('MF4317')],
  'pages':query("SELECT node_id id,title,active FROM app_menu_nodes WHERE node_kind='page' ORDER BY title,node_id"),
  'browsers':[{'id':r['key_text'],'title':text(r,1),'table':r['key_text'][:6],'defaultIndex':text(r,4),'toolbar':text(r,27),'where':text(r,48),'join':text(r,49),'order':text(r,47)} for r in m.records('AZ1018')],
  'indexes':[{'id':r['key_text'].strip(),'table':r['key_text'][:6],'code':r['key_text'][6:].strip(),'title':text(r,1),'rules':rules.get(r['key_text'].strip(),[])} for r in m.records('AZ1004')],
@@ -142,16 +142,17 @@ def save(user,body):
       if bid in kept or bid in by and (not oldbutton or oldbutton['node_kind'] in ['group','page']):raise ValueError('Invalid or duplicate menu button.')
       if not oldbutton and not b['id'].startswith('new:'):raise ValueError('Unknown menu button.')
       kind=b.get('kind');target=b.get('target','');v={'title':caption(b.get('title')),'parent_id':gid,'sort_order':order*100 if button_order_changed or not oldbutton else oldbutton['sort_order'],'required_group':access(b.get('requiredGroup',''),32,'Security group'),'feature_id':access(b.get('feature',''),128,'Feature ID') or None,'permission_flag':access(b.get('permission',''),32,'Permission flag') or None,'disabled_reason':access(b.get('disabledReason',''),4000,'Unavailable reason') or None,'active':True}
-      if kind not in ['menu','browser']:
-       if not oldbutton or oldbutton['node_kind']!=kind:raise ValueError('New buttons must launch a menu page or browser.')
+      if kind not in ['menu','browser','caller']:
+       if not oldbutton or oldbutton['node_kind']!=kind:raise ValueError('New buttons must launch a menu page, browser or class caller.')
       else:
        target=identity(target,'PAGE') if kind=='menu' else target
+       if kind=='caller':menu_callers.resolve(target,user)
        if kind=='menu' and target not in page_ids:raise ValueError('Choose an active menu page.')
        if kind=='browser' and target not in all_browser_keys and not(oldbutton and oldbutton['node_kind']=='browser' and browser_target(oldbutton)==target):raise ValueError('Choose a registered browser.')
        if kind=='browser':used_browsers.add(target)
-       previous=(oldbutton['target_menu_id'] if oldbutton and oldbutton['node_kind']=='menu' else browser_target(oldbutton) if oldbutton else '')
+       previous=(oldbutton['target_menu_id'] if oldbutton and oldbutton['node_kind']=='menu' else oldbutton.get('caller_class') if oldbutton and oldbutton['node_kind']=='caller' else browser_target(oldbutton) if oldbutton else '')
        if not oldbutton or kind!=oldbutton['node_kind'] or target!=previous:
-        v.update(node_kind=kind,target_menu_id=target if kind=='menu' else None,browser_module=target[:2] if kind=='browser' else None,browser_table=int(target[2:6]) if kind=='browser' else None,browser_id=target[6:] if kind=='browser' else None,container_module=None,container_table=None,container_id=None,requested_target=target,parameters={})
+        v.update(caller_class=target if kind=='caller' else None,node_kind=kind,target_menu_id=target if kind=='menu' else None,browser_module=target[:2] if kind=='browser' else None,browser_table=int(target[2:6]) if kind=='browser' else None,browser_id=target[6:] if kind=='browser' else None,container_module=None,container_table=None,container_id=None,requested_target=target,parameters={})
       if kind=='browser':
        params=copy.deepcopy(decode(oldbutton['parameters'])) if oldbutton and target==previous else {}
        incoming=b.get('parameters',params)

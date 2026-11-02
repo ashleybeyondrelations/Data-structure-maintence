@@ -3,7 +3,7 @@ import json
 from collections import defaultdict
 from .auth import allowed
 
-def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,production_route=None):
+def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,production_route=None,caller_route=None):
  by_id={r['node_id']:r for r in nodes};children=defaultdict(list)
  for r in nodes:children[r['parent_id']].append(r)
  def gate(r):
@@ -47,6 +47,11 @@ def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,pr
     target=browser_route(key,p) if p else browser_route(key)
     if target.get('reason'):reason=target['reason']
     else:value.update(target);value['launchParameters']=p;value['destinationTitle']=header['strings'][1].strip()
+  elif not reason and kind=='caller':
+   try:
+    if not caller_route:raise ValueError('Menu caller support is unavailable.')
+    value.update(caller_route(r.get('caller_class')))
+   except (ValueError,PermissionError) as error:reason=str(error)
   elif not reason and kind=='frame':
    key=r['container_key']
    if not key:reason='This container is missing.'
@@ -79,5 +84,5 @@ def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,pr
   reachable.add(key);todo.extend(i['page'] for i in pages[key]['items'] if i['kind']=='menu')
  pages={k:v for k,v in pages.items() if k in reachable}
  if not pages[root]['items']:return None,{},{}
- routes={i['id']:i for p in pages.values() for i in p['items'] if i['kind'] in ['browser','frame']}
+ routes={i['id']:i for p in pages.values() for i in p['items'] if i['kind'] in ['browser','frame','caller']}
  return root,pages,routes

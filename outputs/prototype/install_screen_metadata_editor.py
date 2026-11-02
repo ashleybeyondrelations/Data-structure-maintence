@@ -6,6 +6,7 @@ from erp import metadata as m,frames,native,beans,navigation,dictionary_schema
 from erp.db import connect
 from erp.controls import text
 from register_native import Registrar
+from erp.details_properties import FIELD_GROUPS,OBJECT_GROUPS,group,enabled,help_content,evidence
 CONTAINER='AZ1033WEBMET'
 HEADER='AZ1033WHEAD';PROPERTIES='AZ1033WPROPS';FIELDS='AZ1033WFLDS';OBJECTS='AZ1033WOBJS'
 TABLES=['AZ1039','AZ1439','AZ1033','AZ1333','AZ1633','AZ1003','AZ1004','AZ1303']
@@ -29,18 +30,27 @@ def install():
     reg.put(table,r);added.append(table+':'+key);return r
    put('AZ1039',CONTAINER,{1:'Details editor',15:'WHEAD',39:'Z'},{1:3,15:1,16:1,22:1140,23:900})
    for sid,title in [(HEADER,'Selected screen'),(PROPERTIES,'Screen properties'),(FIELDS,'Fields'),(OBJECTS,'Objects')]:put('AZ1033',sid,{1:title})
-   for i,(sid,title) in enumerate([(PROPERTIES,'Screen properties'),(FIELDS,'Fields'),(OBJECTS,'Objects')],1):
-    put('AZ1439',CONTAINER.ljust(12)+str(i*1000).zfill(6),{1:title,2:title,11:'AZ',12:'1033',13:sid[6:]},{0:i,7:13})
+   # Stable existing tab identities; reorder selectors and group properties by function.
+   for ordinal,sid,title,order in [(1000,PROPERTIES,'Screen properties',20),(2000,FIELDS,'Fields',0),(3000,OBJECTS,'Objects',7)]:
+    key=CONTAINER.ljust(12)+str(ordinal).zfill(6);row=put('AZ1439',key,{1:title,2:title,11:'AZ',12:'1033',13:sid[6:]},{0:order,7:13})
+    if float(row['numbers'][0] or 0)!=order:row['numbers'][0]=str(order);reg.put('AZ1439',row,replace=True)
    def control(sid,ordinal,table,code,label,x,y,enabled=True):
     dictionary=m.records('AZ1002',keys=[table+code])[0]
     kind='CHECKB' if text(dictionary,16).upper() in ['BOOLEAN','BOOL'] else (text(dictionary,29) or 'INPUTE')
     key=sid.ljust(12)+str(ordinal*100).zfill(6)
+    existing=m.records('AZ1333',prefix=sid.ljust(12))
+    bound=next((r for r in existing if text(r,2)+text(r,3)+text(r,4)==table+code),None)
+    if bound:key=bound['key_text']
+    elif any(r['key_text']==key for r in existing):
+     key=sid.ljust(12)+str(max([int(r['key_text'][12:]) for r in existing]+[0])+100).zfill(6)
+     x=0;y=max([float(r['numbers'][2] or 0)*19 for r in existing]+[0])+57
     row=put('AZ1333',key,{1:label,8:label,2:table[:2],3:table[2:],4:code,30:kind}, {1:(x+240)//8,2:y//19,22:(x+240)%8,23:y%19,7:x//8,8:y//19,12:x%8,13:y%19,3:30,35:1,52:int(enabled),61:1})
     updates={}
     if text(row,30)=='INPUTE' and kind!='INPUTE':updates['A030']=kind
     if not enabled and str(row['numbers'][52]) not in ['0','0.0']:updates['N052']='0'
     if updates:
      plan=beans.definition('AZ1333');locked=beans.read(plan,key,q);beans.write(plan,key,updates,beans.version(locked),q)
+    return row
    for i,code in enumerate(['C000','C001','C002','A001'],1):control(HEADER,i,'AZ1033',code,{'C000':'Module','C001':'Table','C002':'Screen','A001':'Description'}[code],0,(i-1)*38,code=='A001')
    for sid,table in [(PROPERTIES,'AZ1033'),(FIELDS,'AZ1333'),(OBJECTS,'AZ1633')]:
     start=0
@@ -53,7 +63,7 @@ def install():
       put('AZ1303',lookup.ljust(12)+str(i*1000).zfill(6),{1:label,2:code,3:label,8:table[:2],9:table[2:]},{4:width,7:width})
      put('AZ1633',sid.ljust(12)+'001000',{1:title,3:title,10:table[:2],11:table[2:],12:'WEBMET'},{1:135,3:16,5:1})
      start=370
-    for i,c in enumerate(editable(table),1):
+    for i,c in enumerate(editable(table) if table=='AZ1033' else [],1):
      if table=='AZ1033' and c['code']=='A001':continue # Header already edits the description.
      label=c['label']+' ['+c['code']+']'
      control(sid,i,table,c['code'],label,(i-1)%2*550,start+(i-1)//2*44,not ((table in ['AZ1333','AZ1633'] and c['code'] in ['N090','N091','N092','N093','N094','N095','N096']) or (table=='AZ1333' and c['code'] in ['N012','N013','N022','N023','N032','N033'])))
@@ -63,11 +73,31 @@ def install():
     put('AZ1039',editor,{1:title,15:'WEBMET',39:'Z'},{1:3,15:1,16:1,22:1140,23:900})
     put('AZ1033',editor,{1:title})
     for i,code in enumerate(['C000','C001','C002','C003'],1):control(editor,i,table,code,code,0,(i-1)*38,False)
-    for i,c in enumerate(editable(table),5):
-     code=c['code'];enabled=code not in ['N090','N091','N092','N093','N094','N095','N096'] and not (table=='AZ1333' and code in ['N012','N013','N022','N023','N032','N033'])
-     control(editor,i,table,code,c['label']+' ['+code+']',(i-5)%2*550,170+(i-5)//2*44,enabled)
     key=sid.ljust(12)+'001000';plan=beans.definition('AZ1633');row=beans.read(plan,key,q)
     if not str(beans.value(row,plan['fields']['A014']) or '').strip():beans.write(plan,key,{'A014':'WEBMET'},beans.version(row),q)
+   refs=evidence()
+   # Retain old flat property controls as ignored metadata rather than losing custom values.
+   for sid,table in [(FIELDS,'AZ1333'),(OBJECTS,'AZ1633'),('AZ1333WEBMET','AZ1333'),('AZ1633WEBMET','AZ1633')]:
+    for row in m.records('AZ1333',prefix=sid.ljust(12)):
+     if text(row,2)+text(row,3)==table and text(row,4)[:1] in ['A','N'] and not float(row['numbers'][55] or 0):
+      row['numbers'][55]='1';reg.put('AZ1333',row,replace=True)
+   for table,groups,offset,order in [('AZ1333',FIELD_GROUPS,4000,1),('AZ1633',OBJECT_GROUPS,10000,8)]:
+    buckets={suffix:[] for suffix,title in groups}
+    for column in editable(table):buckets[group(table,column['code'])].append(column)
+    for index,(suffix,title) in enumerate(groups):
+     sid='AZ1033'+suffix;put('AZ1033',sid,{1:title})
+     for container,position,sequence in [(CONTAINER,offset+index*1000,order+index),(table+'WEBMET',(index+1)*1000,index)]:
+      key=container.ljust(12)+str(position).zfill(6)
+      put('AZ1439',key,{1:title,2:title,11:'AZ',12:'1033',13:suffix},{0:sequence,7:13})
+     for ordinal,column in enumerate(buckets[suffix],1):
+      row=control(sid,ordinal,table,column['code'],column['label']+' ['+column['code']+']',(ordinal-1)%2*550,(ordinal-1)//2*114,enabled(table,column['code']))
+      description=help_content(table,column,refs)
+      if text(row,90)!=description:
+       if len(row['strings'])<=90:row['strings'].extend(['']*(91-len(row['strings'])))
+       row['strings'][90]=description;reg.put('AZ1333',row,replace=True)
+   # Selection and identity stay on the first tab; property tabs share its selected bean.
+   for sid,table in [(FIELDS,'AZ1333'),(OBJECTS,'AZ1633')]:
+    control(sid,900,table,'C003','Selected record',0,380,False)
    # Upgrade only the former default adapter captions; keep customized captions.
    from erp.app_surfaces import BINDINGS
    binding=BINDINGS.get('layoutDialog',{})

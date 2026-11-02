@@ -7,8 +7,8 @@ function screenFrameSize(fields,panels){let width=320,height=180;for(const p of 
 function screenFont(node,style={}){if(style.color)node.style.color=style.color;node.style.fontSize=Math.max(8,Math.min(32,style.fontSize||13))+'px';node.style.fontFamily=/^(Arial|Dialog|SansSerif|Serif|Monospaced|Tahoma|Verdana|Courier New)$/i.test(style.fontFace||'')?({'Dialog':'Arial','SansSerif':'Arial','Monospaced':'monospace'}[style.fontFace]||style.fontFace)+', Arial, sans-serif':'Arial, sans-serif';node.style.fontWeight=/bold|^1$|^3$/i.test(style.fontStyle||'')?'bold':'normal';node.style.fontStyle=/italic|^2$|^3$/i.test(style.fontStyle||'')?'italic':'normal';}
 function sharedMenuCard(title,kind,destination,options={}){
  const card=el('button','layout-menu-button');card.type='button';card.dataset.destinationKind=kind;
- const icon=el('span','layout-menu-symbol',({menu:'▦',browser:'☷',frame:'▣'})[kind]||'◷');icon.setAttribute('aria-hidden','true');
- const caption=options.unavailable?'Unavailable · '+(options.reason||'This action is not available.'):(kind==='menu'?'Menu: ':kind==='browser'?'Browser: ':kind==='frame'?'Screen: ':'Action: ')+destination;
+ const icon=el('span','layout-menu-symbol',({menu:'▦',browser:'☷',frame:'▣',caller:'⚙'})[kind]||'◷');icon.setAttribute('aria-hidden','true');
+ const caption=options.unavailable?'Unavailable · '+(options.reason||'This action is not available.'):(kind==='menu'?'Menu: ':kind==='browser'?'Browser: ':kind==='frame'?'Screen: ':kind==='caller'?'Caller: ':'Action: ')+destination;
  card.append(icon,el('b','',title),el('small','',caption));
  if(options.unavailable){card.classList.add('unavailable');card.disabled=true;card.title=options.reason||'This action is not available.';card.setAttribute('aria-description',card.title);}
  return card;

@@ -27,10 +27,10 @@ class NativeBackendTests(unittest.TestCase):
   self.create()
   self.assertEqual(query('SELECT COUNT(*) n FROM app_menu_nodes')[0]['n'],before+1)
  def test_registered_in_existing_dictionary_with_explicit_fields(self):
-  self.assertEqual(m.sql_table_name('AZ1790'),'app_menu_nodes');self.assertIsNone(m.source('AZ1790'));self.assertEqual(len(self.spec['columns']),24)
+  self.assertEqual(m.sql_table_name('AZ1790'),'app_menu_nodes');self.assertIsNone(m.source('AZ1790'));self.assertEqual(len(self.spec['columns']),25)
   self.assertTrue(all(not m.interpreted(r) for r in m.records('AZ1002',prefix='AZ1790')))
   self.assertEqual(len(self.spec['foreignKeys']),4);self.assertEqual(len(self.spec['checks']),3)
-  model,_=m.definition('AZ1790MASTER');self.assertEqual(len(model['fields']),24);self.assertTrue(all(f['binding']['kind']=='native' for f in model['fields']));self.assertTrue(any(f['lookup'] and len(f['lookup'].get('components',[]))==3 for f in model['fields']))
+  model,_=m.definition('AZ1790MASTER');self.assertEqual(len(model['fields']),25);self.assertTrue(all(f['binding']['kind']=='native' for f in model['fields']));self.assertTrue(any(f['lookup'] and len(f['lookup'].get('components',[]))==3 for f in model['fields']))
  def test_schema_matches_exactly_and_never_plans_a_replacement_view(self):
   plan=m.schema_plan('AZ1790');self.assertTrue(plan['matches'],plan['blocked']);self.assertTrue(plan['sql'].startswith('CREATE TABLE'));self.assertEqual(plan['steps'],[])
   self.assertEqual(native_schema.apply('AZ1790',plan['nativePlanToken'])['changes'],0)

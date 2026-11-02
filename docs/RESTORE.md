@@ -73,3 +73,5 @@ The final backfill initializes any new metadata-editor controls. Absolute pixels
 ### LAN access
 
 The app listens on all IPv4 interfaces at port 8766 by default, so other machines can use `http://<server-LAN-IP>:8766`. Set `ERP_BIND_HOST=127.0.0.1` before starting the server to restrict it to this machine. Browser writes must have an Origin matching the Host used to access the app; authentication and CSRF checks remain in place.
+
+After the base menu/designer registrations, run `python outputs/prototype/install_menu_callers.py` to register AZ1790 A019 and the class-backed editor shortcuts. Run `python outputs/prototype/install_field_help.py` to register AZ1333 A090, reconcile its native TEXT column and expose it in the metadata-defined Details forms. Restart the application after installing. These installers preserve existing user-authored records.

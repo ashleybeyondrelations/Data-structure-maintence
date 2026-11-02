@@ -1,0 +1,3 @@
+PASS: class caller opens Menu page designer; destination editor shows AZ1036 caller without browser settings.
+PASS: Screen designer class caller opens its container catalog and editor toolbar.
+PASS: Browser & lookup designer launches from a class caller.

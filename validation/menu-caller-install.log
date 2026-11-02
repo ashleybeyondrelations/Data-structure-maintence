@@ -1,0 +1,9 @@
+{
+  "links": {
+    "APP:MENUDESIGN": "WEB:MENU:EDIT",
+    "APP:SCREENADMIN": "WEB:SCREEN:CATALOG",
+    "APP:TABLEDESIGN": "WEB:LAYOUT:CATALOG"
+  },
+  "field": "AZ1790A019",
+  "schemaChanges": 1
+}

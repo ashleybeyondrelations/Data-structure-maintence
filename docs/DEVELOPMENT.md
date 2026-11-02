@@ -90,3 +90,19 @@ The [full menu review](WORKFLO_MENU_REVIEW.md) records 823 corrected launch mapp
 GUI saves preserve the selected content frame, tab and control. Details switches open fresh record instances and reload saved metadata before returning. Nested field/object forms keep the same GUI return context; saves block switching until completion. Details metadata writes skip synchronous menu/catalog regeneration, while later menu requests still use metadata revision invalidation. Studio screen authorization checks declared nonarchived frames directly instead of rebuilding the menu graph for each editor request.
 
 `install_screen_metadata_editor.py` registers full Field details and Object details forms using the standard metadata renderer/writer. The Details related lists declare these editors through AZ1633 A014. That field stores the six-character screen suffix alongside A010/A011; the API exposes the full ID. Existing full IDs remain readable for compatibility.
+
+## Class-backed menu callers
+
+Menu node kind `caller` uses native `app_menu_nodes.caller_class`, registered as AZ1790 A019 in AZ1002. `erp.menu_callers` validates AZ1036 class/module/method against implemented Studio adapters; registered Java or arbitrary class names are never executed. Menu, screen-catalog and table-layout shortcuts clear their browser/container columns. The screen-catalog adapter resolves its own catalog browser and keeps the existing class-backed editor toolbar actions. Source menu regeneration preserves these local overrides.
+
+Run `install_menu_callers.py` after the base menu/designer installers when restoring an earlier database. It registers the field and classes, reconciles the native column through the dictionary schema plan and migrates the three editor shortcuts. It is safe to rerun; the older screen installer preserves migrated caller links.
+
+## Rendered-screen field help
+
+AZ1333 A090 (`webHelpContent`, native SQL TEXT) stores plain-text help for each screen-field instance. The standard renderer carries it to field boxes in flow, desktop and mobile layouts. `field_help.js` provides a browser-persisted hover/focus toggle, Escape dismissal, safe text rendering and an accessible tooltip association. The GUI canvas suppresses help display. The metadata-defined Details property tabs provide generator-specific help through the same rendered-screen mechanism. Both editors can author the property. The metadata-editor installer reuses controls by binding so adding dictionary fields cannot shift existing property bindings.
+
+## Grouped Details metadata
+
+AZ1033WEBMET opens on its existing Fields selector (tab identity 2000). Six ordinary content frames group all editable AZ1333 properties by binding, position, label/description, appearance, defaults/behavior and Java/routines. The Objects selector leads to three AZ1633 property frames. The standalone field/object editors reuse these content frames. Selected child beans persist across tabs through the existing embedded-selection mechanism; there is no custom record editor or writer.
+
+`erp.details_properties` declares the groups and property help. Help differentiates supported web behavior, Java grid/tweaks, web-only absolute pixels, and retained properties without a verified generator use. References come from the checked Java frame-generator inventory in `outputs/java-frame-generator-inputs.csv`; source listings live under `references/bdk-generators`. The installer writes these explanations into AZ1333 A090 on the editor’s controls. Old flat controls are retained as ignored metadata so their previous custom properties are recoverable.

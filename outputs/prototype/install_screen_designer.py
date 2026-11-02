@@ -20,7 +20,7 @@ def install():
    q.execute("UPDATE app_menu_nodes SET required_group='Z',local_override=TRUE WHERE node_id='APP:DESIGN'")
    q.execute("UPDATE app_menu_nodes SET parent_id='APP:ROOT',target_menu_id='APP:DESIGN',sort_order=99,required_group='Z',local_override=TRUE,active=TRUE WHERE node_id='APP:DESIGNOPEN'")
    q.execute("UPDATE app_menu_nodes SET parent_id='APP:DESIGN',title='Menu data',sort_order=1,local_override=TRUE WHERE node_id='APP:MENUADMIN'")
-   q.execute("UPDATE app_menu_nodes SET parent_id='APP:DESIGN',sort_order=2,browser_module='AZ',browser_table=1039,browser_id='VISUAL',parameters=%s,required_group='Z',local_override=TRUE,active=TRUE WHERE node_id='APP:SCREENADMIN'",(json.dumps({'editor':'screen-container'}),))
+   q.execute("UPDATE app_menu_nodes SET parent_id='APP:DESIGN',sort_order=2,browser_module='AZ',browser_table=1039,browser_id='VISUAL',parameters=%s,required_group='Z',local_override=TRUE,active=TRUE WHERE node_id='APP:SCREENADMIN' AND node_kind<>'caller'",(json.dumps({'editor':'screen-container'}),))
    db.commit()
   except BaseException:db.rollback();raise
  print(json.dumps({'browser':'AZ1039VISUAL','menu':'APP:DESIGN','schemaChanges':[]}))

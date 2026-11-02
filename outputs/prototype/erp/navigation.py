@@ -53,7 +53,18 @@ def _graph(user):
    if target is None:return None
    return {**browser_route(browser,parameters),**{k:v for k,v in target.items() if k!='id'}}
   except (ValueError,KeyError,TypeError) as error:return {'reason':str(error)}
- root,result,routes=menu_generator.render(nodes,user,browsers,browser_route,features,archived,menu_production_route)
+ def caller_route(key):
+  from .menu_callers import resolve
+  action=resolve(key,user)
+  if action['studioOperation']=='screen-catalog':
+   header=browsers.get('AZ1039VISUAL')
+   if not header:raise ValueError('The screen catalog browser is missing.')
+   if not allowed(user['group'],header['strings'][22].strip()) or float(header['numbers'][146] or 0):raise PermissionError('The screen catalog is not available to your group.')
+   route=browser_route('AZ1039VISUAL',{'editor':'screen-container'})
+   if route.get('reason'):raise ValueError(route['reason'])
+   return {**route,**{k:v for k,v in action.items() if k!='kind'}}
+  return action
+ root,result,routes=menu_generator.render(nodes,user,browsers,browser_route,features,archived,menu_production_route,caller_route)
  # Resolve browser destinations reachable through authorized toolbar actions.
  # Canonical MF4317 identities prevent cycles and require no new metadata table.
  production_by_identity={}
@@ -75,7 +86,7 @@ def _graph(user):
  if not root:
   value={'root':None,'pages':{},'routes':{},'screens':set(),'tables':set(),'version':version}
  else:
-  allowed_screens={i['screen'] for i in routes.values() if i.get('screen')};allowed_tables={i['table'] for i in routes.values()}
+  allowed_screens={i['screen'] for i in routes.values() if i.get('screen')};allowed_tables={i['table'] for i in routes.values() if i.get('table')}
   for route in routes.values():allowed_screens.update(a['containerKey'] for a in route.get('frameActions',[]) if a.get('containerKey') and not a.get('reason'))
   # Preserve explicitly connected tabs, not arbitrary same-table screens.
   frames={r['key_text']:r for r in m.records('AZ1039')}

@@ -452,3 +452,5 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 @media(prefers-reduced-motion:reduce){.splash-spinner{animation:none;border-color:#b7dacc;}}
 
 .md-launch-settings{border-block:1px solid #dce4ec;padding:14px 0;margin:12px 0;}.md-query-definition{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:320px;overflow:auto;}.md-launch-reference{display:block;margin-top:5px;color:#35656a;}.md-workspace .sd-inspector details{margin:12px 0;}
+
+#fieldHelpPopup {position:fixed;z-index:10000;max-width:min(380px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 14px;border:1px solid #a4bdb8;border-radius:8px;background:#123b38;color:#fff;box-shadow:0 5px 20px #0003;pointer-events:none;}

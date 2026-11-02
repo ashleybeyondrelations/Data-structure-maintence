@@ -120,6 +120,7 @@ def definition(screen):
   f.update({k:v for k,v in override.get('fields',{}).get(f['id'],{}).items() if k in ['label','row','column','span','group']})
   from . import layout
   if f.get('keyPolicy',{}).get('autoIncrement'):f['default']['dictionary']=''
+  f['helpContent']=s[90].strip() if len(s)>90 else ''
   f['placement']=layout.field(r)
   f['ui']=controls.definition(r,d or {},datatypes.get(ds[2].strip(),{}),radios.get(key[:6]+ds[34].strip()))
   f['sensitive']=sensitive(f)

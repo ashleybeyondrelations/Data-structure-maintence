@@ -170,12 +170,14 @@ The running form offers **Automatic / Desktop / Mobile**. Automatic chooses a la
 In Studio mode, open a screen and select **Editor**. In the GUI editor, select the content frame or a control within it and press **Details editor**. The editor itself is defined in the ordinary screen tables and uses the standard renderer and Save command.
 
 - **Screen properties** edits the selected AZ1033 record. The header identifies its module, table, and screen; its description is editable there.
-- **Fields** lists AZ1333 records belonging to that screen. Select a row to load its properties below the lookup. Until a row is selected, its property controls are disabled.
-- **Objects** does the same for AZ1633 records, including panels and child-browser objects. All object types share this tab; object-type filtering is deferred.
+- **Fields** lists AZ1333 records belonging to that screen. This is the first tab: select a row, then use **Field binding**, **Field position**, **Label & description**, **Appearance**, **Defaults & behavior**, or **Java & routines**. The selected field stays active across these tabs; controls remain disabled until a field is selected.
+- **Objects** does the same for AZ1633 records, including panels and child-browser objects. Select an object here, then edit **Object binding**, **Object position**, or **Object appearance**. All object types share the selector; object-type filtering is deferred.
 
-Property labels include dictionary codes such as `N027`. These are the shared metadata used by web and Java emitters. Coordinates retain their character/line units and pixel tweak properties; zero/blank values may mean inheritance. Java hooks and other Java-only settings remain metadata and do not become executable Java in the web app. `N061` unpins both the label and description. This editor exposes the declared AZ1033/AZ1333/AZ1633 properties; it does not yet cover all container, tab, font-catalog, and button metadata from the wider Java gap review.
+Switch **Field help** on to see explanations of property behavior and checked Java-generator references when hovering or focusing a property control. Property labels include dictionary codes such as `N027`. These are the shared metadata used by web and Java emitters. Coordinates retain their character/line units and pixel tweak properties; zero/blank values may mean inheritance. Java hooks and other Java-only settings remain metadata and do not become executable Java in the web app. `N061` unpins both the label and description. This editor exposes the declared AZ1033/AZ1333/AZ1633 properties; it does not yet cover all container, tab, font-catalog, and button metadata from the wider Java gap review.
 
 Use **Save** before selecting a different child record. The standard writer changes edited properties and checks record versions. **Back to …** returns to the originating screen; use **Refresh** there to load the changed design. The editor does not remove any older web layout overrides, which can still take precedence in web rendering. Press **GUI editor** to return to dragging and visual layout work, including after saving a field or object through its row **Edit** button. The selected content screen, tab, and control are retained, and saved metadata is reloaded automatically. Save changes before switching in either direction; switching with unsaved changes shows a save-first message.
+
+![Grouped Details property tabs with generator help for Data Column](images/details-position-help.png)
 
 ### Positioning in GUI and Details editors
 
@@ -204,3 +206,11 @@ The GUI's **Related description** caption is a layout placeholder. In the runnin
 In Studio mode, open **Edit menu page** and select a browser button. **Launch settings** shows the browser layout, production item, index/filter and toolbar. Use **…** beside **Production browser item** to open the standard MF4317 lookup, scoped to this layout. **Edit** opens the production definition; closing returns to the lookup and your unsaved menu. **Select** stores its group/item reference. **Clear production item** removes it.
 
 Without an item override, choose **Browser index / filter** to apply the index rules used by the browser. For example, the Tables listing uses MF4317ATABLE with index ATABLE. When an item is selected, it supplies the effective index and the stored menu index control is inactive. **Toolbar** can inherit the browser default or reference another registered toolbar for the same table. **Query definition** shows the referenced rules and query clauses. Expand **Access and availability** for permission settings and **Stored generator metadata** for the saved source data and provenance. Save to write your changes; missing or unsupported definitions stay unavailable with a reason. See the [Workflo menu review](WORKFLO_MENU_REVIEW.md) for the full source audit.
+
+### Class callers on menus
+
+In Menu page designer, add a control or choose **Change destination…**, then select **Class caller** under Launch. Choose a supported **Caller class (AZ1036)** and save the menu. These links use the native menu Caller class field (`AZ1790 A019` / `caller_class`); browser and production-browser settings apply only to Browser destinations. The editor shortcuts use registered Studio classes, and access checks still apply. Screen designer opens the container catalog so you can select the screen to edit.
+
+### Hover help on application screens
+
+Set a screen field's **Help content** in the GUI inspector or Details field properties (AZ1333 A090). Save the definition. On rendered application screens, **Field help: On/Off** in the sidebar controls whether hovering or focusing a field shows its help. The preference is remembered in this browser. Escape dismisses the help. The text is plain text, not HTML. The GUI canvas does not show hover help. The Details property tabs use rendered metadata screens and provide help explaining their generator settings.

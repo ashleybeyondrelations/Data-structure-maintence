@@ -28,7 +28,7 @@ def content(screen):
   base['AZ1333:'+r['key_text']]=version(r)
   if number(r,55) or number(r,84):continue
   placement=runtime_fields.get(r['key_text'],{}).get('placement') or field_placement(r)
-  fields.append({'id':r['key_text'],'field':text(r,2)+text(r,3)+text(r,4),'label':text(r,8) or text(r,1),'control':text(r,30),'x':placement.get('data',{}).get('x',0),'y':placement.get('data',{}).get('y',0),'labelX':placement.get('label',{}).get('x',0),'labelY':placement.get('label',{}).get('y',0),'descX':placement.get('description',{}).get('x',0),'descY':placement.get('description',{}).get('y',0),'width':number(r,3) or 12,'rows':number(r,29) or 4,'defaultMode':'expression' if text(r,45) else 'literal' if text(r,25) else 'inherit','defaultValue':text(r,45) or text(r,25),'forceDefault':bool(number(r,57)),'labelHidden':bool(number(r,15)),'dataHidden':bool(number(r,25)),'enabled':bool(number(r,52)),'masked':bool(number(r,66))})
+  fields.append({'id':r['key_text'],'field':text(r,2)+text(r,3)+text(r,4),'label':text(r,8) or text(r,1),'control':text(r,30),'helpContent':text(r,90),'x':placement.get('data',{}).get('x',0),'y':placement.get('data',{}).get('y',0),'labelX':placement.get('label',{}).get('x',0),'labelY':placement.get('label',{}).get('y',0),'descX':placement.get('description',{}).get('x',0),'descY':placement.get('description',{}).get('y',0),'width':number(r,3) or 12,'rows':number(r,29) or 4,'defaultMode':'expression' if text(r,45) else 'literal' if text(r,25) else 'inherit','defaultValue':text(r,45) or text(r,25),'forceDefault':bool(number(r,57)),'labelHidden':bool(number(r,15)),'dataHidden':bool(number(r,25)),'enabled':bool(number(r,52)),'masked':bool(number(r,66))})
  for r in m.records('AZ1633',prefix=screen.ljust(12)):
   base['AZ1633:'+r['key_text']]=version(r)
   if (number(r,16) or number(r,15)) and not number(r,20):panels.append({**positioning.object_position(r),'id':r['key_text'],'title':text(r,3),'description':text(r,1),'width':number(r,1)*8,'height':number(r,3)*19,'border':text(r,8),'kind':'horizontal' if number(r,16) else 'vertical','bottomTitle':text(r,5),'titleAlign':text(r,4) or 'LEFT','bottomAlign':text(r,6) or 'LEFT'})
@@ -191,6 +191,8 @@ def save(user,body):
      if binding:binding=temporary.validate_dictionary(binding,d)
      control=f.get('control') or text(d,29) or 'INPUTE'
      if control not in controls:raise ValueError('Choose a registered control type.')
+     help_content=f.get('helpContent','')
+     if not isinstance(help_content,str) or len(help_content)>4000:raise ValueError('Help content must contain at most 4000 characters.')
      mode=f.get('defaultMode','inherit');value=f.get('defaultValue','')
      refs=f.get('panelRefs',{'vertical':'','horizontal':''})
      if not isinstance(refs,dict):raise ValueError('Invalid panel reference.')
@@ -207,11 +209,13 @@ def save(user,body):
       binding['default']=temporary.coerce_screen(binding['type'],value) if mode=='literal' else binding['default']
       binding=temporary.validate_binding(binding)
      def set_field(s,n,f=f,field=field,control=control,mode=mode,value=value,d=d):
+      if len(s)<=90:s.extend(['']*(91-len(s)))
+      s[90]=f.get('helpContent','')
       s[13]=resolved_refs['vertical'];s[14]=resolved_refs['horizontal'];s[1]=str(f['label'])[:90];s[8]=s[1];s[2:5]=[field[:2],field[2:6],field[6:]];s[30]=control
       if not binding:s[25]=value if mode=='literal' else '';s[45]=value if mode=='expression' else ''
       positioning.gui_field(n,f,original_field)
       n[61]=str(int(bool(f.get('unpinned',True))));n[3]=str(metric(f,original_field,'width',1,200));n[29]=str(metric(f,original_field,'rows',1,30));n[52]=str(int(bool(f.get('enabled',True))));n[55]=str(int(bool(f.get('removed'))));n[57]=str(int(bool(f.get('forceDefault'))));n[66]=str(int(bool(f.get('masked')) or text(d,2)=='C9'))
-     write('AZ1333',key,set_field,changes(original_field,f,{'panelRefs':('strings',[13,14]),'label':('strings',[1,8]),'field':('strings',[2,3,4]),'control':('strings',[30]),'defaultMode':('strings',[25,45]),'defaultValue':('strings',[25,45]),'x':('numbers',[1,90,91,92,93,94,95,96,22]),'y':('numbers',[2,90,91,92,93,94,95,96,23]),'labelX':('numbers',[7,61,90,91,92,93,94,95,96,12]),'labelY':('numbers',[8,61,90,91,92,93,94,95,96,13]),'unpinned':('numbers',[61]),'descX':('numbers',[4,90,91,92,93,94,95,96,32]),'descY':('numbers',[5,90,91,92,93,94,95,96,33]),'width':('numbers',[3]),'rows':('numbers',[29]),'enabled':('numbers',[52]),'removed':('numbers',[55]),'forceDefault':('numbers',[57]),'masked':('numbers',[66])}))
+     write('AZ1333',key,set_field,changes(original_field,f,{'helpContent':('strings',[90]),'panelRefs':('strings',[13,14]),'label':('strings',[1,8]),'field':('strings',[2,3,4]),'control':('strings',[30]),'defaultMode':('strings',[25,45]),'defaultValue':('strings',[25,45]),'x':('numbers',[1,90,91,92,93,94,95,96,22]),'y':('numbers',[2,90,91,92,93,94,95,96,23]),'labelX':('numbers',[7,61,90,91,92,93,94,95,96,12]),'labelY':('numbers',[8,61,90,91,92,93,94,95,96,13]),'unpinned':('numbers',[61]),'descX':('numbers',[4,90,91,92,93,94,95,96,32]),'descY':('numbers',[5,90,91,92,93,94,95,96,33]),'width':('numbers',[3]),'rows':('numbers',[29]),'enabled':('numbers',[52]),'removed':('numbers',[55]),'forceDefault':('numbers',[57]),'masked':('numbers',[66])}))
      if binding and not f.get('removed'):temporary.bind(q,key,binding)
      elif original_field and original_field.get('temporaryBinding'):q.execute('DELETE FROM temporary_control_bindings WHERE control_id=%s',[key])
     for panel in panels:
