@@ -57,6 +57,17 @@ def install():
      if table=='AZ1033' and c['code']=='A001':continue # Header already edits the description.
      label=c['label']+' ['+c['code']+']'
      control(sid,i,table,c['code'],label,(i-1)%2*550,start+(i-1)//2*44,not ((table in ['AZ1333','AZ1633'] and c['code'] in ['N090','N091','N092','N093','N094','N095','N096']) or (table=='AZ1333' and c['code'] in ['N012','N013','N022','N023','N032','N033'])))
+   # Ordinary child forms expose every editable property using the shared renderer.
+   for table,sid,title in [('AZ1333',FIELDS,'Field details'),('AZ1633',OBJECTS,'Object details')]:
+    editor=table+'WEBMET'
+    put('AZ1039',editor,{1:title,15:'WEBMET',39:'Z'},{1:3,15:1,16:1,22:1140,23:900})
+    put('AZ1033',editor,{1:title})
+    for i,code in enumerate(['C000','C001','C002','C003'],1):control(editor,i,table,code,code,0,(i-1)*38,False)
+    for i,c in enumerate(editable(table),5):
+     code=c['code'];enabled=code not in ['N090','N091','N092','N093','N094','N095','N096'] and not (table=='AZ1333' and code in ['N012','N013','N022','N023','N032','N033'])
+     control(editor,i,table,code,c['label']+' ['+code+']',(i-5)%2*550,170+(i-5)//2*44,enabled)
+    key=sid.ljust(12)+'001000';plan=beans.definition('AZ1633');row=beans.read(plan,key,q)
+    if not str(beans.value(row,plan['fields']['A014']) or '').strip():beans.write(plan,key,{'A014':'WEBMET'},beans.version(row),q)
    # Upgrade only the former default adapter captions; keep customized captions.
    from erp.app_surfaces import BINDINGS
    binding=BINDINGS.get('layoutDialog',{})

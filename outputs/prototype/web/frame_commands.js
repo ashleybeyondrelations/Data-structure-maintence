@@ -11,6 +11,7 @@ function createFrameCommandButton(action,instance,onCommand,node=null,busy=false
  return button;
 }
 function renderFrameCommands(){
+ if(typeof updateStudioTools==='function')updateStudioTools();
  const area=$('frameCommands');area.replaceChildren();$('fields').querySelector('.positioned-frame-commands')?.remove();$('formWrap').querySelector(':scope > .positioned-frame-commands')?.remove();const positioned=el('div','positioned-frame-commands');($('fields').classList.contains('layout-container')?$('fields'):$('formWrap')).append(positioned);
  for(const action of activeFrame?.definition.commands||[]){
   const id=({save:'saveRecord',delete:'deleteNativeRecord',new:'clear'})[action.operation];

@@ -15,6 +15,11 @@ class EmbeddedTests(unittest.TestCase):
   r=record('AA9501TABMEN001300',{3:'Options',10:'AA',11:'9501',12:'MASTER'},{0:2,1:96,2:11,3:16,5:1})
   result=e.definitions([r])[0];self.assertEqual(result['table'],'AA9501');self.assertEqual(result['geometry']['y'],209);self.assertEqual(result['browser'],'AA9501MASTER')
   self.assertEqual(e.definitions([record('not-a-scroll')]),[])
+ def test_declared_child_editor_expands_legacy_suffix(self):
+  r=record('AZ1033WFLDS 001000',{10:'AZ',11:'1333',14:'WEBMET'},{5:1})
+  self.assertEqual(e.definitions([r])[0]['editScreen'],'AZ1333WEBMET')
+  r['strings'][14]='AZ1333WEBMET'
+  self.assertEqual(e.definitions([r])[0]['editScreen'],'AZ1333WEBMET')
  def test_parent_prefix_requires_declared_relation_and_complete_key(self):
   parent=[field('AA9001','C000')];children=[field('AA9501','C000',parent='AA9001'),field('AA9501','C001','C5',parent='AA9501',parts=['C000'])]
   self.assertEqual(e.parent_bindings(children,'AA9001',parent),[(children[0],parent[0])])

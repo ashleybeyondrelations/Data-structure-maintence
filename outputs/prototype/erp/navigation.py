@@ -128,6 +128,12 @@ def graph(user):
 def public(user):
  g=graph(user);return {'root':g['root'],'pages':g['pages'],'metadataVersion':g['version'],'launchable':len(g['routes'])}
 def require_screen(user,screen):
+ if user.get('studio'):
+  # Studio already has every declared non-archived content/container in graph().
+  # Authorizing one frame need not rebuild every menu after a layout save.
+  from .migration_policy import archived_note_log_tables
+  if isinstance(screen,str) and screen[:6] not in archived_note_log_tables() and (m.records('AZ1033',keys=[screen]) or m.records('AZ1039',keys=[screen])):return
+  raise PermissionError('This screen is not available to your user.')
  if screen not in graph(user)['screens']:raise PermissionError('This screen is not available to your user.')
 def require_table(user,table):
  if not user['studio'] and table not in graph(user)['tables']:raise PermissionError('This table is not available to your user.')

@@ -23,7 +23,7 @@ async function fetchFrameDefinition(id,fromBrowser=false){
 }
 
 function syncFrame(){model=activeFrame.screenModel();currentRecord=activeFrame.key;draftId=activeFrame.draftId;render();restore(Object.fromEntries(model.fields.map(f=>[f.id,activeFrame.values[f.key]])));for(const f of model.fields){const input=$(f.id),control=activeFrame.controls[f.id];if(!input)continue;if(control){if(control.valueHint){input.placeholder=control.valueHint;input.title=control.valueHint;input.closest('.field-box').title=control.valueHint;input.setAttribute('aria-description',control.valueHint);}input.closest('.field-box').hidden=!control.visible;input.disabled=!control.enabled||['static','action','unsupported'].includes(f.ui?.kind);const button=input.closest('.field-box').querySelector('button[data-lookup]');if(button)button.disabled=!control.lookupEnabled;for(const b of input.closest('.field-box').querySelectorAll('[data-calendar]'))b.disabled=!control.enabled||input.readOnly;}const desc=$('desc-'+f.id);if(desc)desc.textContent=activeFrame.descriptions[f.id]||'';}loadControlOptions(activeFrame);const count=activeFrame.warnings.length;status(count?`${count} metadata behavior${count===1?'':'s'} need an adapter. See metadata details.`:activeFrame.dirty?'Unsaved changes.':'');$('metadata').textContent=JSON.stringify({definition:activeFrame.definition,runtime:{recordKeys:activeFrame.recordKeys,defaultsApplied:activeFrame.defaultsApplied,defaultTimezone:activeFrame.defaultTimezone,warnings:activeFrame.warnings,dirty:activeFrame.dirty}},null,2);}
-async function load(id,keep=false,key=undefined,fromBrowser=false,launchAction=null){const originRoute=currentRoute;try{$('generatedForm').classList.add('loading');if(!launchAction?.skipCapture&&!captureFrame(true))return false;const definition=await fetchFrameDefinition(id,fromBrowser);const instanceKey=definition.id+'\0'+(key??(keep&&activeFrame?.definition.id===id?activeFrame.key:''));const creating=!!(launchAction?.create||launchAction?.mode==='create');let instance=creating||(launchAction?.isolated&&frameInstances.get(instanceKey)===activeFrame)?null:frameInstances.get(instanceKey);if(creating){const pending=frameInstances.get(instanceKey);if(pending?.dirty&&!window.confirm('Discard the unsaved new record and start a fresh one?'))return false;}const tabValue=fromBrowser?(launchAction||originRoute?.frameAction)?.tab:null;const launchTab=tabValue===null||tabValue===undefined||Number(tabValue)===0?null:Number(tabValue);const panel=launchTab?definition.panels.find(p=>(p.tabId??Number(p.id.slice(12).trim()))===launchTab):null;if(launchTab&&!panel)throw Error('The edit screen is unavailable because its tab reference data is missing.');if(!instance){instance=new FrameInstance(definition,key??'',launchAction?.temporaryObjects);if(launchAction?.temporaryValues)instance.values={...launchAction.temporaryValues};if(panel)instance.selectedPanel=panel.id;await instance.evaluate(creating?'new':'open');frameInstances.set(instanceKey,instance);}else{instance.definition=definition;if(panel)instance.selectedPanel=panel.id;await instance.evaluate('repaint');}if(fromBrowser&&currentRoute!==originRoute)return false;activeFrame=instance;syncFrame();showPane('screenStudio');if(appMode==='studio'&&!currentRoute)history.replaceState(null,'','#screen/'+id);listScreens();return true;}catch(e){if(launchAction?.onError)launchAction.onError(e);else if(fromBrowser){if(currentRoute===originRoute)warnFrameLaunch(e.message);}else status(e.message);return false;}finally{$('generatedForm').classList.remove('loading');}}
+async function load(id,keep=false,key=undefined,fromBrowser=false,launchAction=null){const originRoute=currentRoute;try{$('generatedForm').classList.add('loading');if(!launchAction?.skipCapture&&!captureFrame(true))return false;const definition=await fetchFrameDefinition(id,fromBrowser);const instanceKey=definition.id+'\0'+(key??(keep&&activeFrame?.definition.id===id?activeFrame.key:''));const creating=!!(launchAction?.create||launchAction?.mode==='create');let instance=creating||launchAction?.fresh||(launchAction?.isolated&&frameInstances.get(instanceKey)===activeFrame)?null:frameInstances.get(instanceKey);if(creating){const pending=frameInstances.get(instanceKey);if(pending?.dirty&&!window.confirm('Discard the unsaved new record and start a fresh one?'))return false;}const tabValue=fromBrowser?(launchAction||originRoute?.frameAction)?.tab:null;const launchTab=tabValue===null||tabValue===undefined||Number(tabValue)===0?null:Number(tabValue);const panel=launchTab?definition.panels.find(p=>(p.tabId??Number(p.id.slice(12).trim()))===launchTab):null;if(launchTab&&!panel)throw Error('The edit screen is unavailable because its tab reference data is missing.');if(!instance){instance=new FrameInstance(definition,key??'',launchAction?.temporaryObjects);if(launchAction?.temporaryValues)instance.values={...launchAction.temporaryValues};if(panel)instance.selectedPanel=panel.id;if(launchAction?.embeddedSelections)instance.embeddedSelections={...launchAction.embeddedSelections};await instance.evaluate(creating?'new':'open');frameInstances.set(instanceKey,instance);}else{instance.definition=definition;if(panel)instance.selectedPanel=panel.id;await instance.evaluate('repaint');}if(fromBrowser&&currentRoute!==originRoute)return false;activeFrame=instance;syncFrame();showPane('screenStudio');if(appMode==='studio'&&!currentRoute&&!fromBrowser)history.replaceState(null,'','#screen/'+id);listScreens();return true;}catch(e){if(launchAction?.onError)launchAction.onError(e);else if(fromBrowser){if(currentRoute===originRoute)warnFrameLaunch(e.message);}else status(e.message);return false;}finally{$('generatedForm').classList.remove('loading');}}
 async function repaintFrame(){const instance=activeFrame;if(!instance)return;if(!captureFrame())return;try{if(await instance.evaluate('change')&&activeFrame===instance)syncFrame();}catch(e){status(e.message);}}
 async function selectPanel(id){if(!captureFrame(true))return;activeFrame.selectedPanel=id;await activeFrame.evaluate('repaint');syncFrame();}
 function renderFrameFields(model,host,tabs,instance,onSelect=()=>{}){
@@ -63,7 +63,7 @@ async function saveFrameRecord(command){
  const instance=activeFrame;await instance.evaluate('repaint');syncFrame();
  const result=await post('/api/records/save',{screen:instance.definition.id,command,key:instance.key,values:instance.recordValues(),temporaryObjects:instance.temporaryObjects,recordKeys:instance.recordKeys,recordVersions:instance.recordVersions,metadataToken:instance.definition.cacheToken,selectedPanel:instance.selectedPanel,embeddedSelections:instance.embeddedSelections});
  frameInstances.delete(instance.definition.id+'\0'+instance.key);instance.key=result.key;instance.values={};instance.touched.clear();
- if(result.metadataChanged){instance.definition=await api('/api/frame?screen='+encodeURIComponent(instance.definition.id)+'&mode='+requestedFrameMode());menuGraph=await api('/api/menu');allScreens=await api('/api/screens');applicationNav();listScreens();}
+ if(result.metadataChanged){instance.definition=await fetchFrameDefinition(instance.definition.id);if(!inDetailsEditor()){menuGraph=await api('/api/menu');allScreens=await api('/api/screens');applicationNav();listScreens();}}
  frameInstances.set(instance.definition.id+'\0'+instance.key,instance);await instance.evaluate('open');syncFrame();status('Record saved to the database.');
 }
 async function saveNativeRecord(operation='save',command){
@@ -80,22 +80,34 @@ $('clear').onclick=async()=>{try{const definition=activeFrame.definition;activeF
 $('refresh').onclick=()=>load(activeFrame.definition.requestedFrameId||model.id,true,activeFrame.key);
 $('screenSearch').oninput=()=>{$('catalog').classList.add('visible');listScreens();};$('screensNav').onclick=()=>$('screenSearch').focus();
 let editorContext=null;
+function inDetailsEditor(){
+ if(!editorContext)return false;
+ const root=frame=>frame?.definition.id==='AZ1033WEBMET'&&String(frame.key||'').trim()===editorContext.screen.trim();
+ return root(activeFrame)||embeddedOrigins.slice(editorContext.stackDepth||0).some(o=>root(o.instance));
+}
 async function switchToDetailsEditor(){
  if(!screenDesign||screenDesign.doc.new){sdMessage('Save the new container before opening the Details editor.');return;}
+ if(screenDesign.saving){sdMessage('Wait for the GUI save to finish.');return;}
  if(screenDesign.dirty){sdMessage('Save your GUI changes before switching to the Details editor.');return;}
  const doc=screenDesign.doc,screen=screenDesign.selected?.screen||screenDesign.targetScreen||doc.header||doc.tabs.find(t=>!t.removed)?.screen;
  if(!screen){sdMessage('Add a content screen before opening the Details editor.');return;}
- editorContext={container:doc.id,screen,returnTo:screenDesignerReturn,origin:editorContext?.container===doc.id?editorContext.origin:(screenDesignerReturn?{instance:activeFrame,route:currentRoute}:null)};
+ const previous=editorContext;
+ editorContext={container:doc.id,screen,guiView:sdViewState(),stackDepth:embeddedOrigins.length,returnTo:screenDesignerReturn,origin:previous?.container===doc.id?previous.origin:(screenDesignerReturn?{instance:activeFrame,route:currentRoute}:null)};
+ const selected=screenDesign.selected,object=selected&&['panel','browser'].includes(selected.kind),embeddedSelections=selected?.id&&['field','panel','browser'].includes(selected.kind)?{[object?'AZ1033WOBJS 001000':'AZ1033WFLDS 001000']:selected.id}:{};
  sd('Details').disabled=true;
- try{if(await load('AZ1033WEBMET',false,screen,true,{tab:2000})){$('backToBrowser').textContent='← Back from editor';updateStudioTools();}}finally{sd('Details').disabled=false;}
+ try{if(await load('AZ1033WEBMET',false,screen,true,{tab:object?3000:2000,embeddedSelections,fresh:true,skipCapture:true,onError:error=>sdMessage(error.message)})){$('backToBrowser').textContent='← Back from editor';updateStudioTools();}}finally{sd('Details').disabled=false;}
 }
 async function switchToGuiEditor(){
- if(!editorContext||!captureFrame(true))return;
- if(activeFrame.dirty){status('Save your Details changes before switching to the GUI editor.');return;}
- const context=editorContext;
- if(context.origin?.instance){activeFrame=context.origin.instance;currentRoute=context.origin.route;syncFrame();}
+ if(!editorContext)return;
+ if(frameCommandBusy){status('Wait for the Details save to finish.');return;}
+ if(!captureFrame(true))return;
+ const context=editorContext,related=embeddedOrigins.slice(context.stackDepth||0).map(o=>o.instance).filter(Boolean);
+ if(activeFrame?.dirty){status('Save your Details changes before switching to the GUI editor.');return;}
+ if(related.some(frame=>frame.dirty)){status('The parent Details screen has unsaved changes. Return to it to save or abandon them before switching.');return;}
  await openScreenDesigner(context.container,context.returnTo);
- screenDesign.targetScreen=context.screen;
+ embeddedOrigins.splice(context.stackDepth||0);
+ if(context.origin?.instance){activeFrame=context.origin.instance;currentRoute=context.origin.route;syncFrame();}else{activeFrame=null;model=null;}
+ sdRestoreView(context.guiView);screenDesign.targetScreen=context.screen;
  const tab=screenDesign.doc.tabs.find(t=>t.screen===context.screen);if(tab)screenDesign.active=tab.id;sdRender();
 }
 $('detailsToGui').onclick=async()=>{$('detailsToGui').disabled=true;try{await switchToGuiEditor();}catch(e){status(e.message);}finally{$('detailsToGui').disabled=false;}};
@@ -117,8 +129,8 @@ function updateStudioTools(){
  const enabled=appMode==='studio'&&!!sessionUser?.studio,button=$('studioNav');
  button.hidden=!sessionUser?.studio;button.setAttribute('aria-pressed',String(enabled));button.textContent='▦  Studio mode: '+(enabled?'On':'Off');button.title=enabled?'Turn off editor tools here':'Show editor tools here';
  const editor=$('editContainer'),id=activeFrame?.definition.id;
- const details=id==='AZ1033WEBMET'&&!!editorContext;
- $('detailsToGui').hidden=!(details&&sessionUser?.studio);
+ const details=inDetailsEditor();
+ $('detailsToGui').hidden=!(details&&sessionUser?.studio);$('detailsToGui').disabled=!!frameCommandBusy;$('backToBrowser').disabled=!!(details&&frameCommandBusy);
  editor.hidden=details||!(enabled&&id)||!!appSurfaceDefinitions.screenStudio?.buttons?.editContainer?.hidden;
  editor.dataset.container=id||'';editor.title=id?'Open GUI editor for '+id:'Open GUI editor';
 }

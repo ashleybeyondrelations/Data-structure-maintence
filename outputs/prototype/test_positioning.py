@@ -31,6 +31,22 @@ class PositioningTests(unittest.TestCase):
     beans.write(plan,key,{'N002':'4'},beans.version(original),q);after=beans.read(plan,key,q)
     self.assertEqual(int(after['numbers'][2]),4);self.assertEqual(int(after['numbers'][91]),76);self.assertEqual(after['numbers'][90],original['numbers'][90])
    finally:db.rollback()
+ def test_details_field_row_and_column_write_native_absolute_pixels(self):
+  native.begin_request();plan=beans.definition('AZ1333');key='AZ1033WHEAD 000100';original=beans.read(plan,key)
+  with connect() as db,db.cursor() as q:
+   db.begin()
+   try:
+    beans.write(plan,key,{'N001':'17','N002':'7'},beans.version(original),q);after=beans.read(plan,key,q)
+    self.assertEqual([int(after['numbers'][i]) for i in [1,2,90,91]],[17,7,136,133]);self.assertEqual([int(after['numbers'][i]) for i in [22,23]],[0,0]);self.assertEqual(after['numbers'][61],original['numbers'][61]);self.assertEqual(after['strings'],original['strings'])
+   finally:db.rollback()
+ def test_details_panel_column_and_row_write_native_absolute_pixels(self):
+  native.begin_request();plan=beans.definition('AZ1633');key='AZ1033WFLDS 001000';original=beans.read(plan,key)
+  with connect() as db,db.cursor() as q:
+   db.begin()
+   try:
+    beans.write(plan,key,{'N000':'17','N002':'7'},beans.version(original),q);after=beans.read(plan,key,q)
+    self.assertEqual([int(after['numbers'][i]) for i in [0,2,90,91]],[17,7,136,133]);self.assertEqual(after['strings'],original['strings'])
+   finally:db.rollback()
  def test_fractional_positions_are_rejected(self):
   r=self.record();before=copy.deepcopy(r);r['numbers'][90]='83.25'
   with self.assertRaises(ValueError):p.reconcile('AZ1333',r,{'N090'},before)

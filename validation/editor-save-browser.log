@@ -1,0 +1,6 @@
+Saved GUI coordinates
+Saved Details grid { dirty: false, values: { x: '136', y: '133', col: '17', row: '7' } }
+PASS: GUI Save → Details, row/column Save → GUI, and synchronized X/Y after fresh metadata load.
+PASS: saving a field from the Details child editor retains the GUI return action.
+PASS: reload retains saved pixel positions; GUI save retains selected tab/field and Details reloads current grid values for that screen.
+PASS: native SQL confirms both axes, integer Java grid values and exact web pixels after browser refresh.

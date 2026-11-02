@@ -12,7 +12,7 @@ TABLE=re.compile(r'[A-Z][A-Z0-9][0-9]{4}')
 FIELD=re.compile(r'[ACN][0-9]{3}')
 
 def definitions(objects):
- return [{'id':r['key_text'],'screen':r['key_text'][:12],'table':text(r,10)+text(r,11),'browser':text(r,10)+text(r,11)+(text(r,12) or 'MASTER'),'title':text(r,3) or text(r,1) or 'Related records','defaultCommand':text(r,13),'editScreen':text(r,14),'hidden':bool(number(r,20)),'geometry':{**object_position(r),'width':max(320,number(r,1)*8),'height':max(240,number(r,3)*19)},'provenance':'AZ1633'} for r in objects if number(r,5)]
+ return [{'id':r['key_text'],'screen':r['key_text'][:12],'table':text(r,10)+text(r,11),'browser':text(r,10)+text(r,11)+(text(r,12) or 'MASTER'),'title':text(r,3) or text(r,1) or 'Related records','defaultCommand':text(r,13),'editScreen':((text(r,10)+text(r,11)+text(r,14)) if text(r,14) and len(text(r,14))<=6 else text(r,14)),'hidden':bool(number(r,20)),'geometry':{**object_position(r),'width':max(320,number(r,1)*8),'height':max(240,number(r,3)*19)},'provenance':'AZ1633'} for r in objects if number(r,5)]
 
 def keys(table):return sorted((d for d in m.records('AZ1002',prefix=table) if re.fullmatch(r'C[0-9]{3}',d['key_text'][6:])),key=lambda d:d['key_text'])
 
@@ -153,7 +153,24 @@ def prepare(frame,user,body):
   if not editable:action['reason']=action.get('reason') or 'This tab is read-only.'
   if action['create']:action['reason']=action.get('reason') or 'Creating a child needs a parent-key initialization adapter.'
   if action.get('kind')=='browser':action['reason']=action.get('reason') or 'Opening another browser from this child needs a context adapter.'
- default=toolbar.default_action(actions)
+ if item.get('editScreen'):
+  from . import navigation,frame_commands,native
+  screen=item['editScreen'];reason=None
+  try:
+   if not screen.startswith(table):raise ValueError('The child editor must edit the child table.')
+   navigation.require_screen(user,screen)
+   containers=m.records('AZ1039',keys=[screen])
+   if not containers:raise ValueError('The declared child editor does not exist.')
+   if number(containers[0],92) or not allowed(user['group'],text(containers[0],39)):raise PermissionError('Your group cannot edit this child record.')
+   target=frames.definition(screen)
+   for member_screen in target['screens']:navigation.require_screen(user,member_screen)
+   problem=frames.launch_problem(target)
+   if problem:raise ValueError(problem)
+   native.require_access(table,user,'write');frame_commands.require_operation(target,user,'save')
+  except (PermissionError,ValueError,KeyError) as error:reason=str(error)
+  declared={'id':item['id']+':edit','kind':'frame','label':'Edit','screen':screen,'containerKey':screen,'tab':None,'create':False,'requiresSelection':True,'selection':'single','reason':reason or (None if editable else 'This tab is read-only.')}
+  actions.insert(0,declared)
+ default=declared if item.get('editScreen') else toolbar.default_action(actions)
  route={'id':'EMBEDDED:'+frame['id']+':'+item['id'],'table':table,'browser':item['browser'],'kind':'browser','frameActions':actions,'defaultAction':default['id'] if default else None}
  token=hashlib.sha256(json.dumps([frame['cacheToken'],item['id'],parent_key,scope,conditions,args,source.get('revision')],sort_keys=True,default=str).encode()).hexdigest()
  return {'item':item,'source':source,'fields':fields,'keys':child_keys,'where':' AND '.join(conditions),'args':args,'order':','.join(order+['r.key_text']),'scope':scope,'route':route,'token':token,'runtime':runtime,'features':features}

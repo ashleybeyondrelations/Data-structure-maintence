@@ -1,7 +1,7 @@
 'use strict';
 const embeddedOrigins=[];
 function embeddedBody(instance,object){return {screen:instance.definition.id,object:object.id,key:instance.key,values:instance.values,recordKeys:instance.recordKeys,selectedPanel:instance.selectedPanel};}
-function embeddedState(instance,id){if(!instance.embeddedState)instance.embeddedState=new Map();if(!instance.embeddedState.has(id))instance.embeddedState.set(id,{offset:0,query:'',selected:new Set(),sequence:0,anchor:null});return instance.embeddedState.get(id);}
+function embeddedState(instance,id){if(!instance.embeddedState)instance.embeddedState=new Map();if(!instance.embeddedState.has(id))instance.embeddedState.set(id,{offset:0,query:'',selected:new Set(instance.embeddedSelections?.[id]?[instance.embeddedSelections[id]]:[]),sequence:0,anchor:null});return instance.embeddedState.get(id);}
 function createEmbeddedBrowser(object,instance){
  const root=el('section','embedded-browser');root.dataset.embedded=object.id;root.setAttribute('aria-label',object.title);root.addEventListener('input',e=>e.stopPropagation());root.addEventListener('change',e=>e.stopPropagation());
  const title=el('div','embedded-heading');title.append(el('strong','',object.title));const refresh=el('button','','↻ Refresh');refresh.type='button';title.append(refresh);
@@ -13,9 +13,12 @@ function createEmbeddedBrowser(object,instance){
  const live=()=>activeFrame===instance&&root.isConnected;
  function selectionUI(){
   for(const row of table.querySelectorAll('tbody tr[data-key]')){const on=state.selected.has(row.dataset.key);row.classList.toggle('selected-record',on);row.setAttribute('aria-selected',String(on));row.querySelector('input').checked=on;}
+  for(const button of table.querySelectorAll('[data-embedded-edit]'))button.disabled=state.busy||button.dataset.editAvailable!=='true';
   for(const button of bar.querySelectorAll('button')){const action=state.route?.frameActions.find(a=>a.id===button.dataset.action);button.disabled=state.busy||!!action?.reason||(action?.requiresSelection?state.selected.size!==1:state.selected.size>1);}
  }
+ state.selectionUI=()=>{if(live())selectionUI();};
  async function selectRow(index,event={}){
+  if(state.busy)return;
   const row=state.rows[index];if(!row)return;
   if(event.shiftKey&&state.anchor!==null){if(!event.ctrlKey&&!event.metaKey)state.selected.clear();for(let i=Math.min(index,state.anchor);i<=Math.max(index,state.anchor);i++)state.selected.add(state.rows[i].key);}
   else if(event.ctrlKey||event.metaKey){state.selected.has(row.key)?state.selected.delete(row.key):state.selected.add(row.key);state.anchor=index;}
@@ -28,17 +31,19 @@ function createEmbeddedBrowser(object,instance){
   const previousValues={...instance.values},previousOriginal={...instance.original},previousTouched=new Set(instance.touched);
   for(const f of related){delete instance.values[f.key];instance.touched.delete(f.key);}
   if(key)instance.embeddedSelections={...instance.embeddedSelections,[object.id]:key};else delete instance.embeddedSelections[object.id];
+  state.busy=true;selectionUI();
   try{if(await instance.evaluate('repaint')&&activeFrame===instance){for(const f of related)instance.original[f.key]=instance.values[f.key];syncFrame();}}
   catch(e){instance.values=previousValues;instance.original=previousOriginal;instance.touched=previousTouched;state.selected=new Set(old?[old]:[]);selectionUI();if(old)instance.embeddedSelections[object.id]=old;else delete instance.embeddedSelections[object.id];message.textContent=e.message;}
+  finally{state.busy=false;state.selectionUI?.();}
  }
  async function launch(action){
-  if(state.busy||!captureFrame(true))return;state.busy=true;selectionUI();
+  if(state.busy||!captureFrame(true))return;const parentKey=instance.key,panel=instance.selectedPanel,route=currentRoute;state.busy=true;selectionUI();
   try{
-   const resolved=await post('/api/embedded/launch',{...embeddedBody(instance,object),keys:[...state.selected],action:action.id,contextToken:state.token});if(!live())return;
+   const resolved=await post('/api/embedded/launch',{...embeddedBody(instance,object),keys:[...state.selected],action:action.id,contextToken:state.token});if(activeFrame!==instance||instance.key!==parentKey||instance.selectedPanel!==panel||currentRoute!==route)return;
    const origin={instance,route:currentRoute};embeddedOrigins.push(origin);
    const opened=await load(resolved.action.containerKey,false,resolved.key,true,resolved.action);if(!opened)embeddedOrigins.pop();else $('backToBrowser').textContent='← Back to '+instance.definition.title;
   }catch(e){if(live())message.textContent=e.message;}
-  finally{state.busy=false;if(live())selectionUI();}
+  finally{state.busy=false;state.selectionUI?.();}
  }
  async function refreshRows(){
   const sequence=++state.sequence;message.textContent='Loading related records…';
@@ -52,9 +57,9 @@ function createEmbeddedBrowser(object,instance){
    table.replaceChildren();const head=el('thead'),heading=el('tr'),columns=effectiveColumns(result);heading.append(el('th','',''));heading.append(...tableHead(columns),el('th','','Actions'));head.append(heading);table.append(head);applyTableLayout(table,columns,40,100);const tbody=el('tbody');
    state.rows.forEach((record,index)=>{
     const row=el('tr');row.dataset.key=record.key;row.tabIndex=0;const td=el('td'),check=el('input');check.type='checkbox';check.setAttribute('aria-label','Select record '+record.key);check.onclick=e=>{e.stopPropagation();selectRow(index,{ctrlKey:true,shiftKey:e.shiftKey}).catch(e=>message.textContent=e.message);};td.append(check);row.append(td);
-    row.append(...tableCells(effectiveRecord(record,result),columns));const editCell=el('td'),editButton=el('button','','Edit'),editAction=state.route.frameActions.find(a=>a.kind==='frame'&&!a.create&&!a.viewOnly&&a.requiresSelection&&!a.reason&&a.containerKey?.startsWith(object.table));editButton.type='button';editButton.disabled=!editAction;editButton.title=editAction?'Edit selected record':'No authorized record edit action is available.';editButton.onclick=()=>{if(state.busy)return;state.selected=new Set([record.key]);selectionUI();if(editAction)launch(editAction);};editCell.append(editButton);row.append(editCell);
+    row.append(...tableCells(effectiveRecord(record,result),columns));const editCell=el('td'),editButton=el('button','','Edit'),editAction=state.route.frameActions.filter(a=>a.kind==='frame'&&!a.create&&!a.viewOnly&&a.requiresSelection&&!a.reason&&a.containerKey?.startsWith(object.table)).find(a=>object.editScreen?a.containerKey===object.editScreen:true);editButton.type='button';editButton.dataset.embeddedEdit='true';editButton.dataset.editAvailable=String(!!editAction);editButton.disabled=state.busy||!editAction;editButton.title=editAction?'Edit selected record':'No authorized record edit action is available.';editButton.onclick=()=>{if(state.busy)return;state.selected=new Set([record.key]);selectionUI();if(editAction)launch(editAction);};editCell.append(editButton);row.append(editCell);
     row.onclick=e=>{if(!e.target.closest('input,button'))selectRow(index,e).catch(e=>message.textContent=e.message);};
-    const open=()=>{state.selected=new Set([record.key]);selectionUI();const action=state.route.frameActions.find(a=>a.id===state.route.defaultAction);if(action)launch(action);else message.textContent='No default action is defined. Choose a toolbar action.';};
+    const open=()=>{if(state.busy)return;state.selected=new Set([record.key]);selectionUI();const action=state.route.frameActions.find(a=>a.id===state.route.defaultAction);if(action)launch(action);else message.textContent='No default action is defined. Choose a toolbar action.';};
     row.ondblclick=e=>{if(!e.target.closest('input,button'))open();};row.onkeydown=e=>{if(e.target!==row)return;if(e.key==='Enter'){e.preventDefault();open();}else if(e.key===' '){e.preventDefault();selectRow(index,{ctrlKey:true}).catch(e=>message.textContent=e.message);}else if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const at=Math.max(0,Math.min(state.rows.length-1,index+(e.key==='ArrowDown'?1:-1)));tbody.children[at]?.focus();selectRow(at).catch(e=>message.textContent=e.message);}};tbody.append(row);
    });if(!state.rows.length){const row=el('tr'),td=el('td','empty','No related records.');td.colSpan=columns.length+2;row.append(td);tbody.append(row);}table.append(head,tbody);
    message.textContent=result.total+' records · '+state.selected.size+' selected'+(result.omittedColumns?' · '+result.omittedColumns+' columns need adapters':'');previous.disabled=state.offset===0;next.disabled=state.offset+25>=result.total;selectionUI();

@@ -84,3 +84,9 @@ Closing the related editor restores the calling frame and popup search/paging co
 ## Workflo menu generator metadata review
 
 The [full menu review](WORKFLO_MENU_REVIEW.md) records 823 corrected launch mappings and the remaining layout/query/conditional gaps. The editor exposes a standard lookup for production-item references, explicit index and toolbar references, query details and complete stored source metadata. Pending items include 171 missing-layout entries, 35 empty Java handlers, 33 unsupported query mappings, two feature-dependent Customer Service handlers and the two ambiguous Item Prices links. Generated panel links are accounted for separately.
+
+## Editor save and switch lifecycle
+
+GUI saves preserve the selected content frame, tab and control. Details switches open fresh record instances and reload saved metadata before returning. Nested field/object forms keep the same GUI return context; saves block switching until completion. Details metadata writes skip synchronous menu/catalog regeneration, while later menu requests still use metadata revision invalidation. Studio screen authorization checks declared nonarchived frames directly instead of rebuilding the menu graph for each editor request.
+
+`install_screen_metadata_editor.py` registers full Field details and Object details forms using the standard metadata renderer/writer. The Details related lists declare these editors through AZ1633 A014. That field stores the six-character screen suffix alongside A010/A011; the API exposes the full ID. Existing full IDs remain readable for compatibility.

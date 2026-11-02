@@ -265,7 +265,7 @@ def save(user,body):
        if len(matches)!=1:raise ValueError('This child table needs one unambiguous parent relationship.')
      def set_browser(st,n,b=b,browser=browser,editor=editor,caption=caption):
       positioning.gui_object(n,b,original)
-      st[1]=caption;st[3]=caption;st[10:13]=[browser[:2],browser[2:6],browser[6:]];st[13]=b.get('defaultCommand','');st[14]=editor;n[5]='1';n[20]=str(int(bool(b.get('removed') or b.get('hidden'))))
+      st[1]=caption;st[3]=caption;st[10:13]=[browser[:2],browser[2:6],browser[6:]];st[13]=b.get('defaultCommand','');st[14]=editor[6:] if editor else '';n[5]='1';n[20]=str(int(bool(b.get('removed') or b.get('hidden'))))
       for slot,name,unit,minimum in [(1,'width',8,320),(3,'height',19,240)]:n[slot]=str(metric(b,original,name,minimum)/unit)
      write('AZ1633',key,set_browser,changes(original,b,{'title':('strings',[1,3]),'browser':('strings',[10,11,12]),'defaultCommand':('strings',[13]),'editScreen':('strings',[14]),'x':('numbers',[0,90,91,96]),'y':('numbers',[2,90,91,96]),'width':('numbers',[1]),'height':('numbers',[3]),'hidden':('numbers',[20]),'removed':('numbers',[20])}))
    for b in buttons:
