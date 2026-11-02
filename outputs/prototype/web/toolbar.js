@@ -14,7 +14,7 @@ function renderBrowserSelection(){
  if(typeof sharedToolSelection==='function')sharedToolSelection();
  $('browserSelectionCount').textContent=selectedBrowserKeys.size+' selected · current page';
  const all=$('selectBrowserPage');if(all){all.checked=browserRecords.length>0&&selectedBrowserKeys.size===browserRecords.length;all.indeterminate=selectedBrowserKeys.size>0&&!all.checked;}
- for(const b of document.querySelectorAll('#browserToolbar button[data-action-id]')){const a=[...(currentRoute.frameActions||[]),...(currentRoute.studioActions||[])].find(a=>a.id===b.dataset.actionId);b.disabled=toolbarBusy||!!a.reason||(!a.create&&(a.requiresSelection?selectedBrowserKeys.size!==1:selectedBrowserKeys.size>1));}
+ for(const b of document.querySelectorAll('#browserToolbar button[data-action-id]')){const a=[...(currentRoute?.frameActions||[]),...(currentRoute?.studioActions||[])].find(a=>a.id===b.dataset.actionId);b.disabled=!a||toolbarBusy||!!a.reason||(!a.create&&(a.requiresSelection?selectedBrowserKeys.size!==1:selectedBrowserKeys.size>1));}
 }
 function renderBrowserToolbar(){
  const bar=$('browserToolbar');bar.replaceChildren();bar.setAttribute('aria-label','Record actions');
@@ -38,6 +38,6 @@ function attachBrowserSelection(tr,record,index){
 document.addEventListener('keydown',e=>{
  if(!currentRoute||currentRoute.kind!=='browser'||$('runtimeBrowser').hidden||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
  const shortcut=e.altKey?'Alt+'+e.key:e.key;
- const action=[...(currentRoute.frameActions||[]),...(sessionUser?.studio&&browserToolsTab==='studio'?(currentRoute.studioActions||[]):[])].find(a=>a.shortcut===shortcut);
+ const action=[...(currentRoute?.frameActions||[]),...(sessionUser?.studio&&browserToolsTab==='studio'?(currentRoute.studioActions||[]):[])].find(a=>a.shortcut===shortcut);
  if(action){e.preventDefault();if(!toolbarBusy)openToolbarAction(action);}
 });

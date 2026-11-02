@@ -1,0 +1,4 @@
+PASS: deletion refreshes after route-object replacement and moves an emptied last page to the nearest valid page.
+PASS: matching clones update totals and appear on the current page without resetting filters, sort or pagination.
+PASS: clones outside the active filter stay excluded after the refresh.
+PASS: native SQL confirms all three clones and the one deletion.
