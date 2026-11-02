@@ -1,0 +1,59 @@
+Frame record commands and extra routines
+========================================
+
+Scope requested: keep Save and related record routines; omit first, previous,
+next and last record navigation. This is an update to the Java parity backlog.
+
+Implemented
+-----------
+- Metadata-driven command bar at the top of generated forms, derived from
+  AZ1339 and AZ1063. Toolbar/menu duplicates collapse to one operation.
+- Save, New/Add, Abandon Changes, Close, record lookup, and native Delete.
+- Abandon confirms, discards the cached edit and closes, following Java's
+  ABORT_EDIT routine. New/Close protect unsaved changes. Native Delete confirms.
+- Save honors the frame's confirmation and close-on-save flags; Ctrl/Command+S
+  uses the same command dispatcher. Native table records save to their actual
+  table; ordinary ERP screens explicitly save personal test drafts.
+- Same-table direct container targets can open through existing typed links
+  when no custom argument mapping is required.
+- Feature/disabled flags and frame security are re-resolved server-side.
+  Save/Delete/draft mutation endpoints verify the permitted command operation;
+  client-provided operation/target labels cannot bypass the metadata checks.
+- Native metadata screens without legacy AZ1339 buttons derive operations from
+  their existing AZ1001 capabilities. Draft-only wrappers retain clearly marked
+  preview utilities. No new permanent tables or dictionary fields were added.
+- Fixed frame-draft identity: a container saves under its own ID even when it
+  has no same-named AZ1033 content screen.
+
+Not implemented as business operations
+-------------------------------------
+Full ERP live writes, child insertion/deletion, clone semantics, Notes/Trace
+services, printing, Find Links and arbitrary Java button/business routines still
+need adapters. Their declared buttons retain an unavailable explanation.
+If a standard Save button also declares extra Java business logic, it is blocked
+rather than silently running only the generic Save portion. First/Previous/
+Next/Last and their navigation containers are deliberately excluded.
+
+Backlog addition: G23
+--------------------
+Extra button routines include both AZ1339 A014 standard/subroutine IDs and
+A020/A021 extra Java actions/arguments, with AZ1063 standard-control behavior.
+Treat routine composition as part of command semantics: before/after actions,
+conditions, selection/context, validation, failure handling, and close/refresh
+must be supported together. Extend the action registry using existing metadata;
+do not rebuild separate Java class pointer tables or hard-code individual screens.
+
+Verification
+------------
+The full 148-test regression suite passed. Eight focused frame-command tests
+passed, including navigation exclusion,
+deduplication, feature/disabled behavior, native/legacy delete policy, direct
+targets, forged commands and mutation-operation validation. Six typed-screen
+tests passed after extending frame policy extraction to tolerate absent optional
+numeric arrays in minimal fixtures.
+Real-browser checks passed for native New/Save/Delete using a temporary record,
+Abandon/discard/close, legacy draft Save, navigation exclusion and forged-command
+rejection. AP3010NEWNEW saved a frame draft without a same-named content screen;
+the test draft was removed afterwards.
+
+Preview: frame-record-commands-preview.png and legacy-frame-record-commands.png.

@@ -1,0 +1,24 @@
+Metadata defaults — October 31, 2026
+
+The shared default interpreter now supports the common portable rules stored in the existing metadata. No new persistent tables or screen-specific default code were introduced.
+
+Supported rules
+- Screen Java expressions (AZ1333 A045), followed by screen legacy defaults (A025), followed by dictionary literal/default values (AZ1002 A012 when No Default is false). Explicit Java expressions never silently fall back when unsupported. Dictionary fallbacks initialize missing values on new/unloaded records and never overwrite an existing record or inherit a stale screen force flag. They do not invent values for auto-increment keys. Sensitive fields remain excluded.
+- Session user, group, site/company and location values. Global.settings references use only the verified MF4000 session-settings record; missing settings or aliases remain diagnostic.
+- Loaded field copies, including M1–M6 module names. Simple legacy {TABLE$[n]} and {TABLE[n]} references, arithmetic combinations and known BDK session symbols use the same interpreter.
+- Exact decimal arithmetic, numeric casts/conversions, string concatenation, comparisons, common string methods and selected Math helpers. Lazy ternary and boolean operators do not read records in an unselected branch. Arbitrary Java code is not executed.
+- TODAY, JUL(0,0,0), Global.getNow, Global.getDate and Global.getDay. Global.java's getDate(Date) returns current time rather than copying its argument; the adapter follows that implementation. Date controls receive ISO dates; timestamp controls receive local ISO timestamps. A single request clock is reused through default/relation convergence. ERP_TIMEZONE defaults to America/Chicago; an existing server-side user timezone overrides it.
+
+Application policy
+Visible fields in the header and selected tab receive defaults using the Java generator's empty-value rules: blank text, zero numeric values, false booleans and missing dates. Legacy date 0/-1 sentinels also count as missing. Non-forced defaults preserve non-empty values. Force Default applies on repaint as configured. Typed defaults are checked against field metadata; invalid values produce diagnostics rather than bypassing validation.
+
+Dependencies can settle over up to twelve passes, retaining the existing related-record refresh path. Repeating states report a cycle; non-settling expressions remain bounded. Runtime metadata exposes applied field IDs, source/status and the request timezone. Request clocks, values and diagnostic state are not cached into shared definitions.
+
+Verification
+183 regression tests passed, followed by thirteen targeted default tests covering exact arithmetic, source precedence, lazy conditions, M1 references, legacy arrays, session settings, date helpers, typed dates, a reverse dependency chain, cyclic defaults and forced-clock convergence and dictionary protection for existing records.
+Read-only model checks verified date/session defaults on AA9030MASTER, forced booleans on AA9011MASTER and dictionary defaults on AZ1002MASTER. The revised-by and date example generated no unsupported-default warnings. Browser checks verify default rendering, editable non-forced preservation/reapplication and forced defaults without saving source data.
+
+Remaining work
+Custom SCREEN_CODE and Java business routines, arbitrary Java methods, date arithmetic helpers, unloaded/ambiguous bean references, unsupported legacy functions and full bean initialization parity still require adapters. Arithmetic that exceeds target precision is diagnosed rather than silently rounded. This is a supported portable subset, not a Java execution engine.
+
+The preview remains on port 8766. ERP saves remain personal test drafts. Screenshot: metadata-defaults-preview.png.

@@ -1,0 +1,117 @@
+{
+  "table": "AZ9014",
+  "sqlName": "sql_dictionary_technical_columns",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 11,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 23,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2077
+      },
+      "after": {
+        "revision": 24,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2078
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48296,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50112
+      },
+      "after": {
+        "revision": 48307,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50123
+      },
+      "addedRecords": 11
+    }
+  ],
+  "screen": "AZ9014MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "sql_dictionary_technical_columns",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000",
+      "C001"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9014MASTER",
+    "hooks": {
+      "metadataEpoch": true
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "table_id"
+    },
+    {
+      "code": "C001",
+      "name": "column_name"
+    },
+    {
+      "code": "N001",
+      "name": "ordinal_position"
+    },
+    {
+      "code": "A001",
+      "name": "sql_type"
+    },
+    {
+      "code": "N002",
+      "name": "nullable"
+    },
+    {
+      "code": "A002",
+      "name": "default_kind"
+    },
+    {
+      "code": "A003",
+      "name": "default_value"
+    },
+    {
+      "code": "A004",
+      "name": "extra"
+    },
+    {
+      "code": "A005",
+      "name": "charset"
+    },
+    {
+      "code": "A006",
+      "name": "collation"
+    },
+    {
+      "code": "A007",
+      "name": "generation_expression"
+    }
+  ]
+}

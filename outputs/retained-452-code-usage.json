@@ -1,0 +1,107 @@
+{
+  "summary": {
+    "fields": 452,
+    "javaFiles": 2424,
+    "appSourceFiles": 55,
+    "byKind": {
+      "java_bean_declaration": {
+        "fields": 1,
+        "occurrences": 1
+      },
+      "java_identifier_or_string_reference": {
+        "fields": 1,
+        "occurrences": 4
+      }
+    },
+    "anySourceReferenceFields": 1,
+    "noMatchedReferenceFields": 451
+  },
+  "fields": {
+    "HR7020N076": [
+      {
+        "kind": "java_bean_declaration",
+        "path": "work/na-java-source/rise/beanHR7020.java",
+        "line": 407,
+        "code": "public Boolean N076 = false, SN076 = false;"
+      },
+      {
+        "kind": "java_identifier_or_string_reference",
+        "path": "work/na-java-source/rise/beanHR7020.java",
+        "line": 3430,
+        "code": "Global.setVar( \"HR7020N076\", \"\" );"
+      },
+      {
+        "kind": "java_identifier_or_string_reference",
+        "path": "work/na-java-source/rise/beanHR7020.java",
+        "line": 3433,
+        "code": "if ( N076 == null ) Global.setVar( \"HR7020N076\", \"\" );"
+      },
+      {
+        "kind": "java_identifier_or_string_reference",
+        "path": "work/na-java-source/rise/beanHR7020.java",
+        "line": 3434,
+        "code": "else Global.setVar( \"HR7020N076\", N076.toString() ); }"
+      },
+      {
+        "kind": "java_identifier_or_string_reference",
+        "path": "work/na-java-source/rise/beanHR7020.java",
+        "line": 3435,
+        "code": "catch ( Exception ignored ) { Global.setVar( \"HR7020N076\", \"\" ); }"
+      }
+    ]
+  },
+  "limits": [
+    "Static source audit, not an execution trace.",
+    "Typed aliases are file-level; ambiguous aliases are candidates, not proven matches.",
+    "Metadata-driven generic access is reported separately in retained-452-breakdown.json.",
+    "Reflection and computed field IDs can require runtime tracing. No whole-file table/code cross-products were counted as confirmed use."
+  ],
+  "javaMetadataEligibility": {
+    "fieldsWithIsJavaOff": 452,
+    "fieldsWithBlankSQLName": 452,
+    "flag": "AZ1002N014 / isJava",
+    "generatorEvidence": [
+      "work/na-all-program-listings/progAZ/AZJAVA45.BBR:48",
+      "work/na-all-program-listings/progAZ/AZBEANB1.BBR:76",
+      "work/na-all-program-listings/progAZ/AZJFRM1C.BBR:77"
+    ]
+  },
+  "javaException": {
+    "field": "HR7020N076",
+    "generatedSQLName": "isHidden",
+    "source": "work/na-java-source/rise/beanHR7020.java",
+    "evidence": {
+      "declaration": 407,
+      "getterAndSetter": 2031,
+      "SQLRead": 2294,
+      "SQLWriteValue": 4134
+    },
+    "currentMetadataForSameSQLName": "HR7020N092",
+    "currentMetadataIsJava": 1,
+    "interpretation": "Java source and current metadata use different field codes for isHidden. This is a schema mapping mismatch; the source hit does not justify an additional blank-name SQL field."
+  },
+  "currentRewrite": {
+    "explicitHardcodedFieldReferencesFound": 0,
+    "functionLevelLiteralCandidatesFound": 0,
+    "genericUse": {
+      "screenBoundFields": 370,
+      "publishedSQLViewFields": 251,
+      "indexOrFilterFields": 29
+    },
+    "generatorBehavior": "Legacy migration falls back to legacy_<field code> for blank SQL names; runtime slot() binds AN codes to raw arrays without testing isJava. Forms and queries consume metadata bindings generically.",
+    "evidence": [
+      "outputs/prototype/migrate_c5.py:24",
+      "outputs/prototype/erp/metadata.py:52",
+      "outputs/prototype/erp/metadata.py:102",
+      "outputs/prototype/erp/query_adapters.py:51"
+    ]
+  },
+  "freshness": {
+    "javaFiles": 2424,
+    "changedSinceAuditedSnapshot": []
+  },
+  "followUp": {
+    "all452FieldsRetired": true,
+    "report": "final-452-retirement-summary.txt"
+  }
+}

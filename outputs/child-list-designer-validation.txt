@@ -1,0 +1,33 @@
+Child-list authoring in Edit container — November 1, 2026
+
+The editor previously omitted AZ1633 scroll/child-browser objects from its design
+document. Existing definitions were retained in SQL but could not be selected,
+positioned or configured through the visual editor.
+
+Implemented
+- Existing child lists appear on the canvas and in Objects & fields.
+- Their placeholders show real column headings without reading business rows.
+- The inspector edits title, registered lookup, dimensions and visibility.
+- Tabs can add lists using an existing lookup. New native bindings require one
+  complete, unambiguous foreign key to the container's parent table.
+- Shared lookup columns open in the existing column-appearance editor, with an
+  explicit notice that those changes affect every screen using that lookup.
+- The declared child editor opens with a return link to the parent container.
+- Dragging/resizing, containing-panel movement and Undo work for these objects.
+- Browser definitions save through the same AZ1633 native metadata writer;
+  old editor payloads omitting browsers preserve existing definitions.
+
+Validation
+15 backend/layout/designer tests passed, plus the focused child-list round trip.
+The default-discovery browser regression covers selection, column settings,
+width change, add/undo, drag/resize, panel movement, child-container return,
+parent-scoped data, touch dragging/cancellation and mouse dragging. It passes
+with no business or design saves and no JavaScript errors.
+
+Existing production/sample screen definitions and column settings were not
+changed. Metadata round-trip tests use disposable containers and remove them.
+The broader comparison of Edit layout, Edit container and runtime appearance
+remains a usability-review item; this pass addresses child-list authoring.
+
+Screenshot: outputs/child-list-designer.png
+Documentation: outputs/prototype/SCREEN_DESIGNER.md

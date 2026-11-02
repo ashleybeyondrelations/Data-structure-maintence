@@ -1,0 +1,16 @@
+Browser-column reference cleanup
+
+Checked 18,889 AZ1318 records; removed 4 invalid columns.
+Post-cleanup: 18,885 remaining columns, 0 missing declared table/field references.
+Computed columns using 0000 as no-table placeholders and X-prefixed virtual columns were preserved.
+Recovery rows retained in cleared_legacy_records; original legacy files unchanged.
+
+Removed record | Description | Invalid reference
+M44004MASTER001400 | (unlabeled) | missing field: M44004A016 (display column)
+M54355MASTER001300 | Process Master ID | missing table: M54013A006 (display column)
+AA9068MASTER001300 | N/A | missing table: AA9075 (stored join source)
+M54450ANIMAT001300 | Asset ID | missing table: M54521A014 (join source)
+
+The browser read path now validates table/field metadata before using column bindings.
+Blank module/table values inherit from the browser key. Missing active join source fields and declared parent key fields are rejected.
+Original Java client files are unchanged; cleanup and runtime validation apply to this prototype database/application.

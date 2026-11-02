@@ -1,0 +1,51 @@
+Shared Java/web screen bindings — November 1, 2026
+
+Implemented
+The same AZ1333 screen control can now retain an AZ1002 dictionary reference
+and an explicit temporary-object binding. Compiled web definitions expose
+separate dictionaryField/dictionaryName identities while their runtime key,
+value handling and storage remain temporary. Dictionary-free controls remain
+supported. No new schema column or object dictionary definitions are required.
+
+HR7020LOGTMP and HR7020LOGMOB retain AZ1030A002 (password) and AZ1030N001
+(remember option). The original HR7020LOGINS source metadata is unchanged.
+Web authentication still accepts hrPerson plus a temporary login object/ID;
+AZ1030 business records are not loaded or saved for these temporary controls.
+
+Designer saves retain the dictionary identity and Java default/focus metadata.
+The inspector provides an optional dictionary-field reference for temporary
+controls. Shared scalar types are checked against the dictionary, and C9 or
+secret-named dictionary fields enforce memory-only handling. Existing ordinary
+values become memory-only when a sensitive binding is evaluated. Boolean
+literal defaults correctly parse true/false. Editing a design cannot mutate
+the shared compiled temporary-binding cache.
+
+The exploratory Java emitter uses dictionaryField for its Java property mapping
+instead of the web @object:property runtime key. A generated login screen was
+compiled and instantiated headlessly; AZ1030A002 maps to azObjects.passwordField,
+AZ1030N001 retains its identity, and the password component uses JPasswordField.
+This remains the isolated Java emission proof described in the Bill To report;
+legacy BrBean/BrFrame runtime compatibility has not been completed.
+
+Validation
+49 integration/regression tests passed covering temporary objects, login,
+designer, frame variants and SQL beans before the final narrow fixes.
+Real-browser login tests passed on desktop/mobile, including receiver-by-ID,
+remembered session, dictionary references, temporary-field palette and logout.
+A disposable designer test saved/reloaded dictionary-free and dual-bound fields,
+preserved a Java expression through label/binding edits, and removed all test
+metadata afterward. The generated Bill To bean/screen still compile and pass
+their existing JDBC proxy and Swing checks.
+Final focused regression: all 14 tests passed, including type-conflict
+rejection, dictionary sensitivity promotion and boolean default parsing.
+Results: work/dual-binding-final-tests.log.
+Java dual-binding proof: work/dual-binding-java-validation.log.
+
+AZ1030 rollout audit
+871 references across 196 content frames; four controls now have explicit
+session overrides. There are 342 Java default expressions, 191 visibility
+expressions and 20 focus-loss expressions, plus 116 controls in AZ1030-owned
+screens. These counts include declarations, not only currently visible controls.
+Existing workflows retain their storage behavior pending an expression- and
+routine-preserving migration; no blanket AZ1030 conversion was performed.
+Full inventory: outputs/az1030-session-binding-audit.json.

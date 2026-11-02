@@ -1,0 +1,98 @@
+[
+  [
+    {
+      "TABLE_NAME": "app_menu_nodes",
+      "CONSTRAINT_NAME": "app_menu_nodes_ibfk_3",
+      "COLUMN_NAME": "browser_module",
+      "REFERENCED_TABLE_NAME": "c5_numeric_23",
+      "REFERENCED_COLUMN_NAME": "moduleId",
+      "ORDINAL_POSITION": 1,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "app_menu_nodes",
+      "CONSTRAINT_NAME": "app_menu_nodes_ibfk_3",
+      "COLUMN_NAME": "browser_table",
+      "REFERENCED_TABLE_NAME": "c5_numeric_23",
+      "REFERENCED_COLUMN_NAME": "tableId",
+      "ORDINAL_POSITION": 2,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "app_menu_nodes",
+      "CONSTRAINT_NAME": "app_menu_nodes_ibfk_3",
+      "COLUMN_NAME": "browser_id",
+      "REFERENCED_TABLE_NAME": "c5_numeric_23",
+      "REFERENCED_COLUMN_NAME": "browserId",
+      "ORDINAL_POSITION": 3,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    }
+  ],
+  [
+    {
+      "TABLE_NAME": "app_menu_nodes",
+      "CONSTRAINT_NAME": "app_menu_nodes_ibfk_4",
+      "COLUMN_NAME": "container_module",
+      "REFERENCED_TABLE_NAME": "c5_numeric_41",
+      "REFERENCED_COLUMN_NAME": "moduleId",
+      "ORDINAL_POSITION": 1,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "app_menu_nodes",
+      "CONSTRAINT_NAME": "app_menu_nodes_ibfk_4",
+      "COLUMN_NAME": "container_table",
+      "REFERENCED_TABLE_NAME": "c5_numeric_41",
+      "REFERENCED_COLUMN_NAME": "tableId",
+      "ORDINAL_POSITION": 2,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "app_menu_nodes",
+      "CONSTRAINT_NAME": "app_menu_nodes_ibfk_4",
+      "COLUMN_NAME": "container_id",
+      "REFERENCED_TABLE_NAME": "c5_numeric_41",
+      "REFERENCED_COLUMN_NAME": "javaFrameId",
+      "ORDINAL_POSITION": 3,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    }
+  ],
+  [
+    {
+      "TABLE_NAME": "toolbar_frame_targets",
+      "CONSTRAINT_NAME": "toolbar_container_fk",
+      "COLUMN_NAME": "container_module",
+      "REFERENCED_TABLE_NAME": "c5_numeric_41",
+      "REFERENCED_COLUMN_NAME": "moduleId",
+      "ORDINAL_POSITION": 1,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "toolbar_frame_targets",
+      "CONSTRAINT_NAME": "toolbar_container_fk",
+      "COLUMN_NAME": "container_table",
+      "REFERENCED_TABLE_NAME": "c5_numeric_41",
+      "REFERENCED_COLUMN_NAME": "tableId",
+      "ORDINAL_POSITION": 2,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    },
+    {
+      "TABLE_NAME": "toolbar_frame_targets",
+      "CONSTRAINT_NAME": "toolbar_container_fk",
+      "COLUMN_NAME": "container_id",
+      "REFERENCED_TABLE_NAME": "c5_numeric_41",
+      "REFERENCED_COLUMN_NAME": "javaFrameId",
+      "ORDINAL_POSITION": 3,
+      "DELETE_RULE": "NO ACTION",
+      "UPDATE_RULE": "NO ACTION"
+    }
+  ]
+]

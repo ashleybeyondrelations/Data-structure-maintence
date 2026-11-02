@@ -1,0 +1,155 @@
+NEW TABLE METADATA GAP ANALYSIS
+Read-only audit; no database or metadata changes.
+
+Checked 4,641 SQL objects against 2,060 active AZ1001 table records and 68,400 AZ1002 fields.
+Found 14 runtime base tables (116 columns, 14 primary keys and 11 SQL foreign keys), plus 2 runtime views, with no table registration in the active or alternate imported AZ1001 catalogs.
+
+PRIORITY APPLICATION DEFINITION GAPS
+- app_menu_nodes (24 columns; 1855 rows; runtime)
+  Unified BDK/Java menu definitions, groups, targets and access gates
+  Gap/remedy: Register exact table/field/key/relationship definitions and generate menu administration. Preserve native FKs and source override semantics.
+  Evidence: outputs/prototype/erp/navigation.py:21
+- direct_screen_links (7 columns; 382 rows; runtime)
+  Direct screen launch references for non-toolbar consumers
+  Gap/remedy: Model the owner/field and container/tab relations; target-container and field-definition FKs are not currently declared in SQL.
+  Evidence: outputs/prototype/erp/screen_links.py:47
+- layout_overrides (4 columns; 1 rows; runtime)
+  User-authored screen layout overrides
+  Gap/remedy: Register or merge with AZ1033/AZ1333 layout metadata; the current JSON sidecar and screen association are outside the dictionary.
+  Evidence: outputs/prototype/server.py:67
+- metadata_interpretations (8 columns; 3754 rows; runtime)
+  Review status, confidence and provenance of inferred metadata
+  Gap/remedy: Register the review lifecycle. AZ1001N062/AZ1002N033 already define the inferred flags, but not this review-state table.
+  Evidence: outputs/prototype/erp/interpretation.py:47
+- toolbar_frame_targets (8 columns; 3436 rows; runtime)
+  Toolbar-to-container mappings, including missing-target diagnostics
+  Gap/remedy: Register the toolbar and container relations. Container FK exists; toolbar owner is currently a string key without an owner FK.
+  Evidence: outputs/prototype/erp/screen_links.py:37
+
+APPLICATION SUPPORT: DECISION NEEDED
+- prototype_drafts (6 columns; 0 rows; runtime)
+  Per-user test drafts
+  Gap/remedy: Decide whether drafts are a permanent app entity; catalog if retained. Model owner/screen references and preserve ownership enforcement.
+  Evidence: outputs/prototype/server.py:147
+- toolbar_target_provenance (5 columns; 491 rows; runtime)
+  Evidence linking legacy BDK programs to toolbar targets
+  Gap/remedy: Catalog as a read-only provenance child or consolidate into the launch model; existing toolbar-target FK is retained.
+  Evidence: outputs/prototype/erp/screen_links.py:37
+
+PLATFORM TABLES: PROTECTED REGISTRATION OR EXPLICIT BOOTSTRAP EXCEPTION
+- c5_migration_sources (15 columns; 1538 rows; runtime)
+  Registry mapping legacy entities to typed backing tables/views
+  Gap/remedy: Protected schema-mapping definition or bootstrap exception; this is a registry, not the table/field dictionary itself.
+  Evidence: outputs/prototype/erp/c5_schema.py:8
+- interpreted_record_arrays (5 columns; 9939 rows; runtime)
+  Fingerprint-checked decoded record overlay
+  Gap/remedy: Protected derived-storage/cache definition or explicit exception; retain hash invalidation and source/record FK.
+  Evidence: outputs/prototype/erp/metadata.py:198
+- legacy_records (8 columns; 1137258 rows; runtime)
+  Lossless raw imported record store
+  Gap/remedy: Declare storage substrate ownership and its source/hash key; do not create a separate business entity for each storage row.
+  Evidence: outputs/prototype/erp/screen_links.py:53
+- metadata_epoch (2 columns; 1 rows; runtime)
+  Metadata cache revision counter
+  Gap/remedy: Protected infrastructure definition or explicit bootstrap exception; retain cache invalidation behavior.
+  Evidence: outputs/prototype/erp/metadata.py:43
+- sources (10 columns; 2605 rows; runtime)
+  Imported file/source registry
+  Gap/remedy: Declare the import storage substrate as protected system metadata or an explicit bootstrap exception.
+  Evidence: outputs/prototype/server.py:43
+- web_accounts (8 columns; 9 rows; runtime)
+  Local authentication accounts overlaying HR7020 identities
+  Gap/remedy: Use a protected system metadata definition or declare an explicit bootstrap exception; preserve sensitive-field and authentication boundaries.
+  Evidence: outputs/prototype/erp/auth.py:37
+- web_sessions (6 columns; 0 rows; runtime)
+  Expiring authentication sessions
+  Gap/remedy: Protected system definition or bootstrap exception, with owner relationship and expiry semantics; no generic editable user form.
+  Evidence: outputs/prototype/erp/auth.py:56
+
+RUNTIME READ-ONLY PROJECTIONS
+- app_menu_links (26 columns; view rows; runtime)
+  Menu projection joined to native browser/container keys
+  Gap/remedy: Describe as a read-only projection of app_menu_nodes; avoid treating it as a second writable menu entity.
+  Evidence: outputs/prototype/erp/navigation.py:21
+- toolbar_container_links (10 columns; view rows; runtime)
+  Toolbar projection joined to native container keys and provenance
+  Gap/remedy: Describe as a read-only projection of toolbar_frame_targets and toolbar_target_provenance.
+  Evidence: outputs/prototype/erp/screen_links.py:37
+
+NON-RUNTIME SUPPORT, RECOVERY AND SUPERSEDED TABLES
+- c5_inferred_view_backups (2 columns; 2 rows; tooling/recovery)
+  Saved pre-inference view definitions
+  Gap/remedy: Recovery artifact; no current runtime dependency.
+  Evidence: outputs/prototype/apply_interpreted_metadata.py:18
+- c5_migration_issues (5 columns; 27765 rows; tooling/recovery)
+  Earlier migration issue ledger
+  Gap/remedy: Audit/recovery support; row count is not the number of active data problems.
+  Evidence: work/check_c5_issues.py:4
+- c5_numeric_issues (6 columns; 35266 rows; tooling/recovery)
+  Numeric migration/reference audit ledger
+  Gap/remedy: Used by audits and cleanup scripts, not runtime UI. Classify as a diagnostic entity if a review UI is wanted; otherwise explicit tooling exception. Row count includes ignored/history entries.
+  Evidence: outputs/prototype/clear_unused_business_data.py:20
+- c5_retired_constraints (3 columns; 320 rows; tooling/recovery)
+  Restore SQL for retired relationships
+  Gap/remedy: Recovery artifact; no current runtime dependency.
+  Evidence: outputs/prototype/retire_legacy_notes_trace.py:16
+- c5_retired_screen_projections (2 columns; 6 rows; tooling/recovery)
+  Saved projections before legacy screen cleanup
+  Gap/remedy: Recovery artifact; no current runtime dependency.
+  Evidence: outputs/prototype/normalize_container_implementations.py:29
+- c5_view_backups (2 columns; 327 rows; tooling/recovery)
+  Saved SQL view definitions for rollback
+  Gap/remedy: Recovery artifact; no current runtime dependency.
+- cleared_legacy_records (8 columns; 8187 rows; tooling/recovery)
+  Archived copies of records removed or rewritten during approved cleanup
+  Gap/remedy: Recovery artifact. Retain until separately authorized for retirement.
+  Evidence: outputs/prototype/clear_unused_business_data.py:12
+- preserved_text_files (3 columns; 2 rows; tooling/recovery)
+  Preserved non-record legacy files
+  Gap/remedy: Import/recovery support; register as a protected system artifact or document the exemption if retained.
+  Evidence: outputs/prototype/verify_import.py:30
+- retired_toolbar_frame_targets (5 columns; 4 rows; tooling/recovery)
+  Earlier toolbar target recovery snapshot
+  Gap/remedy: Recovery artifact; no current runtime dependency.
+  Evidence: outputs/prototype/cleanup_stale_frame_tabs.py:13
+- workflow_menu_entries (12 columns; 641 rows; tooling/recovery)
+  Superseded first-pass Java menu import
+  Gap/remedy: No current runtime dependency. Archive/retire after review rather than register it as a second live menu model.
+  Evidence: outputs/prototype/import_workflow_menus.py:47
+
+CROSS-CUTTING BACKEND GAPS
+G1 The new application entities have no AZ1001/AZ1002 definitions, keys, or relationships. SQL constraints exist outside the dictionary.
+  Required: Assign deliberate metadata table IDs and register exact authored definitions, not inferred-from-sample definitions.
+  Evidence: outputs/prototype/generate_menus.py:113, outputs/prototype/erp/metadata.py:163
+G2 Runtime SQL names are explicitly reserved, so registration alone would still be rejected by sql_table_name().
+  Required: Add explicit native/system table ownership and storage-kind support. Preserve collision protection; do not simply remove all reserved-name guards.
+  Evidence: outputs/prototype/erp/metadata.py:168
+G3 schema_plan() requires an imported source and produces a legacy-record SQL view. It cannot generate these native CREATE TABLE definitions from the catalog.
+  Required: Provide native-table DDL planning for exact column types, defaults, keys, relationships, and required lifecycle hooks.
+  Evidence: outputs/prototype/erp/metadata.py:174, outputs/prototype/erp/metadata.py:180, outputs/prototype/erp/metadata.py:196, outputs/prototype/server.py:110
+G4 Generic record reads and frame bindings expect source_id/key_text and strings/numbers arrays in legacy_records, not native columns.
+  Required: Add a dictionary-driven native storage adapter before expecting generated browsers and editors to manage these tables.
+  Evidence: outputs/prototype/erp/metadata.py:8, outputs/prototype/erp/metadata.py:23, outputs/prototype/erp/metadata.py:150, outputs/prototype/erp/frames.py:53
+G5 Generic saves currently create personal test drafts; there is no generic native-table CRUD path for these entities.
+  Required: Add deliberate metadata-governed authoring APIs/transactions for application definition tables, and preserve native constraints/cache invalidation/source-override behavior.
+  Evidence: outputs/prototype/server.py:119, outputs/prototype/server.py:135
+G6 Exact JSON, binary/varbinary, timestamp, native key and self-reference semantics live in hand-authored SQL. A name-only registration would leave the schema incomplete.
+  Required: Represent native storage types and lifecycle ownership explicitly. Keep platform and credential/session definitions protected or explicitly exempted.
+  Evidence: outputs/prototype/generate_menus.py:113, outputs/prototype/erp/auth.py:15, outputs/prototype/import_data.py:8
+
+IMPORTANT DISTINCTIONS
+- Adding AZ1001/AZ1002 rows alone is insufficient: native storage, DDL and management paths are missing.
+- The 1,538 current numeric backing tables are mapped to existing legacy entities. They are not 1,538 new unregistered application entities.
+- Another 1,538 old c5_data_* tables are retained migration storage. No live SQL view or current non-old backing table references them. They are not needed for the current runtime and must not be deleted by this analysis.
+- workflow_menu_entries is the superseded first menu import; the live menu is app_menu_nodes.
+- metadata_interpretations is only partially represented conceptually: the inference flags exist in AZ1001/AZ1002; its review lifecycle and evidence table do not.
+- Raw issue-ledger row counts include historical/ignored entries; they do not represent newly discovered active business-data errors.
+- Usage evidence is based on code and SQL dependencies, not per-request tracing.
+
+RECOMMENDED NEXT STEP
+Introduce explicit native table ownership/storage bindings in the dictionary, then register the application-definition tables and derive their administration from those definitions. Use exact known schemas; do not infer these authored tables from data samples.
+
+CONSOLIDATION OPTIONS
+Registration does not require keeping every new application sidecar: toolbar targets may extend AZ1312, direct screen links may extend their existing owner records, layout overrides may extend AZ1033/AZ1333, and interpretation review may extend the existing table/field metadata. The menu hierarchy remains a new first-class model.
+
+Audit timestamp (UTC): 2026-10-31T18:32:55.408491+00:00

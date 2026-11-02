@@ -1,0 +1,85 @@
+{
+  "table": "AZ9006",
+  "sqlName": "sql_dictionary_choices",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 3,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 14,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2068
+      },
+      "after": {
+        "revision": 15,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2069
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48226,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50044
+      },
+      "after": {
+        "revision": 48229,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50047
+      },
+      "addedRecords": 3
+    }
+  ],
+  "screen": "AZ9006MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "sql_dictionary_choices",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000",
+      "C001"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9006MASTER",
+    "hooks": {
+      "metadataEpoch": true
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "field_id"
+    },
+    {
+      "code": "C001",
+      "name": "ordinal_position"
+    },
+    {
+      "code": "A001",
+      "name": "scalar_value"
+    }
+  ]
+}

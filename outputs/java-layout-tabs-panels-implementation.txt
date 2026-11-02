@@ -1,0 +1,13 @@
+Java desktop layout pass — October 31, 2026
+
+One shared renderer now interprets AZ1333 field geometry and AZ1633 horizontal panels. AZ1039 headers remain above the AZ1439 tab bar; only the selected tab's content appears below it. Switching tabs preserves unsaved values.
+
+The Java 8 × 19 coordinate grid determines field placement and panel dimensions. Labels are pinned beside controls by default, with separately placed labels/descriptions for unpinned records. Recorded invisible label/data/description flags are respected. Font attributes resolve through AZ1048, AZ1070 and AZ1066; known font styles and border types have safe CSS equivalents. Stored Java source is never executed. Tab order, font size and hidden flags come from AZ1439. AZ1039 preferred frame/tab geometry is exposed in the definition for further sizing work.
+
+Desktop content scrolls in narrow viewports instead of repacking into artificial two-field rows. Dictionary-native metadata administration retains its existing grid. All changes derive from existing metadata; no new persistent tables or per-screen templates were introduced.
+
+Verified in authenticated headless Chromium: AA9001MASTER header and Site/Options regions, titled panels, tab switching with edit retention, narrow overflow, AZ1790 native fallback and no browser errors. Screenshot: java-layout-tabs-panels.png. Geometry/style unit tests cover independent coordinates, hidden labels, optional data and catalog resolution.
+
+Limits: this is an initial Java-style layout pass, not exact Swing pixel parity. Vertical pane GroupLayout, special images/charts/embedded child browsers, arbitrary custom Java border code, attachment tabs and feature/security adapter parity remain separate work. Source window size hints are exposed but not forced onto the web viewport. Existing ERP saves remain personal test drafts.
+
+Final validation: 152-test regression run completed with 151 passing and one authorization test interrupted by the preview restart (RemoteDisconnected). The complete 10-test native backend group then passed without a restart, including that authorization test. Final browser layout check passed on the restarted preview at http://127.0.0.1:8766/.

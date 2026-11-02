@@ -1,0 +1,992 @@
+metadata_id,sql_table,java_sql_table,title,metadata_java_enabled,storage_origin,scope,sql_object_type
+AA9001,aaSite,apaaSite,Site,True,converted,active,BASE TABLE
+AA9002,aaAIPrompts,apaaAIPrompts,A I Prompts,True,converted,active,BASE TABLE
+AA9003,aaInstructionType,apaaInstructionType,Instruction Type,True,converted,active,BASE TABLE
+AA9004,interpreted_aa9004,apinterpreted_aa9004,Project Track,False,converted,active,BASE TABLE
+AA9005,aaDocumentType,apaaDocumentType,Document Type,True,converted,active,BASE TABLE
+AA9006,aaEventNotification,apaaEventNotification,Event Notification,True,converted,active,BASE TABLE
+AA9007,aaNotesType,apaaNotesType,Notes Type,True,converted,active,BASE TABLE
+AA9008,interpreted_aa9008,apinterpreted_aa9008,Master Project,False,converted,active,BASE TABLE
+AA9009,interpreted_aa9009,apinterpreted_aa9009,Project Type,False,converted,active,BASE TABLE
+AA9010,interpreted_aa9010,apinterpreted_aa9010,Project,False,converted,active,BASE TABLE
+AA9011,aaEmail,apaaEmail,Email,True,converted,active,BASE TABLE
+AA9013,aaUnitType,apaaUnitType,Unit Type,True,converted,active,BASE TABLE
+AA9014,interpreted_aa9014,apinterpreted_aa9014,Difficulty,False,converted,active,BASE TABLE
+AA9015,aaCurrency,apaaCurrency,Currency,True,converted,active,BASE TABLE
+AA9016,aaCountry,apaaCountry,Country,True,converted,active,BASE TABLE
+AA9017,aaGlPeriod,apaaGlPeriod,GL Period,True,converted,active,BASE TABLE
+AA9018,aaUspsPostalCode,apaaUspsPostalCode,USPS Postal Code,False,converted,active,BASE TABLE
+AA9019,aaStatus,apaaStatus,Status,True,converted,active,BASE TABLE
+AA9020,aaUnitOfMeasure,apaaUnitOfMeasure,Unit of Measure,True,converted,active,BASE TABLE
+AA9021,aaDayCode,apaaDayCode,Day Code,True,converted,active,BASE TABLE
+AA9022,aaShiftCode,apaaShiftCode,Shift Code,True,converted,active,BASE TABLE
+AA9023,aaHardnessUnit,apaaHardnessUnit,Hardness Unit,True,converted,active,BASE TABLE
+AA9024,aaProductionRateUnit,apaaProductionRateUnit,Production Rate Unit,True,converted,active,BASE TABLE
+AA9025,aaCalendar,apaaCalendar,Calendar,True,converted,active,BASE TABLE
+AA9026,aaYearCode,apaaYearCode,Year Code,True,converted,active,BASE TABLE
+AA9027,aaMonthCode,apaaMonthCode,Month Code,True,converted,active,BASE TABLE
+AA9028,aaUnitOfTest,apaaUnitOfTest,Unit of Test,True,converted,active,BASE TABLE
+AA9029,aaFeature,apaaFeature,Feature,True,converted,active,BASE TABLE
+AA9030,aaDialogContent,apaaDialogContent,Dialog Content,True,converted,active,BASE TABLE
+AA9031,aaUnitOfTime,apaaUnitOfTime,Unit of Time,True,converted,active,BASE TABLE
+AA9033,aaUnitOfPrice,apaaUnitOfPrice,Unit of Price,True,converted,active,BASE TABLE
+AA9035,aaEventLabel,apaaEventLabel,Event Label,True,converted,active,BASE TABLE
+AA9037,aaProductionUnit,apaaProductionUnit,Production Unit,True,converted,active,BASE TABLE
+AA9038,aaPhoneLabel,apaaPhoneLabel,Phone Label,True,converted,active,BASE TABLE
+AA9039,aaSalutation,apaaSalutation,Salutation,True,converted,active,BASE TABLE
+AA9040,interpreted_aa9040,apinterpreted_aa9040,VS DataBase,False,converted,active,BASE TABLE
+AA9041,aaUnitOfPurchase,apaaUnitOfPurchase,Unit of Purchase,True,converted,active,BASE TABLE
+AA9042,aaEmailGroup,apaaEmailGroup,Email Group,True,converted,active,BASE TABLE
+AA9043,aaPriority,apaaPriority,Priority,True,converted,active,BASE TABLE
+AA9044,aaTags,apaaTags,Tags,True,converted,active,BASE TABLE
+AA9045,aaDocumentation,apaaDocumentation,Documentation,True,converted,active,BASE TABLE
+AA9046,aaTextClip,apaaTextClip,Text Clip,True,converted,active,BASE TABLE
+AA9048,interpreted_aa9048,apinterpreted_aa9048,Web Page Type,False,converted,active,BASE TABLE
+AA9050,aaCompany,apaaCompany,Company,True,converted,active,BASE TABLE
+AA9051,aaWorkfloMetrics,apaaWorkfloMetrics,Workflo Metrics,True,converted,active,BASE TABLE
+AA9052,aaWorkfloAspect,apaaWorkfloAspect,Workflo Aspect,True,converted,active,BASE TABLE
+AA9055,aaTaxGroup,apaaTaxGroup,Tax Group,True,converted,active,BASE TABLE
+AA9056,aaTaxLocation,apaaTaxLocation,Tax Location,False,converted,active,BASE TABLE
+AA9057,aaTaxClass,apaaTaxClass,Tax Class,False,converted,active,BASE TABLE
+AA9058,interpreted_aa9058,apinterpreted_aa9058,(description unavailable),False,converted,active,BASE TABLE
+AA9060,interpreted_aa9060,apinterpreted_aa9060,Service Center,False,converted,active,BASE TABLE
+AA9061,interpreted_aa9061,apinterpreted_aa9061,Warehouse,False,converted,active,BASE TABLE
+AA9062,interpreted_aa9062,apinterpreted_aa9062,Warehouse Location,False,converted,active,BASE TABLE
+AA9065,aaManufacturer,apaaManufacturer,Manufacturer,True,converted,active,BASE TABLE
+AA9068,aaParameter,apaaParameter,Parameter,True,converted,active,BASE TABLE
+AA9069,aaLocationCode,apaaLocationCode,Location Code,True,converted,active,BASE TABLE
+AA9070,aaNotificationOptions,apaaNotificationOptions,Notification Options,True,converted,active,BASE TABLE
+AA9071,aaDefaultOptions,apaaDefaultOptions,Default Options,True,converted,active,BASE TABLE
+AA9072,interpreted_aa9072,apinterpreted_aa9072,(description unavailable),False,converted,active,BASE TABLE
+AA9073,interpreted_aa9073,apinterpreted_aa9073,(description unavailable),False,converted,active,BASE TABLE
+AA9077,aaAssociationType,apaaAssociationType,Association type,True,converted,active,BASE TABLE
+AA9078,aaNotificationStatus,apaaNotificationStatus,Notification Status,True,converted,active,BASE TABLE
+AA9079,aaProblemType,apaaProblemType,Problem Type,True,converted,active,BASE TABLE
+AA9080,aaMrbProblem,apaaMrbProblem,MRB Problem,True,converted,active,BASE TABLE
+AA9081,aaMrbCause,apaaMrbCause,MRB Cause,True,converted,active,BASE TABLE
+AA9082,aaMrbResolution,apaaMrbResolution,MRB Resolution,True,converted,active,BASE TABLE
+AA9083,aaMrbCorrectiveAction,apaaMrbCorrectiveAction,MRB Corrective Action,True,converted,active,BASE TABLE
+AA9084,aaTempSqlReportParameters,apaaTempSqlReportParameters,temp Sql Report Parameters,True,converted,active,BASE TABLE
+AA9085,aaTempSqlReportUris,apaaTempSqlReportUris,temp Sql report URIs,True,converted,active,BASE TABLE
+AA9086,aaSecuritySettings,apaaSecuritySettings,Security Settings,True,converted,active,BASE TABLE
+AA9087,aaOccasions,apaaOccasions,Occasions,True,converted,active,BASE TABLE
+AA9088,aaApplicationTrace,apaaApplicationTrace,Application Trace,True,converted,active,BASE TABLE
+AA9089,aaMessages,apaaMessages,Messages,True,converted,active,BASE TABLE
+AA9090,aaAttachmentProperties,apaaAttachmentProperties,Attachment properties,True,converted,active,BASE TABLE
+AA9091,aaTempSqlSystemUri,apaaTempSqlSystemUri,Temp Sql System Uri,True,converted,active,BASE TABLE
+AA9092,aaServiceRequest,apaaServiceRequest,Service Request,True,converted,active,BASE TABLE
+AA9095,aaRecordAttachment,apaaRecordAttachment,Record Attachment,True,converted,active,BASE TABLE
+AA9096,aaGenericStatus,apaaGenericStatus,Generic Status,True,converted,active,BASE TABLE
+AA9098,aaChangeReviewLog,apaaChangeReviewLog,Change Review Log,True,converted,active,BASE TABLE
+AA9099,aaChangeLog,apaaChangeLog,Change Log,True,converted,active,BASE TABLE
+AA9109,interpreted_aa9109,apinterpreted_aa9109,Project Type Note,False,converted,active,BASE TABLE
+AA9140,interpreted_aa9140,apinterpreted_aa9140,VS DataBase Note,False,converted,active,BASE TABLE
+AA9158,interpreted_aa9158,apinterpreted_aa9158,(description unavailable),False,converted,active,BASE TABLE
+AA9204,interpreted_aa9204,apinterpreted_aa9204,Project Track Log,False,converted,active,BASE TABLE
+AA9208,interpreted_aa9208,apinterpreted_aa9208,Master Project Log,False,converted,active,BASE TABLE
+AA9209,interpreted_aa9209,apinterpreted_aa9209,Project Type Log,False,converted,active,BASE TABLE
+AA9210,interpreted_aa9210,apinterpreted_aa9210,Project Log,False,converted,active,BASE TABLE
+AA9214,interpreted_aa9214,apinterpreted_aa9214,Difficulty Log,False,converted,active,BASE TABLE
+AA9240,interpreted_aa9240,apinterpreted_aa9240,VS DataBase Log,False,converted,active,BASE TABLE
+AA9258,interpreted_aa9258,apinterpreted_aa9258,(description unavailable),False,converted,active,BASE TABLE
+AA9273,interpreted_aa9273,apinterpreted_aa9273,(description unavailable),False,converted,active,BASE TABLE
+AA9301,aaSiteMetrics,apaaSiteMetrics,Site Metrics,True,converted,active,BASE TABLE
+AA9311,aaEmailTo,apaaEmailTo,Email To,True,converted,active,BASE TABLE
+AA9316,aaCountryState,apaaCountryState,Country State,True,converted,active,BASE TABLE
+AA9326,aaYearMonth,apaaYearMonth,Year Month,True,converted,active,BASE TABLE
+AA9330,aaDialogButtons,apaaDialogButtons,Dialog Buttons,True,converted,active,BASE TABLE
+AA9342,aaEmailCc,apaaEmailCc,Email CC,True,converted,active,BASE TABLE
+AA9345,aaDocumentTags,apaaDocumentTags,Document Tags,True,converted,active,BASE TABLE
+AA9350,aaFileSystem,apaaFileSystem,File System,False,converted,active,BASE TABLE
+AA9372,interpreted_aa9372,apinterpreted_aa9372,(description unavailable),False,converted,active,BASE TABLE
+AA9379,aaProblemTypeFlow,apaaProblemTypeFlow,Problem Type Flow,True,converted,active,BASE TABLE
+AA9387,aaOccasionDefaults,apaaOccasionDefaults,Occasion Defaults,True,converted,active,BASE TABLE
+AA9389,aaMessageOccasions,apaaMessageOccasions,Message Occasions,True,converted,active,BASE TABLE
+AA9401,aaDepartmentMetrics,apaaDepartmentMetrics,Department Metrics,True,converted,active,BASE TABLE
+AA9411,aaEmailAttachment,apaaEmailAttachment,Email Attachment,True,converted,active,BASE TABLE
+AA9416,aaFipsCounty,apaaFipsCounty,FIPS County,False,converted,active,BASE TABLE
+AA9445,aaDocumentDetails,apaaDocumentDetails,Document Details,True,converted,active,BASE TABLE
+AA9450,aaDirectory,apaaDirectory,Directory,False,converted,active,BASE TABLE
+AA9460,interpreted_aa9460,apinterpreted_aa9460,Service Center Address,False,converted,active,BASE TABLE
+AA9465,aaManufacturerAddress,apaaManufacturerAddress,Manufacturer Address,False,converted,active,BASE TABLE
+AA9469,aaLocationCalendar,apaaLocationCalendar,Location Calendar,True,converted,active,BASE TABLE
+AA9479,aaProblemFlowEmailGroup,apaaProblemFlowEmailGroup,Problem Flow Email Group,True,converted,active,BASE TABLE
+AA9487,aaOccasionEvents,apaaOccasionEvents,Occasion Events,True,converted,active,BASE TABLE
+AA9501,aaSiteOptions,apaaSiteOptions,Site Options,True,converted,active,BASE TABLE
+AA9545,aaDocumentRevision,apaaDocumentRevision,Document Revision,True,converted,active,BASE TABLE
+AA9550,aaCompanyModule,apaaCompanyModule,Company Module,False,converted,active,BASE TABLE
+AA9579,aaProblemFlowRequiredField,apaaProblemFlowRequiredField,Problem Flow Required Fields,True,converted,active,BASE TABLE
+AA9601,aaSiteProductCodes,apaaSiteProductCodes,Site Product Codes,True,converted,active,BASE TABLE
+AA9750,aaFolders,apaaFolders,Folders,False,converted,active,BASE TABLE
+AA9811,aaAttachmentParameters,apaaAttachmentParameters,Attachment Parameters,True,converted,active,BASE TABLE
+AA9850,aaFolderContents,apaaFolderContents,Folder Contents,False,converted,active,BASE TABLE
+AP3001,apVoucherBatch,apapVoucherBatch,Voucher Batch,True,converted,active,BASE TABLE
+AP3002,apInvoiceBatch,apapInvoiceBatch,Invoice Batch,True,converted,active,BASE TABLE
+AP3003,apPaymentBatch,apapPaymentBatch,Payment Batch,True,converted,active,BASE TABLE
+AP3004,apPaymentRegister,apapPaymentRegister,Payment Register,True,converted,active,BASE TABLE
+AP3010,apVendor,apapVendor,Vendor,True,converted,active,BASE TABLE
+AP3011,apVendorPayto,apapVendorPayto,Vendor PayTo,True,converted,active,BASE TABLE
+AP3012,apVendorAddress,apapVendorAddress,Vendor Address,True,converted,active,BASE TABLE
+AP3013,apReturnAddress,apapReturnAddress,Return Address,True,converted,active,BASE TABLE
+AP3014,apVendorContacts,apapVendorContacts,Vendor Contacts,True,converted,active,BASE TABLE
+AP3015,apCertifications,apapCertifications,Certifications,True,converted,active,BASE TABLE
+AP3020,apApInvoice,apapApInvoice,AP Invoice,True,converted,active,BASE TABLE
+AP3030,apVoucher,apapVoucher,Voucher,True,converted,active,BASE TABLE
+AP3040,apPurchaseRequisition,apapPurchaseRequisition,Purchase Requisition,True,converted,active,BASE TABLE
+AP3080,interpreted_ap3080,apinterpreted_ap3080,(description unavailable),False,converted,active,BASE TABLE
+AP3084,interpreted_ap3084,apinterpreted_ap3084,(description unavailable),False,converted,active,BASE TABLE
+AP3086,apVendorPriority,apapVendorPriority,Vendor Priority,True,converted,active,BASE TABLE
+AP3087,apShipTerms,apapShipTerms,Ship Terms,True,converted,active,BASE TABLE
+AP3089,apProcessSuppliers,apapProcessSuppliers,Process Suppliers,True,converted,active,BASE TABLE
+AP3090,apAgreement,apapAgreement,Agreement,True,converted,active,BASE TABLE
+AP3091,apVendorTerms,apapVendorTerms,Vendor Terms,True,converted,active,BASE TABLE
+AP3092,apVendorDelivery,apapVendorDelivery,Vendor Delivery,True,converted,active,BASE TABLE
+AP3093,apRequisitionType,apapRequisitionType,Requisition Type,True,converted,active,BASE TABLE
+AP3094,apVendorClass,apapVendorClass,Vendor Class,True,converted,active,BASE TABLE
+AP3095,apInsuranceType,apapInsuranceType,Insurance Type,True,converted,active,BASE TABLE
+AP3096,apVendorType,apapVendorType,Vendor Type,True,converted,active,BASE TABLE
+AP3097,apServiceType,apapServiceType,Service Type,True,converted,active,BASE TABLE
+AP3284,interpreted_ap3284,apinterpreted_ap3284,(description unavailable),False,converted,active,BASE TABLE
+AP3302,apVoucherDistributions,apapVoucherDistributions,Voucher Distributions,True,converted,active,BASE TABLE
+AP3303,apPayment,apapPayment,Payment,True,converted,active,BASE TABLE
+AP3310,apVendorSurcharge,apapVendorSurcharge,Vendor Surcharge,True,converted,active,BASE TABLE
+AP3320,apApInvoiceDetail,apapApInvoiceDetail,AP Invoice Detail,True,converted,active,BASE TABLE
+AP3330,apVoucherDetail,apapVoucherDetail,Voucher Detail,True,converted,active,BASE TABLE
+AP3340,apPurchasedItemDetail,apapPurchasedItemDetail,Purchased Item Detail,True,converted,active,BASE TABLE
+AP3410,apVendorServices,apapVendorServices,Vendor Services,True,converted,active,BASE TABLE
+AP3420,apApInvoicePayment,apapApInvoicePayment,AP Invoice Payment,True,converted,active,BASE TABLE
+AP3440,apLineItemDistribution,apapLineItemDistribution,Line Item Distribution,True,converted,active,BASE TABLE
+AP3510,apVendorCertifications,apapVendorCertifications,Vendor Certifications,True,converted,active,BASE TABLE
+AP3540,apPurchaseOrderSurcharges,apapPurchaseOrderSurcharges,Purchase Order SurCharges,True,converted,active,BASE TABLE
+AR2002,arInvoiceBatch,aparInvoiceBatch,Invoice Batch,True,converted,active,BASE TABLE
+AR2003,arPaymentsBatch,aparPaymentsBatch,Payments Batch,True,converted,active,BASE TABLE
+AR2004,arMemoBatch,aparMemoBatch,Memo Batch,True,converted,active,BASE TABLE
+AR2005,arSalesSummary,aparSalesSummary,Sales Summary,True,converted,active,BASE TABLE
+AR2006,arCustomerCertification,aparCustomerCertification,Customer Certification,True,converted,active,BASE TABLE
+AR2010,arCustomer,aparCustomer,Customer,True,converted,active,BASE TABLE
+AR2011,arCustomerBillto,aparCustomerBillto,Customer BillTo,True,converted,active,BASE TABLE
+AR2012,arCustomerShipto,aparCustomerShipto,Customer ShipTo,True,converted,active,BASE TABLE
+AR2013,arCustomerProcessLine,aparCustomerProcessLine,Customer Process Line,True,converted,active,BASE TABLE
+AR2014,arCustomerContacts,aparCustomerContacts,Customer Contacts,True,converted,active,BASE TABLE
+AR2015,arPackingSlip,aparPackingSlip,Packing Slip,True,converted,active,BASE TABLE
+AR2016,arCustomerAssetTanks,aparCustomerAssetTanks,Customer Asset Tanks,True,converted,active,BASE TABLE
+AR2017,arCustomerSpecs,aparCustomerSpecs,Customer Specs,True,converted,active,BASE TABLE
+AR2018,arShipTicket,aparShipTicket,Ship Ticket,True,converted,active,BASE TABLE
+AR2019,arCustomerAspects,aparCustomerAspects,Customer Aspects,True,converted,active,BASE TABLE
+AR2020,arInvoice,aparInvoice,Invoice,True,converted,active,BASE TABLE
+AR2030,arMemo,aparMemo,Memo,True,converted,active,BASE TABLE
+AR2035,arHohmanOpportunity,aparHohmanOpportunity,Hohman Opportunity,True,converted,active,BASE TABLE
+AR2040,arBillOfLading,aparBillOfLading,Bill of Lading,True,converted,active,BASE TABLE
+AR2041,arAsn,aparAsn,ASN,True,converted,active,BASE TABLE
+AR2050,arReturnReason,aparReturnReason,Return Reason,True,converted,active,BASE TABLE
+AR2051,arPriceHoldReason,aparPriceHoldReason,Price Hold Reason,True,converted,active,BASE TABLE
+AR2052,arOpportunityOutcome,aparOpportunityOutcome,Opportunity Outcome,True,converted,active,BASE TABLE
+AR2053,arOpportunity,aparOpportunity,Opportunity,True,converted,active,BASE TABLE
+AR2054,arEstimateReferral,aparEstimateReferral,Estimate Referral,True,converted,active,BASE TABLE
+AR2055,arCustomerWorxProjects,aparCustomerWorxProjects,Customer Worx Projects,True,converted,active,BASE TABLE
+AR2056,arPromiseReason,aparPromiseReason,Promise Reason,True,converted,active,BASE TABLE
+AR2057,arLateDeliveryReason,aparLateDeliveryReason,Late Delivery Reason,True,converted,active,BASE TABLE
+AR2058,arWhyUs,aparWhyUs,Why Us,True,converted,active,BASE TABLE
+AR2059,arCustomerForecast,aparCustomerForecast,Customer Forecast,True,converted,active,BASE TABLE
+AR2060,arPartPriceChangeLog,aparPartPriceChangeLog,Part Price Change Log,True,converted,active,BASE TABLE
+AR2077,arPriceChange,aparPriceChange,Price Change,True,converted,active,BASE TABLE
+AR2078,arCheckAdjustment,aparCheckAdjustment,Check Adjustment,True,converted,active,BASE TABLE
+AR2079,arInvoiceAdjustment,aparInvoiceAdjustment,Invoice Adjustment,True,converted,active,BASE TABLE
+AR2080,interpreted_ar2080,apinterpreted_ar2080,Price Brackets,False,converted,active,BASE TABLE
+AR2082,arShippingSchedule,aparShippingSchedule,Shipping Schedule,True,converted,active,BASE TABLE
+AR2085,arCustomerLevel,aparCustomerLevel,Customer Level,True,converted,active,BASE TABLE
+AR2086,arCreditLimit,aparCreditLimit,Credit Limit,True,converted,active,BASE TABLE
+AR2088,arCustomerGroup,aparCustomerGroup,Customer Group,True,converted,active,BASE TABLE
+AR2090,arCustomerType,aparCustomerType,Customer Type,True,converted,active,BASE TABLE
+AR2091,arCustomerTerms,aparCustomerTerms,Customer Terms,True,converted,active,BASE TABLE
+AR2092,arShipMethod,aparShipMethod,Ship Method,True,converted,active,BASE TABLE
+AR2093,arCustomerClass,aparCustomerClass,Customer Class,True,converted,active,BASE TABLE
+AR2094,arPaymentMethod,aparPaymentMethod,Payment Method,True,converted,active,BASE TABLE
+AR2095,arCurrentErp,aparCurrentErp,Current ERP,True,converted,active,BASE TABLE
+AR2096,arSalesTerritory,aparSalesTerritory,Sales Territory,True,converted,active,BASE TABLE
+AR2097,arShipZone,aparShipZone,Ship Zone,True,converted,active,BASE TABLE
+AR2302,arDistribution,aparDistribution,Distribution,True,converted,active,BASE TABLE
+AR2303,arPayment,aparPayment,Payment,True,converted,active,BASE TABLE
+AR2310,arQualityClauses,aparQualityClauses,Quality Clauses,True,converted,active,BASE TABLE
+AR2311,arSurcharge,aparSurcharge,Surcharge,True,converted,active,BASE TABLE
+AR2312,arShiptoMethod,aparShiptoMethod,ShipTo Method,True,converted,active,BASE TABLE
+AR2314,arEmailGroups,aparEmailGroups,Email Groups,True,converted,active,BASE TABLE
+AR2315,arPackingSlipItem,aparPackingSlipItem,Packing Slip Item,True,converted,active,BASE TABLE
+AR2318,arShipTicketItem,aparShipTicketItem,Ship Ticket Item,True,converted,active,BASE TABLE
+AR2320,arInvoiceDetail,aparInvoiceDetail,Invoice Detail,True,converted,active,BASE TABLE
+AR2340,arBolPackingSlips,aparBolPackingSlips,BOL Packing Slips,True,converted,active,BASE TABLE
+AR2341,arAsnOrders,aparAsnOrders,ASN Orders,True,converted,active,BASE TABLE
+AR2355,arCustomerAssets,aparCustomerAssets,Customer Assets,True,converted,active,BASE TABLE
+AR2377,arPriceChangeCustomer,aparPriceChangeCustomer,Price Change Customer,True,converted,active,BASE TABLE
+AR2380,interpreted_ar2380,apinterpreted_ar2380,Bracket,False,converted,active,BASE TABLE
+AR2392,arDeliveryCharges,aparDeliveryCharges,Delivery Charges,True,converted,active,BASE TABLE
+AR2410,arCustomerForms,aparCustomerForms,Customer Forms,True,converted,active,BASE TABLE
+AR2411,arBilltoChargeLimit,aparBilltoChargeLimit,Billto Charge Limit,True,converted,active,BASE TABLE
+AR2415,arPackingSlipCharge,aparPackingSlipCharge,Packing Slip Charge,True,converted,active,BASE TABLE
+AR2420,arInvoicePayment,aparInvoicePayment,Invoice Payment,True,converted,active,BASE TABLE
+AR2440,arBolPackaging,aparBolPackaging,BOL Packaging,True,converted,active,BASE TABLE
+AR2455,arProjectBillOfMaterials,aparProjectBillOfMaterials,Project Bill of Materials,True,converted,active,BASE TABLE
+AR2477,arPriceChangeProducts,aparPriceChangeProducts,Price Change Products,True,converted,active,BASE TABLE
+AR2510,arCustomerDefaults,aparCustomerDefaults,Customer Defaults,True,converted,active,BASE TABLE
+AR2515,arInvoiceDistribution,aparInvoiceDistribution,Invoice Distribution,True,converted,active,BASE TABLE
+AR2520,arInvoiceMemo,aparInvoiceMemo,Invoice Memo,True,converted,active,BASE TABLE
+AR2555,arCustomerAssetItems,aparCustomerAssetItems,Customer Asset Items,True,converted,active,BASE TABLE
+AR2577,arPriceChangeApplied,aparPriceChangeApplied,Price Change Applied,True,converted,active,BASE TABLE
+AR2610,arCustomerSpecifications,aparCustomerSpecifications,Customer Specifications,True,converted,active,BASE TABLE
+AR2655,arCustomerAssetConnections,aparCustomerAssetConnections,Customer Asset Connections,True,converted,active,BASE TABLE
+AR2677,arAppliedTechniqueChanges,aparAppliedTechniqueChanges,Applied Technique Changes,True,converted,active,BASE TABLE
+AR2710,arCustomerPriceList,aparCustomerPriceList,Customer Price List,True,converted,active,BASE TABLE
+AR2910,arCustomerContactLog,aparCustomerContactLog,Customer Contact Log,True,converted,active,BASE TABLE
+AR2920,arInvoiceContacts,aparInvoiceContacts,Invoice Contacts,True,converted,active,BASE TABLE
+AZ1000,azModule,apazModule,Module,True,converted,active,BASE TABLE
+AZ1001,azTable,apazTable,Table,True,converted,active,BASE TABLE
+AZ1002,azField,apazField,Field,True,converted,active,BASE TABLE
+AZ1003,azLookup,apazLookup,Lookup,True,converted,active,BASE TABLE
+AZ1004,azIndex,apazIndex,Index,True,converted,active,BASE TABLE
+AZ1005,azFilter,apazFilter,Filter,False,converted,active,BASE TABLE
+AZ1006,azFieldRule,apazFieldRule,Field Rule,True,converted,active,BASE TABLE
+AZ1007,azMenuPage,apazMenuPage,Menu Page,False,converted,active,BASE TABLE
+AZ1008,azAttributeType,apazAttributeType,Attribute Type,True,converted,active,BASE TABLE
+AZ1009,azProgram,apazProgram,Program,True,converted,active,BASE TABLE
+AZ1010,azSystem,apazSystem,System,False,converted,active,BASE TABLE
+AZ1012,azToolbar,apazToolbar,ToolBar,True,converted,active,BASE TABLE
+AZ1013,azInstallationType,apazInstallationType,Installation Type,True,converted,active,BASE TABLE
+AZ1014,azPaperType,apazPaperType,Paper Type,True,converted,active,BASE TABLE
+AZ1015,azSeverity,apazSeverity,Severity,True,converted,active,BASE TABLE
+AZ1016,azSaveCustomerMetaDataLoc,apazSaveCustomerMetaDataLoc,Save Customer Meta Data Locks,True,converted,active,BASE TABLE
+AZ1017,azInputDeviceType,apazInputDeviceType,Input Device Type,True,converted,active,BASE TABLE
+AZ1018,azBrowser,apazBrowser,Browser,True,converted,active,BASE TABLE
+AZ1019,interpreted_az1019,apinterpreted_az1019,Report,False,converted,active,BASE TABLE
+AZ1020,interpreted_az1020,apinterpreted_az1020,Java Variable,False,converted,active,BASE TABLE
+AZ1021,azSqlDataType,apazSqlDataType,SQL Data Type,True,converted,active,BASE TABLE
+AZ1022,azSecurityGroup,apazSecurityGroup,Security Group,True,converted,active,BASE TABLE
+AZ1023,azOutputDevice,apazOutputDevice,Output Device,True,converted,active,BASE TABLE
+AZ1024,azFileDirectory,apazFileDirectory,File Directory,False,converted,active,BASE TABLE
+AZ1026,azUpdateLog,apazUpdateLog,Update Log,True,converted,active,BASE TABLE
+AZ1027,azGeneratorTag,apazGeneratorTag,Generator Tag,False,converted,active,BASE TABLE
+AZ1028,azFieldType,apazFieldType,Field Type,True,converted,active,BASE TABLE
+AZ1029,azTerminal,apazTerminal,Terminal,False,converted,active,BASE TABLE
+AZ1030,azObjects,apazObjects,Objects,True,converted,active,BASE TABLE
+AZ1031,azApplicationMessageBdk,apazApplicationMessageBdk,Application Message BDK,False,converted,active,BASE TABLE
+AZ1032,azBbxAttributeMnemonic,apazBbxAttributeMnemonic,BBx Attribute Mnemonic,True,converted,active,BASE TABLE
+AZ1033,azScreenForm,apazScreenForm,Panels,True,converted,active,BASE TABLE
+AZ1034,azScreenStyle,apazScreenStyle,Screen Style,False,converted,archival,BASE TABLE
+AZ1035,azSharedMessage,apazSharedMessage,Shared Message,False,converted,active,BASE TABLE
+AZ1036,azJavaClass,apazJavaClass,Java Class,True,converted,active,BASE TABLE
+AZ1037,azSqlServerReport,apazSqlServerReport,Sql Server Report,True,converted,active,BASE TABLE
+AZ1038,azFileType,apazFileType,File Type,True,converted,active,BASE TABLE
+AZ1039,azJavaFrame,apazJavaFrame,Container Frame,True,converted,active,BASE TABLE
+AZ1040,azUpdateEvent,apazUpdateEvent,Update Event,False,converted,active,BASE TABLE
+AZ1041,interpreted_az1041,apinterpreted_az1041,Report Style,False,converted,active,BASE TABLE
+AZ1042,azJavaAction,apazJavaAction,Java Action,True,converted,active,BASE TABLE
+AZ1043,azOutputDeviceType,apazOutputDeviceType,Output Device Type,True,converted,active,BASE TABLE
+AZ1044,azSqlJoinType,apazSqlJoinType,Sql Join Type,True,converted,active,BASE TABLE
+AZ1045,azAttachmentConsoleType,apazAttachmentConsoleType,Attachment Console Type,True,converted,active,BASE TABLE
+AZ1047,azPrimaryProcessType,apazPrimaryProcessType,Primary Process Type,True,converted,active,BASE TABLE
+AZ1048,azJavaAttribute,apazJavaAttribute,Java Attribute,True,converted,active,BASE TABLE
+AZ1050,azJavaEvent,apazJavaEvent,Java Event,True,converted,active,BASE TABLE
+AZ1051,azJavaStoredProgram,apazJavaStoredProgram,Java Stored Program,True,converted,active,BASE TABLE
+AZ1052,azJavaSqlReport,apazJavaSqlReport,Java Sql Report,True,converted,active,BASE TABLE
+AZ1053,azMenuGroup,apazMenuGroup,Menu Group,True,converted,active,BASE TABLE
+AZ1055,azJavaSqlScript,apazJavaSqlScript,Java Sql Script,True,converted,active,BASE TABLE
+AZ1056,azJavaMethod,apazJavaMethod,Java Method,False,converted,active,BASE TABLE
+AZ1057,azHTTPMethods,apazHTTPMethods,H T T P Methods,True,converted,active,BASE TABLE
+AZ1058,azRestAPIEndpoint,apazRestAPIEndpoint,Rest A P I EndPoint,True,converted,active,BASE TABLE
+AZ1060,azFormatTags,apazFormatTags,Format Tags,True,converted,active,BASE TABLE
+AZ1061,interpreted_az1061,apinterpreted_az1061,Control,False,converted,active,BASE TABLE
+AZ1062,azWindowProperty,apazWindowProperty,Window Property,False,converted,active,BASE TABLE
+AZ1063,azStandardControl,apazStandardControl,Standard Control,True,converted,active,BASE TABLE
+AZ1064,azImage,apazImage,Image,True,converted,active,BASE TABLE
+AZ1065,azObject,apazObject,Object,False,converted,active,BASE TABLE
+AZ1066,azSystemColor,apazSystemColor,System Color,True,converted,active,BASE TABLE
+AZ1068,azObjectGroup,apazObjectGroup,Object Group,False,converted,active,BASE TABLE
+AZ1069,azControlType,apazControlType,Control Type,True,converted,active,BASE TABLE
+AZ1070,azFontface,apazFontface,FontFace,True,converted,active,BASE TABLE
+AZ1071,azFontstyle,apazFontstyle,FontStyle,True,converted,active,BASE TABLE
+AZ1072,azBorderEdge,apazBorderEdge,Border Edge,True,converted,active,BASE TABLE
+AZ1073,azAlignment,apazAlignment,Alignment,True,converted,active,BASE TABLE
+AZ1080,azLanguage,apazLanguage,Language,True,converted,active,BASE TABLE
+AZ1081,azLabel,apazLabel,Label,True,converted,active,BASE TABLE
+AZ1082,azCustomerFormatChoices,apazCustomerFormatChoices,Customer Format Choices,True,converted,active,BASE TABLE
+AZ1090,azSession,apazSession,Session,False,converted,active,BASE TABLE
+AZ1095,azFeatureChangeLog,apazFeatureChangeLog,Feature Change Log,True,converted,active,BASE TABLE
+AZ1119,interpreted_az1119,apinterpreted_az1119,Report Note,False,converted,active,BASE TABLE
+AZ1161,interpreted_az1161,apinterpreted_az1161,Control Note,False,converted,active,BASE TABLE
+AZ1211,interpreted_az1211,apinterpreted_az1211,A P I Interface Map Log,False,converted,active,BASE TABLE
+AZ1219,interpreted_az1219,apinterpreted_az1219,Report Log,False,converted,active,BASE TABLE
+AZ1220,interpreted_az1220,apinterpreted_az1220,Java Variable Log,False,converted,active,BASE TABLE
+AZ1241,interpreted_az1241,apinterpreted_az1241,Report Style Log,False,converted,active,BASE TABLE
+AZ1300,interpreted_az1300,apinterpreted_az1300,(description unavailable),False,converted,active,BASE TABLE
+AZ1301,azCloselyRelatedFile,apazCloselyRelatedFile,Closely Related File,False,converted,archival,BASE TABLE
+AZ1302,azFeatureDefault,apazFeatureDefault,Feature Default,False,converted,active,BASE TABLE
+AZ1303,azLookupColumn,apazLookupColumn,Lookup Column,True,converted,active,BASE TABLE
+AZ1304,azIndexTemplate,apazIndexTemplate,Index Template,False,converted,active,BASE TABLE
+AZ1305,azSearch,apazSearch,Search,False,converted,active,BASE TABLE
+AZ1306,azFieldRuleDataSet,apazFieldRuleDataSet,Field Rule Data Set,False,converted,active,BASE TABLE
+AZ1307,azMenuLine,apazMenuLine,Menu Line,False,converted,active,BASE TABLE
+AZ1309,azProgramLine,apazProgramLine,Program Line,False,converted,active,BASE TABLE
+AZ1311,azMapDetail,apazMapDetail,Map Detail,False,converted,active,BASE TABLE
+AZ1312,azToolbarTool,apazToolbarTool,ToolBar Tool,True,converted,active,BASE TABLE
+AZ1318,azBrowserColumn,apazBrowserColumn,Browser Column,True,converted,active,BASE TABLE
+AZ1319,interpreted_az1319,apinterpreted_az1319,Report Column,False,converted,active,BASE TABLE
+AZ1323,azPaperSource,apazPaperSource,Paper Source,False,converted,active,BASE TABLE
+AZ1326,azUpdateDetails,apazUpdateDetails,Update Details,True,converted,active,BASE TABLE
+AZ1333,azScreenField,apazScreenField,Screen Field,True,converted,active,BASE TABLE
+AZ1334,azScreenStyleObjects,apazScreenStyleObjects,Screen Style Objects,False,converted,archival,BASE TABLE
+AZ1336,azJavaClassFeatures,apazJavaClassFeatures,Java Class Features,True,converted,active,BASE TABLE
+AZ1337,azReportParameters,apazReportParameters,Report Parameters,True,converted,active,BASE TABLE
+AZ1339,azToolButton,apazToolButton,Tool Button,True,converted,active,BASE TABLE
+AZ1342,azConditionalCall,apazConditionalCall,Conditional Call,True,converted,active,BASE TABLE
+AZ1345,azConsoleTransferOptions,apazConsoleTransferOptions,Console Transfer Options,True,converted,active,BASE TABLE
+AZ1350,azJavaEventAction,apazJavaEventAction,Java Event Action,True,converted,active,BASE TABLE
+AZ1358,azEndpointData,apazEndpointData,EndPoint Data,True,converted,active,BASE TABLE
+AZ1366,azColorFlash,apazColorFlash,Color Flash,True,converted,active,BASE TABLE
+AZ1381,azTranslation,apazTranslation,Translation,True,converted,active,BASE TABLE
+AZ1395,azSoftwareFeatureFeatures,apazSoftwareFeatureFeatures,Software Feature Features,True,converted,active,BASE TABLE
+AZ1401,azFileCode,apazFileCode,File Code,False,converted,active,BASE TABLE
+AZ1402,azFieldCode,apazFieldCode,Field Code,False,converted,active,BASE TABLE
+AZ1403,azLookupCode,apazLookupCode,LookUp Code,False,converted,active,BASE TABLE
+AZ1409,azSubroutine,apazSubroutine,SubRoutine,True,converted,active,BASE TABLE
+AZ1418,azBrowserCode,apazBrowserCode,Browser Code,False,converted,active,BASE TABLE
+AZ1419,interpreted_az1419,apinterpreted_az1419,Report Code,False,converted,active,BASE TABLE
+AZ1433,azScreenCode,apazScreenCode,Screen Code,False,converted,active,BASE TABLE
+AZ1437,azReportOutput,apazReportOutput,Report Output,True,converted,active,BASE TABLE
+AZ1438,interpreted_az1438,apinterpreted_az1438,(description unavailable),False,converted,active,BASE TABLE
+AZ1439,azTabControl,apazTabControl,Tab Control,True,converted,active,BASE TABLE
+AZ1501,azDataMiningSearch,apazDataMiningSearch,Data Mining Search,False,converted,active,BASE TABLE
+AZ1502,azDataShortcut,apazDataShortcut,Data ShortCut,False,converted,active,BASE TABLE
+AZ1504,azIndexRule,apazIndexRule,Index Rule,True,converted,active,BASE TABLE
+AZ1505,azFilterRule,apazFilterRule,Filter Rule,False,converted,active,BASE TABLE
+AZ1509,azBbjGeneratorLine,apazBbjGeneratorLine,BBj Generator Line,False,converted,active,BASE TABLE
+AZ1518,azBrowserFooter,apazBrowserFooter,Browser Footer,False,converted,active,BASE TABLE
+AZ1519,interpreted_az1519,apinterpreted_az1519,Report Header,False,converted,active,BASE TABLE
+AZ1533,azScreenTest,apazScreenTest,Screen Test,False,converted,active,BASE TABLE
+AZ1601,azFieldGroups,apazFieldGroups,Field Groups,True,converted,active,BASE TABLE
+AZ1604,azSqlJoin,apazSqlJoin,Sql Join,True,converted,active,BASE TABLE
+AZ1609,azProgramCall,apazProgramCall,Program Call,False,converted,active,BASE TABLE
+AZ1633,azScreenObject,apazScreenObject,Screen Object,True,converted,active,BASE TABLE
+AZ1701,azVerifyCode,apazVerifyCode,Verify Code,False,converted,active,BASE TABLE
+AZ1702,interpreted_az1702,apinterpreted_az1702,(description unavailable),False,converted,active,BASE TABLE
+AZ1718,azBrowserButton,apazBrowserButton,Browser Button,False,converted,active,BASE TABLE
+AZ1719,interpreted_az1719,apinterpreted_az1719,Report Pick Screen,False,converted,active,BASE TABLE
+AZ1733,interpreted_az1733,apinterpreted_az1733,Screen Button,False,converted,active,BASE TABLE
+AZ1790,app_menu_nodes,apapp_menu_nodes,Menu definitions,False,native_registration,active,BASE TABLE
+AZ1791,interface_test_parents,apinterface_test_parents,Parent test records,False,native_registration,active,BASE TABLE
+AZ1792,interface_test_children,apinterface_test_children,Child test records,False,native_registration,active,BASE TABLE
+AZ1801,azTableMap,apazTableMap,Table Map,False,converted,active,BASE TABLE
+AZ1802,azFieldMap,apazFieldMap,Field Map,False,converted,active,BASE TABLE
+AZ1818,azBrowserViews,apazBrowserViews,Browser Views,True,converted,active,BASE TABLE
+AZ1901,azTableAttachments,apazTableAttachments,Table Attachments,True,converted,active,BASE TABLE
+AZ1918,azBrowserAction,apazBrowserAction,Browser Action,True,converted,active,BASE TABLE
+AZ1919,interpreted_az1919,apinterpreted_az1919,Edit Report Article,False,converted,active,BASE TABLE
+AZ9000,direct_screen_links,,System: direct screen links,False,native_registration,protected_support,BASE TABLE
+AZ9001,layout_overrides,,System: layout overrides,False,native_registration,protected_support,BASE TABLE
+AZ9002,metadata_epoch,,System: metadata epoch,False,native_registration,protected_support,BASE TABLE
+AZ9003,metadata_interpretations,,System: metadata interpretations,False,native_registration,protected_support,BASE TABLE
+AZ9004,prototype_drafts,,System: prototype drafts,False,native_registration,protected_support,BASE TABLE
+AZ9005,sources,,System: sources,False,native_registration,protected_support,BASE TABLE
+AZ9006,sql_dictionary_choices,,System: sql dictionary choices,False,native_registration,protected_support,BASE TABLE
+AZ9007,sql_dictionary_fields,,System: sql dictionary fields,False,native_registration,protected_support,BASE TABLE
+AZ9008,sql_dictionary_key_parts,,System: sql dictionary key parts,False,native_registration,protected_support,BASE TABLE
+AZ9009,sql_dictionary_keys,,System: sql dictionary keys,False,native_registration,protected_support,BASE TABLE
+AZ9010,sql_dictionary_reference_parts,,System: sql dictionary reference parts,False,native_registration,protected_support,BASE TABLE
+AZ9011,sql_dictionary_rules,,System: sql dictionary rules,False,native_registration,protected_support,BASE TABLE
+AZ9012,sql_dictionary_state,,System: sql dictionary state,False,native_registration,protected_support,BASE TABLE
+AZ9013,sql_dictionary_tables,,System: sql dictionary tables,False,native_registration,protected_support,BASE TABLE
+AZ9014,sql_dictionary_technical_columns,,System: sql dictionary technical columns,False,native_registration,protected_support,BASE TABLE
+AZ9015,toolbar_frame_targets,,System: toolbar frame targets,False,native_registration,protected_support,BASE TABLE
+AZ9016,toolbar_target_provenance,,System: toolbar target provenance,False,native_registration,protected_support,BASE TABLE
+AZ9017,web_accounts,,System: web accounts,False,native_registration,protected_support,BASE TABLE
+AZ9018,web_sessions,,System: web sessions,False,native_registration,protected_support,BASE TABLE
+AZ9019,temporary_control_bindings,,System: temporary control bindings,False,native_registration,protected_support,BASE TABLE
+AZ9020,temporary_object_values,,System: temporary object values,False,native_registration,protected_support,BASE TABLE
+AZ9021,temporary_objects,,System: temporary objects,False,native_registration,protected_support,BASE TABLE
+AZ9999,azNoFile_variables,apazNoFile_variables,No File _Variables,False,converted,active,BASE TABLE
+BB2001,interpreted_bb2001,apinterpreted_bb2001,(description unavailable),False,converted,active,BASE TABLE
+BB2002,interpreted_bb2002,apinterpreted_bb2002,(description unavailable),False,converted,active,BASE TABLE
+BB2201,interpreted_bb2201,apinterpreted_bb2201,(description unavailable),False,converted,active,BASE TABLE
+BB2202,interpreted_bb2202,apinterpreted_bb2202,(description unavailable),False,converted,active,BASE TABLE
+GL8000,glSettings,apglSettings,Settings,True,converted,active,BASE TABLE
+GL8001,glJournalBatch,apglJournalBatch,Journal Batch,True,converted,active,BASE TABLE
+GL8005,glJournalSource,apglJournalSource,Journal Source,True,converted,active,BASE TABLE
+GL8006,glClass,apglClass,Class,True,converted,active,BASE TABLE
+GL8010,glAccount,apglAccount,Account,True,converted,active,BASE TABLE
+GL8020,glJournal,apglJournal,Journal,True,converted,active,BASE TABLE
+GL8025,glCostJournal,apglCostJournal,Cost Journal,True,converted,active,BASE TABLE
+GL8030,glBankAccount,apglBankAccount,Bank Account,True,converted,active,BASE TABLE
+GL8040,glDepartment,apglDepartment,Department,True,converted,active,BASE TABLE
+GL8050,glCostAccounts,apglCostAccounts,Cost Accounts,True,converted,active,BASE TABLE
+GL8090,glAccountType,apglAccountType,Account Type,True,converted,active,BASE TABLE
+GL8091,glAccountDetailType,apglAccountDetailType,Account Detail Type,True,converted,active,BASE TABLE
+GL8301,glJournalDistribution,apglJournalDistribution,Journal Distribution,True,converted,active,BASE TABLE
+HR7005,hrRole,aphrRole,Role,True,converted,active,BASE TABLE
+HR7010,hrTitle,aphrTitle,Title,True,converted,active,BASE TABLE
+HR7011,hrCustomerTitle,aphrCustomerTitle,Customer Title,True,converted,active,BASE TABLE
+HR7015,hrSecurityGroup,aphrSecurityGroup,Security Group,True,converted,active,BASE TABLE
+HR7016,hrSecurityLevel,aphrSecurityLevel,Security Level,True,converted,active,BASE TABLE
+HR7020,hrPerson,aphrPerson,Person,True,converted,active,BASE TABLE
+HR7025,hrPayPeriod,aphrPayPeriod,Pay Period,True,converted,active,BASE TABLE
+HR7030,hrOperatorActivity,aphrOperatorActivity,Operator Activity,True,converted,active,BASE TABLE
+HR7035,hrClientDeviceAuthenticatio,aphrClientDeviceAuthenticatio,Client Device Authentication,True,converted,active,BASE TABLE
+HR7040,hrNetworkSecurityGroup,aphrNetworkSecurityGroup,NetWork Security Group,True,converted,active,BASE TABLE
+HR7050,hrSalesPerson,aphrSalesPerson,Sales Person,True,converted,active,BASE TABLE
+HR7055,hrSalesGroup,aphrSalesGroup,Sales Group,True,converted,active,BASE TABLE
+HR7060,hrTraining,aphrTraining,Training,True,converted,active,BASE TABLE
+HR7065,hrTrainingSchedule,aphrTrainingSchedule,Training Schedule,True,converted,active,BASE TABLE
+HR7070,hrCertification,aphrCertification,Certification,True,converted,active,BASE TABLE
+HR7315,hrGroupMembers,aphrGroupMembers,Group Members,True,converted,active,BASE TABLE
+HR7320,hrInspectorStamps,aphrInspectorStamps,Inspector Stamps,True,converted,active,BASE TABLE
+HR7325,hrPayPeriodPersons,aphrPayPeriodPersons,Pay Period Persons,True,converted,active,BASE TABLE
+HR7355,hrSalesGroupDetail,aphrSalesGroupDetail,Sales Group Detail,False,converted,active,BASE TABLE
+HR7360,hrTrainingResources,aphrTrainingResources,Training Resources,True,converted,active,BASE TABLE
+HR7420,hrUserPrinters,aphrUserPrinters,User Printers,True,converted,active,BASE TABLE
+HR7425,hrPayPeriodOperatorDetail,aphrPayPeriodOperatorDetail,Pay Period Operator Detail,True,converted,active,BASE TABLE
+HR7520,hrOperatorTimeRecords,aphrOperatorTimeRecords,Operator Time Records,True,converted,active,BASE TABLE
+HR7525,hrPayPeriodDistributions,aphrPayPeriodDistributions,Pay Period Distributions,True,converted,active,BASE TABLE
+HR7620,hrPersonalScope,aphrPersonalScope,Personal Scope,True,converted,active,BASE TABLE
+HR7720,hrEmailGroups,aphrEmailGroups,Email Groups,False,converted,active,BASE TABLE
+HR7820,hrUserSites,aphrUserSites,User Sites,True,converted,active,BASE TABLE
+IC5001,icProperty,apicProperty,Property,True,converted,active,BASE TABLE
+IC5002,icDemandPostingBatch,apicDemandPostingBatch,Demand Posting Batch,True,converted,active,BASE TABLE
+IC5005,icItemReference,apicItemReference,Item Reference,True,converted,active,BASE TABLE
+IC5010,icIcLocation,apicIcLocation,IC Location,True,converted,active,BASE TABLE
+IC5011,icBin,apicBin,Bin,True,converted,active,BASE TABLE
+IC5015,icItemType,apicItemType,Item Type,True,converted,active,BASE TABLE
+IC5020,icItem,apicItem,Item,True,converted,active,BASE TABLE
+IC5021,icItemSettings,apicItemSettings,Item Settings,True,converted,active,BASE TABLE
+IC5022,icInstrument,apicInstrument,Instrument,True,converted,active,BASE TABLE
+IC5023,icInstrumentType,apicInstrumentType,Instrument Type,True,converted,active,BASE TABLE
+IC5025,icOnhand,apicOnhand,OnHand,True,converted,active,BASE TABLE
+IC5026,icPhysicalInventory,apicPhysicalInventory,Physical Inventory,True,converted,active,BASE TABLE
+IC5030,icSupply,apicSupply,Supply,True,converted,active,BASE TABLE
+IC5031,icDemand,apicDemand,Demand,True,converted,active,BASE TABLE
+IC5035,icTransactionBatch,apicTransactionBatch,Transaction Batch,True,converted,active,BASE TABLE
+IC5040,icSecurityAssets,apicSecurityAssets,Security Assets,True,converted,active,BASE TABLE
+IC5090,icTransactionSource,apicTransactionSource,Transaction Source,True,converted,active,BASE TABLE
+IC5091,icOnhandType,apicOnhandType,OnHand Type,True,converted,active,BASE TABLE
+IC5092,icOnhandStatus,apicOnhandStatus,OnHand Status,True,converted,active,BASE TABLE
+IC5093,icItemScope,apicItemScope,Item Scope,True,converted,active,BASE TABLE
+IC5094,icOnHandAdjustmentReason,apicOnHandAdjustmentReason,On Hand Adjustment Reason,True,converted,active,BASE TABLE
+IC5095,icCasRegister,apicCasRegister,CAS Register,True,converted,active,BASE TABLE
+IC5096,icTransactionStatus,apicTransactionStatus,Transaction Status,True,converted,active,BASE TABLE
+IC5302,icDemandsDistribution,apicDemandsDistribution,Demands Distribution,True,converted,active,BASE TABLE
+IC5315,icItemTypeProperties,apicItemTypeProperties,Item Type Properties,True,converted,active,BASE TABLE
+IC5320,icKitItems,apicKitItems,Kit Items,True,converted,active,BASE TABLE
+IC5321,icItemSettingOption,apicItemSettingOption,Item setting option,True,converted,active,BASE TABLE
+IC5326,icPhysicalInventoryOnHand,apicPhysicalInventoryOnHand,Physical Inventory On Hand,True,converted,active,BASE TABLE
+IC5395,icCASMonthlyLog,apicCASMonthlyLog,C A S Monthly Log,True,converted,active,BASE TABLE
+IC5420,icChemicalAbstracts,apicChemicalAbstracts,Chemical Abstracts,True,converted,active,BASE TABLE
+IC5520,icItemCostPrice,apicItemCostPrice,Item Cost Price,True,converted,active,BASE TABLE
+IC5620,icItemEquivalents,apicItemEquivalents,Item Equivalents,True,converted,active,BASE TABLE
+IC5720,icItemCharges,apicItemCharges,Item Charges,True,converted,active,BASE TABLE
+IC5820,icItemVendorKitPrices,apicItemVendorKitPrices,Item Vendor Kit Prices,True,converted,active,BASE TABLE
+IC5920,icItemOptionCharges,apicItemOptionCharges,Item Option Charges,True,converted,active,BASE TABLE
+IN5083,interpreted_in5083,apinterpreted_in5083,(description unavailable),False,converted,active,BASE TABLE
+IN5088,interpreted_in5088,apinterpreted_in5088,(description unavailable),False,converted,active,BASE TABLE
+IN5091,interpreted_in5091,apinterpreted_in5091,(description unavailable),False,converted,active,BASE TABLE
+IN5095,interpreted_in5095,apinterpreted_in5095,(description unavailable),False,converted,active,BASE TABLE
+IN5295,interpreted_in5295,apinterpreted_in5295,(description unavailable),False,converted,active,BASE TABLE
+M14001,m1PrimeContractor,apm1PrimeContractor,Prime Contractor,True,converted,active,BASE TABLE
+M14002,m1GloveType,apm1GloveType,Glove Type,True,converted,active,BASE TABLE
+M14003,m1SurfaceFinish,apm1SurfaceFinish,Surface Finish,True,converted,active,BASE TABLE
+M14004,m1Organization,apm1Organization,Organization,True,converted,active,BASE TABLE
+M14005,m1Specification,apm1Specification,Specification,True,converted,active,BASE TABLE
+M14006,m1Instruction,apm1Instruction,Instruction,True,converted,active,BASE TABLE
+M14007,m1SamplingPlan,apm1SamplingPlan,Sampling Plan,True,converted,active,BASE TABLE
+M14008,m1Option,apm1Option,Option,True,converted,active,BASE TABLE
+M14009,m1GeneralProcedure,apm1GeneralProcedure,General Procedure,True,converted,active,BASE TABLE
+M14010,m1EquipmentGroup,apm1EquipmentGroup,Equipment Group,True,converted,active,BASE TABLE
+M14012,interpreted_m14012,apinterpreted_m14012,Gauge Corrections,False,converted,active,BASE TABLE
+M14013,interpreted_m14013,apinterpreted_m14013,Curve Corrections,False,converted,active,BASE TABLE
+M14014,m1SpecificationReferences,apm1SpecificationReferences,Specification References,True,converted,active,BASE TABLE
+M14015,m1SpecificationItems,apm1SpecificationItems,Specification Items,True,converted,active,BASE TABLE
+M14016,interpreted_m14016,apinterpreted_m14016,Edit Shim,False,converted,active,BASE TABLE
+M14018,m1SpecificationDeviations,apm1SpecificationDeviations,Specification Deviations,True,converted,active,BASE TABLE
+M14019,m1PaintType,apm1PaintType,Paint Type,True,converted,active,BASE TABLE
+M14020,m1MaterialSpec,apm1MaterialSpec,Material Spec,True,converted,active,BASE TABLE
+M14021,m1AcceptanceCriteria,apm1AcceptanceCriteria,Acceptance Criteria,True,converted,active,BASE TABLE
+M14023,m1Models,apm1Models,Models,True,converted,active,BASE TABLE
+M14024,m1Destination,apm1Destination,Destination,True,converted,active,BASE TABLE
+M14025,m1SpecificationWarnTime,apm1SpecificationWarnTime,Specification Warn Time,True,converted,active,BASE TABLE
+M14026,m1SpecificationApprovals,apm1SpecificationApprovals,Specification Approvals,True,converted,active,BASE TABLE
+M14028,m1Checklist,apm1Checklist,CheckList,True,converted,active,BASE TABLE
+M14030,m1ProcessCode,apm1ProcessCode,Process Code,True,converted,active,BASE TABLE
+M14033,m1ModelTypes,apm1ModelTypes,Model Types,True,converted,active,BASE TABLE
+M14035,interpreted_m14035,apinterpreted_m14035,SSI OpCodes,False,converted,active,BASE TABLE
+M14039,interpreted_m14039,apinterpreted_m14039,Edit Recipe Type,False,converted,active,BASE TABLE
+M14040,interpreted_m14040,apinterpreted_m14040,Recipe,False,converted,active,BASE TABLE
+M14041,m1RiskFactor,apm1RiskFactor,Risk Factor,True,converted,active,BASE TABLE
+M14042,m1RiskLevel,apm1RiskLevel,Risk Level,True,converted,active,BASE TABLE
+M14043,m1WarningType,apm1WarningType,Warning Type,True,converted,active,BASE TABLE
+M14067,m1SpecificationStatus,apm1SpecificationStatus,Specification Status,True,converted,active,BASE TABLE
+M14068,m1PowerSupply,apm1PowerSupply,Power Supply,True,converted,active,BASE TABLE
+M14069,m1WireType,apm1WireType,Wire Type,True,converted,active,BASE TABLE
+M14070,m1PowderType,apm1PowderType,Powder Type,True,converted,active,BASE TABLE
+M14091,m1MediaType,apm1MediaType,Media Type,True,converted,active,BASE TABLE
+M14092,m1ViscosityMeasure,apm1ViscosityMeasure,Viscosity Measure,True,converted,active,BASE TABLE
+M14094,m1Gloss,apm1Gloss,Gloss,True,converted,active,BASE TABLE
+M14095,m1Color,apm1Color,Color,True,converted,active,BASE TABLE
+M14099,interpreted_m14099,apinterpreted_m14099,Edit PreTreatment,False,converted,active,BASE TABLE
+M14301,m1PrimeClauses,apm1PrimeClauses,Prime Clauses,True,converted,active,BASE TABLE
+M14305,m1Revision,apm1Revision,Revision,True,converted,active,BASE TABLE
+M14307,m1SampleSize,apm1SampleSize,Sample Size,True,converted,active,BASE TABLE
+M14310,m1EquipmentGroupEquipment,apm1EquipmentGroupEquipment,Equipment Group Equipment,True,converted,active,BASE TABLE
+M14335,interpreted_m14335,apinterpreted_m14335,OPCODE Option,False,converted,active,BASE TABLE
+M14340,interpreted_m14340,apinterpreted_m14340,Recipe Steps,False,converted,active,BASE TABLE
+M14401,m1PrimeStandards,apm1PrimeStandards,Prime Standards,True,converted,active,BASE TABLE
+M14405,m1Authorizations,apm1Authorizations,Authorizations,True,converted,active,BASE TABLE
+M14410,m1EquipementGroupFixtures,apm1EquipementGroupFixtures,Equipement Group Fixtures,True,converted,active,BASE TABLE
+M14505,m1SpecTechniqueRule,apm1SpecTechniqueRule,Spec Technique Rule,True,converted,active,BASE TABLE
+M14605,m1SpecificationAdjustment,apm1SpecificationAdjustment,Specification Adjustment,True,converted,active,BASE TABLE
+M14705,m1SpecTechGroupRule,apm1SpecTechGroupRule,Spec Tech Group Rule,True,converted,active,BASE TABLE
+M14805,m1Deviations,apm1Deviations,Deviations,True,converted,active,BASE TABLE
+M14905,m1SpecificationInspections,apm1SpecificationInspections,Specification Inspections,True,converted,active,BASE TABLE
+M24001,m2DyeCode,apm2DyeCode,Dye Code,True,converted,active,BASE TABLE
+M24002,m2ChromateCode,apm2ChromateCode,Chromate Code,True,converted,active,BASE TABLE
+M24003,m2SealCode,apm2SealCode,Seal Code,True,converted,active,BASE TABLE
+M24005,m2Asset,apm2Asset,Asset,True,converted,active,BASE TABLE
+M24006,interpreted_m24006,apinterpreted_m24006,Com Command,False,converted,active,BASE TABLE
+M24007,m2Attribute,apm2Attribute,Attribute,True,converted,active,BASE TABLE
+M24008,m2EquipmentType,apm2EquipmentType,Equipment Type,True,converted,active,BASE TABLE
+M24009,m2ProcessLine,apm2ProcessLine,Process Line,True,converted,active,BASE TABLE
+M24010,m2ProcessClass,apm2ProcessClass,Process Class,True,converted,active,BASE TABLE
+M24011,interpreted_m24011,apinterpreted_m24011,Edit Rectifier,False,converted,active,BASE TABLE
+M24012,m2RampCycle,apm2RampCycle,Ramp Cycle,True,converted,active,BASE TABLE
+M24013,m2TestResultsEntry,apm2TestResultsEntry,Test Results Entry,True,converted,active,BASE TABLE
+M24014,m2TestOrder,apm2TestOrder,Test Order,True,converted,active,BASE TABLE
+M24015,m2Thickness,apm2Thickness,Thickness,True,converted,active,BASE TABLE
+M24016,m2ProcessType,apm2ProcessType,Process Type,True,converted,active,BASE TABLE
+M24017,m2Tooling,apm2Tooling,Tooling,True,converted,active,BASE TABLE
+M24018,m2CoatingWeight,apm2CoatingWeight,Coating Weight,True,converted,active,BASE TABLE
+M24019,m2MaterialReadType,apm2MaterialReadType,Material Read Type,True,converted,active,BASE TABLE
+M24020,m2Process,apm2Process,Process,True,converted,active,BASE TABLE
+M24021,m2EquipmentClass,apm2EquipmentClass,Equipment Class,True,converted,active,BASE TABLE
+M24022,m2ProcessGroup,apm2ProcessGroup,Process Group,True,converted,active,BASE TABLE
+M24023,m2GroupSteps,apm2GroupSteps,Group Steps,True,converted,active,BASE TABLE
+M24024,m2RinseLevel,apm2RinseLevel,Rinse Level,True,converted,active,BASE TABLE
+M24025,interpreted_m24025,apinterpreted_m24025,Edit Instrumentation Type,False,converted,active,BASE TABLE
+M24028,m2HowToTest,apm2HowToTest,HOW TO Test,True,converted,active,BASE TABLE
+M24030,m2Calibrations,apm2Calibrations,Calibrations,True,converted,active,BASE TABLE
+M24031,interpreted_m24031,apinterpreted_m24031,Edit Asset Events,False,converted,active,BASE TABLE
+M24032,m2ProcessSolution,apm2ProcessSolution,Process Solution,True,converted,active,BASE TABLE
+M24038,m2TestType,apm2TestType,Test Type,True,converted,active,BASE TABLE
+M24039,m2TestOrderStatus,apm2TestOrderStatus,Test Order Status,True,converted,active,BASE TABLE
+M24040,m2ShieldType,apm2ShieldType,Shield Type,True,converted,active,BASE TABLE
+M24041,m2RobberType,apm2RobberType,Robber Type,True,converted,active,BASE TABLE
+M24042,m2AnodeType,apm2AnodeType,Anode Type,True,converted,active,BASE TABLE
+M24043,m2BarrelType,apm2BarrelType,Barrel Type,True,converted,active,BASE TABLE
+M24044,m2BarrelSize,apm2BarrelSize,Barrel Size,True,converted,active,BASE TABLE
+M24045,m2DanglerType,apm2DanglerType,Dangler Type,True,converted,active,BASE TABLE
+M24046,m2Drawing,apm2Drawing,Drawing,True,converted,active,BASE TABLE
+M24047,m2Agitation,apm2Agitation,Agitation,True,converted,active,BASE TABLE
+M24048,m2SolutionHeaterType,apm2SolutionHeaterType,Solution Heater Type,True,converted,active,BASE TABLE
+M24049,m2WasteStream,apm2WasteStream,Waste Stream,True,converted,active,BASE TABLE
+M24050,m2WaterType,apm2WaterType,Water Type,True,converted,active,BASE TABLE
+M24051,m2RinseType,apm2RinseType,Rinse Type,True,converted,active,BASE TABLE
+M24052,m2CoolingType,apm2CoolingType,Cooling Type,True,converted,active,BASE TABLE
+M24053,m2Ventilation,apm2Ventilation,Ventilation,True,converted,active,BASE TABLE
+M24054,interpreted_m24054,apinterpreted_m24054,Edit Scrubber,False,converted,active,BASE TABLE
+M24062,m2ToolingType,apm2ToolingType,Tooling Type,True,converted,active,BASE TABLE
+M24063,m2VsEquipment,apm2VsEquipment,VS Equipment,True,converted,active,BASE TABLE
+M24064,m2VsEquipmentGroup,apm2VsEquipmentGroup,VS Equipment Group,True,converted,active,BASE TABLE
+M24065,m2VsCostCenter,apm2VsCostCenter,VS Cost Center,True,converted,active,BASE TABLE
+M24066,m2VsStandardProcess,apm2VsStandardProcess,VS Standard Process,True,converted,active,BASE TABLE
+M24070,m2WorkOrderExtraType,apm2WorkOrderExtraType,Work Order Extra Type,True,converted,active,BASE TABLE
+M24071,interpreted_m24071,apinterpreted_m24071,Tooling Location,False,converted,active,BASE TABLE
+M24072,interpreted_m24072,apinterpreted_m24072,Tooling Rider,False,converted,active,BASE TABLE
+M24073,interpreted_m24073,apinterpreted_m24073,Tooling Feature,False,converted,active,BASE TABLE
+M24074,interpreted_m24074,apinterpreted_m24074,Inspection Location,False,converted,active,BASE TABLE
+M24131,interpreted_m24131,apinterpreted_m24131,(description unavailable),False,converted,active,BASE TABLE
+M24206,interpreted_m24206,apinterpreted_m24206,(description unavailable),False,converted,active,BASE TABLE
+M24211,interpreted_m24211,apinterpreted_m24211,(description unavailable),False,converted,active,BASE TABLE
+M24225,interpreted_m24225,apinterpreted_m24225,(description unavailable),False,converted,active,BASE TABLE
+M24254,interpreted_m24254,apinterpreted_m24254,(description unavailable),False,converted,active,BASE TABLE
+M24271,interpreted_m24271,apinterpreted_m24271,Tooling Location Log,False,converted,active,BASE TABLE
+M24272,interpreted_m24272,apinterpreted_m24272,Tooling Rider Log,False,converted,active,BASE TABLE
+M24273,interpreted_m24273,apinterpreted_m24273,Tooling Feature Log,False,converted,active,BASE TABLE
+M24274,interpreted_m24274,apinterpreted_m24274,Inspection Location Log,False,converted,active,BASE TABLE
+M24305,m2AssetInput,apm2AssetInput,Asset Input,True,converted,active,BASE TABLE
+M24309,m2ProcessLineSchedule,apm2ProcessLineSchedule,Process Line Schedule,True,converted,active,BASE TABLE
+M24312,m2RampStep,apm2RampStep,Ramp Step,True,converted,active,BASE TABLE
+M24314,m2TestSamples,apm2TestSamples,Test Samples,True,converted,active,BASE TABLE
+M24316,m2ProcessTypeInspections,apm2ProcessTypeInspections,Process Type Inspections,True,converted,active,BASE TABLE
+M24317,m2DieStep,apm2DieStep,Die Step,True,converted,active,BASE TABLE
+M24320,m2ProcessOWI,apm2ProcessOWI,Process O W I,True,converted,active,BASE TABLE
+M24322,m2GetGroups,apm2GetGroups,Get Groups,True,converted,active,BASE TABLE
+M24405,m2CalibrationSchedule,apm2CalibrationSchedule,Calibration Schedule,True,converted,active,BASE TABLE
+M24409,m2ProcessLineOrders,apm2ProcessLineOrders,Process Line Orders,True,converted,active,BASE TABLE
+M24414,m2SampleReadings,apm2SampleReadings,Sample Readings,True,converted,active,BASE TABLE
+M24416,m2ProcessTypeRules,apm2ProcessTypeRules,Process Type Rules,True,converted,active,BASE TABLE
+M24420,m2ProcessRules,apm2ProcessRules,Process Rules,True,converted,active,BASE TABLE
+M24422,m2GroupRules,apm2GroupRules,Group Rules,True,converted,active,BASE TABLE
+M24505,m2RinseTanks,apm2RinseTanks,Rinse Tanks,True,converted,active,BASE TABLE
+M24514,m2TestResults,apm2TestResults,Test Results,True,converted,active,BASE TABLE
+M24516,m2DataRequirements,apm2DataRequirements,Data Requirements,True,converted,active,BASE TABLE
+M24520,m2ProcessRuleTanks,apm2ProcessRuleTanks,Process Rule Tanks,True,converted,active,BASE TABLE
+M24605,m2AssetCapability,apm2AssetCapability,Asset Capability,True,converted,active,BASE TABLE
+M24620,m2ProcessRequiredFields,apm2ProcessRequiredFields,Process Required Fields,True,converted,active,BASE TABLE
+M24705,m2AssetCost,apm2AssetCost,Asset Cost,True,converted,active,BASE TABLE
+M24805,m2InputEvents,apm2InputEvents,Input Events,True,converted,active,BASE TABLE
+M24820,m2Inspection,apm2Inspection,Inspection,True,converted,active,BASE TABLE
+M24905,m2Reservations,apm2Reservations,Reservations,True,converted,active,BASE TABLE
+M34001,m3LegacyPlan,apm3LegacyPlan,Legacy Plan,True,converted,active,BASE TABLE
+M34002,m3LegacyPlanRev,apm3LegacyPlanRev,Legacy Plan Rev,True,converted,active,BASE TABLE
+M34003,m3LegacyPlanRevSteps,apm3LegacyPlanRevSteps,Legacy Plan Rev Steps,True,converted,active,BASE TABLE
+M34004,m3LegacyPlanRevInsp,apm3LegacyPlanRevInsp,Legacy Plan Rev Insp,True,converted,active,BASE TABLE
+M34005,m3LegacyStep,apm3LegacyStep,Legacy Step,True,converted,active,BASE TABLE
+M34006,m3LegacyProcessMaster,apm3LegacyProcessMaster,Legacy Process Master,True,converted,active,BASE TABLE
+M34007,m3LabEvaluationReport,apm3LabEvaluationReport,Lab Evaluation Report,True,converted,active,BASE TABLE
+M34011,m3FurnaceClass,apm3FurnaceClass,Furnace Class,True,converted,active,BASE TABLE
+M34013,interpreted_m34013,apinterpreted_m34013,Quenchant,False,converted,active,BASE TABLE
+M34014,m3BasicForm,apm3BasicForm,Basic Form,True,converted,active,BASE TABLE
+M34015,interpreted_m34015,apinterpreted_m34015,Structure Codes,False,converted,active,BASE TABLE
+M34016,m3TemperCondition,apm3TemperCondition,Temper Condition,True,converted,active,BASE TABLE
+M34017,m3Thermocouples,apm3Thermocouples,Thermocouples,True,converted,active,BASE TABLE
+M34018,interpreted_m34018,apinterpreted_m34018,Time to Temp,False,converted,active,BASE TABLE
+M34019,m3ShotPeenPVTId,apm3ShotPeenPVTId,Shot Peen P V T ID,True,converted,active,BASE TABLE
+M34020,m3HardnessConversion,apm3HardnessConversion,Hardness Conversion,True,converted,active,BASE TABLE
+M34021,m3GaussIndicator,apm3GaussIndicator,Gauss Indicator,True,converted,active,BASE TABLE
+M34022,m3MPIShotType,apm3MPIShotType,M P I Shot Type,True,converted,active,BASE TABLE
+M34023,m3DarkAdaptation,apm3DarkAdaptation,Dark Adaptation,True,converted,active,BASE TABLE
+M34024,m3PartConditionForNDT,apm3PartConditionForNDT,Part Condition for N D T,True,converted,active,BASE TABLE
+M34025,m3MPISuspension,apm3MPISuspension,M P I Suspension,True,converted,active,BASE TABLE
+M34026,m3MPIParticles,apm3MPIParticles,M P I Particles,True,converted,active,BASE TABLE
+M34027,m3MPIConcentration,apm3MPIConcentration,M P I Concentration,True,converted,active,BASE TABLE
+M34028,m3MPITypeOfCurrent,apm3MPITypeOfCurrent,M P I Type of Current,True,converted,active,BASE TABLE
+M34029,m3MPICleaningType,apm3MPICleaningType,M P I Cleaning Type,True,converted,active,BASE TABLE
+M34030,interpreted_m34030,apinterpreted_m34030,Nitride Class,False,converted,active,BASE TABLE
+M34031,m3Demagnetize,apm3Demagnetize,DeMagnetize,True,converted,active,BASE TABLE
+M34032,m3ShotPeenShotType,apm3ShotPeenShotType,Shot Peen Shot Type,True,converted,active,BASE TABLE
+M34033,m3ShotPeenCycle,apm3ShotPeenCycle,Shot Peen Cycle,True,converted,active,BASE TABLE
+M34034,m3NozzleSize,apm3NozzleSize,Nozzle Size,True,converted,active,BASE TABLE
+M34035,m3AlmenBlock,apm3AlmenBlock,Almen Block,True,converted,active,BASE TABLE
+M34036,m3MPILightingType,apm3MPILightingType,M P I Lighting Type,True,converted,active,BASE TABLE
+M34037,m3PartsMarking,apm3PartsMarking,Parts Marking,True,converted,active,BASE TABLE
+M34038,m3RadioExposure,apm3RadioExposure,Radio Exposure,True,converted,active,BASE TABLE
+M34039,m3RadioImageProcessing,apm3RadioImageProcessing,Radio Image Processing,True,converted,active,BASE TABLE
+M34041,m3IndicationType,apm3IndicationType,Indication Type,True,converted,active,BASE TABLE
+M34042,m3IndicationLocation,apm3IndicationLocation,Indication Location,True,converted,active,BASE TABLE
+M34043,m3IndicationOrientation,apm3IndicationOrientation,Indication Orientation,True,converted,active,BASE TABLE
+M34045,m3ShotPeenAlmenStrips,apm3ShotPeenAlmenStrips,Shot Peen Almen Strips,True,converted,active,BASE TABLE
+M34050,m3Penetrameters,apm3Penetrameters,Penetrameters,True,converted,active,BASE TABLE
+M34051,m3ShimBlock,apm3ShimBlock,Shim Block,True,converted,active,BASE TABLE
+M34052,m3RadioSensitivity,apm3RadioSensitivity,Radio Sensitivity,True,converted,active,BASE TABLE
+M34053,m3RadioDensityRange,apm3RadioDensityRange,Radio Density Range,True,converted,active,BASE TABLE
+M34054,m3RadioFilmType,apm3RadioFilmType,Radio Film Type,True,converted,active,BASE TABLE
+M34055,m3RadioFilmChemistry,apm3RadioFilmChemistry,Radio Film Chemistry,True,converted,active,BASE TABLE
+M34056,m3RadioFilmSize,apm3RadioFilmSize,Radio Film Size,True,converted,active,BASE TABLE
+M34057,m3IQIType,apm3IQIType,I Q I Type,True,converted,active,BASE TABLE
+M34058,m3ViewShotId,apm3ViewShotId,View Shot ID,True,converted,active,BASE TABLE
+M34060,m3PaperType,apm3PaperType,Paper Type,True,converted,active,BASE TABLE
+M34061,m3PackagingType,apm3PackagingType,Packaging Type,True,converted,active,BASE TABLE
+M34062,m3ScanningImagePlate,apm3ScanningImagePlate,Scanning Image Plate,True,converted,active,BASE TABLE
+M34063,interpreted_m34063,apinterpreted_m34063,Edit Slot Size,False,converted,active,BASE TABLE
+M34064,m3ShotPeenNozzleSize,apm3ShotPeenNozzleSize,Shot Peen Nozzle Size,True,converted,active,BASE TABLE
+M34065,interpreted_m34065,apinterpreted_m34065,Edit Head Style,False,converted,active,BASE TABLE
+M34066,m3ProcessGas,apm3ProcessGas,Process Gas,True,converted,active,BASE TABLE
+M34067,interpreted_m34067,apinterpreted_m34067,Nitriding Potential,False,converted,active,BASE TABLE
+M34068,interpreted_m34068,apinterpreted_m34068,Sort Defects,False,converted,active,BASE TABLE
+M34069,m3DiameterStyle,apm3DiameterStyle,Diameter Style,True,converted,active,BASE TABLE
+M34071,interpreted_m34071,apinterpreted_m34071,Edit Cup Size,False,converted,active,BASE TABLE
+M34072,m3VacuumChamberTarget,apm3VacuumChamberTarget,Vacuum Chamber Target,True,converted,active,BASE TABLE
+M34073,interpreted_m34073,apinterpreted_m34073,Harden Temperature,False,converted,active,BASE TABLE
+M34074,interpreted_m34074,apinterpreted_m34074,High Heat Belt Speed,False,converted,active,BASE TABLE
+M34075,interpreted_m34075,apinterpreted_m34075,Draw Temperature,False,converted,active,BASE TABLE
+M34076,interpreted_m34076,apinterpreted_m34076,Draw Belt Speed,False,converted,active,BASE TABLE
+M34077,interpreted_m34077,apinterpreted_m34077,Atmosphere,False,converted,active,BASE TABLE
+M34078,interpreted_m34078,apinterpreted_m34078,Ammonia,False,converted,active,BASE TABLE
+M34079,interpreted_m34079,apinterpreted_m34079,Edit Thread Style,False,converted,active,BASE TABLE
+M34080,m3BoxSize,apm3BoxSize,Box Size,True,converted,active,BASE TABLE
+M34081,m3PalletSize,apm3PalletSize,Pallet Size,True,converted,active,BASE TABLE
+M34082,m3RadioMasking,apm3RadioMasking,Radio Masking,True,converted,active,BASE TABLE
+M34083,m3RadioFilters,apm3RadioFilters,Radio Filters,True,converted,active,BASE TABLE
+M34084,m3RadioScreens,apm3RadioScreens,Radio Screens,True,converted,active,BASE TABLE
+M34085,m3FilmScanner,apm3FilmScanner,Film Scanner,True,converted,active,BASE TABLE
+M34090,m3TechniqueMethod,apm3TechniqueMethod,Technique Method,True,converted,active,BASE TABLE
+M34091,m3VacuumHeatingProcess,apm3VacuumHeatingProcess,Vacuum Heating Process,True,converted,active,BASE TABLE
+M34130,interpreted_m34130,apinterpreted_m34130,Nitride Class Note,False,converted,active,BASE TABLE
+M34277,interpreted_m34277,apinterpreted_m34277,Atmosphere Log,False,converted,active,BASE TABLE
+M34307,m3LERIndication,apm3LERIndication,L E R Indication,True,converted,active,BASE TABLE
+M34312,interpreted_m34312,apinterpreted_m34312,Edit Cool Step,False,converted,active,BASE TABLE
+M34320,m3Conversion,apm3Conversion,Conversion,True,converted,active,BASE TABLE
+M34365,interpreted_m34365,apinterpreted_m34365,Edit Machine Code Select,False,converted,active,BASE TABLE
+M34518,interpreted_m34518,apinterpreted_m34518,Quench Delay,False,converted,active,BASE TABLE
+M44004,m4EngineEntriesSurfaces,apm4EngineEntriesSurfaces,Engine Entries Surfaces,False,converted,active,BASE TABLE
+M44015,m4HVOFSprayType,apm4HVOFSprayType,H V O F Spray Type,True,converted,active,BASE TABLE
+M44016,m4PowderFeederType,apm4PowderFeederType,Powder Feeder Type,True,converted,active,BASE TABLE
+M44017,m4PowderPortPosition,apm4PowderPortPosition,Powder Port Position,True,converted,active,BASE TABLE
+M44018,m4FlameSprayTip,apm4FlameSprayTip,Flame Spray Tip,True,converted,active,BASE TABLE
+M44019,m4WireFeeder,apm4WireFeeder,Wire Feeder,True,converted,active,BASE TABLE
+M44020,m4PowderPort,apm4PowderPort,Powder Port,True,converted,active,BASE TABLE
+M44021,m4Injector,apm4Injector,Injector,True,converted,active,BASE TABLE
+M44022,m4PowderFeeder,apm4PowderFeeder,Powder Feeder,True,converted,active,BASE TABLE
+M44023,m4FlameSprayGunType,apm4FlameSprayGunType,Flame Spray Gun Type,True,converted,active,BASE TABLE
+M44024,m4Electrode,apm4Electrode,Electrode,True,converted,active,BASE TABLE
+M44025,m4ConsoleType,apm4ConsoleType,Console Type,True,converted,active,BASE TABLE
+M44026,m4PowderHose,apm4PowderHose,Powder Hose,True,converted,active,BASE TABLE
+M44027,m4PowderPickupShaft,apm4PowderPickupShaft,Powder Pickup Shaft,True,converted,active,BASE TABLE
+M44028,m4RobotType,apm4RobotType,Robot Type,True,converted,active,BASE TABLE
+M44029,m4GunMount,apm4GunMount,Gun Mount,True,converted,active,BASE TABLE
+M44030,m4PinchAirPosition,apm4PinchAirPosition,Pinch Air Position,True,converted,active,BASE TABLE
+M44031,m4AbrasiveType,apm4AbrasiveType,Abrasive Type,True,converted,active,BASE TABLE
+M44032,m4AbrasiveBondType,apm4AbrasiveBondType,Abrasive Bond Type,True,converted,active,BASE TABLE
+M44033,m4AbrasiveGritSize,apm4AbrasiveGritSize,Abrasive Grit Size,True,converted,active,BASE TABLE
+M44034,m4AbrasiveGrade,apm4AbrasiveGrade,Abrasive Grade,True,converted,active,BASE TABLE
+M44035,m4AbrasiveStructure,apm4AbrasiveStructure,Abrasive Structure,True,converted,active,BASE TABLE
+M44036,m4GrindingCoolantType,apm4GrindingCoolantType,Grinding Coolant Type,True,converted,active,BASE TABLE
+M44037,m4WheelDress,apm4WheelDress,Wheel Dress,True,converted,active,BASE TABLE
+M44038,m4GrindingWheelType,apm4GrindingWheelType,Grinding Wheel Type,True,converted,active,BASE TABLE
+M44039,m4Orientation,apm4Orientation,Orientation,True,converted,active,BASE TABLE
+M44042,m4FlameSprayAirCap,apm4FlameSprayAirCap,Flame Spray Air Cap,True,converted,active,BASE TABLE
+M44043,m4GunBarrel,apm4GunBarrel,Gun Barrel,True,converted,active,BASE TABLE
+M44044,m4GunBarrelInsert,apm4GunBarrelInsert,Gun Barrel Insert,True,converted,active,BASE TABLE
+M44045,m4FuelType,apm4FuelType,Fuel Type,True,converted,active,BASE TABLE
+M54001,m5Exceptions,apm5Exceptions,Exceptions,True,converted,active,BASE TABLE
+M54002,m5EnginePlan,apm5EnginePlan,Engine Plan,True,converted,active,BASE TABLE
+M54003,m5EngineStop,apm5EngineStop,Engine Stop,True,converted,active,BASE TABLE
+M54004,m5EngineStep,apm5EngineStep,Engine Step,True,converted,active,BASE TABLE
+M54006,interpreted_m54006,apinterpreted_m54006,Paint Mix Action,False,converted,active,BASE TABLE
+M54008,m5EngineEntrySurfaces,apm5EngineEntrySurfaces,Engine Entry Surfaces,True,converted,active,BASE TABLE
+M54009,m5Certification,apm5Certification,Certification,True,converted,active,BASE TABLE
+M54010,m5SetUpParameters,apm5SetUpParameters,Set Up Parameters,True,converted,active,BASE TABLE
+M54011,m5Bar,apm5Bar,Bar,True,converted,active,BASE TABLE
+M54012,interpreted_m54012,apinterpreted_m54012,Cart,False,converted,active,BASE TABLE
+M54015,interpreted_m54015,apinterpreted_m54015,Paint Recipe,False,converted,active,BASE TABLE
+M54020,interpreted_m54020,apinterpreted_m54020,Flame Spray Parameters,False,converted,active,BASE TABLE
+M54029,m5Network,apm5Network,Network,True,converted,active,BASE TABLE
+M54030,m5Controller,apm5Controller,Controller,True,converted,active,BASE TABLE
+M54031,m5IoController,apm5IoController,IO Controller,True,converted,active,BASE TABLE
+M54032,m5Interface,apm5Interface,Interface,True,converted,active,BASE TABLE
+M54033,m5SensorType,apm5SensorType,Sensor Type,True,converted,active,BASE TABLE
+M54034,m5DeviceType,apm5DeviceType,Device Type,True,converted,active,BASE TABLE
+M54035,m5RfidTag,apm5RfidTag,RFID Tag,True,converted,active,BASE TABLE
+M54036,m5IoOptionType,apm5IoOptionType,IO Option Type,True,converted,active,BASE TABLE
+M54037,m5Archtype,apm5Archtype,Archtype,True,converted,active,BASE TABLE
+M54038,m5WorxOption,apm5WorxOption,Worx Option,True,converted,active,BASE TABLE
+M54039,m5IoDriver,apm5IoDriver,IO Driver,True,converted,active,BASE TABLE
+M54040,m5PartPlanNotes,apm5PartPlanNotes,Part Plan Notes,True,converted,active,BASE TABLE
+M54043,m5PartMasking,apm5PartMasking,Part Masking,True,converted,active,BASE TABLE
+M54048,m5ControllerLogs,apm5ControllerLogs,Controller Logs,True,converted,active,BASE TABLE
+M54049,m5ControllerRecipes,apm5ControllerRecipes,Controller Recipes,True,converted,active,BASE TABLE
+M54050,m5ProcessResults,apm5ProcessResults,Process Results,True,converted,active,BASE TABLE
+M54051,m5StopAdjustments,apm5StopAdjustments,Stop Adjustments,True,converted,active,BASE TABLE
+M54055,m5Shipment,apm5Shipment,Shipment,True,converted,active,BASE TABLE
+M54060,m5LegacyPartPlan,apm5LegacyPartPlan,Legacy Part Plan,True,converted,active,BASE TABLE
+M54070,m5Schedule,apm5Schedule,Schedule,True,converted,active,BASE TABLE
+M54093,m5WorxControllerConfigSett,apm5WorxControllerConfigSett,Worx Controller config setting,True,converted,active,BASE TABLE
+M54106,interpreted_m54106,apinterpreted_m54106,Paint Mix Action Note,False,converted,active,BASE TABLE
+M54206,interpreted_m54206,apinterpreted_m54206,Paint Mix Action Log,False,converted,active,BASE TABLE
+M54302,m5EngineEntry,apm5EngineEntry,Engine Entry,True,converted,active,BASE TABLE
+M54303,m5EngineStopGroups,apm5EngineStopGroups,Engine Stop Groups,True,converted,active,BASE TABLE
+M54304,m5QualityOrders,apm5QualityOrders,Quality Orders,True,converted,active,BASE TABLE
+M54309,m5CertificationRequirements,apm5CertificationRequirements,Certification Requirements,True,converted,active,BASE TABLE
+M54315,interpreted_m54315,apinterpreted_m54315,Paint Recipe Actions,False,converted,active,BASE TABLE
+M54330,m5ControllerModule,apm5ControllerModule,Controller Module,True,converted,active,BASE TABLE
+M54331,m5IoControllerNode,apm5IoControllerNode,IO Controller Node,True,converted,active,BASE TABLE
+M54343,m5PartMaskingSteps,apm5PartMaskingSteps,Part Masking Steps,True,converted,active,BASE TABLE
+M54350,m5WorxLoadSteps,apm5WorxLoadSteps,Worx Load Steps,True,converted,active,BASE TABLE
+M54355,m5ShipmentItems,apm5ShipmentItems,Shipment Items,True,converted,active,BASE TABLE
+M54370,m5ScheduledLine,apm5ScheduledLine,Scheduled Line,True,converted,active,BASE TABLE
+M54402,m5EngineOption,apm5EngineOption,Engine Option,True,converted,active,BASE TABLE
+M54403,m5EpStopTimeWarn,apm5EpStopTimeWarn,EP Stop Time Warn,True,converted,active,BASE TABLE
+M54409,m5CertificationResults,apm5CertificationResults,Certification Results,True,converted,active,BASE TABLE
+M54410,m5Targets,apm5Targets,Targets,True,converted,active,BASE TABLE
+M54430,m5ControllerModuleNode,apm5ControllerModuleNode,Controller Module Node,True,converted,active,BASE TABLE
+M54431,m5IoControllerOptions,apm5IoControllerOptions,IO Controller Options,True,converted,active,BASE TABLE
+M54450,m5LoadStepResults,apm5LoadStepResults,Load Step Results,True,converted,active,BASE TABLE
+M54470,m5ScheduledLineDays,apm5ScheduledLineDays,Scheduled Line Days,True,converted,active,BASE TABLE
+M54502,m5EngineItems,apm5EngineItems,Engine Items,True,converted,active,BASE TABLE
+M54509,m5OutsideTesting,apm5OutsideTesting,Outside Testing,True,converted,active,BASE TABLE
+M54510,m5SetUpSpecifications,apm5SetUpSpecifications,Set Up Specifications,True,converted,active,BASE TABLE
+M54530,m5ModuleNodeSettings,apm5ModuleNodeSettings,Module Node Settings,True,converted,active,BASE TABLE
+M54531,m5IoRegisterDefaultSetting,apm5IoRegisterDefaultSetting,Io register default settings,True,converted,active,BASE TABLE
+M54550,m5ProcessLoadSerialNumbers,apm5ProcessLoadSerialNumbers,Process Load Serial Numbers,True,converted,active,BASE TABLE
+M54570,m5ScheduledOrderStops,apm5ScheduledOrderStops,Scheduled Order Stops,True,converted,active,BASE TABLE
+M54602,m5EnginePlanSpecifications,apm5EnginePlanSpecifications,Engine Plan Specifications,True,converted,active,BASE TABLE
+M54609,m5FirstArticleResults,apm5FirstArticleResults,First Article Results,True,converted,active,BASE TABLE
+M54610,m5RadioGraphicView,apm5RadioGraphicView,Radio Graphic View,True,converted,active,BASE TABLE
+M54630,m5ControllerSettings,apm5ControllerSettings,Controller Settings,True,converted,active,BASE TABLE
+M54702,m5EngineRequiredFields,apm5EngineRequiredFields,Engine Required Fields,True,converted,active,BASE TABLE
+M54710,m5MagParticleView,apm5MagParticleView,Mag Particle View,True,converted,active,BASE TABLE
+M54730,m5ControllerBillOfMaterial,apm5ControllerBillOfMaterial,Controller Bill of Materials,True,converted,active,BASE TABLE
+M54802,m5RuleExceptions,apm5RuleExceptions,Rule Exceptions,True,converted,active,BASE TABLE
+M54830,m5ControllerConfiguration,apm5ControllerConfiguration,Controller Configuration,True,converted,active,BASE TABLE
+M54902,m5EnginePlanRiskFactors,apm5EnginePlanRiskFactors,Engine Plan Risk Factors,True,converted,active,BASE TABLE
+M54930,m5ConfigurationAssetConnect,apm5ConfigurationAssetConnect,Configuration Asset Connection,True,converted,active,BASE TABLE
+M64000,m6CustomerSpecifications,apm6CustomerSpecifications,Customer Specifications,True,converted,active,BASE TABLE
+M64001,m6PlanningProperty,apm6PlanningProperty,Planning Property,True,converted,active,BASE TABLE
+M64002,m6PlanPropertyGroups,apm6PlanPropertyGroups,Plan Property Groups,True,converted,active,BASE TABLE
+M64003,m6WebViews,apm6WebViews,Web Views,True,converted,active,BASE TABLE
+M64005,m6PlanningProperties,apm6PlanningProperties,Planning Properties,True,converted,active,BASE TABLE
+M64010,m6BindGroup,apm6BindGroup,Bind Group,True,converted,active,BASE TABLE
+M64303,m6WebViewColumns,apm6WebViewColumns,Web View Columns,True,converted,active,BASE TABLE
+MF4000,mfSettings,apmfSettings,Settings,True,converted,active,BASE TABLE
+MF4001,mfOrderType,apmfOrderType,Order Type,True,converted,active,BASE TABLE
+MF4002,mfProcessMaster,apmfProcessMaster,Process Master,True,converted,active,BASE TABLE
+MF4003,mfWhereToTest,apmfWhereToTest,Where to Test,True,converted,active,BASE TABLE
+MF4004,mfShape,apmfShape,Shape,True,converted,active,BASE TABLE
+MF4005,mfMaterialClass,apmfMaterialClass,Material Class,True,converted,active,BASE TABLE
+MF4006,mfStudyType,apmfStudyType,Study Type,True,converted,active,BASE TABLE
+MF4007,interpreted_mf4007,apinterpreted_mf4007,Hardness Acceptance,False,converted,active,BASE TABLE
+MF4008,mfService,apmfService,Service,True,converted,active,BASE TABLE
+MF4009,mfProductionLine,apmfProductionLine,Production Line,True,converted,active,BASE TABLE
+MF4010,mfTechnique,apmfTechnique,Technique,True,converted,active,BASE TABLE
+MF4011,mfResults,apmfResults,Results,True,converted,active,BASE TABLE
+MF4012,mfMaterialCondition,apmfMaterialCondition,Material Condition,True,converted,active,BASE TABLE
+MF4013,mfCoupon,apmfCoupon,Coupon,True,converted,active,BASE TABLE
+MF4014,mfMaterial,apmfMaterial,Material,True,converted,active,BASE TABLE
+MF4015,mfVisualShopPass,apmfVisualShopPass,Visual Shop Pass,True,converted,active,BASE TABLE
+MF4016,mfInspectionType,apmfInspectionType,Inspection Type,True,converted,active,BASE TABLE
+MF4017,mfProductionBrowser,apmfProductionBrowser,Production Browser,True,converted,active,BASE TABLE
+MF4018,mfMaterialAliasNames,apmfMaterialAliasNames,material Alias Names,True,converted,active,BASE TABLE
+MF4019,mfReferenceStandard,apmfReferenceStandard,Reference Standard,True,converted,active,BASE TABLE
+MF4020,mfPartSize,apmfPartSize,Part Size,True,converted,active,BASE TABLE
+MF4021,mfPartPlanKind,apmfPartPlanKind,Part Plan Kind,True,converted,active,BASE TABLE
+MF4023,mfMaterialType,apmfMaterialType,Material Type,True,converted,active,BASE TABLE
+MF4024,interpreted_mf4024,apinterpreted_mf4024,Material Temper,False,converted,active,BASE TABLE
+MF4025,mfMatSpecification,apmfMatSpecification,Mat Specification,True,converted,active,BASE TABLE
+MF4026,interpreted_mf4026,apinterpreted_mf4026,Controller Type,False,converted,active,BASE TABLE
+MF4027,mfCouponPreteatment,apmfCouponPreteatment,Coupon Preteatment,True,converted,active,BASE TABLE
+MF4028,mfPartType,apmfPartType,Part Type,True,converted,active,BASE TABLE
+MF4029,mfOperationClass,apmfOperationClass,Operation Class,True,converted,active,BASE TABLE
+MF4030,mfMaterialHeatLot,apmfMaterialHeatLot,Material Heat Lot,True,converted,active,BASE TABLE
+MF4031,mfEventType,apmfEventType,Event Type,True,converted,active,BASE TABLE
+MF4032,mfProductionMethod,apmfProductionMethod,Production Method,True,converted,active,BASE TABLE
+MF4033,mfWoItemList,apmfWoItemList,WO Item List,True,converted,active,BASE TABLE
+MF4034,mfPart,apmfPart,Part,True,converted,active,BASE TABLE
+MF4035,mfTechniquePricing,apmfTechniquePricing,Technique Pricing,True,converted,active,BASE TABLE
+MF4037,mfServiceCharges,apmfServiceCharges,Service Charges,True,converted,active,BASE TABLE
+MF4038,mfInputType,apmfInputType,Input Type,True,converted,active,BASE TABLE
+MF4039,mfPartialType,apmfPartialType,Partial Type,True,converted,active,BASE TABLE
+MF4040,mfPartPlan,apmfPartPlan,Part Plan,True,converted,active,BASE TABLE
+MF4041,mfPartPlanStops,apmfPartPlanStops,Part Plan Stops,True,converted,active,BASE TABLE
+MF4042,mfPartPlanSteps,apmfPartPlanSteps,Part Plan Steps,True,converted,active,BASE TABLE
+MF4043,mfPartPlanPricing,apmfPartPlanPricing,Part Plan Pricing,True,converted,active,BASE TABLE
+MF4044,mfPartSpecifications,apmfPartSpecifications,Part Specifications,True,converted,active,BASE TABLE
+MF4048,mfLeadTime,apmfLeadTime,Lead Time,True,converted,active,BASE TABLE
+MF4049,mfLaborActivity,apmfLaborActivity,Labor Activity,True,converted,active,BASE TABLE
+MF4050,mfWorkOrder,apmfWorkOrder,Work Order,True,converted,active,BASE TABLE
+MF4051,mfWorkOrderStops,apmfWorkOrderStops,Work Order Stops,True,converted,active,BASE TABLE
+MF4052,mfWorkOrderSteps,apmfWorkOrderSteps,Work Order Steps,True,converted,active,BASE TABLE
+MF4053,mfWorkOrderLots,apmfWorkOrderLots,Work Order Lots,True,converted,active,BASE TABLE
+MF4054,mfWorkOrderSpecifications,apmfWorkOrderSpecifications,Work Order Specifications,True,converted,active,BASE TABLE
+MF4055,mfWorkOrderPartials,apmfWorkOrderPartials,Work Order Partials,True,converted,active,BASE TABLE
+MF4056,mfPartParameter,apmfPartParameter,Part Parameter,True,converted,active,BASE TABLE
+MF4058,mfPartialShipment,apmfPartialShipment,Partial Shipment,True,converted,active,BASE TABLE
+MF4059,mfWorkOrderContacts,apmfWorkOrderContacts,Work Order Contacts,True,converted,active,BASE TABLE
+MF4060,mfQuotation,apmfQuotation,Quotation,True,converted,active,BASE TABLE
+MF4061,mfQuoteItem,apmfQuoteItem,Quote Item,True,converted,active,BASE TABLE
+MF4062,mfQuoteCharge,apmfQuoteCharge,Quote Charge,True,converted,active,BASE TABLE
+MF4063,mfInvoiceDescriptions,apmfInvoiceDescriptions,Invoice Descriptions,True,converted,active,BASE TABLE
+MF4064,interpreted_mf4064,apinterpreted_mf4064,Quality Level,False,converted,active,BASE TABLE
+MF4065,mfContainer,apmfContainer,Container,True,converted,active,BASE TABLE
+MF4066,mfOrderCharges,apmfOrderCharges,Order Charges,True,converted,active,BASE TABLE
+MF4067,mfDependentType,apmfDependentType,Dependent Type,True,converted,active,BASE TABLE
+MF4068,mfClassification,apmfClassification,Classification,True,converted,active,BASE TABLE
+MF4069,mfDiameter,apmfDiameter,Diameter,True,converted,active,BASE TABLE
+MF4070,mfTechniqueType,apmfTechniqueType,Technique Type,True,converted,active,BASE TABLE
+MF4071,mfNoRunReason,apmfNoRunReason,No Run Reason,True,converted,active,BASE TABLE
+MF4072,mfPackageType,apmfPackageType,Package Type,True,converted,active,BASE TABLE
+MF4073,mfProcessMasterCoupons,apmfProcessMasterCoupons,Process Master Coupons,True,converted,active,BASE TABLE
+MF4074,mfEventErrorType,apmfEventErrorType,Event Error Type,True,converted,active,BASE TABLE
+MF4075,mfWildcard,apmfWildcard,WildCard,True,converted,active,BASE TABLE
+MF4076,mfTreatmentType,apmfTreatmentType,Treatment Type,True,converted,active,BASE TABLE
+MF4077,mfShelf,apmfShelf,Shelf,True,converted,active,BASE TABLE
+MF4080,mfWorkOrderRiskFactors,apmfWorkOrderRiskFactors,Work Order Risk Factors,True,converted,active,BASE TABLE
+MF4081,mfPartPlanRiskFactors,apmfPartPlanRiskFactors,Part Plan Risk Factors,True,converted,active,BASE TABLE
+MF4082,mfResource,apmfResource,Resource,True,converted,active,BASE TABLE
+MF4083,mfResourceGroup,apmfResourceGroup,Resource Group,True,converted,active,BASE TABLE
+MF4084,mfElement,apmfElement,Element,True,converted,active,BASE TABLE
+MF4085,mfNcrStatus,apmfNcrStatus,NCR Status,True,converted,active,BASE TABLE
+MF4086,mfProductionGroup,apmfProductionGroup,Production Group,True,converted,active,BASE TABLE
+MF4087,mfWorkOrderQualityClause,apmfWorkOrderQualityClause,Work Order Quality Clause,True,converted,active,BASE TABLE
+MF4088,mfOrderEntry,apmfOrderEntry,Order Entry,True,converted,active,BASE TABLE
+MF4089,mfNcrType,apmfNcrType,NCR Type,True,converted,active,BASE TABLE
+MF4090,mfNotification,apmfNotification,Notification,True,converted,active,BASE TABLE
+MF4091,mfPriceList,apmfPriceList,Price List,True,converted,active,BASE TABLE
+MF4092,mfProductPrice,apmfProductPrice,Product Price,True,converted,active,BASE TABLE
+MF4093,mfProductCode,apmfProductCode,Product Code,True,converted,active,BASE TABLE
+MF4094,mfSalesSummaryClass,apmfSalesSummaryClass,Sales Summary Class,True,converted,active,BASE TABLE
+MF4095,mfWorkOrderStatus,apmfWorkOrderStatus,Work Order Status,True,converted,active,BASE TABLE
+MF4096,mfRoutingStepStatus,apmfRoutingStepStatus,Routing Step Status,True,converted,active,BASE TABLE
+MF4097,interpreted_mf4097,apinterpreted_mf4097,Comment Code,False,converted,active,BASE TABLE
+MF4099,mfWorkOrderCost,apmfWorkOrderCost,Work Order Cost,True,converted,active,BASE TABLE
+MF4300,mfContractReviewOption,apmfContractReviewOption,Contract Review Option,True,converted,active,BASE TABLE
+MF4302,mfProcessMasterEntry,apmfProcessMasterEntry,Process Master Entry,True,converted,active,BASE TABLE
+MF4310,mfLoadCost,apmfLoadCost,Load Cost,True,converted,active,BASE TABLE
+MF4314,mfMaterialAliases,apmfMaterialAliases,Material Aliases,True,converted,active,BASE TABLE
+MF4316,mfInspectAttributes,apmfInspectAttributes,Inspect Attributes,True,converted,active,BASE TABLE
+MF4317,mfProBrowserItems,apmfProBrowserItems,Pro Browser Items,True,converted,active,BASE TABLE
+MF4320,mfPaintCoverage,apmfPaintCoverage,Paint Coverage,True,converted,active,BASE TABLE
+MF4328,mfInspectionProfile,apmfInspectionProfile,Inspection Profile,True,converted,active,BASE TABLE
+MF4333,mfItemServices,apmfItemServices,Item Services,True,converted,active,BASE TABLE
+MF4340,mfPartPlanEntry,apmfPartPlanEntry,Part Plan Entry,True,converted,active,BASE TABLE
+MF4350,mfWorkOrderEntry,apmfWorkOrderEntry,Work Order Entry,True,converted,active,BASE TABLE
+MF4361,mfQuoteItemEntry,apmfQuoteItemEntry,Quote Item Entry,True,converted,active,BASE TABLE
+MF4363,mfInvoiceDescTech,apmfInvoiceDescTech,Invoice Desc Tech,True,converted,active,BASE TABLE
+MF4370,mfCertificationText,apmfCertificationText,Certification Text,True,converted,active,BASE TABLE
+MF4376,mfTreatmentReference,apmfTreatmentReference,Treatment reference,True,converted,active,BASE TABLE
+MF4388,mfOrderItems,apmfOrderItems,Order Items,True,converted,active,BASE TABLE
+MF4390,mfNotificationMessage,apmfNotificationMessage,Notification Message,True,converted,active,BASE TABLE
+MF4391,mfPriceListClass,apmfPriceListClass,Price List Class,True,converted,active,BASE TABLE
+MF4392,mfStyle,apmfStyle,Style,True,converted,active,BASE TABLE
+MF4393,mfDailyPrice,apmfDailyPrice,Daily Price,True,converted,active,BASE TABLE
+MF4400,mfSettingsRequiredFields,apmfSettingsRequiredFields,Settings Required Fields,True,converted,active,BASE TABLE
+MF4402,mfAutoplanOptions,apmfAutoplanOptions,AutoPlan Options,True,converted,active,BASE TABLE
+MF4410,mfRouting,apmfRouting,Routing,True,converted,active,BASE TABLE
+MF4414,interpreted_mf4414,apinterpreted_mf4414,Quenchants,False,converted,active,BASE TABLE
+MF4415,mfExchangeOptions,apmfExchangeOptions,Exchange Options,True,converted,active,BASE TABLE
+MF4416,mfInspectionValues,apmfInspectionValues,Inspection Values,True,converted,active,BASE TABLE
+MF4440,mfPartPlanOptions,apmfPartPlanOptions,Part Plan Options,True,converted,active,BASE TABLE
+MF4441,mfPlanStopTimeWarn,apmfPlanStopTimeWarn,Plan Stop Time Warn,True,converted,active,BASE TABLE
+MF4450,mfWoOptions,apmfWoOptions,WO Options,True,converted,active,BASE TABLE
+MF4451,mfWoStopTimeWarn,apmfWoStopTimeWarn,WO Stop Time Warn,True,converted,active,BASE TABLE
+MF4461,mfQuoteItemOption,apmfQuoteItemOption,Quote Item Option,True,converted,active,BASE TABLE
+MF4470,mfStandardInspection,apmfStandardInspection,Standard Inspection,True,converted,active,BASE TABLE
+MF4490,mfNoteMessageContact,apmfNoteMessageContact,Note Message Contact,True,converted,active,BASE TABLE
+MF4492,mfProductClassPrices,apmfProductClassPrices,Product Class Prices,True,converted,active,BASE TABLE
+MF4493,mfPercentageProducts,apmfPercentageProducts,Percentage Products,True,converted,active,BASE TABLE
+MF4500,mfFeatures,apmfFeatures,Features,True,converted,active,BASE TABLE
+MF4502,mfAutoplanPricing,apmfAutoplanPricing,AutoPlan Pricing,True,converted,active,BASE TABLE
+MF4509,mfStudyReadings,apmfStudyReadings,Study Readings,True,converted,active,BASE TABLE
+MF4510,mfTechniqueRules,apmfTechniqueRules,Technique Rules,True,converted,active,BASE TABLE
+MF4514,interpreted_mf4514,apinterpreted_mf4514,Temper,False,converted,active,BASE TABLE
+MF4515,mfExchangeItems,apmfExchangeItems,Exchange Items,True,converted,active,BASE TABLE
+MF4540,mfPlanRequiredFields,apmfPlanRequiredFields,Plan Required Fields,True,converted,active,BASE TABLE
+MF4541,mfPPEvaluationSpecificatio,apmfPPEvaluationSpecificatio,P P Evaluation Specifications,True,converted,active,BASE TABLE
+MF4550,mfWoContainers,apmfWoContainers,WO Containers,True,converted,active,BASE TABLE
+MF4551,mfWOEvaluationSpecificatio,apmfWOEvaluationSpecificatio,W O Evaluation Specifications,True,converted,active,BASE TABLE
+MF4561,mfQuoteItemStop,apmfQuoteItemStop,Quote Item Stop,True,converted,active,BASE TABLE
+MF4570,mfTechTypePrintEvents,apmfTechTypePrintEvents,Tech Type Print Events,True,converted,active,BASE TABLE
+MF4590,mfAssociatedPeople,apmfAssociatedPeople,Associated People,True,converted,active,BASE TABLE
+MF4593,mfProductClass,apmfProductClass,Product Class,True,converted,active,BASE TABLE
+MF4600,mfRequiredFieldsRules,apmfRequiredFieldsRules,Required Fields Rules,True,converted,active,BASE TABLE
+MF4602,mfProcessMasterSpecificatio,apmfProcessMasterSpecificatio,Process Master Specification,True,converted,active,BASE TABLE
+MF4609,mfShiftSchedule,apmfShiftSchedule,Shift Schedule,True,converted,active,BASE TABLE
+MF4610,mfTechniqueGroups,apmfTechniqueGroups,Technique Groups,True,converted,active,BASE TABLE
+MF4614,interpreted_mf4614,apinterpreted_mf4614,Carburize,False,converted,active,BASE TABLE
+MF4615,mfExchangeSpecifications,apmfExchangeSpecifications,Exchange Specifications,True,converted,active,BASE TABLE
+MF4640,mfPartPlanReference,apmfPartPlanReference,Part Plan Reference,True,converted,active,BASE TABLE
+MF4650,mfContractReview,apmfContractReview,Contract Review,True,converted,active,BASE TABLE
+MF4661,mfQuoteItemStep,apmfQuoteItemStep,Quote Item Step,True,converted,active,BASE TABLE
+MF4670,mfSpecificationRequiredFiel,apmfSpecificationRequiredFiel,Specification Required Fields by tech type,True,converted,active,BASE TABLE
+MF4690,mfNotificationStops,apmfNotificationStops,Notification Stops,True,converted,active,BASE TABLE
+MF4692,mfAdders,apmfAdders,Adders,True,converted,active,BASE TABLE
+MF4693,mfSiteAccounts,apmfSiteAccounts,Site Accounts,True,converted,active,BASE TABLE
+MF4702,mfProcessMasterAudit,apmfProcessMasterAudit,Process Master Audit,True,converted,active,BASE TABLE
+MF4709,mfReadings,apmfReadings,Readings,True,converted,active,BASE TABLE
+MF4710,mfTechniqueGroupRules,apmfTechniqueGroupRules,Technique Group Rules,True,converted,active,BASE TABLE
+MF4740,mfPartChargeLimit,apmfPartChargeLimit,Part Charge Limit,True,converted,active,BASE TABLE
+MF4750,mfWorkOrderExtras,apmfWorkOrderExtras,Work Order Extras,True,converted,active,BASE TABLE
+MF4761,mfQuoteItemParts,apmfQuoteItemParts,Quote Item Parts,True,converted,active,BASE TABLE
+MF4788,mfOpportunityExtras,apmfOpportunityExtras,Opportunity Extras,True,converted,active,BASE TABLE
+MF4790,mfNotificationSteps,apmfNotificationSteps,Notification Steps,True,converted,active,BASE TABLE
+MF4809,mfEtchRates,apmfEtchRates,Etch Rates,True,converted,active,BASE TABLE
+MF4814,interpreted_mf4814,apinterpreted_mf4814,Nitriding Potential,False,converted,active,BASE TABLE
+MF4840,mfPartPlanException,apmfPartPlanException,Part Plan Exception,True,converted,active,BASE TABLE
+MF4850,mfWoExceptions,apmfWoExceptions,WO Exceptions,True,converted,active,BASE TABLE
+MF4902,mfAutoplanRiskFactors,apmfAutoplanRiskFactors,AutoPlan Risk Factors,True,converted,active,BASE TABLE
+MF4910,mfReplaceWithTechniques,apmfReplaceWithTechniques,Replace With Techniques,True,converted,active,BASE TABLE
+MF4914,mfMaterialCoupons,apmfMaterialCoupons,Material Coupons,True,converted,active,BASE TABLE
+MF4915,mfExchangeRiskFactors,apmfExchangeRiskFactors,Exchange Risk Factors,True,converted,active,BASE TABLE
+MF4940,mfPartPlanRevision,apmfPartPlanRevision,Part Plan Revision,True,converted,active,BASE TABLE

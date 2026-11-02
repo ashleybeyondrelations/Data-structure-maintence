@@ -1,0 +1,145 @@
+{
+  "table": "AZ9015",
+  "sqlName": "toolbar_frame_targets",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 8,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 24,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2078
+      },
+      "after": {
+        "revision": 25,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2079
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48307,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50123
+      },
+      "after": {
+        "revision": 48315,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50131
+      },
+      "addedRecords": 8
+    }
+  ],
+  "screen": "AZ9015MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "toolbar_frame_targets",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "toolbar_container_fk",
+        "fields": [
+          "A004",
+          "N002",
+          "A005"
+        ],
+        "targetTable": "AZ1039",
+        "targetFields": [
+          "C000",
+          "C001",
+          "C002"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "toolbar_container_fk",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A004",
+            "prefix": null
+          },
+          {
+            "field": "N002",
+            "prefix": null
+          },
+          {
+            "field": "A005",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "name": "toolbar_container_complete",
+        "expression": "(((`container_module` is null) and (`container_table` is null) and (`container_id` is null)) or ((`container_module` is not null) and (`container_table` is not null) and (`container_id` is not null)))"
+      }
+    ],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9015MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "toolbar_key"
+    },
+    {
+      "code": "A001",
+      "name": "frame_id"
+    },
+    {
+      "code": "N001",
+      "name": "tab_id"
+    },
+    {
+      "code": "A002",
+      "name": "legacy_class"
+    },
+    {
+      "code": "A003",
+      "name": "origin"
+    },
+    {
+      "code": "A004",
+      "name": "container_module"
+    },
+    {
+      "code": "N002",
+      "name": "container_table"
+    },
+    {
+      "code": "A005",
+      "name": "container_id"
+    }
+  ]
+}

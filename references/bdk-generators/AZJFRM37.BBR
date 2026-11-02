@@ -1,0 +1,158 @@
+0010 REM '08.02.2010 - AZJFRM37.BBR - Calculate Frame  Requirements  BBx DB
+0020 REM 
+0030 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0040 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0050 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0060 REM 
+0070 REM                           All Rights Reserved
+0080 REM            April 1, 2004      Version 4.00.00
+0090 REM 
+0100 ENTER ; PRECISION 8
+0110 REM 
+0120 LET RDW$="O",CALL$="AZ1439.PUB"; CALL CALL$
+0130 REM 
+1000 TAB_CONTROL_LAYOUT: REM 1000,5
+1005 REM 
+1010 LET R_KEY$=AZ1039$[0],RDW$="X",CALL$="AZ1039.PUB"; CALL CALL$
+1015 REM 
+1500 SCAN_LAYOUTS: REM 1500,5
+1505 REM 
+1510 LET R_KEY$=AZ1039$[0](1,6)+AZ1039$[15],RDW$="L",CALL$="AZ1033.PUB"; CALL CALL$
+1515 REM 
+1520 LET CALL$="AZEDIT37.BBR"; CALL CALL$
+1525 REM 
+1530 LET TAB_CONTROL_LAYOUT_WIDTH=(AZ1033[12]+AZ1033[13]+AZ1033[16])
+1535 LET TAB_CONTROL_LAYOUT_HEIGHT=(AZ1033[14]+AZ1033[15]+AZ1033[17])
+1540 REM 
+1545 LET WIDEST_LAYOUT=0
+1550 LET TALLEST_LAYOUT=0
+1555 LET TABS=0
+1560 REM 
+1565 LET AZ$[0]=AZ1039$[0]
+1570 LET AZ[10]=1439; READ (AZ[10],KEY=AZ$[0],DOM=1575)
+1575 LET AZ[10]=1439; READ (AZ[10],END=1615)AZ1439$[ALL],AZ1439[ALL]
+1580 IF AZ1439$[0](1,12)<>AZ1039$[0] THEN GOTO 1615
+1585 LET TABS=TABS+1
+1590 REM 
+1595 LET LAYOUT$=AZ1439$[11]+AZ1439$[12]+AZ1439$[13]
+1600 GOSUB PROCESS
+1605 GOTO 1575
+1610 REM 
+1615 REM All Tabs Processed
+1620 REM 
+1625 LET WIDEST_LAYOUT=MAX(TAB_CONTROL_LAYOUT_WIDTH,WIDEST_LAYOUT)
+1630 REM 
+1635 GOSUB CALCULATE
+1640 REM               GOSUB DEBUG
+1645 GOSUB WRITE_RECORD
+1650 REM 
+1655 GOTO CLEAN_UP
+1660 REM 
+2000 CALCULATE: REM 2000,5
+2005 REM 
+2010 REM Frame Margins
+2015 LET AZ1039[24]=AZ1039[24]; REM              Top Margin                     (Default 28)
+2020 LET AZ1039[25]=AZ1039[25]; REM              Left Margin                    (Default 6)
+2025 LET AZ1039[26]=AZ1039[26]; REM              Right Margin                   (Default 6)
+2030 LET AZ1039[27]=AZ1039[27]; REM              Bottom Margin                  (Default 3)
+2035 REM 
+2040 REM TabControl Window Margins
+2045 LET AZ1039[34]=AZ1039[34]; REM              Top Margin                     (Default 3)
+2050 LET AZ1039[35]=AZ1039[35]; REM              Left Margin                    (Default 1)
+2055 LET AZ1039[36]=AZ1039[36]; REM              Right Margin                   (Default 1)
+2060 LET AZ1039[37]=AZ1039[37]; REM              Bottom Margin                  (Default 1)
+2065 REM 
+2070 REM TabControl Margins
+2075 LET AZ1039[44]=AZ1039[34]; REM              Top Margin                     (Default 3)
+2080 LET AZ1039[45]=AZ1039[35]; REM              Left Margin                    (Default 1)
+2085 LET AZ1039[46]=AZ1039[36]; REM              Right Margin                   (Default 1)
+2090 LET AZ1039[47]=AZ1039[37]; REM              Bottom Margin                  (Default 1)
+2095 REM 
+2100 REM TabControl Size and Location
+2105 LET AZ1039[40]=AZ1039[40]; REM              X Pos                          (Default 1)
+2110 REM                                         Y Pos 
+2115 LET AZ1039[41]=TAB_CONTROL_LAYOUT_HEIGHT+(3); REM Add Top Margin
+2120 LET MARGINS=AZ1039[45]+AZ1039[46]; REM      Width 
+2125 LET AZ1039[42]=MARGINS+WIDEST_LAYOUT; REM   Add Layout Width
+2130 LET MARGINS=AZ1039[44]+AZ1039[47]; REM      Height Margins
+2135 LET AZ1039[43]=MARGINS+TALLEST_LAYOUT; REM  Add Layout Height
+2140 LET AZ1039[43]=AZ1039[43]+20; REM           Add 20 Pixels for the Tab Control Tabs
+2145 REM 
+2150 REM TabControl Window Size and Location
+2155 LET AZ1039[30]=AZ1039[25]; REM              X Pos = Frame Left Margin      (Default 6)
+2160 LET AZ1039[31]=AZ1039[24]; REM              Y Pos = Frame Top Margin       (Default 1+buttons+3 = 28)
+2165 LET MARGINS=AZ1039[35]+AZ1039[36]; REM      Width (Margins)                (Default 6+6)
+2170 LET AZ1039[32]=MARGINS+AZ1039[42]; REM      Add TabControl Width
+2175 LET MARGINS=AZ1039[34]+AZ1039[37]; REM      Height                         (Default 6+6)
+2180 LET AZ1039[33]=MARGINS+AZ1039[43]; REM      Add TabControl Height
+2185 LET AZ1039[33]=AZ1039[33]+TAB_CONTROL_LAYOUT_HEIGHT
+2190 REM 
+2195 REM Frame Window Size and Location
+2200 LET AZ1039[20]=AZ1039[20]; REM              X Pos
+2205 LET AZ1039[21]=AZ1039[21]; REM              Y Pos7
+2210 LET MARGINS=AZ1039[25]+AZ1039[26]; REM      Left and Write
+2215 LET AZ1039[22]=MARGINS+WIDEST_LAYOUT; REM   Width
+2220 LET MARGINS=AZ1039[24]+AZ1039[27]; REM      Top and Bottom
+2225 LET AZ1039[23]=MARGINS+AZ1039[33]; REM      Add Tab Control Window Height
+2230 REM 
+2235 REM 
+2240 RETURN 
+2245 REM 
+3000 DEBUG: REM 3000,5
+3005 REM 
+3010 PRINT 'CS'
+3015 REM 
+3020 PRINT @(5,1),"Frame Window               X = ",STR(AZ1039[20]:"00000")
+3025 PRINT @(5,2),"                           Y = ",STR(AZ1039[21]:"00000")
+3030 PRINT @(5,3),"                       Width = ",STR(AZ1039[22]:"00000")
+3035 PRINT @(5,4),"                      Height = ",STR(AZ1039[23]:"00000")
+3040 PRINT @(5,5),"                         Top = ",STR(AZ1039[24]:"00000")
+3045 PRINT @(5,6),"                        Left = ",STR(AZ1039[25]:"00000")
+3050 PRINT @(5,7),"                       Right = ",STR(AZ1039[26]:"00000")
+3055 PRINT @(5,8),"                      Bottom = ",STR(AZ1039[27]:"00000")
+3060 REM 
+3065 PRINT @(5,9),"TabControl Window         X = ",STR(AZ1039[30]:"00000")
+3070 PRINT @(5,10),"                          Y = ",STR(AZ1039[31]:"00000")
+3075 PRINT @(5,11),"                      Width = ",STR(AZ1039[32]:"00000")
+3080 PRINT @(5,12),"                     Height = ",STR(AZ1039[33]:"00000")
+3085 PRINT @(5,13),"                        Top = ",STR(AZ1039[34]:"00000")
+3090 PRINT @(5,14),"                       Left = ",STR(AZ1039[35]:"00000")
+3095 PRINT @(5,15),"                      Right = ",STR(AZ1039[36]:"00000")
+3100 PRINT @(5,16),"                     Bottom = ",STR(AZ1039[37]:"00000")
+3105 REM 
+3110 PRINT @(5,17),"TabControl                X = ",STR(AZ1039[40]:"00000")
+3115 PRINT @(5,18),"                          Y = ",STR(AZ1039[41]:"00000")
+3120 PRINT @(5,19),"                      Width = ",STR(AZ1039[42]:"00000")
+3125 PRINT @(5,20),"                     Height = ",STR(AZ1039[43]:"00000")
+3130 PRINT @(5,21),"                        Top = ",STR(AZ1039[44]:"00000")
+3135 PRINT @(5,22),"                       Left = ",STR(AZ1039[45]:"00000")
+3140 PRINT @(5,23),"                      Right = ",STR(AZ1039[46]:"00000")
+3145 PRINT @(5,24),"                     Bottom = ",STR(AZ1039[47]:"00000")
+3150 REM 
+3155 RETURN 
+3160 REM 
+4000 PROCESS: REM 4000,5
+4005 REM 
+4010 LET R_KEY$=LAYOUT$,RDW$="X",CALL$="AZ1033.PUB"; CALL CALL$
+4015 REM 
+4020 PRINT @(2,9),'CYAN',"Layout",@(10),'WHITE',STR(AZ1033$[0]:"XX-XXXX-XXXXXX"),@(32),'YELLOW',AZ1033$[1]
+4025 REM 
+4030 LET CALL$="AZEDIT37.BBR"; CALL CALL$
+4035 REM 
+4040 LET WIDEST_LAYOUT=MAX(WIDEST_LAYOUT,(AZ1033[12]+AZ1033[13]+AZ1033[16])); REM    Left + Right +  Width
+4045 LET TALLEST_LAYOUT=MAX(TALLEST_LAYOUT,(AZ1033[14]+AZ1033[15]+AZ1033[17])); REM  Top  + Bottom + Height
+4050 REM 
+4055 RETURN 
+4060 REM 
+4065 REM 
+5000 WRITE_RECORD: REM 5000,5
+5005 REM 
+5010 LET AZ1039[1]=TABS
+5015 LET R_KEY$=AZ1039$[0],RDW$="W",CALL$="AZ1039.PUB"; CALL CALL$
+5020 REM 
+5025 RETURN 
+5030 REM 
+9900 CLEAN_UP: REM 9900,5
+9905 REM 
+9910 EXIT 
+9915 REM 

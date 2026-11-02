@@ -1,0 +1,49 @@
+{
+  "subject": "AZ1033 Screen Form moduleId3/tableId3 (string slots 35/36)",
+  "assessment": "Legacy screen-wide related-record mechanism; no active current JFRM/Java behavioral consumer found in the inspected snapshot.",
+  "legacyBehavior": {
+    "routines": [
+      "AZJTAB07.BBR",
+      "AZTABC07.BBR"
+    ],
+    "basicLines": {
+      "5010": "Calls FOREIGN_KEY when a third table is set and differs from the main frame table.",
+      "6530": "Target is AZ1033 string[35] + string[36].",
+      "6535": "Builds related key from main record key plus configured fieldId2 (string[33]).",
+      "6570-6600": "Reads related table through generated *H.BBJ routine and checks read errors."
+    },
+    "example": "AR2010 customer primary key plus default Bill-To field -> AR2011 Bill-To record"
+  },
+  "currentJavaGeneration": {
+    "AZJFRM10.BBR": {
+      "source": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM10.BBR",
+      "basicLines": [
+        "0225",
+        "0320-0395",
+        "0440-0455",
+        "0520-0565",
+        "3010-3095"
+      ],
+      "behavior": "Discovers bean objects from frame header/tabs, field-bound tables, and their dictionary key ancestry."
+    },
+    "AZJFRM30.BBR": {
+      "source": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM30.BBR",
+      "basicLines": [
+        "8100-8160"
+      ],
+      "behavior": "Reads related beans using per-field key references (AZ1333 string[5]), source bean overrides [68:69], and AZ1002 prefix components."
+    }
+  },
+  "javaSourceAudit": {
+    "projects": [
+      "core-client",
+      "launcher-client"
+    ],
+    "matches": "Screen Form fields are persisted, indexed, exposed by bean accessors and compatibility variables. No external getter/direct-slot consumer was found.",
+    "limits": "Static source audit; legacy BDK/BBj generators retain uses, and external custom extensions were not runtime-tested."
+  },
+  "importantDistinction": "Do not retire the similarly named AZ1333 field-level lookup and related-record metadata.",
+  "recommendation": "Preserve AZ1033 legacy slot values for compatibility; exclude this obsolete screen-wide slot from active Java/web relationship validation instead of guessing missing modules.",
+  "migrationChangesApplied": true,
+  "retirementReport": "screen-table3-retirement.json"
+}

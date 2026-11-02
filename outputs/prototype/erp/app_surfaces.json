@@ -1,0 +1,208 @@
+{
+  "applicationHome": {
+    "frame": "AZ1790U00001",
+    "title": "Applications",
+    "buttons": {
+      "menuParentButton": "AZ1790U00001001000"
+    }
+  },
+  "runtimeBrowser": {
+    "frame": "AZ1790U00002",
+    "title": "Application records",
+    "buttons": {
+      "nativeNewRecord": "AZ1790U00002001000",
+      "browserReturn": "AZ1790U00002002000",
+      "backToMenu": "AZ1790U00002003000",
+      "browserColumns": "AZ1790U00002004000",
+      "browserQueryButton": "AZ1790U00002005000",
+      "browserPrevious": "AZ1790U00002006000",
+      "browserNext": "AZ1790U00002007000"
+    }
+  },
+  "screenStudio": {
+    "frame": "AZ1790U00003",
+    "title": "Screen workspace",
+    "buttons": {
+      "backToBrowser": "AZ1790U00003001000",
+      "editContainer": "AZ1790U00003011000",
+      "refresh": "AZ1790U00003002000",
+      "design": "AZ1790U00003003000",
+      "schema": "AZ1790U00003004000",
+      "record": "AZ1790U00003005000",
+      "generateMobile": "AZ1790U00003010000",
+      "saveRecord": "AZ1790U00003007000",
+      "deleteNativeRecord": "AZ1790U00003008000",
+      "clear": "AZ1790U00003009000"
+    }
+  },
+  "screenDesigner": {
+    "frame": "AZ1790U00004",
+    "title": "Screen container designer",
+    "buttons": {
+      "sdBack": "AZ1790U00004001000",
+      "sdUndo": "AZ1790U00004002000",
+      "sdRedo": "AZ1790U00004003000",
+      "sdPreview": "AZ1790U00004004000",
+      "sdSave": "AZ1790U00004005000",
+      "sdAdd": "AZ1790U00004006000",
+      "sdFrameNew": "AZ1790U00004007000",
+      "sdProperties": "AZ1790U00004008000",
+      "sdZoomOut": "AZ1790U00004009000",
+      "sdZoomIn": "AZ1790U00004010000",
+      "sdFit": "AZ1790U00004011000",
+      "sdNewPanel": "AZ1790U00004012000",
+      "sdAlign": "AZ1790U00004013000",
+      "sdCreateMobile": "AZ1790U00004014000"
+    }
+  },
+  "menuDesigner": {
+    "frame": "AZ1790U00005",
+    "title": "Menu page designer",
+    "buttons": {
+      "mdBack": "AZ1790U00005001000",
+      "mdUndo": "AZ1790U00005002000",
+      "mdRedo": "AZ1790U00005003000",
+      "mdPreview": "AZ1790U00005004000",
+      "mdLive": "AZ1790U00005005000",
+      "mdSave": "AZ1790U00005006000",
+      "mdNewPage": "AZ1790U00005007000",
+      "mdNewGroup": "AZ1790U00005008000",
+      "mdNewControl": "AZ1790U00005009000",
+      "mdPageProperties": "AZ1790U00005010000",
+      "mdPages": "AZ1790U00005011000",
+      "mdBrowsers": "AZ1790U00005012000"
+    }
+  },
+  "recordActions": {
+    "frame": "AZ1790U00006",
+    "title": "Record actions",
+    "buttons": {
+      "closeRecordActions": "AZ1790U00006001000"
+    }
+  },
+  "lookup": {
+    "frame": "AZ1790U00007",
+    "title": "Find a record",
+    "buttons": {
+      "closeLookup": "AZ1790U00007001000",
+      "lookupColumns": "AZ1790U00007002000",
+      "previous": "AZ1790U00007003000",
+      "next": "AZ1790U00007004000"
+    }
+  },
+  "layoutDialog": {
+    "frame": "AZ1790U00008",
+    "title": "Shape the generated screen",
+    "buttons": {
+      "closeLayout": "AZ1790U00008001000",
+      "saveLayout": "AZ1790U00008002000"
+    }
+  },
+  "schemaDialog": {
+    "frame": "AZ1790U00009",
+    "title": "SQL projection",
+    "buttons": {
+      "closeSchema": "AZ1790U00009001000",
+      "applySchema": "AZ1790U00009002000"
+    }
+  },
+  "frameLaunchWarning": {
+    "frame": "AZ1790U00010",
+    "title": "Action unavailable",
+    "buttons": {
+      "dismissFrameLaunchWarning": "AZ1790U00010001000"
+    }
+  },
+  "interpretedReview": {
+    "frame": "AZ1790U00011",
+    "title": "Interpreted metadata",
+    "buttons": {
+      "closeInterpretedReview": "AZ1790U00011001000"
+    }
+  },
+  "browserQueryDialog": {
+    "frame": "AZ1790U00012",
+    "title": "Filter & sort",
+    "buttons": {
+      "closeBrowserQuery": "AZ1790U00012001000",
+      "pickFilterField": "AZ1790U00012002000",
+      "pickSortField": "AZ1790U00012003000",
+      "clearBrowserQuery": "AZ1790U00012004000",
+      "cancelBrowserQuery": "AZ1790U00012005000",
+      "applyBrowserQuery": "AZ1790U00012006000"
+    }
+  },
+  "appearanceDialog": {
+    "frame": "AZ1790U00013",
+    "title": "Column appearance",
+    "buttons": {
+      "closeAppearance": "AZ1790U00013001000",
+      "saveAppearance": "AZ1790U00013002000",
+      "vtUndo": "AZ1790U00013003000",
+      "vtRedo": "AZ1790U00013004000",
+      "vtDetailed": "AZ1790U00013005000"
+    }
+  },
+  "recordPreview": {
+    "frame": "AZ1790U00014",
+    "title": "Related record preview",
+    "buttons": {
+      "closePreview": "AZ1790U00014001000"
+    }
+  },
+  "sdNew": {
+    "frame": "AZ1790U00015",
+    "title": "New screen container",
+    "buttons": {
+      "sdNewConfirm": "AZ1790U00015001000"
+    }
+  },
+  "sdDefault": {
+    "frame": "AZ1790U00016",
+    "title": "Field default",
+    "buttons": {}
+  },
+  "sdContent": {
+    "frame": "AZ1790U00017",
+    "title": "New content frame",
+    "buttons": {}
+  },
+  "sdPanelNew": {
+    "frame": "AZ1790U00018",
+    "title": "New panel object",
+    "buttons": {}
+  },
+  "sdAlignDialog": {
+    "frame": "AZ1790U00019",
+    "title": "Align nearby controls",
+    "buttons": {
+      "sdAlignCancel": "AZ1790U00019001000",
+      "sdAlignApply": "AZ1790U00019002000"
+    }
+  },
+  "mdControl": {
+    "frame": "AZ1790U00020",
+    "title": "Add menu control",
+    "buttons": {
+      "mdControlApply": "AZ1790U00020001000"
+    }
+  },
+  "mdName": {
+    "frame": "AZ1790U00021",
+    "title": "Menu page",
+    "buttons": {}
+  },
+  "vtChoose": {
+    "frame": "AZ1790U00022",
+    "title": "Browser & lookup designer",
+    "buttons": {}
+  },
+  "sdMobileCopy": {
+    "frame": "AZ1790U00023",
+    "title": "Create mobile frame",
+    "buttons": {
+      "sdMobileCancel": "AZ1790U00023001000",
+      "sdMobileCreate": "AZ1790U00023002000"
+    }
+  }
+}

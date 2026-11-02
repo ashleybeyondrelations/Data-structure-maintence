@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "databaseClassEditsInvalidateCache": true,
+  "unsupportedMethodRejected": true,
+  "originalClassRestored": true
+}

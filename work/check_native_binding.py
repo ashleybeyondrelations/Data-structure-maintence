@@ -1,0 +1,4 @@
+import sys,json
+sys.path.insert(0,'outputs/prototype')
+from erp import native,native_schema,metadata as m,frames
+spec=native.definition('AZ1790');print('native fields',len(spec['columns']),'keys',spec['primaryKey']);plan=native_schema.plan('AZ1790');print('matches',plan['matches'],'blocked',plan['blocked'],'steps',plan['steps']);model,_=m.definition('AZ1790MASTER');print('model fields',len(model['fields']),model.get('native'));frame=frames.definition('AZ1790MASTER');print('frame native',bool(frame.get('native')));user={'username':'native-registration','studio':True,'group':'Z'};r=frames.run(frame,user,'APP:ROOT');print('loaded title',[v for k,v in r['values'].items() if k==next(c['field'] for c in spec['columns'] if c['name']=='title')],'versions',r['recordVersions']);print('lookup columns',len(native.lookup('AZ1790',limit=2)['columns']))

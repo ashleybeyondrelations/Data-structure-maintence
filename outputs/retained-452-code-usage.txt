@@ -1,0 +1,24 @@
+452-field current generator/application/Java audit
+==================================================
+
+Current imported metadata: all 452 have blank AZ1002A003 SQL names and AZ1002N014 (Is Java) = 0.
+Java generation: AZJAVA45 derives JAVA_DB from N014. AZBEANB1 skips non-Java fields; AZJFRM1C also skips them except for the AZ9999 special table. None of these 452 belong to AZ9999.
+
+Current rewrite: no explicit field-ID references or function-level table/code literal candidates were found in 55 application/runtime/schema source files.
+The rewrite nevertheless binds fields generically from metadata, exposes 251 fallback SQL view columns, and has 370 screen-bound fields. Index/filter rules also consume some fields. These are generated/declarative dependencies, not evidence that dedicated business logic requires persisted columns.
+
+Java source: 2,424 files checked and verified identical to the current container source tree.
+451 fields: no matched declaration, direct/typed-alias member access, literal field-ID reference or supported reflective-access pattern.
+One exception: HR7020N076 appears in beanHR7020 as isHidden, including SQL reads and write-value binding. Current metadata already assigns SQL name isHidden to HR7020N092 with Is Java enabled; N076 itself has a blank SQL name and Is Java disabled. This needs mapping reconciliation, rather than automatically retaining another SQL field.
+
+No SQL data, metadata, generator binaries or application code was changed during this audit.
+
+Limits:
+Static source audit, not an execution trace.
+Typed aliases are file-level; ambiguous aliases are candidates, not proven matches.
+Metadata-driven generic access is reported separately in retained-452-breakdown.json.
+Reflection and computed field IDs can require runtime tracing. No whole-file table/code cross-products were counted as confirmed use.
+
+Machine-readable evidence: outputs/retained-452-code-usage.json
+
+Follow-up: all remaining 452 fields have now been retired. See outputs/final-452-retirement-summary.txt.

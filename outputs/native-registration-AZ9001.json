@@ -1,0 +1,88 @@
+{
+  "table": "AZ9001",
+  "sqlName": "layout_overrides",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 4,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 9,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2063
+      },
+      "after": {
+        "revision": 10,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2064
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48196,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50014
+      },
+      "after": {
+        "revision": 48200,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50018
+      },
+      "addedRecords": 4
+    }
+  ],
+  "screen": "AZ9001MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "layout_overrides",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9001MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "screen_id"
+    },
+    {
+      "code": "A001",
+      "name": "definition"
+    },
+    {
+      "code": "N001",
+      "name": "revision"
+    },
+    {
+      "code": "A002",
+      "name": "updated_at"
+    }
+  ]
+}

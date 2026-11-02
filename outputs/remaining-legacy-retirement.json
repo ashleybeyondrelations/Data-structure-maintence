@@ -1,0 +1,36 @@
+{
+  "retiredFields": [
+    "AZ1001A010",
+    "AZ1018A023",
+    "AZ1018A024",
+    "AZ1333A013",
+    "AZ1333A014"
+  ],
+  "replacement": "JFRM field bindings, field-level related reads, and AZ1002 key relationships",
+  "preservedOriginalValues": true,
+  "sources": [
+    {
+      "source": 12,
+      "view": "azTable",
+      "compatibilityFields": {
+        "A010": "traceTableId"
+      }
+    },
+    {
+      "source": 23,
+      "view": "azBrowser",
+      "compatibilityFields": {
+        "A023": "noteModule",
+        "A024": "noteFile"
+      }
+    },
+    {
+      "source": 212,
+      "view": "azScreenField",
+      "compatibilityFields": {
+        "A013": "vpane",
+        "A014": "hpane"
+      }
+    }
+  ]
+}

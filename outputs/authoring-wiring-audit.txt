@@ -1,0 +1,36 @@
+Authoring toolbar wiring audit
+==============================
+
+Scope: wiring checks and fixes. The requested parent/child UI creation test has NOT been completed.
+Local browser use is disabled in Work settings; the user requested continued wiring checks for now.
+
+Implemented and registered:
+AZ1039VISUAL | AZ1039VISUAL80 | WEB:SCREEN:EDIT
+AZ1039VISUAL | AZ1039VISUAL81 | WEB:SCREEN:NEW
+AZ1039VISUAL | AZ1039VISUAL82 | WEB:SCREEN:PANEL
+AZ1018MASTER | AZ1018MASTER80 | WEB:BROWSER:LAYOUT
+AZ1003MASTER | AZ1003MASTER80 | WEB:LOOKUP:LAYOUT
+AZ1303MASTER | AZ1303MASTER80 | WEB:LOOKUP:LAYOUT
+AZ1790MASTER | AZ1790MASTER80 | WEB:MENU:EDIT
+
+All six classes use AZ1036 javaClass=web.studio_actions with an implemented web method.
+Toolbar captions, class links, selection/create flags and availability are read from SQL metadata.
+Class, toolbar and toolbar-header edits now invalidate live metadata caches.
+No SQL tables or fields were added.
+Review: Design and administration → Class actions.
+
+Checks passed: 266-test regression suite, eight final focused editor tests, seven API toolbar launches, source registration idempotency, SQL class cache invalidation, and key/foreign-key integrity.
+These are API/code/database checks, not a browser interaction test.
+
+Workflow gaps:
+Create SQL table and multiple fields through a toolbar: missing interactive implementation. AZ1001/AZ1002 forms save drafts; native adoption exists as a command-line utility, not an app toolbar handler.
+Create container and panel: implemented editor, SQL persistence, now class-linked toolbar actions. erp/screen_designer.py; WEB:SCREEN:NEW and WEB:SCREEN:PANEL
+Create browser: template-based creation available in menu designer. erp/menu_designer.py requires existing same-table browser template.
+Create lookup layout: supported from an existing browser layout; native layouts use native column metadata. erp/column_appearance.py creates AZ1003/AZ1303 on first legacy lookup edit.
+Create records in a new table: backend supports registered native tables; new-table UI registration path missing. 
+Create child table with parent foreign key and lookup: native FK/lookup backend exists; interactive table/FK authoring missing. 
+
+Current native record tables: AZ1790
+Parent/child demonstration tables, metadata and records have not been created; the original request remains pending.
+Class/toolbar review metadata is left in the database.
+Detailed checks: outputs/studio-wiring-api-check.json and outputs/studio-wiring-cache-check.json.

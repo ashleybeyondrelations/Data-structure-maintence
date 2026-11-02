@@ -1,0 +1,78 @@
+SUPERSEDED SCHEMA STORAGE: registration now uses the standard dictionary and
+relational SQL attributes. JSON definition slots are no longer runtime inputs.
+See dictionary-schema-unification.txt. The following records the earlier stage.
+
+NATIVE TABLE INCORPORATION PROCEDURE
+
+Purpose
+Bring an existing SQL table into the same AZ1001/AZ1002 dictionary used by the ERP. Table and column definitions are exact authored definitions from known SQL schemas, not guesses from samples. The runtime then reads native columns directly; it does not invent an imported source or copy business rows into legacy_records.
+
+Completed example
+AZ1790 = app_menu_nodes, titled Menu definitions.
+The dictionary owns 24 column bindings, the C0 node key, four foreign keys, indexes, three checks, defaults/collations, access policy, and cache hook requirement. Ordinary AZ1033/AZ1333 content, AZ1039 container, AZ1018 browser and AZ1318 column records define AZ1790MASTER. The app exposes this at Applications > Menu administration for studio-authorized users. Saves update live menu data and automatically retain edited rows as local overrides. Legacy forms continue saving test drafts.
+
+Dictionary extension contract
+- AZ1001A003 remains the physical SQL name.
+- AZ1001A008, formerly unused, is nativeTableDefinition (JSON). It declares storage=native, version, adopted SQL ownership, application/platform role, primary key, indexes, foreign keys, checks, access, editor, defaults/write rules and lifecycle hooks.
+- AZ1002A003 remains the physical column name.
+- AZ1002A058, formerly unused, is nativeColumnDefinition (JSON). It declares exact SQL type, position, nullability, default, extra/generated-default behavior, charset/collation, read-only/sensitive/browse flags and optional validations.
+- These extension fields are themselves explicitly defined in AZ1002 and published in the SQL dictionary views. There is no second native-schema registry table.
+- Single owning C5 identity keys can auto increment; compound numeric keys do not. Native C0 keys retain their real maximum length and are never padded. Existing numeric keys without identity allocation are not relabeled as automatic C5 identities.
+
+1. Classify the table
+Use native-table-metadata-gap-analysis.txt. Decide whether the entity should extend existing metadata or remain separate. Menus are the first complete example; toolbar targets may extend AZ1312, and layouts may extend AZ1033/AZ1333.
+For retained application entities use role=application. Authentication, sessions, import storage, cache counters and schema registries require role=platform or a documented bootstrap exception. Platform definitions are not exposed through generic editable screens, and native write APIs reject platform access.
+
+2. Choose an unused metadata ID and register FK parents first
+Check AZ1001, AZ1002 owner records and sources for collisions. The registrar refuses existing unrelated IDs and duplicate SQL names. Do not reuse AZ1790 for another table. Parent tables must already have native definitions or a verified existing c5_migration_sources key mapping. If a parent is absent, adoption stops and names that dependency.
+A generated editor for an application table needs a usable primary key. Opaque keys or protected-parent references may need an explicit read-only/reference UI strategy. Do not expose platform record contents just to provide a lookup.
+
+3. Inspect and create a reviewable plan (no database changes)
+From the project workspace:
+  work/venv/bin/python outputs/prototype/register_native.py --table-id <ID> --sql-table <SQL_NAME> --title "<Title>"
+For protected infrastructure append:
+  --role platform
+
+This writes outputs/native-adoption-plan-<ID>.json. Review column types/defaults, key component order, FK parent IDs/fields, checks, access and read-only policy. Add deliberate business labels, groups, validations and source-override rules as needed; do not infer relations from similarly named fields. The menu example has a small authored adoption profile for its allowed node kinds, JSON launch object, source provenance and local overrides. Other entities need their own reviewed profile when such lifecycle behavior is required.
+
+Unsupported SQL types, generated columns and unsupported CHECK/default expressions fail closed. Add and test the corresponding adapter before adoption; do not silently convert them to strings. Standard text, numeric, JSON, date/time, binary and BLOB storage are understood, but protected/opaque record editors may intentionally remain unavailable.
+
+4. Apply the reviewed plan
+  work/venv/bin/python outputs/prototype/register_native.py --table-id <ID> --sql-table <SQL_NAME> --title "<Title>" --apply
+Use the same role as inspection. The tool checks the live schema fingerprint against the saved plan. Source drift requires a fresh inspection/review. Registration writes exact AZ1001/AZ1002 records, generates ordinary metadata screens for application tables, updates typed metadata backing rows and records authorized source revision/count transitions. Original legacy files and adopted SQL data rows are untouched.
+
+Repeat adoption of the same ID/SQL binding is a no-op. It does not overwrite dictionary changes or silently resnapshot the schema. A different ID/name collision is rejected.
+
+5. Review generated native DDL and drift
+  work/venv/bin/python outputs/prototype/native_schema_tool.py --table <ID>
+
+This writes outputs/native-schema-plan-<ID>.json and .sql. For an exact adoption, matches should be true and steps/blocked empty. The SQL is CREATE TABLE from dictionary definitions, including keys and checks; it is never a replacement view over a native base table.
+The planner supports reviewed additive columns, indexes, foreign keys and checks. Changes to existing types, keys, checks, ownership, table engine/collation, or undeclared live schema require a separate explicit migration. It never drops existing columns/constraints automatically.
+
+Apply a reviewed unblocked plan using the token printed by inspection:
+  work/venv/bin/python outputs/prototype/native_schema_tool.py --table <ID> --apply --token <REVIEWED_TOKEN>
+
+For a new application table requiring metadata-cache hooks, the CLI-only bootstrap path creates the declared table/additions and installs the declared INSERT/UPDATE/DELETE cache hooks using the existing local database migration mechanism:
+  work/venv/bin/python outputs/prototype/native_schema_tool.py --table <ID> --bootstrap --token <REVIEWED_TOKEN>
+
+The HTTP schema API cannot install privileged hooks or change protected platform schemas. MySQL DDL is not transactional: a stopped multi-step migration reports the number of completed steps; inspect and review a fresh plan before retrying. Existing menu hooks were retained, so AZ1790 needs no bootstrap change.
+
+6. Make the generated administration screen reachable
+Application registrations generate <ID>MASTER records in the ordinary screen/container/browser metadata. Add a menu browser link to that registered browser with an appropriate required group. The generic browser derives its editor and create permission from nativeTableDefinition, so no Java class record or synthetic wrapper is needed.
+For tables feeding a source generator, declare write rules that protect local edits (the menu example sets local_override=true), and declare cache invalidation as appropriate. Keep recovery/provenance fields read-only. This is metadata configuration, not a table-name branch in the storage adapter.
+
+7. Validate before considering the entity incorporated
+- SQL name resolves from AZ1001 and every column from AZ1002.
+- Definitions are explicit; interpreted-from-data flags are false.
+- Schema plan matches the actual SQL table, including defaults, indexes, checks, FKs and lifecycle hooks.
+- Recreate the schema in an isolated temporary table to verify the generated DDL. Drop only the verification table afterwards.
+- Test search, open, create, update, delete, PK immutability and stale-row conflict detection with disposable records.
+- Verify self/composite lookups fill all components and FK/check failures roll back writes.
+- Verify unauthorized access is rejected and protected/read-only fields cannot be altered through the generic editor.
+- Verify changes affect the running app and that source regeneration retains local edits.
+- Run the relevant regression suite, verify_c5.py and the semantic reference audit after dictionary changes. Keep the authorized source-transition manifest consistent.
+
+Native save requests are scoped to fields declared on the selected screen, require native write permission, a dictionary schema token and an optimistic record version. Failed FK/check validation and stale writes do not become successful saves. SQL values are parameterized. Requests cannot supply arbitrary SQL identifiers or expressions.
+
+Known boundaries
+This work incorporates app_menu_nodes only. The remaining audited tables and helper projections still need deliberate registration/consolidation decisions. The application-definition dictionaries themselves are still stored through the existing imported metadata substrate; this is not a wholesale conversion of every legacy form to production writes. No additional shadow schema catalog was introduced. Source regeneration now checks the registered native schema instead of recreating the menu table with hardcoded DDL. app_menu_links remains a system-owned helper projection to classify separately.

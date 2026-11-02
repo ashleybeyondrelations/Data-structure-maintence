@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "frame": "HR7020LOGTMP",
+  "panel": "HR7020TMPSEC",
+  "mainFields": [
+    "User ID",
+    "Password",
+    "My Site",
+    "Location"
+  ],
+  "classId": "USER_SEC LOGIN",
+  "sqlObjects": [
+    "hrPerson"
+  ],
+  "desktopAndMobileRendered": true,
+  "sharedRendererUsedForPublicAndAuthenticated": true,
+  "noHorizontalOverflowAt390px": true,
+  "realObjectLoginPassed": true,
+  "rememberedSessionUsesHttpOnlyToken": true,
+  "receiverByIdPassed": true,
+  "temporaryFieldPalettePassed": true,
+  "javaAz1030ReferencesRetained": true,
+  "objectIdPreservedAcrossDesktopMobile": true,
+  "logoutRevokedSession": true,
+  "passwordCleared": true,
+  "javascriptErrors": []
+}

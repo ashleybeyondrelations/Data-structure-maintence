@@ -1,0 +1,52 @@
+# Restore and run
+
+Use Python 3.12 or compatible newer Python, Docker, MySQL 8.4, and a modern browser. Start in this repository's root. Keep the repository private: its database snapshot contains application records and authentication data.
+
+## Recover this checkpoint
+
+1. Create a virtual environment and install the pinned application dependencies:
+
+   ```sh
+   mkdir -p work
+   python3 -m venv work/venv
+   work/venv/bin/python -m pip install -r outputs/prototype/requirements.txt
+   work/venv/bin/python outputs/prototype/start_mysql.py
+   ```
+
+   This creates a dedicated `bdk-mysql-prototype` container, named data volume and private `work/mysql-config.json` with fresh database connection credentials. It binds MySQL only to localhost port 3307. An existing container with this name is reused: do not restore over valuable data. Use a separate Docker environment for a clean recovery.
+
+2. Verify `backups/SHA256SUMS` against the compressed SQL file from inside `backups/`. Restore **only into an empty checkpoint database** using the helper below. The dump includes `CREATE DATABASE bdk`/`USE bdk`, tables, data, triggers, routines and events. It does not create MySQL accounts or grant archive access.
+
+   ```sh
+   work/venv/bin/python tools/restore_active_database.py backups/bdk-TIMESTAMP.sql.gz
+   ```
+
+   Replace the filename with the actual file named in `backups/manifest.json`. The helper refuses a nonempty database and streams SQL through `docker exec` using the newly generated root credential, without exposing it in arguments or output. It does not import the migration archive.
+
+3. Start the app:
+
+   ```sh
+   work/venv/bin/python outputs/prototype/start.py
+   ```
+
+   Open http://127.0.0.1:8766 and use an existing application login from the backed-up database. No passwords or private SSH keys are supplied in documentation. The app account is created by MySQL initialization, while application accounts are restored from `bdk`.
+
+4. Run the checks in VALIDATION.md. Confirm native base-table counts, schema/data audits and representative workflows. `backups/restore-validation.json` records the independent restore check performed for this checkpoint.
+
+`ERP_DB_CONFIG` can select a private connection configuration path. `erp.db.connect` uses database `bdk`, app user `erp` and localhost; custom database names/users are not currently configurable. The original app and these utilities assume the project layout retained here (`outputs/prototype`, `work`).
+
+## Generate a later checkpoint
+
+Stop authoring/test writers and avoid DDL during the snapshot. Run:
+
+```sh
+work/venv/bin/python tools/backup_active_database.py backups
+```
+
+The backup is a single-transaction dump of `bdk` only, not `--all-databases`. Verify decompression, checksum and a clean independent restore. Review files before committing: omit connection configs, session cookies, temporary test credentials, private keys, virtualenvs, downloaded toolchains and migration archive dumps. Never add a backup containing real application data to a public repository.
+
+## Fresh conversion
+
+Use PROJECT_HISTORY.md for the corrected high-level sequence. The legacy import scripts depend on original external files that are intentionally absent. Restoring this active database is the supported route to this exact development state; replaying all old migration/cleanup scripts is not.
+
+On the original workstation the live app remains in `/home/devuser/Documents/Codex/2026-10-30/erp-web-migration`; this checkout is `/home/devuser/Data-structure-maintence`. They share no committed connection config. To run this checkout against the existing container, privately copy the existing `work/mysql-config.json` into this checkout's ignored `work/` directory before launch (or supply its path through `ERP_DB_CONFIG` to the server). Do not generate unrelated credentials for an already initialized container or restore the checkpoint over the live database.

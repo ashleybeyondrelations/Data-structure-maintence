@@ -1,0 +1,25 @@
+{
+  "authorization": "User confirmed zero-length Filter record is bad data",
+  "source": "dataJ/AZ1005J",
+  "removedKey": "",
+  "removedLedgerFlags": 1,
+  "dependentRecords": 0,
+  "recoveryCopyRetained": true,
+  "originalLegacyFilesUnchanged": true,
+  "sourceTransition": {
+    "table": "AZ1005",
+    "sourceId": 332,
+    "operation": "remove_bad_zero_length_filter_key",
+    "before": {
+      "revision": 1,
+      "sha": "b9d0ebedde9a6133b6b95539ce9a50eb42964ba7a1bf0609de057de86f2c842a",
+      "rows": 946
+    },
+    "after": {
+      "revision": 2,
+      "sha": "b9d0ebedde9a6133b6b95539ce9a50eb42964ba7a1bf0609de057de86f2c842a",
+      "rows": 945
+    },
+    "removedRecords": 1
+  }
+}

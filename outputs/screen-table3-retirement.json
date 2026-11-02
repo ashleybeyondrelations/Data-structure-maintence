@@ -1,0 +1,19 @@
+{
+  "retiredFields": [
+    "AZ1033A033",
+    "AZ1033A035",
+    "AZ1033A036"
+  ],
+  "replacement": "JFRM field bindings, field-level related reads, and AZ1002 key relationships",
+  "preservedOriginalValues": true,
+  "sources": [
+    {
+      "source": 36,
+      "view": "azScreenForm",
+      "compatibilityFields": {
+        "A035": "moduleId3",
+        "A036": "tableId3"
+      }
+    }
+  ]
+}

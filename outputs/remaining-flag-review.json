@@ -1,0 +1,1075 @@
+{
+  "originalActiveIssues": 1088,
+  "remainingActiveIssues": 15,
+  "retiredIssueRows": 72,
+  "groups": [
+    {
+      "field_id": "AZ1036A003",
+      "reason": "Target record not found",
+      "count": 256,
+      "label": "Tableid",
+      "name": "tableid",
+      "tableLabel": "Java Class",
+      "target": "AZ1001",
+      "prefix": [
+        "A002"
+      ],
+      "samples": [
+        {
+          "key_text": "EDITM54023MASTER                                            ",
+          "legacy_value": "[\"M5\", \"4023\"]"
+        },
+        {
+          "key_text": "EDITM24059MASTER                                            ",
+          "legacy_value": "[\"M2\", \"4059\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Java class frame launch uses module/table/frame (AZJCALLS 1265,2005-2025; browserAll 5310+); missing targets cannot be inferred safely."
+    },
+    {
+      "field_id": "M24005A010",
+      "reason": "Target record not found",
+      "count": 173,
+      "label": "Process Group ID",
+      "name": "processGroupId",
+      "tableLabel": "Asset",
+      "target": "M24022",
+      "prefix": [],
+      "samples": [
+        {
+          "key_text": "W260.26             ",
+          "legacy_value": "[\"00001012\"]"
+        },
+        {
+          "key_text": "W142                ",
+          "legacy_value": "[\"00002983\"]"
+        }
+      ],
+      "resolution": "records_cleared_by_user_authorization",
+      "review": "User confirmed table data is unused in current BDK; prototype rows cleared, original legacy files unchanged."
+    },
+    {
+      "field_id": "MF4470A006",
+      "reason": "Target record not found",
+      "count": 130,
+      "label": "Add Group",
+      "name": "addGroup",
+      "tableLabel": "Standard Inspection",
+      "target": "M24022",
+      "prefix": [],
+      "samples": [
+        {
+          "key_text": "ANODIZE P   2020",
+          "legacy_value": "[\"00003005\"]"
+        },
+        {
+          "key_text": "ANODIZE     0010",
+          "legacy_value": "[\"00003000\"]"
+        }
+      ],
+      "resolution": "records_cleared_by_user_authorization",
+      "review": "User authorized clearing unused Standard Inspection data; 176 records removed from prototype with recovery copy retained."
+    },
+    {
+      "field_id": "AZ1009A011",
+      "reason": "Target record not found",
+      "count": 120,
+      "label": "Table ID",
+      "name": "tableId",
+      "tableLabel": "Program",
+      "target": "AZ1001",
+      "prefix": [
+        "A010"
+      ],
+      "samples": [
+        {
+          "key_text": "PMEE9350.EXT",
+          "legacy_value": "[\"PM\", \"9350\"]"
+        },
+        {
+          "key_text": "PMEE9350.PRT",
+          "legacy_value": "[\"PM\", \"9350\"]"
+        }
+      ],
+      "resolution": "records_removed_by_user_authorization",
+      "review": "User confirmed all 20 reviewed table references obsolete; 120 Program registrations removed with recovery copies."
+    },
+    {
+      "field_id": "M24016A021",
+      "reason": "Target record not found",
+      "count": 109,
+      "label": "Model Group",
+      "name": "modelGroup",
+      "tableLabel": "Process Type",
+      "target": "M24022",
+      "prefix": [],
+      "samples": [
+        {
+          "key_text": "DYE ANODIZE         ",
+          "legacy_value": "[\"00001012\"]"
+        },
+        {
+          "key_text": "STRIKE AG           ",
+          "legacy_value": "[\"00002983\"]"
+        }
+      ],
+      "resolution": "records_cleared_by_user_authorization",
+      "review": "User authorized clearing unused Process Type data; 732 records removed from prototype with recovery copy retained."
+    },
+    {
+      "field_id": "MF4609A003",
+      "reason": "Target record not found",
+      "count": 96,
+      "label": "Shift ID",
+      "name": "shiftId",
+      "tableLabel": "Shift Schedule",
+      "target": "AA9022",
+      "prefix": [],
+      "samples": [
+        {
+          "key_text": "2900  05",
+          "legacy_value": "[\"05\"]"
+        },
+        {
+          "key_text": "1600  06",
+          "legacy_value": "[\"06\"]"
+        }
+      ],
+      "resolution": "records_cleared_by_user_authorization",
+      "review": "User confirmed Shift Schedule is no longer used; 192 prototype records cleared with recovery copy retained."
+    },
+    {
+      "field_id": "MF4470A005",
+      "reason": "Target record not found",
+      "count": 46,
+      "label": "Copy from Group",
+      "name": "copyFromGroup",
+      "tableLabel": "Standard Inspection",
+      "target": "M24022",
+      "prefix": [],
+      "samples": [
+        {
+          "key_text": "NICKEL      1020",
+          "legacy_value": "[\"00004257\"]"
+        },
+        {
+          "key_text": "GOLD        1010",
+          "legacy_value": "[\"00004617\"]"
+        }
+      ],
+      "resolution": "records_cleared_by_user_authorization",
+      "review": "User authorized clearing unused Standard Inspection data; 176 records removed from prototype with recovery copy retained."
+    },
+    {
+      "field_id": "MF4470A004",
+      "reason": "Target record not found",
+      "count": 46,
+      "label": "Copy from Process",
+      "name": "copyFromProcess",
+      "tableLabel": "Standard Inspection",
+      "target": "M24020",
+      "prefix": [],
+      "samples": [
+        {
+          "key_text": "NICKEL      1020",
+          "legacy_value": "[\"004153\"]"
+        },
+        {
+          "key_text": "GOLD        1010",
+          "legacy_value": "[\"004558\"]"
+        }
+      ],
+      "resolution": "records_cleared_by_user_authorization",
+      "review": "User authorized clearing unused Standard Inspection data; 176 records removed from prototype with recovery copy retained."
+    },
+    {
+      "field_id": "AZ1018A024",
+      "reason": "Target record not found",
+      "count": 42,
+      "label": "Note File",
+      "name": "noteFile",
+      "tableLabel": "Browser",
+      "target": "AZ1001",
+      "prefix": [
+        "A023"
+      ],
+      "samples": [
+        {
+          "key_text": "M24705MASTER",
+          "legacy_value": "[\"M2\", \"4310\"]"
+        },
+        {
+          "key_text": "M54350ACTIVE",
+          "legacy_value": "[\"M5\", \"4521\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1301A003",
+      "reason": "Target record not found",
+      "count": 19,
+      "label": "Table ID",
+      "name": "tableId",
+      "tableLabel": "Closely Related File",
+      "target": "AZ1001",
+      "prefix": [
+        "A002"
+      ],
+      "samples": [
+        {
+          "key_text": "AZ10011425",
+          "legacy_value": "[\"AZ\", \"1425\"]"
+        },
+        {
+          "key_text": "AZ10011933",
+          "legacy_value": "[\"AZ\", \"1933\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1307A016",
+      "reason": "Target record not found",
+      "count": 13,
+      "label": "Menu Page ID",
+      "name": "menuPageId",
+      "tableLabel": "Menu Line",
+      "target": "AZ1007",
+      "prefix": [
+        "A015"
+      ],
+      "samples": [
+        {
+          "key_text": "!!0580",
+          "legacy_value": "[\"SQ\", \"05\"]"
+        },
+        {
+          "key_text": "!!0520",
+          "legacy_value": "[\"IC\", \"05\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "All flagged submenu records have blank program, and table routes use AZIN0000; both are active branches. Targets are missing."
+    },
+    {
+      "field_id": "AZ1307A006",
+      "reason": "Target record not found",
+      "count": 5,
+      "label": "Table ID",
+      "name": "tableId",
+      "tableLabel": "Menu Line",
+      "target": "AZ1001",
+      "prefix": [
+        "A005"
+      ],
+      "samples": [
+        {
+          "key_text": "AZ6575",
+          "legacy_value": "[\"AZ\", \"1019\"]"
+        },
+        {
+          "key_text": "AZ4410",
+          "legacy_value": "[\"AZ\", \"1019\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "All flagged submenu records have blank program, and table routes use AZIN0000; both are active branches. Targets are missing."
+    },
+    {
+      "field_id": "AZ1312A010",
+      "reason": "Target record not found",
+      "count": 4,
+      "label": "Tab Control ID",
+      "name": "tabControlId",
+      "tableLabel": "ToolBar Tool",
+      "target": "AZ1439",
+      "prefix": [
+        "A007",
+        "A008",
+        "A009"
+      ],
+      "samples": [
+        {
+          "key_text": "M14005NDTMAS07",
+          "legacy_value": "[\"M1\", \"4005\", \"EDITM14005MASTER TAB 2\", \"000003\"]"
+        },
+        {
+          "key_text": "M14005BROWSE07",
+          "legacy_value": "[\"M1\", \"4005\", \"EDITM14005MASTER TAB 2\", \"000003\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Toolbar buttons are selected by Java behavior and use numeric tool IDs (browserAll 3391-3416). No safe rule established for malformed tab targets or blank tool ID; retain instead of rewriting."
+    },
+    {
+      "field_id": "AZ1036A005",
+      "reason": "Target record not found",
+      "count": 4,
+      "label": "Frame Tab",
+      "name": "frameTab",
+      "tableLabel": "Java Class",
+      "target": "AZ1439",
+      "prefix": [
+        "A002",
+        "A003",
+        "A004"
+      ],
+      "samples": [
+        {
+          "key_text": "EDITMF4002PLATER                                            ",
+          "legacy_value": "[\"MF\", \"4002\", \"PLATER\", \"001000\"]"
+        },
+        {
+          "key_text": "EDITMF4002REVIEW                                            ",
+          "legacy_value": "[\"MF\", \"4002\", \"REVIEW\", \"001000\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Java class frame launch uses module/table/frame (AZJCALLS 1265,2005-2025; browserAll 5310+); missing targets cannot be inferred safely."
+    },
+    {
+      "field_id": "AZ1002A018",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Related Table ID",
+      "name": "relatedTableId",
+      "tableLabel": "Field",
+      "target": "AZ1001",
+      "prefix": [
+        "A017"
+      ],
+      "samples": [
+        {
+          "key_text": "MF4279C000",
+          "legacy_value": "[\"MF\", \"4079\"]"
+        },
+        {
+          "key_text": "AZ1311C000",
+          "legacy_value": "[\"AZ\", \"1011\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Field dictionary relationship remains active; missing AZ1011/MF4079 definitions cannot be inferred."
+    },
+    {
+      "field_id": "AZ1301C001",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Table ID",
+      "name": "tableId",
+      "tableLabel": "Closely Related File",
+      "target": "AZ1001",
+      "prefix": [
+        "C000"
+      ],
+      "samples": [
+        {
+          "key_text": "AZ10110020",
+          "legacy_value": "[\"1011\"]"
+        },
+        {
+          "key_text": "AZ10110010",
+          "legacy_value": "[\"1011\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1034A004",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Table ID",
+      "name": "tableId",
+      "tableLabel": "Screen Style",
+      "target": "AZ1001",
+      "prefix": [
+        "A003"
+      ],
+      "samples": [
+        {
+          "key_text": "PMWOHK01",
+          "legacy_value": "[\"PM\", \"4050\"]"
+        },
+        {
+          "key_text": "PMWOHK02",
+          "legacy_value": "[\"PM\", \"4050\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1034A006",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Screen Field ID",
+      "name": "screenFieldId",
+      "tableLabel": "Screen Style",
+      "target": "AZ1333",
+      "prefix": [
+        "A003",
+        "A004",
+        "A005"
+      ],
+      "samples": [
+        {
+          "key_text": "PMWOHK01",
+          "legacy_value": "[\"PM\", \"4050\", \"HEADER\", \"001000\"]"
+        },
+        {
+          "key_text": "PMWOHK02",
+          "legacy_value": "[\"PM\", \"4050\", \"VEN000\", \"001000\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1034A007",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Screen Field ID",
+      "name": "screenFieldId",
+      "tableLabel": "Screen Style",
+      "target": "AZ1333",
+      "prefix": [
+        "A003",
+        "A004",
+        "A005"
+      ],
+      "samples": [
+        {
+          "key_text": "PMWOHK01",
+          "legacy_value": "[\"PM\", \"4050\", \"HEADER\", \"002400\"]"
+        },
+        {
+          "key_text": "PMWOHK02",
+          "legacy_value": "[\"PM\", \"4050\", \"VEN000\", \"002300\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1333A041",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Table ID3",
+      "name": "tableId3",
+      "tableLabel": "Screen Field",
+      "target": "AZ1001",
+      "prefix": [
+        "A040"
+      ],
+      "samples": [
+        {
+          "key_text": "AZ1311MASTER001000",
+          "legacy_value": "[\"AZ\", \"1011\"]"
+        },
+        {
+          "key_text": "AZ1311ADMINS001000",
+          "legacy_value": "[\"AZ\", \"1011\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Field-level lookup binding remains active in AZJFRM30; distinct from retired screen-wide extra-record loader."
+    },
+    {
+      "field_id": "AZ1318A014",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Key Table",
+      "name": "keyTable",
+      "tableLabel": "Browser Column",
+      "target": "AZ1001",
+      "prefix": [
+        "A013"
+      ],
+      "samples": [
+        {
+          "key_text": "AA9068MASTER001300",
+          "legacy_value": "[\"AA\", \"9075\"]"
+        },
+        {
+          "key_text": "M54450ANIMAT001300",
+          "legacy_value": "[\"M5\", \"4521\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "browserAll.getJoin 4784+ conditions joins on fieldForKey and reads key module/table metadata. Missing target or inactive-row status requires record-level repair; retain conservatively."
+    },
+    {
+      "field_id": "AZ1001A010",
+      "reason": "Target record not found",
+      "count": 2,
+      "label": "Trace Table ID",
+      "name": "traceTableId",
+      "tableLabel": "Table",
+      "target": "AZ1001",
+      "prefix": [
+        "C000"
+      ],
+      "samples": [
+        {
+          "key_text": "AZ9999",
+          "legacy_value": "[\"AZ\", \"9299\"]"
+        },
+        {
+          "key_text": "AZ1311",
+          "legacy_value": "[\"AZ\", \"1211\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "AZ1633A011",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "Table ID 2",
+      "name": "tableId2",
+      "tableLabel": "Screen Object",
+      "target": "AZ1001",
+      "prefix": [
+        "A010"
+      ],
+      "samples": [
+        {
+          "key_text": "MF4050COOT04001200",
+          "legacy_value": "[\"MF\", \"4351\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Embedded panel target remains active (AZJFRM2C 6720); missing MF4351 cannot be reconstructed."
+    },
+    {
+      "field_id": "AZ1005C001",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "Table ID",
+      "name": "tableId",
+      "tableLabel": "Filter",
+      "target": "AZ1001",
+      "prefix": [
+        "C000"
+      ],
+      "samples": [
+        {
+          "key_text": "",
+          "legacy_value": "[\"\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Empty filter parent key is malformed metadata; no verified generator rule permits deleting or assigning it."
+    },
+    {
+      "field_id": "AZ1034A002",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "Screen Style",
+      "name": "screenStyle",
+      "tableLabel": "Screen Style",
+      "target": "AZ1334",
+      "prefix": [
+        "A000"
+      ],
+      "samples": [
+        {
+          "key_text": "SCROLL.0",
+          "legacy_value": "[\"SCROLL.0\", \"000080\"]"
+        }
+      ],
+      "resolution": "retired_compatibility_metadata",
+      "review": "Java replacements: browserAll notesEditor owning table (4736), Global AA9088 trace (2183+), JFRM coordinate/container placement (AZJFRM2C 8000-8375), beanAll.findLinks AZ1002 dictionary (1006-1081). Raw values retained."
+    },
+    {
+      "field_id": "MF4060A010",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "Customer Contacts ID",
+      "name": "customerContactsId",
+      "tableLabel": "Quotation",
+      "target": "AR2014",
+      "prefix": [
+        "A004"
+      ],
+      "samples": [
+        {
+          "key_text": "00001066",
+          "legacy_value": "[\"JOH010\", \"000100\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Contact JOH010/000100 is absent from AR2014; selecting another contact would alter business meaning."
+    },
+    {
+      "field_id": "MF4066A003",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "WO Item List ID",
+      "name": "woItemListId",
+      "tableLabel": "Order Charges",
+      "target": "MF4033",
+      "prefix": [
+        "A002"
+      ],
+      "samples": [
+        {
+          "key_text": "00000001",
+          "legacy_value": "[\"00000000\", \"4000\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Charge references use zero work-order parent and missing item/stop. No verified Java condition permits clearing these relationships; retain for business review."
+    },
+    {
+      "field_id": "MF4066A004",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "Work Order Stops ID",
+      "name": "workOrderStopsId",
+      "tableLabel": "Order Charges",
+      "target": "MF4051",
+      "prefix": [
+        "A002"
+      ],
+      "samples": [
+        {
+          "key_text": "00000001",
+          "legacy_value": "[\"00000000\", \"4000\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Charge references use zero work-order parent and missing item/stop. No verified Java condition permits clearing these relationships; retain for business review."
+    },
+    {
+      "field_id": "AZ1318A003",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "ColumnTableID",
+      "name": "columntableid",
+      "tableLabel": "Browser Column",
+      "target": "AZ1001",
+      "prefix": [
+        "A002"
+      ],
+      "samples": [
+        {
+          "key_text": "M54355MASTER001300",
+          "legacy_value": "[\"M5\", \"4013\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "browserAll.getJoin 4784+ conditions joins on fieldForKey and reads key module/table metadata. Missing target or inactive-row status requires record-level repair; retain conservatively."
+    },
+    {
+      "field_id": "AZ1312C003",
+      "reason": "Child C5 key is not an integer",
+      "count": 1,
+      "label": "ToolBar Tool ID",
+      "name": "toolbarToolId",
+      "tableLabel": "ToolBar Tool",
+      "target": "AZ1312",
+      "prefix": [
+        "C000",
+        "C001",
+        "C002"
+      ],
+      "samples": [
+        {
+          "key_text": "AP3089MASTER  ",
+          "legacy_value": "[\"\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Toolbar buttons are selected by Java behavior and use numeric tool IDs (browserAll 3391-3416). No safe rule established for malformed tab targets or blank tool ID; retain instead of rewriting."
+    },
+    {
+      "field_id": "AZ1007A005",
+      "reason": "Target record not found",
+      "count": 1,
+      "label": "Menu Page ID",
+      "name": "menuPageId",
+      "tableLabel": "Menu Page",
+      "target": "AZ1007",
+      "prefix": [
+        "A004"
+      ],
+      "samples": [
+        {
+          "key_text": "AZ36",
+          "legacy_value": "[\"AZ\", \"35\"]"
+        }
+      ],
+      "resolution": "retained_unresolved",
+      "review": "Menu page AZ36 refers to absent parent AZ35; no unambiguous replacement parent."
+    }
+  ],
+  "remainingDefinitionIssues": [
+    {
+      "field": "M64303A003",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M64303A017",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "AZ1010A095",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "AZ1010A099",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M54051A005",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M54350A005",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M54350A006",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M54702A002",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M54702A003",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "M54830A020",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4000A078",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4000A099",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4061A041",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4073A003",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4540A002",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4540A003",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4690A107",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    },
+    {
+      "field": "MF4690A108",
+      "reason": "Reference does not declare the full target key",
+      "resolution": "retained_unresolved",
+      "review": "Incomplete declared target key: no safe full-key transform established; do not infer parent/module segments or add an invalid FK."
+    }
+  ],
+  "retiredDefinitionIssues": [
+    "AZ1333A013",
+    "AZ1333A014"
+  ],
+  "nextBusinessDataIssue": {
+    "field": "MF4060A010",
+    "count": 1,
+    "target": "AR2014",
+    "condition": "Quotation references absent customer contact JOH010/000100; retained for business review."
+  },
+  "subsequentUserAuthorizedClearing": "unused-business-data-clearing.json",
+  "nextFlag": {
+    "field": "AZ1036A003",
+    "count": 133,
+    "condition": "Retained Java Class references for 129 workflo table IDs; user confirms these must be kept. Awaiting explanation of metadata/database separation before automating resolution."
+  },
+  "javaClassBlankInheritanceCheck": {
+    "flaggedRecords": 256,
+    "blankModuleValues": 0,
+    "blankTableValues": 0,
+    "example": {
+      "key": "EDITM54023MASTER",
+      "module": "M5",
+      "table": "4023"
+    },
+    "evidence": [
+      "AZJCALLS.BBR 2005-2025 uses explicit module/table values",
+      "beanAZ1036.java 163-175 getters return stored A002/A003 directly"
+    ],
+    "conclusion": "Blank-value inheritance does not explain these flags; no data changed."
+  },
+  "transientObjects": {
+    "MF4999": {
+      "kind": "transient_screen_input",
+      "persistence": "none",
+      "registryEntry": "EDITMF4999MASTER",
+      "confirmedBy": "user"
+    }
+  },
+  "javaClassKeepListCleanup": "java-class-workflo-cleanup.json",
+  "retainedJavaClassInterpretation": {
+    "purpose": "Toolbar edit-screen launch target declaration",
+    "state": "unbuilt_edit_screen",
+    "confirmedBy": "user",
+    "tableIds": [
+      "AA9004",
+      "AA9008",
+      "AA9009",
+      "AA9010",
+      "AA9012",
+      "AA9014",
+      "AA9032",
+      "AA9034",
+      "AA9048",
+      "AA9075",
+      "AA9093",
+      "AA9094",
+      "AA9097",
+      "AA9308",
+      "AA9310",
+      "AA9332",
+      "AA9408",
+      "AA9410",
+      "AA9508",
+      "AA9608",
+      "AA9910",
+      "AA9932",
+      "AP3031",
+      "AR2080",
+      "AR2313",
+      "AR2330",
+      "AR2380",
+      "AZ1020",
+      "AZ1025",
+      "AZ1041",
+      "AZ1046",
+      "AZ1091",
+      "AZ1092",
+      "AZ1093",
+      "AZ1325",
+      "IC5024",
+      "M14011",
+      "M14012",
+      "M14013",
+      "M14016",
+      "M14017",
+      "M14022",
+      "M14034",
+      "M14035",
+      "M14039",
+      "M14040",
+      "M14048",
+      "M14058",
+      "M14093",
+      "M14099",
+      "M14335",
+      "M14340",
+      "M14640",
+      "M24004",
+      "M24006",
+      "M24011",
+      "M24025",
+      "M24031",
+      "M24033",
+      "M24035",
+      "M24054",
+      "M24071",
+      "M24072",
+      "M24073",
+      "M24074",
+      "M24075",
+      "M24080",
+      "M24375",
+      "M24380",
+      "M24480",
+      "M24580",
+      "M34008",
+      "M34009",
+      "M34010",
+      "M34012",
+      "M34013",
+      "M34015",
+      "M34018",
+      "M34030",
+      "M34040",
+      "M34059",
+      "M34063",
+      "M34065",
+      "M34067",
+      "M34070",
+      "M34071",
+      "M34073",
+      "M34074",
+      "M34075",
+      "M34076",
+      "M34077",
+      "M34078",
+      "M34079",
+      "M34305",
+      "M34308",
+      "M34309",
+      "M34310",
+      "M34340",
+      "M34365",
+      "M34408",
+      "M34409",
+      "M34418",
+      "M34518",
+      "M34618",
+      "M44010",
+      "M54041",
+      "M54042",
+      "M54315",
+      "M54621",
+      "MF4007",
+      "MF4024",
+      "MF4026",
+      "MF4045",
+      "MF4046",
+      "MF4047",
+      "MF4057",
+      "MF4064",
+      "MF4097",
+      "MF4334",
+      "MF4345",
+      "MF4397",
+      "MF4414",
+      "MF4428",
+      "MF4445",
+      "MF4514",
+      "MF4614",
+      "MF4714",
+      "MF4810",
+      "MF4814"
+    ],
+    "preserveEntries": true,
+    "doesNotAuthorize": "Deleting retained entries or synthesizing SQL table definitions",
+    "remainingConstraint": "Imported AZ1001 definitions are still absent; screen-launch availability and SQL metadata validity must be checked separately."
+  },
+  "programCleanup": "program-cleanup.json",
+  "nextIndependentIssue": {
+    "category": "relation_definition",
+    "count": 18,
+    "condition": "Incomplete multipart target-key declarations remain separate from the deferred menu row flags."
+  },
+  "menuResolutionDisposition": {
+    "status": "deferred_keep_flagged",
+    "priority": "high",
+    "userAssessment": "Likely dead menus; do not remove until menu resolution",
+    "fieldGroups": [
+      "AZ1307A016",
+      "AZ1307A006",
+      "AZ1007A005"
+    ]
+  },
+  "confirmedDeadDictionaryReferences": [
+    "MF4279C000",
+    "AZ1311C000"
+  ],
+  "retiredAssociatedScreenReferences": [
+    "AZ1311MASTER001000",
+    "AZ1311ADMINS001000"
+  ],
+  "frameTabMigrationCheck": {
+    "causedByNumericConversion": false,
+    "evidence": "frame-tab-migration-check.txt",
+    "findings": [
+      "Original AZ1439 has no tabs for MF4002PLATER, MF4002REVIEW or MF4002HEATER.",
+      "Original M14005MASTER tab IDs are 001000 through 002100 in steps of 100; referenced 000003 is absent.",
+      "Migrated child numbers retain numeric legacy values (001000 becomes 1000), rather than being renumbered.",
+      "AZJCALLS 2470-2475 resolves the tab key and only then reads its selected index."
+    ]
+  },
+  "staleTabFocusCleanup": "stale-frame-tab-cleanup.json",
+  "bulkChildKeyAudit": {
+    "report": "nonnumeric-child-keys.json",
+    "summary": "nonnumeric-child-key-summary.txt",
+    "activeNonnumericChildRecords": 0,
+    "retiredLegacyNonnumericChildRecords": 8490,
+    "unassessedSourceTables": 125,
+    "dataChanged": false,
+    "cloneCorrection": "clone-toolbar-rekey.json"
+  },
+  "cloneToolbarRekey": "clone-toolbar-rekey.json",
+  "sourceMetadataCoverageReport": "sources-without-key-metadata.json",
+  "sourceTableDispositions": "source-table-dispositions.json",
+  "interpretedMetadataGeneration": "interpreted-metadata-generation.json",
+  "interpretationReviewQueue": {
+    "tables": 123,
+    "fields": 3631,
+    "status": "needs_review",
+    "source": "metadata_interpretations",
+    "explicitlyDefined": false
+  },
+  "provisionallyResolvedParentReferences": 60,
+  "browserColumnCleanup": "browser-column-cleanup.json",
+  "browserColumnReferenceAudit": {
+    "report": "browser-column-reference-audit.json",
+    "remainingInvalidColumns": 0,
+    "checkedRemainingColumns": 18885
+  },
+  "deadScreenObjectCleanup": "dead-screen-object-cleanup.json",
+  "emptyFilterCleanup": "empty-filter-cleanup.json",
+  "staleQuotationCleanup": "stale-quotation-cleanup.json",
+  "staleOrderChargesCleanup": "stale-order-charges-cleanup.json",
+  "remainingLedgerDisposition": {
+    "retainedLegacyScreenLaunchReferences": 0,
+    "deferredMenuReferences": 15,
+    "otherBusinessRecordFlags": 0
+  },
+  "screenClassRetirement": "screen-class-retirement.json",
+  "containerImplementationNormalization": "container-implementation-normalization.json"
+}

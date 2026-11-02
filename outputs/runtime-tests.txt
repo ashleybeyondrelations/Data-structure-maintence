@@ -1,0 +1,19 @@
+test_direct_metadata_update_invalidates_definition (__main__.RuntimeTests.test_direct_metadata_update_invalidates_definition) ... ok
+test_generated_sql_view_and_draft_secrets (__main__.RuntimeTests.test_generated_sql_view_and_draft_secrets) ... ok
+test_layout_change_invalidates_cache_and_reverts (__main__.RuntimeTests.test_layout_change_invalidates_cache_and_reverts) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_lookup_search_pagination_and_value_binding (__main__.RuntimeTests.test_lookup_search_pagination_and_value_binding) ... ok
+test_one_renderer_multiple_screens_and_cache (__main__.RuntimeTests.test_one_renderer_multiple_screens_and_cache) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_write_origin_and_table_identifier_validation (__main__.RuntimeTests.test_write_origin_and_table_identifier_validation) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.496s
+
+OK

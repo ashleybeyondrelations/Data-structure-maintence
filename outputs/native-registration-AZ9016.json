@@ -1,0 +1,105 @@
+{
+  "table": "AZ9016",
+  "sqlName": "toolbar_target_provenance",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 5,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 25,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2079
+      },
+      "after": {
+        "revision": 26,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2080
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48315,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50131
+      },
+      "after": {
+        "revision": 48320,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50136
+      },
+      "addedRecords": 5
+    }
+  ],
+  "screen": "AZ9016MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "toolbar_target_provenance",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "toolbar_target_provenance_ibfk_1",
+        "fields": [
+          "C000"
+        ],
+        "targetTable": "AZ9015",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE"
+      }
+    ],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9016MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "toolbar_key"
+    },
+    {
+      "code": "A001",
+      "name": "program_id"
+    },
+    {
+      "code": "A002",
+      "name": "content_key"
+    },
+    {
+      "code": "A003",
+      "name": "evidence"
+    },
+    {
+      "code": "A004",
+      "name": "listing_sha"
+    }
+  ]
+}

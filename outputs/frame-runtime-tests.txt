@@ -1,0 +1,38 @@
+test_clearing_relation_removes_old_related_values (test_frames.FrameTests.test_clearing_relation_removes_old_related_values) ... ok
+test_default_visibility_numeric_zero_and_sensitive (test_frames.FrameTests.test_default_visibility_numeric_zero_and_sensitive) ... ok
+test_defaulted_key_loads_related_record_in_same_event (test_frames.FrameTests.test_defaulted_key_loads_related_record_in_same_event) ... ok
+test_defaults_session_reference_and_force (test_frames.FrameTests.test_defaults_session_reference_and_force) ... ok
+test_expression_subset (test_frames.FrameTests.test_expression_subset) ... ok
+test_instances_and_definitions_do_not_share_values (test_frames.FrameTests.test_instances_and_definitions_do_not_share_values) ... ok
+test_related_key_change_drops_stale_record_values (test_frames.FrameTests.test_related_key_change_drops_stale_record_values) ... ok
+test_unsupported_java_is_diagnostic_and_not_executed (test_frames.FrameTests.test_unsupported_java_is_diagnostic_and_not_executed) ... ok
+test_direct_metadata_update_invalidates_definition (test_runtime.RuntimeTests.test_direct_metadata_update_invalidates_definition) ... ok
+test_generated_sql_view_and_draft_secrets (test_runtime.RuntimeTests.test_generated_sql_view_and_draft_secrets) ... ok
+test_imported_metadata_defaults (test_runtime.RuntimeTests.test_imported_metadata_defaults) ... ok
+test_layout_change_invalidates_cache_and_reverts (test_runtime.RuntimeTests.test_layout_change_invalidates_cache_and_reverts) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_lookup_search_pagination_and_value_binding (test_runtime.RuntimeTests.test_lookup_search_pagination_and_value_binding) ... ok
+test_native_frame_fallback_and_whole_frame_draft (test_runtime.RuntimeTests.test_native_frame_fallback_and_whole_frame_draft) ... ok
+test_one_renderer_multiple_screens_and_cache (test_runtime.RuntimeTests.test_one_renderer_multiple_screens_and_cache) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_write_origin_and_table_identifier_validation (test_runtime.RuntimeTests.test_write_origin_and_table_identifier_validation) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_anonymous_and_bad_password (test_sessions.SessionTests.test_anonymous_and_bad_password) ... ok
+test_cookie_logout_and_expiry (test_sessions.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_draft_ownership (test_sessions.SessionTests.test_draft_ownership) ... ok
+test_group_restrictions_are_enforced_on_server (test_sessions.SessionTests.test_group_restrictions_are_enforced_on_server) ... ok
+test_menu_route_and_csrf (test_sessions.SessionTests.test_menu_route_and_csrf) ... ok
+test_case_insensitive_collisions_are_rejected (test_sql_names.SqlNameTests.test_case_insensitive_collisions_are_rejected) ... ok
+test_missing_invalid_and_overlong_names_are_rejected (test_sql_names.SqlNameTests.test_missing_invalid_and_overlong_names_are_rejected) ... ok
+test_preserves_metadata_name_and_case (test_sql_names.SqlNameTests.test_preserves_metadata_name_and_case) ... ok
+test_runtime_table_collision_is_rejected (test_sql_names.SqlNameTests.test_runtime_table_collision_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 18.119s
+
+OK

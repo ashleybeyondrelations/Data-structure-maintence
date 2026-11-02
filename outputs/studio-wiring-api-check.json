@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "browser": "AZ1039VISUAL",
+      "route": "APP:SCREENADMIN",
+      "toolbarAction": "AZ1039VISUAL80",
+      "class": "WEB:SCREEN:EDIT",
+      "method": "screenEdit",
+      "registeredAndLaunchable": true
+    },
+    {
+      "browser": "AZ1039VISUAL",
+      "route": "APP:SCREENADMIN",
+      "toolbarAction": "AZ1039VISUAL81",
+      "class": "WEB:SCREEN:NEW",
+      "method": "screenNew",
+      "registeredAndLaunchable": true
+    },
+    {
+      "browser": "AZ1039VISUAL",
+      "route": "APP:SCREENADMIN",
+      "toolbarAction": "AZ1039VISUAL82",
+      "class": "WEB:SCREEN:PANEL",
+      "method": "screenPanel",
+      "registeredAndLaunchable": true
+    },
+    {
+      "browser": "AZ1018MASTER",
+      "route": "AZ3055",
+      "toolbarAction": "AZ1018MASTER80",
+      "class": "WEB:BROWSER:LAYOUT",
+      "method": "browserLayout",
+      "registeredAndLaunchable": true
+    },
+    {
+      "browser": "AZ1003MASTER",
+      "route": "AZ4205",
+      "toolbarAction": "AZ1003MASTER80",
+      "class": "WEB:LOOKUP:LAYOUT",
+      "method": "lookupLayout",
+      "registeredAndLaunchable": true
+    },
+    {
+      "browser": "AZ1303MASTER",
+      "route": "AZ4215",
+      "toolbarAction": "AZ1303MASTER80",
+      "class": "WEB:LOOKUP:LAYOUT",
+      "method": "lookupLayout",
+      "registeredAndLaunchable": true
+    },
+    {
+      "browser": "AZ1790MASTER",
+      "route": "APP:MENUDESIGN",
+      "toolbarAction": "AZ1790MASTER80",
+      "class": "WEB:MENU:EDIT",
+      "method": "menuEdit",
+      "registeredAndLaunchable": true
+    }
+  ],
+  "selectionAndStudioGuardsVerified": true,
+  "UIEndToEndTestCompleted": false,
+  "browserUse": "disabled by Work settings; user requested continued wiring checks",
+  "parentChildDemoCreated": false
+}

@@ -1,0 +1,678 @@
+Historical baseline before interpreted metadata generation. See interpreted-metadata-summary.txt for current status.
+
+Source tables without current key metadata
+
+{
+  "tables": 125,
+  "records": 38937,
+  "inConfirmedWorkfloKeepList": 56,
+  "withCurrentTableDefinition": 0,
+  "withLegacyArraySchema": 69,
+  "withoutLegacyArraySchema": 56,
+  "decodedRecords": 28753,
+  "undecodedRecords": 10184,
+  "tablesWithAllRecordsDecoded": 60,
+  "tablesWithSomeRecordsDecoded": 2,
+  "tablesWithNoRecordsDecoded": 63
+}
+
+A legacy PUB schema may decode record arrays without describing typed key components. Schema availability may include empty sibling sources; decoded-record counts describe actual payload coverage.
+The workflo marker means the ID appeared in the user-confirmed 129-table keep-list; it does not classify all other source tables as deleted.
+
+AA9004 — Project Track — 17 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9004J: 17 records; strings[0..8], numbers[0..12]; key lengths 20–20
+  Sample keys: 'CONFIGURATION       ', 'DATABASE            ', 'DEVELOPMENT         '
+
+AA9008 — Master Project — 138 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9008: 138 records; no decoded array schema; key lengths 6–6
+  Sample keys: '000001', '000002', '000003'
+  appdataJ/AA9008J: 0 records; strings[0..32], numbers[0..32]; key lengths ?–?
+  Sample keys: 
+
+AA9009 — Project Type — 221 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AA9009: 93 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'AA COMPANY          ', 'AA CRON             ', 'AA DOCUMENTS        '
+  appdata/AA9009: 113 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'AA ATTACHMENTS      ', 'AA COMPANY          ', 'AA CRON             '
+  appdataJ/AA9009J: 15 records; strings[0..8], numbers[0..12]; key lengths 10–10
+  Sample keys: 'CHANGE    ', 'CLEANUP   ', 'CONVERSION'
+
+AA9010 — Project — 132 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AA9010: 132 records; no decoded array schema; key lengths 30–30
+  Sample keys: '100 HIGH LEVEL SURVEY         ', '100 SURVEY FACILITY           ', '100 SURVEY HEAT TREAT         '
+  appdataJ/AA9010J: 0 records; strings[0..36], numbers[0..36]; key lengths ?–?
+  Sample keys: 
+
+AA9014 — Difficulty — 9 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9014: 9 records; strings[0..8], numbers[0..8]; key lengths 8–8
+  Sample keys: '10      ', '20      ', '30      '
+
+AA9040 — VS DataBase — 43 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9040: 43 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'Account Executive   ', 'Account Manager     ', 'Accounts Payable    '
+  appdataJ/AA9040J: 0 records; strings[0..24], numbers[0..24]; key lengths ?–?
+  Sample keys: 
+
+AA9048 — Web Page Type — 10 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9048J: 10 records; strings[0..8], numbers[0..8]; key lengths 20–20
+  Sample keys: 'STEP LIST           ', 'STEP PASS FAIL      ', 'STEP READINGS       '
+
+AA9058 — (description unavailable) — 118 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9058: 118 records; no decoded array schema; key lengths 30–30
+  Sample keys: '.                             ', '..                            ', 'ANIMATE                       '
+
+AA9060 — Service Center — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9060J: 1 records; strings[0..60], numbers[0..60]; key lengths 6–6
+  Sample keys: 'MASTER'
+
+AA9061 — Warehouse — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9061J: 1 records; strings[0..60], numbers[0..60]; key lengths 12–12
+  Sample keys: 'MASTERMASTER'
+
+AA9062 — Warehouse Location — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9062J: 1 records; strings[0..12], numbers[0..12]; key lengths 18–18
+  Sample keys: 'MASTERMASTERMASTER'
+
+AA9072 — (description unavailable) — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9072: 2 records; no decoded array schema; key lengths 6–6
+  Sample keys: 'MASTER', 'MI 000'
+
+AA9073 — (description unavailable) — 3 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9073: 3 records; no decoded array schema; key lengths 6–6
+  Sample keys: 'ALB   ', 'MASTER', 'NM    '
+
+AA9109 — Project Type Note — 5 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9109: 0 records; no decoded array schema; key lengths ?–?
+  Sample keys: 
+  appdataJ/AA9109J: 5 records; strings[0..3], numbers[0..3]; key lengths 16–16
+  Sample keys: '0000000001000000', '0000000001000001', '0000000001000002'
+
+AA9140 — VS DataBase Note — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9140: 0 records; no decoded array schema; key lengths ?–?
+  Sample keys: 
+  appdata/AA9140H: 0 records; no decoded array schema; key lengths ?–?
+  Sample keys: 
+  appdata/AA9140S: 1 records; no decoded array schema; key lengths 12–12
+  Sample keys: '010800000000'
+  appdataJ/AA9140J: 0 records; strings[0..3], numbers[0..3]; key lengths ?–?
+  Sample keys: 
+
+AA9158 — (description unavailable) — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9158: 2 records; no decoded array schema; key lengths 36–36
+  Sample keys: 'BACKUP.PL                     000000', 'BACKUP.PL                     000001'
+
+AA9204 — Project Track Log — 17 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9204J: 17 records; strings[0..6], numbers[0..6]; key lengths 32–32
+  Sample keys: 'CONFIGURATION       458247135423', 'DATABASE            458247131455', 'DEVELOPMENT         458247131503'
+
+AA9208 — Master Project Log — 331 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9208: 331 records; no decoded array schema; key lengths 18–18
+  Sample keys: '000001454922113010', '000001454931161102', '000001454938103824'
+  appdataJ/AA9208J: 0 records; strings[0..6], numbers[0..6]; key lengths ?–?
+  Sample keys: 
+
+AA9209 — Project Type Log — 17 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9209: 2 records; no decoded array schema; key lengths 32–32
+  Sample keys: 'AA RECTIFIER        454926155524', 'DELETE              454926153237'
+  appdataJ/AA9209J: 15 records; strings[0..6], numbers[0..6]; key lengths 22–22
+  Sample keys: 'CHANGE    458245160016', 'CHANGE    458247133840', 'CLEANUP   458245154842'
+
+AA9210 — Project Log — 64 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AA9210: 64 records; no decoded array schema; key lengths 42–42
+  Sample keys: '010 FIRST THINGS              458031214416', '100 GET DATA                  458031201755', '100 GET DATA                  458031211432'
+  appdataJ/AA9210J: 0 records; strings[0..6], numbers[0..6]; key lengths ?–?
+  Sample keys: 
+
+AA9214 — Difficulty Log — 13 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9214: 13 records; strings[0..6], numbers[0..6]; key lengths 20–20
+  Sample keys: '10      457490112430', '20      457490112440', '20      457490112442'
+
+AA9240 — VS DataBase Log — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9240: 1 records; no decoded array schema; key lengths 32–32
+  Sample keys: 'Supervisor          453895101534'
+  appdata/AA9240H: 0 records; no decoded array schema; key lengths ?–?
+  Sample keys: 
+  appdata/AA9240S: 0 records; no decoded array schema; key lengths ?–?
+  Sample keys: 
+  appdataJ/AA9240J: 0 records; strings[0..6], numbers[0..6]; key lengths ?–?
+  Sample keys: 
+
+AA9258 — (description unavailable) — 72 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9258: 72 records; no decoded array schema; key lengths 42–42
+  Sample keys: 'ANIMATE                       455243124156', 'BACKUP                        455243124128', 'BBR_OUTPUT.PL                 455216083722'
+
+AA9273 — (description unavailable) — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9273: 2 records; no decoded array schema; key lengths 18–18
+  Sample keys: 'ALB   453677180637', 'NM    453677180623'
+
+AA9372 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AA9372: 1 records; no decoded array schema; key lengths 12–12
+  Sample keys: 'MASTERMASTER'
+
+AA9460 — Service Center Address — 6 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AA9460J: 6 records; strings[0..42], numbers[0..12]; key lengths 12–12
+  Sample keys: 'MASTERBILLTO', 'MASTERMAILTO', 'MASTERQCDEPT'
+
+AP3080 — (description unavailable) — 9 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AP3080: 9 records; no decoded array schema; key lengths 1–1
+  Sample keys: '1', '2', '3'
+
+AP3084 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AP3084: 1 records; no decoded array schema; key lengths 6–6
+  Sample keys: 'MASTER'
+
+AP3284 — (description unavailable) — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/AP3284: 2 records; no decoded array schema; key lengths 18–18
+  Sample keys: 'MASTER454530170837', 'MASTER454658002132'
+
+AR2080 — Price Brackets — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AR2080J: 1 records; strings[0..12], numbers[0..24]; key lengths 20–20
+  Sample keys: '5 LEVEL             '
+
+AR2380 — Bracket — 6 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/AR2380J: 6 records; strings[0..12], numbers[0..12]; key lengths 26–26
+  Sample keys: '5 LEVEL             000005', '5 LEVEL             000010', '5 LEVEL             000015'
+
+AZ1019 — Report — 338 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1019: 338 records; strings[0..72], numbers[0..72]; key lengths 12–12
+  Sample keys: 'AA9007MASTER', 'AA9019MASTER', 'AA9030MASTER'
+
+AZ1020 — Java Variable — 91 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1020: 91 records; strings[0..24], numbers[0..18]; key lengths 60–60
+  Sample keys: 'beanActiveData                                              ', 'beanCurrentKey                                              ', 'beanENTIREindex                                             '
+
+AZ1041 — Report Style — 12 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1041: 12 records; strings[0..72], numbers[0..72]; key lengths 8–8
+  Sample keys: 'BROWSER ', 'FLC     ', 'FPC     '
+
+AZ1061 — Control — 62 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1061: 62 records; strings[0..12], numbers[0..8]; key lengths 5–5
+  Sample keys: '01000', '01275', '01280'
+
+AZ1119 — Report Note — 7 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1119: 7 records; strings[0..3], numbers[0..3]; key lengths 18–18
+  Sample keys: 'AR2502MASTER000000', 'AZ1017MASTER000000', 'MF4011MASTER000000'
+
+AZ1161 — Control Note — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1161: 1 records; strings[0..3], numbers[0..3]; key lengths 11–11
+  Sample keys: '20000000000'
+
+AZ1211 — A P I Interface Map Log — 81 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1211: 81 records; strings[0..6], numbers[0..6]; key lengths 30–30
+  Sample keys: 'AR2011=AR2010     457221013240', 'AR2011=AR2010     457221013402', 'AR2012=AR2010     457221013329'
+
+AZ1219 — Report Log — 124 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1219: 124 records; strings[0..6], numbers[0..6]; key lengths 24–24
+  Sample keys: 'AA9007MASTER457824230110', 'AA9019MASTER457013034205', 'AA9030MASTER458030163756'
+
+AZ1220 — Java Variable Log — 184 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1220: 184 records; strings[0..6], numbers[0..6]; key lengths 72–72
+  Sample keys: 'backColorA                                                  457005125553', 'beanActiveData                                              457008172017', 'beanActiveData                                              457010122034'
+
+AZ1225 — Detail Log — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1225: 1 records; strings[0..6], numbers[0..6]; key lengths 24–24
+  Sample keys: 'M24630MASTER455492153731'
+
+AZ1241 — Report Style Log — 23 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1241: 23 records; strings[0..6], numbers[0..6]; key lengths 20–20
+  Sample keys: 'BROWSER 455200075424', 'FLC     454961112807', 'FPC     454124105100'
+
+AZ1300 — (description unavailable) — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1300: 2 records; no decoded array schema; key lengths 6–6
+  Sample keys: 'AZA010', 'IN0100'
+
+AZ1319 — Report Column — 935 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1319: 935 records; strings[0..24], numbers[0..18]; key lengths 18–18
+  Sample keys: 'AA9007MASTER001000', 'AA9007MASTER001100', 'AA9019MASTER001000'
+
+AZ1419 — Report Code — 29 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1419: 29 records; strings[0..12], numbers[0..12]; key lengths 18–18
+  Sample keys: 'AZ1002MASTER003246', 'AZ1002MASTER004230', 'AZ1002MASTER004300'
+
+AZ1438 — (description unavailable) — 33 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1438: 33 records; no decoded array schema; key lengths 12–12
+  Sample keys: 'AZ1326002110', 'AZ1326002115', 'AZ1326002120'
+
+AZ1519 — Report Header — 1,073 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1519: 1,073 records; strings[0..18], numbers[0..18]; key lengths 18–18
+  Sample keys: 'AA9007MASTER001000', 'AA9007MASTER001100', 'AA9007MASTER001200'
+
+AZ1702 — (description unavailable) — 16 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1702: 16 records; no decoded array schema; key lengths 26–26
+  Sample keys: 'MF4010A009EDIT        1000', 'MF4010A009EDIT        1100', 'MF4010A009EDIT        1200'
+
+AZ1719 — Report Pick Screen — 42 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1719: 42 records; strings[0..18], numbers[0..18]; key lengths 18–18
+  Sample keys: 'AR2010MASTER001000', 'AR2015MASTER001000', 'AR2015MASTER001100'
+
+AZ1733 — Screen Button — 5,218 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1733: 5,218 records; strings[0..24], numbers[0..24]; key lengths 18–18
+  Sample keys: 'AA9011ATTACH001000', 'AA9011ATTACH001100', 'AA9011ATTACH001200'
+
+AZ1919 — Edit Report Article — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  data/AZ1919: 1 records; no decoded array schema; key lengths 18–18
+  Sample keys: 'AR2010MASTER000010'
+
+BB2001 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/BB2001: 1 records; no decoded array schema; key lengths 16–16
+  Sample keys: 'AZ1001          '
+
+BB2002 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/BB2002: 1 records; no decoded array schema; key lengths 32–32
+  Sample keys: 'AZ1001          A000            '
+
+BB2201 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/BB2201: 1 records; no decoded array schema; key lengths 28–28
+  Sample keys: 'AZ1001          455397142053'
+
+BB2202 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/BB2202: 1 records; no decoded array schema; key lengths 44–44
+  Sample keys: 'AZ1001          A000            455397142119'
+
+IN5083 — (description unavailable) — 3 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/IN5083: 3 records; no decoded array schema; key lengths 1–1
+  Sample keys: 'C', 'N', 'S'
+
+IN5088 — (description unavailable) — 8 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/IN5088: 8 records; no decoded array schema; key lengths 12–12
+  Sample keys: 'ADJUSTMENT  ', 'AP TRANS    ', 'AR TRANS    '
+
+IN5091 — (description unavailable) — 8 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/IN5091: 8 records; no decoded array schema; key lengths 1–1
+  Sample keys: 'A', 'B', 'C'
+
+IN5095 — (description unavailable) — 5 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/IN5095: 5 records; no decoded array schema; key lengths 1–1
+  Sample keys: 'A', 'B', 'D'
+
+IN5295 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/IN5295: 1 records; no decoded array schema; key lengths 13–13
+  Sample keys: 'B453423203209'
+
+M14012 — Gauge Corrections — 4,554 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14012J: 4,554 records; strings[0..12], numbers[0..12]; key lengths 36–36
+  Sample keys: 'BSS 7351                      000170', 'BSS 7351                      000180', 'BSS 7351                      000190'
+
+M14013 — Curve Corrections — 1,517 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14013J: 1,517 records; strings[0..12], numbers[0..12]; key lengths 36–36
+  Sample keys: 'BSS 7351                      000010', 'BSS 7351                      000020', 'BSS 7351                      000030'
+
+M14016 — Edit Shim — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14016J: 1 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'R1                  '
+
+M14035 — SSI OpCodes — 79 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14035J: 79 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'ABD_MODEL           ', 'AB_SOAK             ', 'AD_SOAK             '
+
+M14039 — Edit Recipe Type — 18 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14039J: 18 records; no decoded array schema; key lengths 30–30
+  Sample keys: '1ST BAY HC900                 ', '9005 BAY 5                    ', '9005 TEMPER                   '
+
+M14040 — Recipe — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14040J: 1 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'CARBURIZE           '
+
+M14099 — Edit PreTreatment — 15 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14099J: 15 records; no decoded array schema; key lengths 20–20
+  Sample keys: '180 AL OXIDE BLAST  ', 'ANODIZE             ', 'ANODIZE/CHEM FILM   '
+
+M14335 — OPCODE Option — 7 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14335J: 7 records; no decoded array schema; key lengths 26–26
+  Sample keys: 'ABD_MODEL           000001', 'ALARM               000001', 'ALARM               000002'
+
+M14340 — Recipe Steps — 18 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M14340J: 18 records; no decoded array schema; key lengths 24–24
+  Sample keys: 'CARBURIZE           0010', 'CARBURIZE           0020', 'CARBURIZE           0030'
+
+M24006 — Com Command — 24 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24006J: 24 records; no decoded array schema; key lengths 30–30
+  Sample keys: 'CMD_LIGHT                     ', 'CMD_PH_ALM_HI                 ', 'CMD_PH_ALM_LO                 '
+
+M24011 — Edit Rectifier — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24011J: 1 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'R-100               '
+
+M24025 — Edit Instrumentation Type — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24025J: 1 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'ONE                 '
+
+M24031 — Edit Asset Events — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24031J: 1 records; no decoded array schema; key lengths 8–8
+  Sample keys: '00000001'
+
+M24054 — Edit Scrubber — 3 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24054J: 3 records; no decoded array schema; key lengths 20–20
+  Sample keys: 'AIR                 ', 'FAN                 ', 'NONE                '
+
+M24071 — Tooling Location — 9 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24071J: 9 records; strings[0..8], numbers[0..8]; key lengths 6–6
+  Sample keys: '1     ', '2     ', '3     '
+
+M24072 — Tooling Rider — 6 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24072J: 6 records; strings[0..8], numbers[0..8]; key lengths 20–20
+  Sample keys: 'CUSTOMER SUPPLIED   ', 'PIN 18CR 30MM       ', 'PIN 8620 5/8 DIA    '
+
+M24073 — Tooling Feature — 24 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24073J: 24 records; strings[0..8], numbers[0..8]; key lengths 20–20
+  Sample keys: '1 1/4 NICKEL NET    ', '1 1/8 NICKEL NET    ', '18 X 28 NET         '
+
+M24074 — Inspection Location — 19 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24074J: 19 records; strings[0..8], numbers[0..8]; key lengths 20–20
+  Sample keys: 'BEST PRACTICE AREA  ', 'CARBON GRADIENT     ', 'CUSTOMER SUPPLIED   '
+
+M24131 — (description unavailable) — 27 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24131J: 27 records; no decoded array schema; key lengths 26–26
+  Sample keys: '392I LOT            000000', '8625I LOT           000000', 'DIMENSIONAL A       000000'
+
+M24206 — (description unavailable) — 25 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24206J: 25 records; no decoded array schema; key lengths 42–42
+  Sample keys: 'CMD_LIGHT                     457990002256', 'CMD_PH_ALM_HI                 457990002121', 'CMD_PH_ALM_LO                 457990002148'
+
+M24211 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24211J: 1 records; no decoded array schema; key lengths 32–32
+  Sample keys: 'R-100               457541190953'
+
+M24225 — (description unavailable) — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24225J: 1 records; no decoded array schema; key lengths 32–32
+  Sample keys: 'ONE                 457796154055'
+
+M24254 — (description unavailable) — 3 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24254J: 3 records; no decoded array schema; key lengths 32–32
+  Sample keys: 'AIR                 457541191439', 'FAN                 457541191454', 'NONE                457541191448'
+
+M24271 — Tooling Location Log — 10 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24271J: 10 records; strings[0..6], numbers[0..6]; key lengths 18–18
+  Sample keys: '1     457888185032', '2     457888185044', '3     457888185050'
+
+M24272 — Tooling Rider Log — 9 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24272J: 9 records; strings[0..6], numbers[0..6]; key lengths 32–32
+  Sample keys: 'CUSTOMER SUPPLIED   457888185342', 'PIN 18CR 30MM       457888185303', 'PIN 18CR 30MM       457888185313'
+
+M24273 — Tooling Feature Log — 69 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24273J: 69 records; strings[0..6], numbers[0..6]; key lengths 32–32
+  Sample keys: '1 1/4 NICKEL NET    457888185511', '1 1/4 NICKEL NET    457888185604', '1 1/8 NICKEL NET    457888185521'
+
+M24274 — Inspection Location Log — 42 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M24274J: 42 records; strings[0..6], numbers[0..6]; key lengths 32–32
+  Sample keys: '18CR PIN 30MM DIA   457888130015', '8620 PIN 2.0 DIA    457888125948', '8620 PIN 30MM DIA   457888125959'
+
+M34013 — Quenchant — 44 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34013J: 44 records; strings[0..15], numbers[0..30]; key lengths 20–20
+  Sample keys: 'AIR                 ', 'AIR 1               ', 'AL 08-12            '
+
+M34015 — Structure Codes — 8 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34015J: 8 records; strings[0..8], numbers[0..8]; key lengths 2–2
+  Sample keys: 'D0', 'D1', 'D2'
+
+M34018 — Time to Temp — 102 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34018J: 102 records; strings[0..12], numbers[0..12]; key lengths 30–30
+  Sample keys: 'AMS 2759                      ', 'AMS 2759 TEMPER               ', 'AMS 2759.2                    '
+
+M34030 — Nitride Class — 9 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34030J: 9 records; strings[0..8], numbers[0..8]; key lengths 8–8
+  Sample keys: '0       ', '1       ', '2       '
+
+M34063 — Edit Slot Size — 5 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34063J: 5 records; no decoded array schema; key lengths 12–12
+  Sample keys: '10          ', '13          ', '20          '
+
+M34065 — Edit Head Style — 47 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34065J: 47 records; no decoded array schema; key lengths 12–12
+  Sample keys: 'ACORN       ', 'ADJSTSCW    ', 'B00003      '
+
+M34067 — Nitriding Potential — 17 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34067J: 17 records; strings[0..12], numbers[0..18]; key lengths 20–20
+  Sample keys: 'ASK                 ', 'KN  0.2  -  0.7     ', 'KN  0.25 -  0.7     '
+
+M34068 — Sort Defects — 172 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34068J: 172 records; strings[0..24], numbers[0..24]; key lengths 20–20
+  Sample keys: 'BAD PARTS           ', 'BAD PARTS HS        ', 'BAD PLATING         '
+
+M34071 — Edit Cup Size — 5 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34071J: 5 records; no decoded array schema; key lengths 12–12
+  Sample keys: 'A           ', 'B           ', 'C           '
+
+M34073 — Harden Temperature — 11 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34073J: 11 records; strings[0..12], numbers[0..18]; key lengths 20–20
+  Sample keys: '1575/1575/1575/1575 ', '1600/1600/1600      ', '1600/1600/1600/1600 '
+
+M34074 — High Heat Belt Speed — 25 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34074J: 25 records; strings[0..12], numbers[0..12]; key lengths 20–20
+  Sample keys: '06.0 IPM            ', '06.5 IPM            ', '07.0 IPM            '
+
+M34075 — Draw Temperature — 71 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34075J: 71 records; strings[0..12], numbers[0..18]; key lengths 20–20
+  Sample keys: '0350                ', '0350 F              ', '0375                '
+
+M34076 — Draw Belt Speed — 20 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34076J: 20 records; strings[0..12], numbers[0..12]; key lengths 20–20
+  Sample keys: '04.0 IPM            ', '04.5 IPM            ', '05.0 IPM            '
+
+M34077 — Atmosphere — 46 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34077J: 46 records; strings[0..12], numbers[0..18]; key lengths 20–20
+  Sample keys: '0.00                ', '0.08                ', '0.10                '
+
+M34078 — Ammonia — 10 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34078J: 10 records; strings[0..12], numbers[0..18]; key lengths 20–20
+  Sample keys: '00-35-35            ', '10-50-40            ', '10.0                '
+
+M34079 — Edit Thread Style — 34 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34079J: 34 records; no decoded array schema; key lengths 12–12
+  Sample keys: '0.45        ', '0.5         ', '0.6         '
+
+M34130 — Nitride Class Note — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34130J: 1 records; strings[0..3], numbers[0..3]; key lengths 26–26
+  Sample keys: 'BEY010              000000'
+
+M34277 — Atmosphere Log — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34277J: 2 records; strings[0..6], numbers[0..6]; key lengths 32–32
+  Sample keys: '0.00                457530190022', '1.30                457530190049'
+
+M34312 — Edit Cool Step — 2 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34312J: 2 records; no decoded array schema; key lengths 24–24
+  Sample keys: 'TEST                0010', 'TEST                0020'
+
+M34365 — Edit Machine Code Select — 60 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34365J: 60 records; no decoded array schema; key lengths 16–16
+  Sample keys: 'NUT*        0010', 'NUT*        0020', 'NUT*        0030'
+
+M34418 — Section — 10,342 records [USER CONFIRMED ABANDONED; data preserved]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34418J: 10,342 records; strings[0..18], numbers[0..30]; key lengths 34–34
+  Sample keys: 'AMS 2759 TEMPER               0100', 'AMS 2759/1                    0100', 'AMS 2759/1                    0110'
+
+M34518 — Quench Delay — 64 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M34518J: 64 records; strings[0..18], numbers[0..30]; key lengths 34–34
+  Sample keys: 'AMS 2770                      0100', 'AMS 2770                      0110', 'AMS 2770                      0120'
+
+M54006 — Paint Mix Action — 16 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54006J: 16 records; strings[0..8], numbers[0..8]; key lengths 20–20
+  Sample keys: 'ADD THE WORK ORDER  ', 'ADD THINNER         ', 'AIR DRY             '
+
+M54012 — Cart — 33 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54012J: 33 records; strings[0..8], numbers[0..8]; key lengths 8–8
+  Sample keys: 'A 100   ', 'A 101   ', 'A 102   '
+
+M54015 — Paint Recipe — 1 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54015J: 1 records; strings[0..18], numbers[0..18]; key lengths 20–20
+  Sample keys: 'PRIMER              '
+
+M54020 — Flame Spray Parameters — 6 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54020J: 6 records; no decoded array schema; key lengths 30–30
+  Sample keys: 'AMPS LIMIT                    ', 'LOAD WEIGHT LIMIT             ', 'NO ACID                       '
+
+M54106 — Paint Mix Action Note — 67 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54106J: 67 records; strings[0..3], numbers[0..3]; key lengths 26–26
+  Sample keys: 'ADD THE WORK ORDER  000001', 'ADD THE WORK ORDER  000002', 'ADD THE WORK ORDER  000003'
+
+M54206 — Paint Mix Action Log — 21 records
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54206J: 21 records; strings[0..6], numbers[0..6]; key lengths 32–32
+  Sample keys: 'ADD THINNER         458712194754', 'AIR DRY             458712194829', 'AIR DRY             458712194858'
+
+M54315 — Paint Recipe Actions — 13 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/M54315J: 13 records; no decoded array schema; key lengths 24–24
+  Sample keys: 'PRIMER              0010', 'PRIMER              0020', 'PRIMER              0030'
+
+MF4007 — Hardness Acceptance — 3,616 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4007J: 3,616 records; no decoded array schema; key lengths 24–24
+  Sample keys: '1100              000100', '1100              000110', '1100              000120'
+
+MF4024 — Material Temper — 3,394 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4024J: 3,394 records; no decoded array schema; key lengths 24–24
+  Sample keys: '2014              000100', '2014              000110', '2014              000120'
+
+MF4026 — Controller Type — 3 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4026J: 3 records; no decoded array schema; key lengths 20–20
+  Sample keys: '9205                ', 'DXM100              ', 'WORX PLATING BOX    '
+
+MF4064 — Quality Level — 5 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4064J: 5 records; no decoded array schema; key lengths 12–12
+  Sample keys: 'CS1         ', 'CS2         ', 'HOLD        '
+
+MF4097 — Comment Code — 63 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdata/MF4097: 0 records; no decoded array schema; key lengths ?–?
+  Sample keys: 
+  appdataJ/MF4097J: 63 records; no decoded array schema; key lengths 6–6
+  Sample keys: '100000', '101010', '101020'
+
+MF4414 — Quenchants — 3,074 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4414J: 3,074 records; strings[0..24], numbers[0..24]; key lengths 24–24
+  Sample keys: '10-2-3            000010', '10-2-3            000020', '1005              000010'
+
+MF4514 — Temper — 1,491 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4514J: 1,491 records; no decoded array schema; key lengths 24–24
+  Sample keys: '1015              000100', '1015              000110', '1015              000120'
+
+MF4614 — Carburize — 1 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4614J: 1 records; no decoded array schema; key lengths 24–24
+  Sample keys: '1018                0010'
+
+MF4814 — Nitriding Potential — 2 records [confirmed workflo keep-list]
+  AZ1001 table definition: missing; AZ1002 field definitions: 0
+  appdataJ/MF4814J: 2 records; no decoded array schema; key lengths 24–24
+  Sample keys: '1005              000100', '9310              000100'
+

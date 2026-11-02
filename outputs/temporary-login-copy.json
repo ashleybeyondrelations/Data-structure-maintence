@@ -1,0 +1,12 @@
+{
+  "source": "HR7020LOGINS",
+  "container": "HR7020LOGTMP",
+  "panel": "HR7020TMPSEC",
+  "newRecords": 13,
+  "sourceUnchanged": true,
+  "temporaryProperties": [
+    "login.password",
+    "login.rememberMe"
+  ],
+  "az1030ReferencesRetained": true
+}

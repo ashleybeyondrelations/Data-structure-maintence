@@ -1,0 +1,3192 @@
+{
+  "supportedAssignments": 59,
+  "unsupportedAssignments": 360,
+  "source": "AZ1033 A079/A080 with A027/A028 arguments",
+  "hooks": [
+    {
+      "screen": "AA9002ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": null
+    },
+    {
+      "screen": "AA9002MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": null
+    },
+    {
+      "screen": "AA9006ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "AA9006BODY01",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "AA9006COMMEN",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "AA9006MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "AA9006TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "AA9006",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "AA9011TABCTL",
+      "phase": "after",
+      "routine": "EMAILUTIL CREATEEMAILREQUEST",
+      "arguments": "AA9011.C000",
+      "adapter": null
+    },
+    {
+      "screen": "AA9029ADMINS",
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "arguments": "AA9029",
+      "adapter": null
+    },
+    {
+      "screen": "AA9029ATTACH",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AA9029ATTACH",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AA9029MASTER",
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "arguments": "AA9029",
+      "adapter": null
+    },
+    {
+      "screen": "AA9029TAB010",
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "arguments": "AA9029",
+      "adapter": null
+    },
+    {
+      "screen": "AA9029TABCTL",
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "arguments": "AA9029",
+      "adapter": null
+    },
+    {
+      "screen": "AA9089TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AA9089",
+      "adapter": null
+    },
+    {
+      "screen": "AA9090TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AA9090",
+      "adapter": null
+    },
+    {
+      "screen": "AA9099TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AA9089",
+      "adapter": null
+    },
+    {
+      "screen": "AP3010ATTACH",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AP3010ATTACH",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AP3010BIG010",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AP3010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AP3010BIG010",
+      "phase": "after",
+      "routine": "APUTILITIES CREATE_CHILDREN_AND_OPEN",
+      "arguments": "AP3010, getLocation()",
+      "adapter": null
+    },
+    {
+      "screen": "AP3010TABCTL",
+      "phase": "after",
+      "routine": "APUTILITES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AP3010",
+      "adapter": null
+    },
+    {
+      "screen": "AP3040BEYCTL",
+      "phase": "before",
+      "routine": "PURCHASING PURCHASEREQUISITION_SUM_REQ_COST_AND_PRICE",
+      "arguments": "AP3040, this",
+      "adapter": null
+    },
+    {
+      "screen": "AP3040CUSCTL",
+      "phase": "before",
+      "routine": "TRACKING MANAGES_INVENTORY RECEIVE_PURCHASE_REQUISITION",
+      "arguments": "AP3040",
+      "adapter": null
+    },
+    {
+      "screen": "AP3340TABCRT",
+      "phase": "after",
+      "routine": "TRACKING MANAGES_INVENTORY CREATE_REQUISITION_ITEMS_FOR_KIT",
+      "arguments": "AP3040, AP3340, false /* complain visually */",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010ATTACH",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010ATTACH",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010BIG001",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010BIG001",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_CHILDREN_AND_OPEN",
+      "arguments": "AR2010, getLocation()",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010NEWNEW",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010NEWNEW",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_CHILDREN_AND_OPEN",
+      "arguments": "AR2010, getLocation()",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010SPL001",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010SPL001",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010TABCT2",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010TABCT2",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010TABCTL",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AR2010TABSEC",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2010TABSEC",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "AR2011ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011PAYMEN",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB001",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB002",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB003",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB004",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB005",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB006",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB009",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB010",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB013",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB050",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TAB100",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TABCTL",
+      "phase": "after",
+      "routine": "PRICING SURCHARGEINIT",
+      "arguments": "AR2011",
+      "adapter": null
+    },
+    {
+      "screen": "AR2011TABPTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TABQBS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2011TABQBS",
+      "phase": "after",
+      "routine": "PRICING SURCHARGEINIT",
+      "arguments": "AR2011",
+      "adapter": null
+    },
+    {
+      "screen": "AR2012ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012QBOOKS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012TAB001",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012TAB050",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012TAB100",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2012TABQBS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2012",
+      "adapter": "compose-address"
+    },
+    {
+      "screen": "AR2014TAB050",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2011",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB001",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB005",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB010",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB011",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB015",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB016",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB030",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB090",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB091",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB092",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TAB100",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TABCTL",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TABCTS",
+      "phase": "after",
+      "routine": "VIEW PACKING_SLIP_R_U REDISTRIBUTE_CHARGES",
+      "arguments": "AR2015",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015TABCTU",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2015WCI100",
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "arguments": "AR2015,AZ1030.N001",
+      "adapter": null
+    },
+    {
+      "screen": "AR2340ADMINS",
+      "phase": "after",
+      "routine": "ARUTILITIES UPDATE_PS_IF_BOL_PS_CHANGED",
+      "arguments": "AR2340",
+      "adapter": null
+    },
+    {
+      "screen": "AR2340MASTER",
+      "phase": "after",
+      "routine": "ARUTILITIES UPDATE_PS_IF_BOL_PS_CHANGED",
+      "arguments": "AR2340",
+      "adapter": null
+    },
+    {
+      "screen": "AR2415ADMINS",
+      "phase": "after",
+      "routine": "PRICING TOTAL_INVOIC",
+      "arguments": "AR2015",
+      "adapter": null
+    },
+    {
+      "screen": "AR2415MASTER",
+      "phase": "after",
+      "routine": "PRICING TOTAL_INVOIC",
+      "arguments": "AR2015",
+      "adapter": null
+    },
+    {
+      "screen": "AR2415TAB010",
+      "phase": "after",
+      "routine": "PRICING TOTAL_INVOIC",
+      "arguments": "AR2015",
+      "adapter": null
+    },
+    {
+      "screen": "AR2415TABCTL",
+      "phase": "after",
+      "routine": "PRICING TOTAL_INVOIC",
+      "arguments": "AR2015",
+      "adapter": null
+    },
+    {
+      "screen": "AZ1312ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AZ1312",
+      "adapter": null
+    },
+    {
+      "screen": "AZ1312MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AZ1312",
+      "adapter": null
+    },
+    {
+      "screen": "AZ1312TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AZ1312",
+      "adapter": null
+    },
+    {
+      "screen": "AZ1395TABCTL",
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "arguments": "MF4500",
+      "adapter": null
+    },
+    {
+      "screen": "IC5025MAKE01",
+      "phase": "before",
+      "routine": "VIEW_IC ONHAND BEFORE_SAVING_NEW_ONHAND_FROM_ITEM",
+      "arguments": "IC5025",
+      "adapter": null
+    },
+    {
+      "screen": "IC5025TABCTL",
+      "phase": "after",
+      "routine": "VIEW ONHAND_U AFTER_SAVING",
+      "arguments": "IC5025, rise.handcode.tracking.InventoryLifeCyclePhase.UNSPECIFIED",
+      "adapter": null
+    },
+    {
+      "screen": "M14001ADMINS",
+      "phase": "before",
+      "routine": "VSAPEXCHANGE AP2VS_M14001",
+      "arguments": "M14001.C000",
+      "adapter": null
+    },
+    {
+      "screen": "M14001MASTER",
+      "phase": "before",
+      "routine": "VSAPEXCHANGE AP2VS_M14001",
+      "arguments": "M14001.C000",
+      "adapter": null
+    },
+    {
+      "screen": "M14001TAB010",
+      "phase": "before",
+      "routine": "VSAPEXCHANGE AP2VS_M14001",
+      "arguments": "M14001.C000",
+      "adapter": null
+    },
+    {
+      "screen": "M14001TABCTL",
+      "phase": "before",
+      "routine": "VSAPEXCHANGE AP2VS_M14001",
+      "arguments": "M14001.C000",
+      "adapter": null
+    },
+    {
+      "screen": "M14005SPL020",
+      "phase": "before",
+      "routine": "SPECVALIDATION SAVESPECIFICATION",
+      "arguments": "this, M14005, javaEditFrame.getIsCloseOnSave()",
+      "adapter": null
+    },
+    {
+      "screen": "M14005TABCTL",
+      "phase": "before",
+      "routine": "SPECVALIDATION SAVESPECIFICATION",
+      "arguments": "this, M14005, javaEditFrame.getIsCloseOnSave()",
+      "adapter": null
+    },
+    {
+      "screen": "M24009TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "M24009",
+      "adapter": null
+    },
+    {
+      "screen": "M24016TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M24016",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M24016TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE WRITENOTES",
+      "arguments": "Global.currentEditorBean,M24016.notes",
+      "adapter": null
+    },
+    {
+      "screen": "M24020TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M24020",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M24020TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE WRITENOTES",
+      "arguments": "Global.currentEditorBean,M24020.notes",
+      "adapter": null
+    },
+    {
+      "screen": "M54003ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003STNDRD",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003TAB000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003TAB001",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003TAB002",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54003TCTLHP",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": "preserve-notes-and-validate"
+    },
+    {
+      "screen": "M54004ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TAB000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TAB001",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TAB002",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TAB003",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TAB004",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TAB010",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54004TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54004",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "M54009ADMINS",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "M54009",
+      "adapter": null
+    },
+    {
+      "screen": "M54009MASTER",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "M54009",
+      "adapter": null
+    },
+    {
+      "screen": "M54010ATTACH",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "M54010ATTACH",
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "arguments": "AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "M54043TABCTL",
+      "phase": "after",
+      "routine": "VIEW PART_MASKING SUM_MASKING_TIME_AND_COST",
+      "arguments": "M54043",
+      "adapter": null
+    },
+    {
+      "screen": "M54302AUTO01",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "M54302",
+      "adapter": null
+    },
+    {
+      "screen": "M54302TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "M54302",
+      "adapter": null
+    },
+    {
+      "screen": "M54343ADMINS",
+      "phase": "after",
+      "routine": "VIEW PART_MASKING SUM_STEP_TIME_AND_COST",
+      "arguments": "M54343",
+      "adapter": null
+    },
+    {
+      "screen": "M54343MASTER",
+      "phase": "after",
+      "routine": "VIEW PART_MASKING SUM_STEP_TIME_AND_COST",
+      "arguments": "M54343",
+      "adapter": null
+    },
+    {
+      "screen": "M54370TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "M24009",
+      "adapter": null
+    },
+    {
+      "screen": "M54402ATTACH",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4000TAB020",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4000TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4002TABCTL",
+      "phase": "before",
+      "routine": "MFCSI199.PUB SAVE_TEMP",
+      "arguments": "MF4002, M54002, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4002TABENT",
+      "phase": "before",
+      "routine": "VIEW PART_R_U SAVE_PART_PLAN_WHILE_SAVING_PROCESS_MASTER",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4010TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4010",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "MF4010TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE WRITENOTES",
+      "arguments": "Global.currentEditorBean,MF4010.notes",
+      "adapter": null
+    },
+    {
+      "screen": "MF4012ADMINS",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4012",
+      "arguments": "MF4012.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4012MASTER",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4012",
+      "arguments": "MF4012.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4014TABCTL",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4014",
+      "arguments": "MF4014.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4023ADMINS",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4023",
+      "adapter": null
+    },
+    {
+      "screen": "MF4023MASTER",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4023",
+      "adapter": null
+    },
+    {
+      "screen": "MF4028ADMINS",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "arguments": "MF4028.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4028MASTER",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "arguments": "MF4028.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4028TAB010",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "arguments": "MF4028.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4028TAB020",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "arguments": "MF4028.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4028TAB030",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "arguments": "MF4028.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF4028TABCTL",
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "arguments": "MF4028.C000",
+      "adapter": null
+    },
+    {
+      "screen": "MF40336QHEAD",
+      "phase": "before",
+      "routine": "VIEW_MF WO_ITEM_LIST FINAL_CALCULATIONS_BEFORE_SAVING",
+      "arguments": "MF4033, \"BEY-5337\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF40336QHEAD",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040,new beanMF4034(), rise.handcode.tracking.WorkOrderLifecyclePhase.UDQTITEM",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033ADMINS",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040, MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033ATTACH",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033BAR010",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033GEN000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033GEN000",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033GEN010",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033GEN030",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033HPM010",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033HPM020",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033MASTER",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040, MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SAN002",
+      "phase": "before",
+      "routine": "VIEW_MF WO_ITEM_LIST FINAL_CALCULATIONS_BEFORE_SAVING",
+      "arguments": "MF4033, \"BEY-5337\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SAN002",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040,new beanMF4034(), rise.handcode.tracking.WorkOrderLifecyclePhase.UDQTITEM",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL001",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL001",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL002",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL002",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040,new beanMF4034(), rise.handcode.tracking.WorkOrderLifecyclePhase.UDQTITEM",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL003",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL003",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040,new beanMF4034(), rise.handcode.tracking.WorkOrderLifecyclePhase.UDQTITEM",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL010",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL011",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL020",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL021",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL030",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL040",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033SPL060",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB010",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB017",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB017",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040, MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB020",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB021",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB030",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB031",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB032",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB040",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB101",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB102",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB110",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TAB120",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABHPM",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABHPM",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABQ10",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABQ10",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABVWR",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TABVWR",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TEC010",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TEC020",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033TEC030",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033VIEWER",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033WEBAPP",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4033",
+      "adapter": null
+    },
+    {
+      "screen": "MF4033WEBAPP",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4033, MF4040, MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4035SPL000",
+      "phase": "before",
+      "routine": "PRICING WHEN_SAVING",
+      "arguments": "MF4035",
+      "adapter": null
+    },
+    {
+      "screen": "MF4035TABCTL",
+      "phase": "before",
+      "routine": "PRICING WHEN_SAVING",
+      "arguments": "MF4035",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040AUT000",
+      "phase": "before",
+      "routine": "VIEW PART_R_U CALCULATEPARTDIMENSIONSTRING",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040AUT000",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040AUT010",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040FROZEN",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040FRS001",
+      "phase": "before",
+      "routine": "VIEW PART_R_U CALCULATEPARTDIMENSIONSTRING",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040FRS001",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040FRS011",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040FRS060",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040HPI000",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040PWI000",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040QUICKQ",
+      "phase": "before",
+      "routine": "VIEW PART_R_U CALCULATEPARTDIMENSIONSTRING",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040QUICKQ",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SAN003",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SAN011",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL001",
+      "phase": "before",
+      "routine": "VIEW PART_R_U CALCULATEPARTDIMENSIONSTRING",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL001",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL005",
+      "phase": "before",
+      "routine": "VIEW PART_R_U CALCULATEPARTDIMENSIONSTRING",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL005",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL011",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL012",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040SPL060",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040TAB050",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040TABC01",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040TABCTF",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040TABQPR",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040TABWRX",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4040THR000",
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "arguments": "MF4034",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041ATTACH",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041AUT000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4041",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041AUT010",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041FROZEN",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041HPMSP0",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4041",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041SPL000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4041",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041SPL010",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041SPL020",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041SPL060",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4041",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041TAB003",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": null
+    },
+    {
+      "screen": "MF4041TAB004",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": null
+    },
+    {
+      "screen": "MF4042AUT000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4042",
+      "adapter": null
+    },
+    {
+      "screen": "MF4042AUT090",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4042TAB001",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4042TAB101",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4042TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4042",
+      "adapter": null
+    },
+    {
+      "screen": "MF4049SUPOUT",
+      "phase": "before",
+      "routine": "TRACKING CLOCK_MANAGER COMPLETE_OPEN_LABOR_AND_START",
+      "arguments": "this, MF4049, \"OFF-SITE\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050APT001",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"CREATE_ORDER\", AZ1030",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050APT004",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"PLANNING_ORDER\", AZ1030",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050BEY009",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050CHECPL",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050CHECTO",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050CHESCH",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050COOCT2",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050COOCTL",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050GEN000",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050GEN001",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"CREATE_ORDER\", AR2010",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050GEN009",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SAN001",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "AZ1030, MF4040, MF4050, \"CREATE_ORDER\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SAN001",
+      "phase": "after",
+      "routine": "VIEW ORDER_R_U AFTER_SAVING_WORK_ORDER",
+      "arguments": "MF4050, this, \"CREATE_ORDER\", javaEditFrame.getJavaClassId()",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL001",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "AZ1030, MF4040, MF4050, \"CREATE_ORDER\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL001",
+      "phase": "after",
+      "routine": "VIEW ORDER_R_U AFTER_SAVING_WORK_ORDER",
+      "arguments": "MF4050, this, \"CREATE_ORDER\", javaEditFrame.getJavaClassId()",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL004",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"PLANNING_ORDER\", AZ1030, MF4040",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL006",
+      "phase": "after",
+      "routine": "PRICING SAVEORDERPRICER",
+      "arguments": "MF4050, false /*release*/, AZ1030.N020 /*pricePp*/, this, javaEditFrame.getIsCloseOnSave()",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL008",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL009",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL013",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL014",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL015",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL016",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL017",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER_WITH_DEFERRED_SCHEDULE",
+      "arguments": "MF4050, false /* onsave, not expedite */",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL055",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL209",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U REQUIRE_NON_BLANK_VALUES_BEFORE_SAVING",
+      "arguments": "MF4050, \"A093\" /* pickedUpBy */",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL606",
+      "phase": "after",
+      "routine": "PRICING SAVEORDERPRICER",
+      "arguments": "MF4050, false /*release*/, AZ1030.N020 /*pricePp*/, this, javaEditFrame.getIsCloseOnSave()",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL_Q6",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL_QA",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL_QA",
+      "phase": "after",
+      "routine": "VIEW_MF WORK_ORDER COPY_WO_TO_PP_FOR_ESTIMATE",
+      "arguments": "AZ1030, MF4050, javaEditFrame.getJavaFrameId()",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL_QB",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL_QD",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050SPL_QD",
+      "phase": "after",
+      "routine": "VIEW_MF WORK_ORDER COPY_WO_TO_PP_FOR_ESTIMATE",
+      "arguments": "AZ1030, MF4050, javaEditFrame.getJavaFrameId()",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCCS",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCOM",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4050, this",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCPL",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCTH",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"CREATE_ORDER\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCTL",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCTO",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"CREATE_ORDER\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABCTS",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABQUA",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABQUO",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABTCS",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050TABTES",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050THRCT0",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "arguments": "MF4050, \"CREATE_ORDER\"",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050THRCTF",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050THRCTL",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050THRCTO",
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050THRSCH",
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER_WITH_DEFERRED_SCHEDULE",
+      "arguments": "MF4050, true /* expedite, not onsave */",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050WCI009",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4050WOL009",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4050",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051ADMINS",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051ATTACH",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051BAKE_C",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051BAKE_D",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051DEBUGR",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051HPCTL1",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051, true",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051MASTER",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051MRBFLR",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051MRBFLR",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051PAUSE0",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051PRICE0",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051PRICE1",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051QUOTE0",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL001",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL002",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL002",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL003",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL005",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL005",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL006",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL007",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL008",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL009",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL010",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL011",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL020",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL099",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL100",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL100",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL101",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL101",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL110",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL110",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL111",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL111",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL112",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL112",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL116",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL116",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL117",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL117",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL120",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL120",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL122",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL122",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL124",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL124",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL125",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL125",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL126",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL126",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL155",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL155",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL156",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL156",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL160",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL191",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL224",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPL224",
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "arguments": "this, MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051SPM070",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB000",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB002",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB004",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB005",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB006",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB007",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB100",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TAB101",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TABCTS",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TABMR2",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TABMRB",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051TABQPR",
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4051VIEWER",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4051",
+      "adapter": null
+    },
+    {
+      "screen": "MF4052ATTACH",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4052SHOW01",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4052SHWCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4052",
+      "adapter": null
+    },
+    {
+      "screen": "MF4052TAB001",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4052TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4052",
+      "adapter": null
+    },
+    {
+      "screen": "MF4061PPOCTL",
+      "phase": "before",
+      "routine": "VIEW QUOTATION_U CALCULATEPARTDIMENSIONSTRING",
+      "arguments": "MF4061",
+      "adapter": null
+    },
+    {
+      "screen": "MF4063ADMINS",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4063",
+      "adapter": null
+    },
+    {
+      "screen": "MF4063MASTER",
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4063",
+      "adapter": null
+    },
+    {
+      "screen": "MF4070TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4070",
+      "adapter": "preserve-notes"
+    },
+    {
+      "screen": "MF4070TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE WRITENOTES",
+      "arguments": "Global.currentEditorBean,MF4070.notes",
+      "adapter": null
+    },
+    {
+      "screen": "MF4090TABCTH",
+      "phase": "before",
+      "routine": "WOSERVICES SAVENOTIFICATIONVALIDATION",
+      "arguments": "MF4090",
+      "adapter": null
+    },
+    {
+      "screen": "MF4090TABCTL",
+      "phase": "before",
+      "routine": "WOSERVICES SAVENOTIFICATIONVALIDATION",
+      "arguments": "MF4090",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093ADMINS",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093MASTER",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093OMN300",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093OMNCTL",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TAB100",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TAB101",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TAB200",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TAB300",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TAB400",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TAB600",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4093TABCTL",
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "arguments": "MF4093",
+      "adapter": null
+    },
+    {
+      "screen": "MF4340TABORD",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4500TABCTL",
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "arguments": "MF4500",
+      "adapter": null
+    },
+    {
+      "screen": "MF4561ADMINS",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4561MASTER",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4561TAB000",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4041",
+      "adapter": null
+    },
+    {
+      "screen": "MF4561TAB001",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4561TAB004",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "M54003",
+      "adapter": null
+    },
+    {
+      "screen": "MF4640TABCTL",
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "arguments": "MF4640, MF4040, true /* write pp record, too */",
+      "adapter": null
+    },
+    {
+      "screen": "MF4650ADMINS",
+      "phase": "after",
+      "routine": "WO_UTILS UPDATE_CR",
+      "arguments": "MF4650",
+      "adapter": null
+    },
+    {
+      "screen": "MF4650MASTER",
+      "phase": "after",
+      "routine": "WO_UTILS UPDATE_CR",
+      "arguments": "MF4650",
+      "adapter": null
+    },
+    {
+      "screen": "MF4750TABCTL",
+      "phase": "before",
+      "routine": "VIEW MF WORK_ORDER_EXTRAS CREATE_OR_UPDATE_SERVICE_CHARGE",
+      "arguments": "MF4750, false /* write MF4750 */",
+      "adapter": null
+    },
+    {
+      "screen": "MF4790ATTACH",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4790SHOW01",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4790SHWCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4052",
+      "adapter": null
+    },
+    {
+      "screen": "MF4790TAB001",
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "arguments": "",
+      "adapter": null
+    },
+    {
+      "screen": "MF4790TABCTL",
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "arguments": "MF4052",
+      "adapter": null
+    },
+    {
+      "screen": "MF4850TABCTL",
+      "phase": "before",
+      "routine": "VIEW WO_EXCEPTIONS UPDATE_REVISED_DATE",
+      "arguments": "MF4850",
+      "adapter": null
+    }
+  ],
+  "summary": [
+    {
+      "phase": "before",
+      "routine": "SCREEN_CODE BEFORE_SAVE",
+      "count": 90
+    },
+    {
+      "phase": "after",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "count": 63
+    },
+    {
+      "phase": "before",
+      "routine": "SCREEN_CODE ON_SAVE",
+      "count": 57
+    },
+    {
+      "phase": "after",
+      "routine": "INHE_TECH TECH_TO_WO",
+      "count": 33
+    },
+    {
+      "phase": "before",
+      "routine": "PRICING EXPEDITE_CHG",
+      "count": 22
+    },
+    {
+      "phase": "after",
+      "routine": "WO_UTILS MOVE_STOP",
+      "count": 18
+    },
+    {
+      "phase": "before",
+      "routine": "PRICING UPDATEPSSTATUS",
+      "count": 14
+    },
+    {
+      "phase": "before",
+      "routine": "MFPARTSERVICES SAVERECORD",
+      "count": 11
+    },
+    {
+      "phase": "before",
+      "routine": "PRICING SAVE_MF4093",
+      "count": 11
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER",
+      "count": 9
+    },
+    {
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_DEFAULT_ADDRESSES",
+      "count": 8
+    },
+    {
+      "phase": "before",
+      "routine": "PRICING CREATETECHPRICE",
+      "count": 8
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW FEATURE AFTER_SAVING",
+      "count": 6
+    },
+    {
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4028",
+      "count": 6
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW PART_R_U CALCULATEPARTDIMENSIONSTRING",
+      "count": 5
+    },
+    {
+      "phase": "after",
+      "routine": "PRICING TOTAL_INVOIC",
+      "count": 4
+    },
+    {
+      "phase": "before",
+      "routine": "VSAPEXCHANGE AP2VS_M14001",
+      "count": 4
+    },
+    {
+      "phase": "after",
+      "routine": "SCREEN_CODE WRITENOTES",
+      "count": 4
+    },
+    {
+      "phase": "after",
+      "routine": "ARUTILITIES CREATE_CHILDREN_AND_OPEN",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "PRICING SURCHARGEINIT",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "ARUTILITIES UPDATE_PS_IF_BOL_PS_CHANGED",
+      "count": 2
+    },
+    {
+      "phase": "before",
+      "routine": "SPECVALIDATION SAVESPECIFICATION",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW PART_MASKING SUM_STEP_TIME_AND_COST",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4012",
+      "count": 2
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW_MF WO_ITEM_LIST FINAL_CALCULATIONS_BEFORE_SAVING",
+      "count": 2
+    },
+    {
+      "phase": "before",
+      "routine": "PRICING WHEN_SAVING",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW ORDER_R_U AFTER_SAVING_WORK_ORDER",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "PRICING SAVEORDERPRICER",
+      "count": 2
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U WHEN_SAVING_ORDER_WITH_DEFERRED_SCHEDULE",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW_MF WORK_ORDER COPY_WO_TO_PP_FOR_ESTIMATE",
+      "count": 2
+    },
+    {
+      "phase": "before",
+      "routine": "WOSERVICES SAVENOTIFICATIONVALIDATION",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "WO_UTILS UPDATE_CR",
+      "count": 2
+    },
+    {
+      "phase": "after",
+      "routine": "EMAILUTIL CREATEEMAILREQUEST",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "APUTILITIES CREATE_CHILDREN_AND_OPEN",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "APUTILITES CREATE_DEFAULT_ADDRESSES",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "PURCHASING PURCHASEREQUISITION_SUM_REQ_COST_AND_PRICE",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "TRACKING MANAGES_INVENTORY RECEIVE_PURCHASE_REQUISITION",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "TRACKING MANAGES_INVENTORY CREATE_REQUISITION_ITEMS_FOR_KIT",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW PACKING_SLIP_R_U REDISTRIBUTE_CHARGES",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW_IC ONHAND BEFORE_SAVING_NEW_ONHAND_FROM_ITEM",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW ONHAND_U AFTER_SAVING",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "VIEW PART_MASKING SUM_MASKING_TIME_AND_COST",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "MFCSI199.PUB SAVE_TEMP",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW PART_R_U SAVE_PART_PLAN_WHILE_SAVING_PROCESS_MASTER",
+      "count": 1
+    },
+    {
+      "phase": "after",
+      "routine": "VSAPEXCHANGE AP2VS_MF4014",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "TRACKING CLOCK_MANAGER COMPLETE_OPEN_LABOR_AND_START",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW ORDER_R_U REQUIRE_NON_BLANK_VALUES_BEFORE_SAVING",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW QUOTATION_U CALCULATEPARTDIMENSIONSTRING",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW MF WORK_ORDER_EXTRAS CREATE_OR_UPDATE_SERVICE_CHARGE",
+      "count": 1
+    },
+    {
+      "phase": "before",
+      "routine": "VIEW WO_EXCEPTIONS UPDATE_REVISED_DATE",
+      "count": 1
+    }
+  ]
+}

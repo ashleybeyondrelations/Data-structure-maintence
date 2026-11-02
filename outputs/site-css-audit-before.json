@@ -1,0 +1,975 @@
+{
+  "stylesheets": [
+    "style.css",
+    "java_layout.css",
+    "embedded.css",
+    "layout_shared.css",
+    "menu_cards.css"
+  ],
+  "rules": 608,
+  "parseErrors": [],
+  "selectorErrors": [
+    {
+      "file": "style.css",
+      "line": 1,
+      "selector": "dialog::backdrop",
+      "message": "(<IdentToken backdrop>, 'Expected a supported pseudo-element, got backdrop')"
+    }
+  ],
+  "emptyAtRules": [],
+  "imports": [],
+  "unresolvedVariables": [
+    "--columns",
+    "--span"
+  ],
+  "conflictingDeclarations": [
+    {
+      "context": [],
+      "selector": ".run-mode .studio-only",
+      "property": "display",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "display",
+          "value": "none",
+          "important": false,
+          "line": 4
+        },
+        {
+          "file": "style.css",
+          "property": "display",
+          "value": "none",
+          "important": true,
+          "line": 6
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".menu-cards",
+      "property": "display",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "display",
+          "value": "grid",
+          "important": false,
+          "line": 4
+        },
+        {
+          "file": "style.css",
+          "property": "display",
+          "value": "block",
+          "important": false,
+          "line": 14
+        },
+        {
+          "file": "style.css",
+          "property": "display",
+          "value": "grid",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".menu-cards",
+      "property": "grid-template-columns",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "repeat(auto-fill,minmax(245px,1fr))",
+          "important": false,
+          "line": 4
+        },
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "repeat(auto-fit,minmax(min(100%,420px),1fr))",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".menu-cards",
+      "property": "gap",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "gap",
+          "value": "16px",
+          "important": false,
+          "line": 4
+        },
+        {
+          "file": "style.css",
+          "property": "gap",
+          "value": "20px",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".menu-group",
+      "property": "margin",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "margin",
+          "value": "0 0 22px",
+          "important": false,
+          "line": 14
+        },
+        {
+          "file": "style.css",
+          "property": "margin",
+          "value": "0",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".menu-group-grid",
+      "property": "grid-template-columns",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "repeat(auto-fill,minmax(220px,1fr))",
+          "important": false,
+          "line": 14
+        },
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "repeat(auto-fill,minmax(180px,1fr))",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".menu-group-grid",
+      "property": "gap",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "gap",
+          "value": "12px",
+          "important": false,
+          "line": 14
+        },
+        {
+          "file": "style.css",
+          "property": "gap",
+          "value": "10px",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".query-builder",
+      "property": "min-height",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "min-height",
+          "value": "350px",
+          "important": false,
+          "line": 25
+        },
+        {
+          "file": "style.css",
+          "property": "min-height",
+          "value": "0",
+          "important": false,
+          "line": 26
+        }
+      ]
+    },
+    {
+      "context": [
+        "@media (max-width:740px)"
+      ],
+      "selector": ".query-picker",
+      "property": "min-height",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "min-height",
+          "value": "200px",
+          "important": false,
+          "line": 25
+        },
+        {
+          "file": "style.css",
+          "property": "min-height",
+          "value": "0",
+          "important": false,
+          "line": 26
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".java-field .field-control .field-preview",
+      "property": "padding",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "padding",
+          "value": "0 5px",
+          "important": true,
+          "line": 29
+        },
+        {
+          "file": "style.css",
+          "property": "padding",
+          "value": "0",
+          "important": true,
+          "line": 30
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".java-field .field-control .field-preview",
+      "property": "font-size",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "font-size",
+          "value": "13px",
+          "important": false,
+          "line": 29
+        },
+        {
+          "file": "style.css",
+          "property": "font-size",
+          "value": "12px",
+          "important": false,
+          "line": 30
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".java-field .field-control .field-preview",
+      "property": "min-width",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "min-width",
+          "value": "23px",
+          "important": false,
+          "line": 29
+        },
+        {
+          "file": "style.css",
+          "property": "min-width",
+          "value": "16px",
+          "important": false,
+          "line": 30
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-kinds",
+      "property": "gap",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "gap",
+          "value": "8px",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "style.css",
+          "property": "gap",
+          "value": "3px",
+          "important": false,
+          "line": 32
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-workspace",
+      "property": "height",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "height",
+          "value": "calc(100vh - 285px)",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "style.css",
+          "property": "height",
+          "value": "calc(100vh - 335px)",
+          "important": false,
+          "line": 33
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-zone-label",
+      "property": "font-size",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "font-size",
+          "value": "10px",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "font-size",
+          "value": "9px",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-zone-label",
+      "property": "padding",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "padding",
+          "value": "10px 0",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "padding",
+          "value": "0",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-frame-caption",
+      "property": "top",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "top",
+          "value": "-13px",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "top",
+          "value": "-12px",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-field-label",
+      "property": "line-height",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "line-height",
+          "value": "18px",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "line-height",
+          "value": "19px",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-fake-input",
+      "property": "padding",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "padding",
+          "value": "3px 6px",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "padding",
+          "value": "0 5px",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".md-group-heading>button",
+      "property": "padding",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "padding",
+          "value": "3px",
+          "important": false,
+          "line": 35
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "padding",
+          "value": "0",
+          "important": false,
+          "line": 14
+        }
+      ]
+    }
+  ],
+  "redundantDeclarations": [
+    {
+      "context": [
+        "@media (max-width:740px)"
+      ],
+      "selector": ".menu-cards",
+      "property": "grid-template-columns",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "1fr",
+          "important": false,
+          "line": 4
+        },
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "1fr",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [
+        "@media (max-width:740px)"
+      ],
+      "selector": ".menu-group-grid",
+      "property": "grid-template-columns",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "1fr",
+          "important": false,
+          "line": 14
+        },
+        {
+          "file": "style.css",
+          "property": "grid-template-columns",
+          "value": "1fr",
+          "important": false,
+          "line": 16
+        }
+      ]
+    },
+    {
+      "context": [
+        "@media (max-width:740px)"
+      ],
+      "selector": ".query-builder",
+      "property": "overflow",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "overflow",
+          "value": "auto",
+          "important": false,
+          "line": 25
+        },
+        {
+          "file": "style.css",
+          "property": "overflow",
+          "value": "auto",
+          "important": false,
+          "line": 26
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".java-field .field-control .field-preview",
+      "property": "flex",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "flex",
+          "value": "none",
+          "important": false,
+          "line": 29
+        },
+        {
+          "file": "style.css",
+          "property": "flex",
+          "value": "none",
+          "important": false,
+          "line": 30
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-viewport",
+      "property": "overflow",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "overflow",
+          "value": "auto",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "overflow",
+          "value": "auto",
+          "important": false,
+          "line": 12
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-fake-input",
+      "property": "position",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "position",
+          "value": "absolute",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "position",
+          "value": "absolute",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-fake-input",
+      "property": "background",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "background",
+          "value": "#fff",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "background",
+          "value": "#fff",
+          "important": false,
+          "line": 9
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-design-button",
+      "property": "border",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "border",
+          "value": "1px solid #b0c7da",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "border",
+          "value": "1px solid #b0c7da",
+          "important": false,
+          "line": 10
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-design-button",
+      "property": "background",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "background",
+          "value": "#eaf3fb",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "background",
+          "value": "#eaf3fb",
+          "important": false,
+          "line": 10
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-design-button",
+      "property": "border-radius",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "border-radius",
+          "value": "5px",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "border-radius",
+          "value": "5px",
+          "important": false,
+          "line": 10
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".sd-design-button",
+      "property": "color",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "color",
+          "value": "#23557b",
+          "important": false,
+          "line": 32
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "color",
+          "value": "#23557b",
+          "important": false,
+          "line": 10
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".md-group-heading",
+      "property": "margin",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "margin",
+          "value": "0 0 14px",
+          "important": false,
+          "line": 35
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "margin",
+          "value": "0 0 14px",
+          "important": false,
+          "line": 12
+        }
+      ]
+    },
+    {
+      "context": [],
+      "selector": ".md-group-heading",
+      "property": "min-height",
+      "declarations": [
+        {
+          "file": "style.css",
+          "property": "min-height",
+          "value": "42px",
+          "important": false,
+          "line": 35
+        },
+        {
+          "file": "layout_shared.css",
+          "property": "min-height",
+          "value": "42px",
+          "important": false,
+          "line": 12
+        }
+      ]
+    }
+  ],
+  "breakpoints": [
+    "@media (max-width:1000px)",
+    "@media (max-width:1150px)",
+    "@media (max-width:480px)",
+    "@media (max-width:740px)",
+    "@media (max-width:760px)",
+    "@media (min-width:1500px)"
+  ],
+  "colors": {
+    "#fff": 21,
+    "#1685d0": 10,
+    "#dce4ec": 8,
+    "#d6e0ea": 4,
+    "#edf0f1": 3,
+    "#086ab7": 3,
+    "#f8fafb": 3,
+    "#294553": 3,
+    "#e3f2fd": 3,
+    "#365159": 2,
+    "#edf1f1": 2,
+    "#527169": 2,
+    "#eef3f2": 2,
+    "#dce6e3": 2,
+    "#285c4f": 2,
+    "#7c9084": 2,
+    "#438f72": 2,
+    "#d4dfe9": 2,
+    "#edf2f7": 2,
+    "#e5f3ff": 2,
+    "#bdcad7": 2,
+    "#b0c7da": 2,
+    "#eaf3fb": 2,
+    "#23557b": 2,
+    "#edf2f5": 2,
+    "#cfdae3": 2,
+    "#21364b09": 2,
+    "#294e5d": 2,
+    "#d5e0e7": 2,
+    "#748692": 2,
+    "#2d7c88": 2,
+    "#3b536c": 2,
+    "#526579": 2,
+    "#143e64": 2,
+    "#be3244": 2,
+    "#e1e7ed": 2,
+    "#737b80": 2,
+    "#253b42": 1,
+    "#f5f7f8": 1,
+    "#183b3a": 1,
+    "#137f72": 1,
+    "#72828a": 1,
+    "#e1e7e9": 1,
+    "#d5dfe2": 1,
+    "#eef7f5": 1,
+    "#76b3a9": 1,
+    "#cedade": 1,
+    "#29424a": 1,
+    "#b5dcd5": 1,
+    "#153637": 1,
+    "#d2e1df": 1,
+    "#b6dacf": 1,
+    "#173e3a": 1,
+    "#92b4b1": 1,
+    "#779e9a": 1,
+    "#244b4b": 1,
+    "#9dbdb8": 1,
+    "#9bb8b5": 1,
+    "#113031": 1,
+    "#375555": 1,
+    "#7e9d9a": 1,
+    "#bed1ce": 1,
+    "#739c96": 1,
+    "#315c57": 1,
+    "#b1d4c8": 1,
+    "#244e4a": 1,
+    "#315150": 1,
+    "#91b3ac": 1,
+    "#77c2a3": 1,
+    "#86959a": 1,
+    "#c2ced1": 1,
+    "#3d595f": 1,
+    "#65877d": 1,
+    "#7d9597": 1,
+    "#dce8e5": 1,
+    "#eff6f3": 1,
+    "#6b827c": 1,
+    "#377a68": 1,
+    "#17353604": 1,
+    "#8d9ca1": 1,
+    "#3a5158": 1,
+    "#f6f9f9": 1,
+    "#97a4a8": 1,
+    "#4e8b7d": 1,
+    "#f9fbfb": 1,
+    "#e7eded": 1,
+    "#71868b": 1,
+    "#89999f": 1,
+    "#267663": 1,
+    "#85969b": 1,
+    "#365b5a": 1,
+    "#8e9fa4": 1,
+    "#b3d2c8": 1,
+    "#f6f9f8": 1,
+    "#859e96": 1,
+    "#78948d": 1,
+    "#f4f7f8": 1,
+    "#4b6670": 1,
+    "#eff2f2": 1,
+    "#63877c": 1,
+    "#528f7c": 1,
+    "#e4eeeb": 1,
+    "#47766c": 1,
+    "#0b292b40": 1,
+    "#29464b": 1,
+    "#122f395c": 1,
+    "#8a9ca1": 1,
+    "#f4f7f7": 1,
+    "#81979b": 1,
+    "#357d6a": 1,
+    "#839c94": 1,
+    "#29534d": 1,
+    "#143535": 1,
+    "#b7dacc": 1,
+    "#244a43": 1,
+    "#9abdb4": 1,
+    "#24413f": 1,
+    "#ffffff36": 1,
+    "#091e2740": 1,
+    "#82928e": 1,
+    "#ad4c42": 1,
+    "#899b94": 1,
+    "#e9efec": 1,
+    "#8fb2a7": 1,
+    "#7c9990": 1,
+    "#b8d2ca": 1,
+    "#284f49": 1,
+    "#7fa598": 1,
+    "#b8d0c8": 1,
+    "#81968d": 1,
+    "#748c82": 1,
+    "#b2c1ba": 1,
+    "#8b9c95": 1,
+    "#2b534d": 1,
+    "#315b53": 1,
+    "#244c45": 1,
+    "#90620e": 1,
+    "#5b6b68": 1,
+    "#244e48": 1,
+    "#e0eee7": 1,
+    "#527e70": 1,
+    "#637e73": 1,
+    "#f3f7f5": 1,
+    "#dee8e2": 1,
+    "#2f6955": 1,
+    "#7a8e85": 1,
+    "#617e70": 1,
+    "#e1e9e4": 1,
+    "#83ad91": 1,
+    "#e0e8e2": 1,
+    "#fbfdfb": 1,
+    "#936459": 1,
+    "#71867a": 1,
+    "#809387": 1,
+    "#f5f8f5": 1,
+    "#a34d42": 1,
+    "#e1e9e2": 1,
+    "#b3cdbd": 1,
+    "#edf5ef": 1,
+    "#64816d": 1,
+    "#e5f0e9": 1,
+    "#8ab39a": 1,
+    "#e1e9e3": 1,
+    "#71877b": 1,
+    "#eef5ef": 1,
+    "#a05442": 1,
+    "#586b7f": 1,
+    "#edf1f5": 1,
+    "#f7fafc": 1,
+    "#728095": 1,
+    "#c5cfda": 1,
+    "#152f4920": 1,
+    "#758498": 1,
+    "#bccbd9": 1,
+    "#718398": 1,
+    "#f0f4f8": 1,
+    "#8a97a5": 1,
+    "#1b91dd": 1,
+    "#e4f4ff": 1,
+    "#6caddc": 1,
+    "#3e4c5c": 1,
+    "#6d7d8d": 1,
+    "#1685d00d": 1,
+    "#bbcbd9": 1,
+    "#76889b": 1,
+    "#718094": 1,
+    "#f8fafc": 1,
+    "#7b8c9a": 1,
+    "#728a9b": 1,
+    "#ad7c3a": 1,
+    "#adc6d8": 1,
+    "#407992": 1,
+    "#e9f5ff": 1,
+    "#f6f9fb": 1,
+    "#7890a1": 1,
+    "#a53535": 1,
+    "#fafbfc": 1,
+    "#d5dce3": 1,
+    "#bbc7d2": 1,
+    "#a9bbcc": 1,
+    "#e6eff8": 1,
+    "#b9c8d5": 1,
+    "#263d50": 1,
+    "#edf3f8": 1,
+    "#e8edf2": 1,
+    "#f2f6fa": 1,
+    "#deedf9": 1,
+    "#5b91b9": 1,
+    "#f5f8fa": 1,
+    "#d6e0e8": 1,
+    "#7b8d9c": 1,
+    "#94b9d3": 1,
+    "#718697": 1,
+    "#397488": 1,
+    "#6f8aa0": 1,
+    "#b8c8d6": 1,
+    "#d58b20": 1,
+    "#ad3434": 1,
+    "#7b858b": 1,
+    "#eff6f1": 1,
+    "#f5faf9": 1,
+    "#79a89e": 1,
+    "#18382b12": 1,
+    "#267b70": 1,
+    "#eef0f1": 1,
+    "#d6dadd": 1,
+    "#e3e7e8": 1
+  },
+  "interpretation": "Conflicts are same-selector/property in the same at-rule context. Responsive, authored metadata geometry, editor affordances and scoped component overrides require review; findings alone are not defects."
+}

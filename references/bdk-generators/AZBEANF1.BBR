@@ -1,0 +1,439 @@
+0010 REM '04.15.2025 - AZBEANF1.BBR - Read Data
+0015 REM 0 SDP
+0030 REM 
+0035 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0040 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0045 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0050 REM 
+0055 REM                           All Rights Reserved
+0060 REM            April 1, 2004      Version 4.00.00
+0065 REM 
+1010 ENTER ; PRECISION 8
+1100 REM 1100, 5
+1105 LET LINE$=" // AZBEANF1 Data Read"
+1110 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1115 REM 
+1120 REM   Initialize readloop
+1125 LET LINE$="public boolean read( String conditions ) { "
+1130 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1135 REM 
+1140 LET LINE$=$09$+"try { "
+1145 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1150 REM 
+1155 LET LINE$=$09$+$09$+"ResultSet rsData = Global.executeQuery( "+$22$+"SELECT "
+1160 FOR J=0 TO J_KEY_SEGMENTS-1
+1165 LET LINE$=LINE$+" "+J_KEY_SQL_DATA$[J]+" "
+1170 IF J<J_KEY_SEGMENTS-1 THEN LET LINE$=LINE$+","
+1175 NEXT J
+1180 REM 
+1185 LET LINE$=LINE$+" FROM "+J_TABLE$+" WHERE "+$22$+"+conditions ); "
+1190 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1195 REM 
+1200 LET LINE$=$09$+$09$+"if ( rsData == null ) { padData(); return false; } "
+1205 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1210 REM 
+1215 LET LINE$=$09$+$09$+"currentKey = 0; rsData.beforeFirst(); selectedKeys.clear(); "
+1220 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1225 REM 
+1230 LET LINE$=$09$+$09$+"while ( rsData.next() ) { "
+1235 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1240 REM 
+1245 LET LINE$=$09$+$09$+$09$+"varArray<String> key = new varArray<>(); "
+1250 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1255 FOR J=0 TO J_KEY_SEGMENTS-1
+1260 REM 
+1265 LET LINE$=$09$+$09$+$09$+"key.add( rsData.getString( "+$22$+J_KEY_SQL_DATA$[J]+$22$+" ) ); "
+1270 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1275 NEXT J
+1280 REM 
+1285 LET LINE$=$09$+$09$+$09$+"selectedKeys.add( key ); } "
+1290 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1295 REM 
+1300 LET LINE$=$09$+$09$+" try { rsData.close(); } catch ( Exception ignored ) {}  "
+1305 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1310 REM 
+1315 LET LINE$=$09$+$09$+"numResults = selectedKeys.size(); return setData(); "
+1320 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1325 REM 
+1330 LET LINE$=$09$+"} catch ( Exception e ){ if ( e.getMessage() != null )if ( e.getMessage().contains( ""object is closed"" ) ) "
+1335 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1340 REM 
+1345 LET LINE$=$09$+$09$+"return read( conditions ); padData(); return false; } "
+1350 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1355 REM 
+1360 LET LINE$="} "
+1365 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1370 REM 
+1375 REM   Initialize readloop
+1380 LET LINE$="public boolean readNext() { "
+1385 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1390 REM 
+1395 LET LINE$=$09$+"if ( currentKey +1 < numResults ) { currentKey++; return setData(); } "
+1400 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1405 LET LINE$=$09$+"else { padData(); return false; } "
+1410 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1415 LET LINE$="} "
+1420 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1425 REM 
+1430 LET LINE$="public boolean readData( "
+1435 FOR J=0 TO J_KEY_SEGMENTS-1
+1440 LET LINE$=LINE$+"String r_key"+STR(J)+FILL(MIN(J_KEY_SEGMENTS-J-1,1),", ")
+1445 NEXT J
+1450 LET LINE$=LINE$+" ) { "
+1455 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1460 REM 
+1465 LET LINE$=$09$+"return readData( "
+1470 FOR J=0 TO J_KEY_SEGMENTS-1
+1475 LET LINE$=LINE$+"r_key"+STR(J)+FILL(MIN(J_KEY_SEGMENTS-J-1,1),", ")
+1480 NEXT J
+1485 LET LINE$=LINE$+", false ); } "
+1490 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1495 REM 
+1500 REM 
+1505 LET LINE$="public boolean readData( "
+1510 FOR J=0 TO J_KEY_SEGMENTS-1
+1515 LET LINE$=LINE$+"String r_key"+STR(J)+FILL(MIN(J_KEY_SEGMENTS-J-1,1),", ")
+1520 NEXT J
+1525 LET LINE$=LINE$+", boolean copy ) { "
+1530 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1535 REM 
+1540 LET LINE$=$09$+"if ( r_key0 == null || r_key0.isEmpty() ) { currentKey = 0; "
+1545 LET LINE$=LINE$+"selectedKeys.clear(); padData(); return false; } "
+1550 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1555 REM 
+1560 LET LINE$=$09$+"try { "
+1565 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1570 REM 
+1575 LET LINE$=$09$+$09$+"ResultSet rsData = Global.executeQuery( "+$22$+"SELECT "
+1580 FOR J=0 TO J_KEY_SEGMENTS-1
+1585 LET LINE$=LINE$+" "+J_KEY_SQL_DATA$[J]+" "
+1590 IF J<J_KEY_SEGMENTS-1 THEN LET LINE$=LINE$+","
+1595 NEXT J
+1600 LET LINE$=LINE$+" FROM "+J_TABLE$+" WHERE "
+1605 REM 
+1610 FOR J=0 TO J_KEY_SEGMENTS-1
+1615 LET LINE$=LINE$+" "+J_KEY_SQL_DATA$[J]+" = '"+$22$
+1620 LET LINE$=LINE$+"+r_key"+STR(J)+" + "+$22$+"' "+FILL(MIN((J_KEY_SEGMENTS-J-1)*3,3),"AND")
+1625 NEXT J
+1630 REM 
+1635 LET LINE$=LINE$+$22$+" ); "
+1640 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1645 REM 
+1650 LET LINE$=$09$+$09$+"currentKey = 0; rsData.first(); selectedKeys.clear(); "
+1655 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1660 REM 
+1665 LET LINE$=$09$+$09$+"varArray<String> key = new varArray<>(); "
+1670 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1675 REM 
+1680 FOR J=0 TO J_KEY_SEGMENTS-1
+1685 LET LINE$=$09$+$09$+"key.add( rsData.getString( "+$22$+J_KEY_SQL_DATA$[J]+$22$+" ) ); "
+1690 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1695 NEXT J
+1700 REM 
+1705 LET LINE$=$09$+$09$+"selectedKeys.add( key ); try { rsData.close(); } "
+1710 LET LINE$=LINE$+"catch ( Exception err){} "
+1715 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1720 REM 
+1725 LET LINE$=$09$+$09$+"if ("
+1730 FOR J=0 TO J_KEY_SEGMENTS-1
+1735 LET LINE$=LINE$+" r_key"+STR(J)+".trim().equalsIgnoreCase( key.get( "
+1740 LET LINE$=LINE$+STR(J)+" ).trim() ) "+FILL(MIN((J_KEY_SEGMENTS-J-1)*2,2),"&")
+1745 NEXT J
+1750 LET LINE$=LINE$+" ) { "
+1755 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1760 REM 
+1765 LET LINE$=$09$+$09$+$09$+"numResults = 1; setData(); try { rsData.close(); } "
+1770 LET LINE$=LINE$+"catch ( Exception ignored ) {} "
+1775 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1780 LET LINE$=$09$+$09$+"return true; } "
+1785 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1790 LET LINE$=$09$+$09$+"else { padData(); } return false; } "
+1795 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1800 REM 
+1805 LET LINE$=$09$+"catch ( Exception e ){"
+1810 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1815 REM 
+1820 LET LINE$=$09$+$09$+"if ( copy && ! r_key"+STR(J_KEY_SEGMENTS-1)+".isEmpty()"
+1825 IF J_KEY_SEGMENTS=1 THEN LET LINE$=LINE$+" && read( "+$22$+"1=1"+$22$; GOTO SKIPREAD_FINISHED FI
+1830 REM 
+1835 LET LINE$=LINE$+" && readAllOf( "
+1840 IF J_KEY_SEGMENTS=2 THEN GOTO SKIPREAD_LAST_K
+1845 REM 
+1850 FOR IND=0 TO J_KEY_SEGMENTS-3
+1855 LET LINE$=LINE$+" r_key"+STR(IND)+","
+1860 NEXT IND
+1865 REM 
+1870 SKIPREAD_LAST_K: 
+1875 LET LINE$=LINE$+" r_key"+STR(J_KEY_SEGMENTS-2)
+1880 REM 
+1885 SKIPREAD_FINISHED: 
+1890 LET LINE$=LINE$+" ) ) { "
+1895 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1900 REM 
+1905 LET LINE$=$09$+$09$+$09$+"lookupAll lookupCopy = new lookupAll( new "
+1910 LET LINE$=LINE$+"javax.swing.JFrame(), true, 20, 50, "+$22$+J_BDK_TABLE$(1,2)+$22$+", "+$22$
+1915 LET LINE$=LINE$+J_BDK_TABLE$(3,4)+$22$+", "+$22$+"MASTER"+$22$+", MASTER_index,"
+1920 LET LINE$=LINE$+$22$+" 1=0 AND "+$22$+" ); "
+1925 LET CT$[0]="BEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1930 REM 
+1935 LET LINE$=$09$+$09$+$09$+"String conditions = "+$22$+" 1=1 AND "+$22$+"; "
+1940 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1945 REM 
+1950 FOR K=0 TO J_KEY_SEGMENTS-2
+1955 LET LINE$=$09$+$09$+"if ( ! "+J_KEY_BDK_DATA$[K]+".isEmpty() ) conditions += "+$22$+J_TABLE$+"."+J_KEY_SQL_DATA$[K]+" = '"+$22$+"+ "+J_KEY_BDK_DATA$[K]+" +"+$22$+"' AND "+$22$+"; "
+1960 IF J_KEY_SEGMENTS>1 THEN LET CT$[0]="BEANF1."+STR(TCB(4)); GOSUB WRITE_LINE FI
+1965 NEXT K
+1970 REM 
+1975 LET LINE$=$09$+$09$+$09$+"lookupCopy.conditions = conditions; "
+1980 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1985 LET LINE$=$09$+$09$+$09$+"lookupCopy.refresh(); "
+1990 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+1995 REM 
+2000 LET LINE$=$09$+$09$+$09$+"lookupCopy.setTitle( "+$22$+"Copying to "
+2005 FOR I=0 TO J_KEY_SEGMENTS-1
+2010 LET LINE$=LINE$+$22$+"+ r_key"+STR(I)+" +"+$22$+"-"
+2015 NEXT I
+2020 LET LINE$=LINE$+". Select record to copy from: "+$22$+" ); "
+2025 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2030 REM 
+2035 LET LINE$=$09$+$09$+$09$+"lookupCopy.setModal( true ); lookupCopy.setVisible( true ); "
+2040 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2045 REM 
+2050 LET LINE$=$09$+$09$+$09$+"try { readData( "
+2055 FOR J=0 TO J_KEY_SEGMENTS-1
+2060 LET LINE$=LINE$+"lookupCopy.selectedKey.get( "+STR(J)+" )"
+2065 LET LINE$=LINE$+""+FILL(MIN(J_KEY_SEGMENTS-J-1,1),", ")
+2070 NEXT J
+2075 LET LINE$=LINE$+", false ); "
+2080 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2085 REM 
+2090 LET LINE$=$09$+$09$+$09$+$09$+"beanAll clonerBean = new beanAll( """+J_BDK_TABLE$(1,2)+""", """+J_BDK_TABLE$(3)+""" ); "
+2095 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2100 REM 
+2105 REM        clonerBean.copy( new varArray<String>(lookupCopy.selectedKey.get(0),lookupCopy.selectedKey.get(1)), new varArray<String>(r_key0,r_key1), false );
+2110 LET LINE$=$09$+$09$+$09$+$09$+"clonerBean.copy( new varArray<>("
+2115 FOR L=0 TO J_KEY_SEGMENTS-1
+2120 LET LINE$=LINE$+" lookupCopy.selectedKey.get( "+STR(L)+" )"
+2125 LET LINE$=LINE$+""+FILL(MIN(J_KEY_SEGMENTS-L-1,1),", ")
+2130 NEXT L
+2135 LET LINE$=LINE$+" ), new varArray<>("
+2140 FOR M=0 TO J_KEY_SEGMENTS-1
+2145 LET LINE$=LINE$+" r_key"+STR(M)
+2150 LET LINE$=LINE$+""+FILL(MIN(J_KEY_SEGMENTS-M-1,1),",")
+2155 NEXT M
+2160 LET LINE$=LINE$+" ), false ); "
+2165 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2170 REM 
+2175 LET LINE$=$09$+$09$+$09$+"} "
+2180 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2185 REM 
+2190 LET LINE$=$09$+$09$+"catch ( Exception err ) { "
+2195 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2200 REM 
+2205 LET LINE$=$09$+$09$+$09$+"if ( err.getMessage().contains( ""object is closed"" ) ) return readData( "
+2210 FOR J=0 TO J_KEY_SEGMENTS-1
+2215 LET LINE$=LINE$+"r_key"+STR(J)+", "
+2220 NEXT J
+2225 LET LINE$=LINE$+"copy ); "
+2230 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2235 REM 
+2240 LET LINE$=$09$+$09$+$09$+"padData(); } "
+2245 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2250 REM 
+2255 LET LINE$=$09$+$09$+"lookupCopy.dispose(); "
+2260 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2265 REM 
+2270 LET LINE$=$09$+$09$+""
+2275 FOR J=0 TO J_KEY_SEGMENTS-1
+2280 LET LINE$=LINE$+"C00"+STR(J)+" = r_key"+STR(J)+"; "
+2285 NEXT J
+2290 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2295 REM 
+2300 LET LINE$=$09$+$09$+"return false; "
+2305 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2310 REM 
+2315 LET LINE$=$09$+"} "
+2320 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2325 REM 
+2330 LET LINE$=$09$+"padData(); "
+2335 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2340 REM 
+2345 LET LINE$=$09$+""
+2350 FOR J=0 TO J_KEY_SEGMENTS-1
+2355 LET LINE$=LINE$+"C00"+STR(J)+" = r_key"+STR(J)+"; "
+2360 NEXT J
+2365 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2370 REM 
+2375 LET LINE$=$09$+"return false; } "
+2380 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2385 LET LINE$="} "
+2390 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2395 REM - - - - -
+2400 LET LINE$="/**Records of full/partial id*/ public boolean readAllOf( String... someOfId"
+2405 LET LINE$=LINE$+" ) { return super.readAllOf( someOfId, idSqlNames ); } "
+2410 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2415 REM - - - - -
+2420 LET LINE$="/** Adopt value of current record */ public boolean setData(){"
+2425 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2430 REM 
+2435 LET LINE$=$09$+"if ( selectedKeys.isEmpty() ) { padData(); return false; } "
+2440 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2445 REM 
+2450 LET LINE$="ResultSet rsData=Global.executeQuery("+$22$+"SELECT * FROM "+J_TABLE$+" WHERE "
+2455 FOR J=0 TO J_KEY_SEGMENTS-1
+2460 LET LINE$=LINE$+" "+J_KEY_SQL_DATA$[J]+" = '"+$22$
+2465 LET LINE$=LINE$+"+selectedKeys.get(currentKey).get("+STR(J)+") + "+$22$+"' "+FILL(MIN((J_KEY_SEGMENTS-J-1)*3,3),"and")
+2470 NEXT J
+2475 LET LINE$=LINE$+$22$+");"
+2480 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2485 REM 
+2490 LET LINE$="try { if ( rsData == null ) { padData(); return false; } else { rsData.first(); } "
+2495 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2500 REM 
+2505 LET LINE$="if ( currentKey > numResults || numResults <= 0 ){ padData(); return false; } "
+2510 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2515 REM 
+2520 LET LINE$="String temp; "
+2525 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2530 REM 
+2535 SCAN_FIELDS: 
+2540 READ (3,KEY=FF$[0],DOM=NEXT_FIELD)
+2545 NEXT_FIELD: READ (3,END=EOFIELDS)DD$[ALL],DD[ALL]
+2550 IF DD$[0](1,6)<>FF$[0] THEN GOTO EOFIELDS
+2555 IF POS(DD$[0](7,1)="X") THEN GOTO NEXT_FIELD
+2560 IF DD$[0](7,4)="A000" THEN GOTO NEXT_FIELD
+2565 IF POS(CVS(DD$[1],3)="N/A.Reserved BDK") THEN GOTO NEXT_FIELD
+2570 LET CALL$="progAZ/AZJAVA45.BBR"; CALL CALL$; REM Refactored AZFLDS45.BBR
+2575 IF !(JAVA_DB) THEN GOTO NEXT_FIELD; REM sdp.11.17.14
+2580 REM 
+2585 FORK: 
+2590 IF DD$[29]="INPUTE" THEN GOSUB INPUTE
+2595 IF DD$[29]="INPUTB" THEN GOSUB INPUTB
+2600 IF DD$[29]="INPUTN" OR DD$[2]="B5" THEN GOSUB INPUTN
+2605 IF DD$[29]="INPUTD" THEN GOSUB INPUTD
+2610 IF DD$[29]="LISTBN" THEN GOSUB LISTBN
+2615 IF DD$[29]="RADIOB" THEN GOSUB RADIOB
+2620 IF DD$[29]="CHECKB" AND DD$[2]<>"B5" THEN GOSUB CHECKB
+2625 GOTO NEXT_FIELD
+2630 EOFIELDS: 
+2635 REM 
+2640 LET LINE$="try{notes=rsData.getString("+$22$+"notes"+$22$+");}catch (Exception err){}"
+2645 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2650 LET LINE$="if (null==notes)notes="+$22$+$22$+";"
+2655 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2660 REM 
+2665 LET LINE$="activeData=true;"
+2670 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2675 REM 
+2680 LET LINE$="rsData.close();"
+2685 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2690 REM 
+2695 LET LINE$="return true;"
+2700 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2705 REM 
+2710 LET LINE$="}"
+2715 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2720 REM 
+2725 LET LINE$="catch (Exception e){if (e.getMessage().contains(""object is closed""))return setData();padData();return false;}"
+2730 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2735 REM 
+2740 LET LINE$="}"
+2745 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+2750 REM 
+2755 GOTO CLEAN_UP
+2760 REM 
+2765 REM 
+2770 REM 
+3100 INPUTE: REM 3100,5  TextField
+3105 LET STRING_MANIPULATION$=".trim()"
+3110 IF DD$[2]="C1" THEN LET STRING_MANIPULATION$=STRING_MANIPULATION$+".toUpperCase()"
+3115 REM 
+3120 LET LINE$="try { temp = rsData.get"+J_VAR_TYPE$+"( "+$22$+J_SQL_DATA$+$22$+" ); "
+3125 LET LINE$=LINE$+"if ( temp != null ) { "+J_BDK_DATA$+" = temp"+STRING_MANIPULATION$+"; } "
+3130 LET LINE$=LINE$+"else { "+J_BDK_DATA$+" = "+$22$+$22$+"; } } catch ( Exception er ) { "
+3135 LET LINE$=LINE$+J_BDK_DATA$+" = "+$22$+$22$+"; } S"+J_BDK_DATA$+" = "+J_BDK_DATA$+"; "
+3140 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+3145 REM 
+3150 RETURN 
+3155 REM 
+3200 INPUTB: REM 3200,5  TextArea
+3205 REM 
+3210 LET LINE$="try { "+J_BDK_DATA$+" = rsData.get"+J_VAR_TYPE$+"( "+$22$+J_SQL_DATA$+$22$+" ); "
+3215 LET LINE$=LINE$+"} catch ( Exception err ) { "+J_BDK_DATA$+" = "+$22$+$22$+"; } "
+3220 LET LINE$=LINE$+"if ( "+J_BDK_DATA$+" == null ) { "+J_BDK_DATA$+" = "+$22$+$22$+"; } "
+3225 LET LINE$=LINE$+"S"+J_BDK_DATA$+" = "+J_BDK_DATA$+"; "
+3230 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+3235 REM 
+3240 RETURN 
+4000 INPUTN: REM 4000,5  TextField
+4005 REM 
+4010 LET TMP_VAR_TYPE$=J_VAR_TYPE$
+4015 IF TMP_VAR_TYPE$="Integer" THEN LET TMP_VAR_TYPE$="Int"
+4020 LET LINE$="try { "+J_BDK_DATA$+" = rsData.get"+TMP_VAR_TYPE$+"( "+$22$+J_SQL_DATA$+$22$+" ); "
+4025 LET LINE$=LINE$+"} catch ( Exception err ) { "+J_BDK_DATA$+" = "+J_DEFAULT$+"; } "
+4030 LET LINE$=LINE$+"if ( "+J_BDK_DATA$+" == null) {"+J_BDK_DATA$+" = "+J_DEFAULT$+"; } "
+4035 LET LINE$=LINE$+"S"+J_BDK_DATA$+" = "+J_BDK_DATA$+"; "
+4040 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+4045 REM 
+4050 RETURN 
+4055 REM 
+5000 INPUTD: REM 5000,5  DateChooser
+5005 REM 
+5010 LET TMP_TYPE$="Date"
+5015 IF CVS(J_DD$[2],3)="J2" THEN LET TMP_TYPE$="Timestamp"
+5020 REM 
+5025 REM  LET LINE$="try { "+J_BDK_DATA$+" = rsData.get"+TMP_TYPE$+"( "+$22$+J_SQL_DATA$+$22$+" ); "
+5030 REM  LET LINE$=LINE$+"} catch ( Exception err ) {} "
+5035 REM  LET LINE$=LINE$+"if ( "+J_BDK_DATA$+" == null) {} "
+5040 REM  LET LINE$=LINE$+"S"+J_BDK_DATA$+" = "+J_BDK_DATA$+"; "
+5045 REM  LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+5050 REM 
+5055 LET LINE$=$09$+"try { "+J_BDK_DATA$+" = rsData.get"+TMP_TYPE$+"( "+$22$
+5060 LET LINE$=LINE$+J_SQL_DATA$+$22$+" ); } catch ( Exception ignored ) {} "
+5065 LET LINE$=LINE$+"if ( "+J_BDK_DATA$+" == null ) S"+J_BDK_DATA$+" = null;"
+5070 LET LINE$=LINE$+" else S"+J_BDK_DATA$+" = new "+TMP_TYPE$+"( "+J_BDK_DATA$
+5075 LET LINE$=LINE$+".getTime() ); "
+5080 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+5085 REM 
+5090 RETURN 
+5500 CHECKB: REM 5500,5  CheckBox
+5505 REM 
+5510 LET LINE$="try { "+J_BDK_DATA$+" = rsData.get"+J_VAR_TYPE$+"( "+$22$+J_SQL_DATA$+$22$+" ); "
+5515 LET LINE$=LINE$+"} catch ( Exception err ) { "+J_BDK_DATA$+" = false; } "
+5520 LET LINE$=LINE$+"if ( "+J_BDK_DATA$+" == null ) { "+J_BDK_DATA$+" = false; } "
+5525 LET LINE$=LINE$+"S"+J_BDK_DATA$+" = "+J_BDK_DATA$+";"
+5530 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+5535 REM 
+5540 RETURN 
+5545 REM 
+6000 RADIOB: REM 6000,5  RadioButton
+6005 REM 
+6010 LET LINE$="try{ "+J_BDK_DATA$+"=rsData.get"+J_VAR_TYPE$+"("+$22$+J_SQL_DATA$+$22$+");"
+6015 LET LINE$=LINE$+"}catch (Exception err){"+J_BDK_DATA$+"=false;}"
+6020 LET LINE$=LINE$+"if ("+J_BDK_DATA$+"==null) {"+J_BDK_DATA$+"=false;}"
+6025 LET LINE$=LINE$+"S"+J_BDK_DATA$+"="+J_BDK_DATA$+";"
+6030 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+6035 REM 
+6040 RETURN 
+6045 REM 
+7000 LISTBN: REM 7000,5  ComboBox
+7005 REM 
+7010 LET LINE$="try{ "+J_BDK_DATA$+"=rsData.get"+J_VAR_TYPE$+"("+$22$+J_SQL_DATA$+$22$+");"
+7015 LET LINE$=LINE$+"}catch (Exception err){"+J_BDK_DATA$+"="+$22$+$22$+";}"
+7020 LET LINE$=LINE$+"if ("+J_BDK_DATA$+"==null) {"+J_BDK_DATA$+"="+$22$+$22$+";}"
+7025 LET LINE$=LINE$+"S"+J_BDK_DATA$+"="+J_BDK_DATA$+";"
+7030 LET CT$[0]=" AZBEANF1."+STR(TCB(4)); GOSUB WRITE_LINE
+7035 REM 
+7040 RETURN 
+7045 REM 
+9000 CLEAN_UP: REM 9000,5
+9005 REM 
+9010 EXIT 
+9015 REM 
+10000 WRITE_LINE: REM 10000,5
+10005 LET LINE$=STR(CODE_LINE:"000000")+TAB$[TAB]+LINE$
+10010 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+10015 LET CODE_LINE=CODE_LINE+2
+10020 RETURN 
+10025 REM 
+10030 REM 

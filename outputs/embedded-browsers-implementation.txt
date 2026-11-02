@@ -1,0 +1,26 @@
+Metadata-driven embedded child browsers — October 31, 2026
+
+The screen renderer now places AZ1633 scroll objects inside their metadata-defined tabs and panels. One runtime handles their parent context, rows, selection, paging, search and toolbar navigation. There are no new persistent tables or per-screen browser templates.
+
+Metadata sources
+AZ1633 defines the scroll target, lookup, title and geometry. Java lookupAll uses AZ1003/AZ1303 for lookup definitions and columns, so standalone AZ1018/AZ1318 browser records are not required. AZ1004/AZ1504 provide index order and supported local predicates. AZ1002 defines complete parent-key relationships and field bindings. Existing AZ1018/AZ1312 toolbar definitions and direct container targets supply available actions, with the table's existing toolbar used when the lookup has no standalone browser record. AZ1439 pivot flags remain explicit unsupported context rather than opening an unscoped grid.
+
+Behavior
+- Grids use parameterized queries with every parent-key component required by the verified child relation. Numeric C5 components compare as exact decimals without legacy padding or floating-point coercion.
+- A parent must exist in the imported source. Edited parent keys must be reloaded before the child grid can query them. Missing context produces an explanation and no unrelated rows.
+- Search, stable ordering and 25-row pages operate within the same parent conditions.
+- Single selection loads the verified child bean into any related fields already present in the container, following Java's inline selection behavior. Ctrl/Shift and keyboard row selection are supported. The server rechecks selections against the parent scope before hydrating or launching them.
+- Available toolbar actions open their explicit child containers. Back/Close returns to the exact parent instance, preserving unsaved parent fields. Selection and page/search state belong to that frame instance. Sign-out and explicit menu/route navigation clear the temporary return stack.
+- Unavailable actions remain disabled with reasons. Child creation, insert/copy, deletion and Java business routines were not simulated with production writes. ERP saves remain personal test drafts, including supported inline child fields.
+
+Verified examples
+AZ1039MASTER editing AA9001MASTER shows exactly two AZ1439 tab records. Editing AA9002MASTER shows exactly ten, with no cross-parent rows. Selecting a tab hydrates the child record; Edit and Back preserve changed parent text. A forged launch with a tab from another parent is rejected with HTTP 403. Searching Success returns the matching tab within the chosen parent.
+AZ1001MASTER's AZ1002SCROLL lookup has no matching standalone browser definition. Its Java lookup-column path returns 150 dictionary fields for AZ1039; two 25-row pages have zero duplicate identities.
+
+Limits
+Custom SQL, complex/range/dynamic index predicates, legacy filter rules, related-table ordering, pivot context, native child SQL storage and multiple aliases of one child bean still need adapters. Unsupported joined/computed/conditionally hidden lookup columns are omitted and counted. Unsupported whole-query conditions stop the query rather than being dropped. The checked business child sources (including MF4051 and AA9501) are empty in this snapshot; populated metadata children provided the live validation cases. No source ERP data was changed.
+
+Preview remains http://127.0.0.1:8766/.
+Screenshot: embedded-browser-tabs.png.
+
+Final validation: 171 regression tests passed. Authenticated browser checks passed for parent filtering, inline selection hydration, parent draft retention, toolbar edit/return, searching and lookup-only pagination. Separate API checks passed for blank/edited parent guards, forged objects, cross-parent hydration and stale context rejection. Numeric C5 display values are unpadded while selection identities retain the imported record keys for compatibility. Child frame security is checked again at launch.

@@ -1,0 +1,27 @@
+{
+  "authorization": "User selected a different unused ID because ID 1 belongs to Edit; use first unused ID 3",
+  "oldKey": "AP3089MASTER  ",
+  "newKey": "AP3089MASTER03",
+  "childValue": 3,
+  "existingEdit1AndClone10Preserved": true,
+  "originalLegacyFilesUnchanged": true,
+  "originalRawPayloadRetained": true,
+  "sourceTransition": {
+    "table": "AZ1312",
+    "sourceId": 206,
+    "operation": "rekey_blank_clone_toolbar_tool_to_3",
+    "before": {
+      "revision": 1,
+      "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+      "rows": 6456
+    },
+    "after": {
+      "revision": 2,
+      "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+      "rows": 6456
+    },
+    "oldKey": "AP3089MASTER  ",
+    "newKey": "AP3089MASTER03",
+    "changedRecords": 1
+  }
+}

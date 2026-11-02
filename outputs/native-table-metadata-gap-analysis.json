@@ -1,0 +1,5421 @@
+{
+  "auditKind": "read-only gap analysis",
+  "summary": {
+    "schemaObjectsChecked": 4641,
+    "activeCatalogTableDefinitions": 2060,
+    "activeCatalogFieldDefinitions": 68400,
+    "uncatalogedRuntimeTables": 14,
+    "uncatalogedRuntimeColumns": 116,
+    "uncatalogedRuntimePrimaryKeys": 14,
+    "sqlOnlyRuntimeForeignKeys": 11,
+    "uncatalogedRuntimeViews": 2,
+    "uncatalogedSupportOrRecoveryTables": 10,
+    "applicationDefinitionTables": 5,
+    "applicationSupportTables": 2,
+    "platformTables": 7,
+    "alternateCatalogMatches": 0,
+    "mappedCurrentNativeBackingTables": 1538,
+    "retainedOldBackingTables": 1538,
+    "liveViewsUsingOldBacking": 0,
+    "currentTablesWithFKsIntoOldBacking": 0
+  },
+  "scope": "Live bdk schema compared with AZ1001 SQL Name and AZ1002 field definitions; Python source references and view dependencies establish observed code use. No user record values inspected.",
+  "crossCuttingGaps": [
+    {
+      "id": "G1",
+      "priority": "P1",
+      "finding": "The new application entities have no AZ1001/AZ1002 definitions, keys, or relationships. SQL constraints exist outside the dictionary.",
+      "evidence": [
+        "outputs/prototype/generate_menus.py:113",
+        "outputs/prototype/erp/metadata.py:163"
+      ],
+      "action": "Assign deliberate metadata table IDs and register exact authored definitions, not inferred-from-sample definitions."
+    },
+    {
+      "id": "G2",
+      "priority": "P1",
+      "finding": "Runtime SQL names are explicitly reserved, so registration alone would still be rejected by sql_table_name().",
+      "evidence": [
+        "outputs/prototype/erp/metadata.py:168"
+      ],
+      "action": "Add explicit native/system table ownership and storage-kind support. Preserve collision protection; do not simply remove all reserved-name guards."
+    },
+    {
+      "id": "G3",
+      "priority": "P1",
+      "finding": "schema_plan() requires an imported source and produces a legacy-record SQL view. It cannot generate these native CREATE TABLE definitions from the catalog.",
+      "evidence": [
+        "outputs/prototype/erp/metadata.py:174",
+        "outputs/prototype/erp/metadata.py:180",
+        "outputs/prototype/erp/metadata.py:196",
+        "outputs/prototype/server.py:110"
+      ],
+      "action": "Provide native-table DDL planning for exact column types, defaults, keys, relationships, and required lifecycle hooks."
+    },
+    {
+      "id": "G4",
+      "priority": "P1",
+      "finding": "Generic record reads and frame bindings expect source_id/key_text and strings/numbers arrays in legacy_records, not native columns.",
+      "evidence": [
+        "outputs/prototype/erp/metadata.py:8",
+        "outputs/prototype/erp/metadata.py:23",
+        "outputs/prototype/erp/metadata.py:150",
+        "outputs/prototype/erp/frames.py:53"
+      ],
+      "action": "Add a dictionary-driven native storage adapter before expecting generated browsers and editors to manage these tables."
+    },
+    {
+      "id": "G5",
+      "priority": "P2",
+      "finding": "Generic saves currently create personal test drafts; there is no generic native-table CRUD path for these entities.",
+      "evidence": [
+        "outputs/prototype/server.py:119",
+        "outputs/prototype/server.py:135"
+      ],
+      "action": "Add deliberate metadata-governed authoring APIs/transactions for application definition tables, and preserve native constraints/cache invalidation/source-override behavior."
+    },
+    {
+      "id": "G6",
+      "priority": "P2",
+      "finding": "Exact JSON, binary/varbinary, timestamp, native key and self-reference semantics live in hand-authored SQL. A name-only registration would leave the schema incomplete.",
+      "evidence": [
+        "outputs/prototype/generate_menus.py:113",
+        "outputs/prototype/erp/auth.py:15",
+        "outputs/prototype/import_data.py:8"
+      ],
+      "action": "Represent native storage types and lifecycle ownership explicitly. Keep platform and credential/session definitions protected or explicitly exempted."
+    }
+  ],
+  "objects": [
+    {
+      "name": "app_menu_links",
+      "type": "VIEW",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/erp/navigation.py",
+          "line": 21,
+          "role": "runtime"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [
+        "app_menu_nodes",
+        "c5_numeric_23",
+        "c5_numeric_41"
+      ],
+      "columns": [
+        {
+          "COLUMN_NAME": "node_id",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "parent_id",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "node_kind",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "title",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "sort_order",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "target_menu_id",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "requested_target",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "browser_module",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "browser_table",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "browser_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_module",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_table",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "required_group",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "feature_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "permission_flag",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "disabled_reason",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "parameters",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_system",
+          "COLUMN_TYPE": "varchar(16)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_key",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_panel",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "local_override",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "active",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "browser_key",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_key",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [],
+      "category": "derived_view",
+      "priority": "P1",
+      "purpose": "Menu projection joined to native browser/container keys",
+      "recommendation": "Describe as a read-only projection of app_menu_nodes; avoid treating it as a second writable menu entity.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "app_menu_nodes",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 32,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 36,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 44,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 54,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 46,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 48,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 49,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 56,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 57,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_unified_menus.py",
+          "line": 40,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 143,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 113,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 141,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 134,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 136,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 138,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [
+        {
+          "viaView": "app_menu_links",
+          "evidence": [
+            {
+              "file": "outputs/prototype/erp/navigation.py",
+              "line": 21,
+              "role": "runtime"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "node_id",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "parent_id",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "COLUMN_NAME": "node_kind",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "title",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "sort_order",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "target_menu_id",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "COLUMN_NAME": "requested_target",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "browser_module",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "COLUMN_NAME": "browser_table",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "browser_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_module",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "COLUMN_NAME": "container_table",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "required_group",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "feature_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "permission_flag",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "disabled_reason",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "parameters",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_system",
+          "COLUMN_TYPE": "varchar(16)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_key",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_panel",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "local_override",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "active",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_1",
+          "COLUMN_NAME": "parent_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "app_menu_nodes",
+          "REFERENCED_COLUMN_NAME": "node_id"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_2",
+          "COLUMN_NAME": "target_menu_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "app_menu_nodes",
+          "REFERENCED_COLUMN_NAME": "node_id"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_3",
+          "COLUMN_NAME": "browser_module",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "c5_numeric_23",
+          "REFERENCED_COLUMN_NAME": "moduleId"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_3",
+          "COLUMN_NAME": "browser_table",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": "c5_numeric_23",
+          "REFERENCED_COLUMN_NAME": "tableId"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_3",
+          "COLUMN_NAME": "browser_id",
+          "ORDINAL_POSITION": 3,
+          "REFERENCED_TABLE_NAME": "c5_numeric_23",
+          "REFERENCED_COLUMN_NAME": "browserId"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_4",
+          "COLUMN_NAME": "container_module",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "c5_numeric_41",
+          "REFERENCED_COLUMN_NAME": "moduleId"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_4",
+          "COLUMN_NAME": "container_table",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": "c5_numeric_41",
+          "REFERENCED_COLUMN_NAME": "tableId"
+        },
+        {
+          "CONSTRAINT_NAME": "app_menu_nodes_ibfk_4",
+          "COLUMN_NAME": "container_id",
+          "ORDINAL_POSITION": 3,
+          "REFERENCED_TABLE_NAME": "c5_numeric_41",
+          "REFERENCED_COLUMN_NAME": "javaFrameId"
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "node_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 1855,
+      "category": "application_definition",
+      "priority": "P1",
+      "purpose": "Unified BDK/Java menu definitions, groups, targets and access gates",
+      "recommendation": "Register exact table/field/key/relationship definitions and generate menu administration. Preserve native FKs and source override semantics.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "node_id"
+      ],
+      "foreignKeyCount": 4
+    },
+    {
+      "name": "c5_inferred_view_backups",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 42,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "view_name",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "original_sql",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "view_name",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 2,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Saved pre-inference view definitions",
+      "recommendation": "Recovery artifact; no current runtime dependency.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "view_name"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "c5_migration_issues",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "work/check_c5_issues.py",
+          "line": 4,
+          "role": "test"
+        },
+        {
+          "file": "work/check_c5_issues.py",
+          "line": 5,
+          "role": "test"
+        },
+        {
+          "file": "work/c5_exception_samples.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "field_id",
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "reason",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "legacy_value",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "field_id",
+          "ORDINAL_POSITION": 3,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 27765,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Earlier migration issue ledger",
+      "recommendation": "Audit/recovery support; row count is not the number of active data problems.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id",
+        "key_hash",
+        "field_id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "c5_migration_sources",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_c5.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 21,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 26,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 86,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 87,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 99,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 90,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 46,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 37,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 230,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 228,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 65,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/audit_c5_references.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_table3.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_table3.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_remaining_legacy.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_remaining_legacy.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 33,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/audit_c5_reference_coverage.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 53,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 33,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/audit_nonnumeric_child_keys.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/erp/c5_schema.py",
+          "line": 8,
+          "role": "runtime"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 33,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_new_table_metadata.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_explicit_related_sources.py",
+          "line": 4,
+          "role": "test"
+        },
+        {
+          "file": "work/audit_toolbar_container_scope.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_dead_screen_object.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_active_issue.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_child_keys.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_clear.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_class_cleanup.py",
+          "line": 4,
+          "role": "test"
+        },
+        {
+          "file": "work/update_remaining_policy.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/classify_c5_zero_references.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_frame_tab_migration.py",
+          "line": 6,
+          "role": "test"
+        },
+        {
+          "file": "work/check_frame_tab_migration.py",
+          "line": 15,
+          "role": "test"
+        },
+        {
+          "file": "work/check_interpretation_parents.py",
+          "line": 7,
+          "role": "test"
+        },
+        {
+          "file": "work/inspect_interpretation_layout.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/c5_progress.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_program_cleanup.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_browser_column_constraints.py",
+          "line": 4,
+          "role": "test"
+        },
+        {
+          "file": "work/inspect_child_rekey.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_remaining.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "table_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "backing_table",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "identity_column",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "owner_field",
+          "COLUMN_TYPE": "varchar(4)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "column_map",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "sql_name",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "active",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_revision",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "row_count",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "key_policy_version",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "auto_increment_key",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "key_columns",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "exclusion_kind",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "c5_migration_sources_ibfk_1",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "sources",
+          "REFERENCED_COLUMN_NAME": "id"
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 1538,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Registry mapping legacy entities to typed backing tables/views",
+      "recommendation": "Protected schema-mapping definition or bootstrap exception; this is a registry, not the table/field dictionary itself.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "c5_numeric_issues",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 20,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 20,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_c5.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 96,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 104,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 36,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 40,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 43,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 15,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 33,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 34,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 39,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 42,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 30,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 50,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 58,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 20,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 62,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 230,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 78,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 199,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 195,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 47,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/classify_menu_issues.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/current_next_data_issue.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/infer_partial_tables.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_class_defaults.py",
+          "line": 5,
+          "role": "test"
+        },
+        {
+          "file": "work/audit_keyfield_sources.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_active_issue.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_active_issue.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_issue_details.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/example_unresolved.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/export_missing_class_tables.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/list_remaining_flagged_tables.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_mf4999.py",
+          "line": 5,
+          "role": "test"
+        },
+        {
+          "file": "work/check_frame_tab_migration.py",
+          "line": 14,
+          "role": "test"
+        },
+        {
+          "file": "work/apply_transient_policy.py",
+          "line": 3,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_blank_filter_key.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/export_missing_program_tables.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/list_process_group_refs.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/list_process_group_refs.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/remaining_conditions.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_remaining.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_remaining.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "field_id",
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "reason",
+          "COLUMN_TYPE": "varchar(160)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "legacy_value",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "ignored_reason",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "field_id",
+          "ORDINAL_POSITION": 3,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 35266,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Numeric migration/reference audit ledger",
+      "recommendation": "Used by audits and cleanup scripts, not runtime UI. Classify as a diagnostic entity if a review UI is wanted; otherwise explicit tooling exception. Row count includes ignored/history entries.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id",
+        "key_hash",
+        "field_id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "c5_retired_constraints",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 16,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_table",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "constraint_name",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "restore_sql",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_table",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "constraint_name",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 320,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Restore SQL for retired relationships",
+      "recommendation": "Recovery artifact; no current runtime dependency.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_table",
+        "constraint_name"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "c5_retired_screen_projections",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_table3.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_table3.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_remaining_legacy.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_remaining_legacy.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "view_name",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "original_sql",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "view_name",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 6,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Saved projections before legacy screen cleanup",
+      "recommendation": "Recovery artifact; no current runtime dependency.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "view_name"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "c5_view_backups",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "view_name",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "original_sql",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "view_name",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 327,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Saved SQL view definitions for rollback",
+      "recommendation": "Recovery artifact; no current runtime dependency.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "view_name"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "cleared_legacy_records",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/describe_unassessed_key_sources.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 43,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 35,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 47,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_bytes",
+          "COLUMN_TYPE": "longblob",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "raw_record",
+          "COLUMN_TYPE": "longblob",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "key_text",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "strings",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "numbers",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "description",
+          "COLUMN_TYPE": "varchar(512)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 8187,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Archived copies of records removed or rewritten during approved cleanup",
+      "recommendation": "Recovery artifact. Retain until separately authorized for retirement.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id",
+        "key_hash"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "direct_screen_links",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 15,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 32,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/erp/screen_links.py",
+          "line": 47,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/screen_links.py",
+          "line": 53,
+          "role": "runtime"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "field_id",
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "module_id",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "table_id",
+          "COLUMN_TYPE": "varchar(4)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "tab_id",
+          "COLUMN_TYPE": "bigint unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "direct_screen_links_ibfk_1",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "legacy_records",
+          "REFERENCED_COLUMN_NAME": "source_id"
+        },
+        {
+          "CONSTRAINT_NAME": "direct_screen_links_ibfk_1",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": "legacy_records",
+          "REFERENCED_COLUMN_NAME": "key_hash"
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "field_id",
+          "ORDINAL_POSITION": 3,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 382,
+      "category": "application_definition",
+      "priority": "P1",
+      "purpose": "Direct screen launch references for non-toolbar consumers",
+      "recommendation": "Model the owner/field and container/tab relations; target-container and field-definition FKs are not currently declared in SQL.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id",
+        "key_hash",
+        "field_id"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "interpreted_record_arrays",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 33,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_interpreted_metadata_db.py",
+          "line": 13,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 198,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 16,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 35,
+          "role": "runtime"
+        },
+        {
+          "file": "work/harden_interpreted_overlays.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/harden_interpreted_overlays.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/wire_interpreted_metadata.py",
+          "line": 3,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/wire_interpreted_metadata.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "strings",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "numbers",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "raw_sha",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "interpreted_record_arrays_ibfk_1",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "legacy_records",
+          "REFERENCED_COLUMN_NAME": "source_id"
+        },
+        {
+          "CONSTRAINT_NAME": "interpreted_record_arrays_ibfk_1",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": "legacy_records",
+          "REFERENCED_COLUMN_NAME": "key_hash"
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 9939,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Fingerprint-checked decoded record overlay",
+      "recommendation": "Protected derived-storage/cache definition or explicit exception; retain hash invalidation and source/record FK.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id",
+        "key_hash"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "layout_overrides",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 13,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 67,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 106,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 108,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 65,
+          "role": "runtime"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "screen_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "definition",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "revision",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "updated_at",
+          "COLUMN_TYPE": "timestamp",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+          "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "screen_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 1,
+      "category": "application_definition",
+      "priority": "P1",
+      "purpose": "User-authored screen layout overrides",
+      "recommendation": "Register or merge with AZ1033/AZ1333 layout metadata; the current JSON sidecar and screen association are outside the dictionary.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "screen_id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "legacy_records",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 15,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 24,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 39,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 41,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 44,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 101,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/retire_legacy_notes_trace.py",
+          "line": 40,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_related_read_policy.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_interpreted_metadata_db.py",
+          "line": 26,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_interpreted_metadata_db.py",
+          "line": 27,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_interpreted_metadata_db.py",
+          "line": 13,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/audit_browser_column_references.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/describe_unassessed_key_sources.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/describe_unassessed_key_sources.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 31,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 77,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 168,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 225,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/plan_interpreted_metadata.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 9,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 38,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 52,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/audit_c5_references.py",
+          "line": 47,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 18,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 30,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 43,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 44,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 45,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 32,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 34,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 35,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 37,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 47,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 30,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/audit_nonnumeric_child_keys.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 19,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/erp/screen_links.py",
+          "line": 53,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 25,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 151,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 198,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 16,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 196,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 121,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 120,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 35,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/navigation.py",
+          "line": 46,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/frames.py",
+          "line": 53,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/frames.py",
+          "line": 128,
+          "role": "runtime"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 30,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_explicit_related_sources.py",
+          "line": 6,
+          "role": "test"
+        },
+        {
+          "file": "work/classify_menu_issues.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_generated_containers.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/profile_raw_layout.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_remaining_targets.py",
+          "line": 11,
+          "role": "test"
+        },
+        {
+          "file": "work/current_next_data_issue.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/infer_partial_tables.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/infer_partial_tables.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_class_defaults.py",
+          "line": 5,
+          "role": "test"
+        },
+        {
+          "file": "work/audit_screen_class_children.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_keyfield_sources.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_dead_screen_object.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_active_issue.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/harden_interpreted_overlays.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_issue_details.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/example_unresolved.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/wire_interpreted_metadata.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/wire_interpreted_metadata.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/wire_interpreted_metadata.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_screen_class_consumers.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/classify_c5_zero_references.py",
+          "line": 15,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/export_missing_class_tables.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/list_remaining_flagged_tables.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_mf4999.py",
+          "line": 5,
+          "role": "test"
+        },
+        {
+          "file": "work/check_frame_tab_migration.py",
+          "line": 14,
+          "role": "test"
+        },
+        {
+          "file": "work/inspect_interpretation_layout.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/c5_exception_samples.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_blank_filter_key.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/export_missing_program_tables.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/remaining_conditions.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_remaining.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "source_id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "key_bytes",
+          "COLUMN_TYPE": "longblob",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "raw_record",
+          "COLUMN_TYPE": "longblob",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "key_text",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "strings",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "numbers",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "description",
+          "COLUMN_TYPE": "varchar(512)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "legacy_records_ibfk_1",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "sources",
+          "REFERENCED_COLUMN_NAME": "id"
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "source_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "key_hash",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 1137258,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Lossless raw imported record store",
+      "recommendation": "Declare storage substrate ownership and its source/hash key; do not create a separate business entity for each storage row.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "source_id",
+        "key_hash"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "metadata_epoch",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 26,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 38,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_workflow_menus.py",
+          "line": 55,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 11,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 12,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 65,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 63,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/convert_toolbar_frames.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/generate_menus.py",
+          "line": 129,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 34,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 55,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 34,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 43,
+          "role": "runtime"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 34,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/refine_menu_guards.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "revision",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 1,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Metadata cache revision counter",
+      "recommendation": "Protected infrastructure definition or explicit bootstrap exception; retain cache invalidation behavior.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "metadata_interpretations",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 16,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 31,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/erp/interpretation.py",
+          "line": 47,
+          "role": "runtime"
+        },
+        {
+          "file": "work/harden_interpreted_overlays.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/harden_interpreted_overlays.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "record_id",
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "table_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "record_kind",
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "is_interpreted",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "confidence",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "status",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "needs_review",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "evidence",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "generated_at",
+          "COLUMN_TYPE": "timestamp",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+          "EXTRA": "DEFAULT_GENERATED",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "record_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 3754,
+      "category": "application_definition",
+      "priority": "P2",
+      "purpose": "Review status, confidence and provenance of inferred metadata",
+      "recommendation": "Register the review lifecycle. AZ1001N062/AZ1002N033 already define the inferred flags, but not this review-state table.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "record_id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "preserved_text_files",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 30,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 10,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 32,
+          "role": "bootstrap"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "path",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "content",
+          "COLUMN_TYPE": "longblob",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "sha256",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "path",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 2,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Preserved non-record legacy files",
+      "recommendation": "Import/recovery support; register as a protected system artifact or document the exemption if retained.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "path"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "prototype_drafts",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 49,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 51,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 66,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_runtime.py",
+          "line": 64,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 14,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 147,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 132,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 135,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 136,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/test_sessions.py",
+          "line": 50,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_sessions.py",
+          "line": 25,
+          "role": "test"
+        },
+        {
+          "file": "work/add_frame_integration.py",
+          "line": 3,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "screen_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "record_key",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "values_json",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "updated_at",
+          "COLUMN_TYPE": "timestamp",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+          "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "owner_user",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 0,
+      "category": "application_support",
+      "priority": "P2",
+      "purpose": "Per-user test drafts",
+      "recommendation": "Decide whether drafts are a permanent app entity; catalog if retained. Model owner/screen references and preserve ownership enforcement.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "retired_toolbar_frame_targets",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 16,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "toolbar_key",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "frame_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "tab_id",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "legacy_class",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "origin",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "legacy_import",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "toolbar_key",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 4,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Earlier toolbar target recovery snapshot",
+      "recommendation": "Recovery artifact; no current runtime dependency.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "toolbar_key"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "sources",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/clear_unused_business_data.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_browser_columns.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_c5.py",
+          "line": 53,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_quotation.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/normalize_container_implementations.py",
+          "line": 25,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_sql_names.py",
+          "line": 10,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/apply_interpreted_metadata.py",
+          "line": 36,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_order_charges.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_dead_screen_object.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/audit_browser_column_references.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/describe_unassessed_key_sources.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/describe_unassessed_key_sources.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_empty_filter.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 20,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 31,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/verify_import.py",
+          "line": 32,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/correct_child_keys.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 8,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 9,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 66,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 35,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 37,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 54,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/import_data.py",
+          "line": 63,
+          "role": "bootstrap"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 24,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_java_class_review.py",
+          "line": 32,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 14,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 52,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_program_review.py",
+          "line": 32,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/server.py",
+          "line": 43,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/audit_nonnumeric_child_keys.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/rekey_clone_toolbar.py",
+          "line": 23,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 9,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/metadata.py",
+          "line": 44,
+          "role": "runtime"
+        },
+        {
+          "file": "work/c5_preflight.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/program-cleanup-template.py",
+          "line": 32,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/profile_raw_layout.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_remaining_targets.py",
+          "line": 7,
+          "role": "test"
+        },
+        {
+          "file": "work/check_browser_column_dependents.py",
+          "line": 5,
+          "role": "test"
+        },
+        {
+          "file": "work/compare_clone_keys.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_screen_class_children.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_screen_class_children.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_dead_screen_object.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_dead_screen_object.py",
+          "line": 8,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/next_active_issue.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/harden_interpreted_overlays.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/example_unresolved.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_clear.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/check_class_cleanup.py",
+          "line": 4,
+          "role": "test"
+        },
+        {
+          "file": "work/audit_screen_class_consumers.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_interpretation_layout.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_interpretation_layout.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/c5_exception_samples.py",
+          "line": 5,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_blank_filter_key.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/inspect_program_cleanup.py",
+          "line": 4,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/list_process_group_refs.py",
+          "line": 12,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "smallint unsigned",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "path",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "UNI"
+        },
+        {
+          "COLUMN_NAME": "table_id",
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "schema_json",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "export_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "row_count",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "revision",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "metadata_file",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "status",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": "pending",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "path",
+          "COLUMN_NAME": "path",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 2605,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Imported file/source registry",
+      "recommendation": "Declare the import storage substrate as protected system metadata or an explicit bootstrap exception.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "id"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "toolbar_container_links",
+      "type": "VIEW",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_legacy_navigation.py",
+          "line": 10,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 31,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_toolbar_container_links.py",
+          "line": 16,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_toolbar_container_links.py",
+          "line": 12,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/erp/screen_links.py",
+          "line": 37,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/toolbar.py",
+          "line": 17,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/navigation.py",
+          "line": 14,
+          "role": "runtime"
+        },
+        {
+          "file": "work/audit_generated_containers.py",
+          "line": 9,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [
+        "c5_numeric_41",
+        "toolbar_frame_targets",
+        "toolbar_target_provenance"
+      ],
+      "columns": [
+        {
+          "COLUMN_NAME": "toolbar_key",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "frame_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "tab_id",
+          "COLUMN_TYPE": "bigint unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "legacy_class",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "origin",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "legacy_import",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_module",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_table",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_key",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "legacy_program",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [],
+      "category": "derived_view",
+      "priority": "P1",
+      "purpose": "Toolbar projection joined to native container keys and provenance",
+      "recommendation": "Describe as a read-only projection of toolbar_frame_targets and toolbar_target_provenance.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "toolbar_frame_targets",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 10,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_screen_class_retirement_db.py",
+          "line": 11,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_legacy_navigation.py",
+          "line": 17,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 16,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/cleanup_stale_frame_tabs.py",
+          "line": 17,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 11,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 29,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/link_toolbar_containers.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/convert_toolbar_frames.py",
+          "line": 16,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/convert_toolbar_frames.py",
+          "line": 20,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 21,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 28,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 62,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 49,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 60,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/retire_screen_classes.py",
+          "line": 61,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/test_toolbar_container_links.py",
+          "line": 23,
+          "role": "test"
+        },
+        {
+          "file": "work/plan_screen_class_retirement.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_toolbar_container_scope.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/trace_legacy_launches.py",
+          "line": 7,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/audit_bdk_toolbar_programs.py",
+          "line": 6,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [
+        {
+          "viaView": "toolbar_container_links",
+          "evidence": [
+            {
+              "file": "outputs/prototype/erp/screen_links.py",
+              "line": 37,
+              "role": "runtime"
+            },
+            {
+              "file": "outputs/prototype/erp/toolbar.py",
+              "line": 17,
+              "role": "runtime"
+            },
+            {
+              "file": "outputs/prototype/erp/navigation.py",
+              "line": 14,
+              "role": "runtime"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "toolbar_key",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "frame_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "tab_id",
+          "COLUMN_TYPE": "bigint unsigned",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "legacy_class",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "origin",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "legacy_import",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_module",
+          "COLUMN_TYPE": "varchar(2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "COLUMN_NAME": "container_table",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "container_id",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "toolbar_key",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "toolbar_container_fk",
+          "COLUMN_NAME": "container_module",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "c5_numeric_41",
+          "REFERENCED_COLUMN_NAME": "moduleId"
+        },
+        {
+          "CONSTRAINT_NAME": "toolbar_container_fk",
+          "COLUMN_NAME": "container_table",
+          "ORDINAL_POSITION": 2,
+          "REFERENCED_TABLE_NAME": "c5_numeric_41",
+          "REFERENCED_COLUMN_NAME": "tableId"
+        },
+        {
+          "CONSTRAINT_NAME": "toolbar_container_fk",
+          "COLUMN_NAME": "container_id",
+          "ORDINAL_POSITION": 3,
+          "REFERENCED_TABLE_NAME": "c5_numeric_41",
+          "REFERENCED_COLUMN_NAME": "javaFrameId"
+        }
+      ],
+      "rowCount": 3436,
+      "category": "application_definition",
+      "priority": "P1",
+      "purpose": "Toolbar-to-container mappings, including missing-target diagnostics",
+      "recommendation": "Register the toolbar and container relations. Container FK exists; toolbar owner is currently a string key without an owner FK.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "toolbar_key"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "toolbar_target_provenance",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 13,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 27,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/resolve_bdk_launches.py",
+          "line": 22,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [
+        {
+          "viaView": "toolbar_container_links",
+          "evidence": [
+            {
+              "file": "outputs/prototype/erp/screen_links.py",
+              "line": 37,
+              "role": "runtime"
+            },
+            {
+              "file": "outputs/prototype/erp/toolbar.py",
+              "line": 17,
+              "role": "runtime"
+            },
+            {
+              "file": "outputs/prototype/erp/navigation.py",
+              "line": 14,
+              "role": "runtime"
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "toolbar_key",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "program_id",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "content_key",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "evidence",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "listing_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "toolbar_key",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "toolbar_target_provenance_ibfk_1",
+          "COLUMN_NAME": "toolbar_key",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "toolbar_frame_targets",
+          "REFERENCED_COLUMN_NAME": "toolbar_key"
+        }
+      ],
+      "rowCount": 491,
+      "category": "application_support",
+      "priority": "P2",
+      "purpose": "Evidence linking legacy BDK programs to toolbar targets",
+      "recommendation": "Catalog as a read-only provenance child or consolidate into the launch model; existing toolbar-target FK is retained.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "toolbar_key"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "web_accounts",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_sessions.py",
+          "line": 20,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_sessions.py",
+          "line": 25,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 37,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 56,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 16,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 17,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 48,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 21,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 24,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 44,
+          "role": "runtime"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "username",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "salt",
+          "COLUMN_TYPE": "varbinary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "password_hash",
+          "COLUMN_TYPE": "varbinary(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "origin",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "profile",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "enabled",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "1",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "failures",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "locked_until",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": "0",
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "username",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 9,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Local authentication accounts overlaying HR7020 identities",
+      "recommendation": "Use a protected system metadata definition or declare an explicit bootstrap exception; preserve sensitive-field and authentication boundaries.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "username"
+      ],
+      "foreignKeyCount": 0
+    },
+    {
+      "name": "web_sessions",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/test_sessions.py",
+          "line": 38,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/test_sessions.py",
+          "line": 25,
+          "role": "test"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 56,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 17,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 48,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 49,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 65,
+          "role": "runtime"
+        },
+        {
+          "file": "outputs/prototype/erp/auth.py",
+          "line": 61,
+          "role": "runtime"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "token_hash",
+          "COLUMN_TYPE": "binary(32)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "username",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "MUL"
+        },
+        {
+          "COLUMN_NAME": "csrf_token",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "created_at",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "expires_at",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "last_seen",
+          "COLUMN_TYPE": "bigint",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "token_hash",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        },
+        {
+          "CONSTRAINT_NAME": "web_sessions_ibfk_1",
+          "COLUMN_NAME": "username",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": "web_accounts",
+          "REFERENCED_COLUMN_NAME": "username"
+        }
+      ],
+      "rowCount": 0,
+      "category": "platform",
+      "priority": "P2",
+      "purpose": "Expiring authentication sessions",
+      "recommendation": "Protected system definition or bootstrap exception, with owner relationship and expiry semantics; no generic editable user form.",
+      "runtimeUsed": true,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "token_hash"
+      ],
+      "foreignKeyCount": 1
+    },
+    {
+      "name": "workflow_menu_entries",
+      "type": "BASE TABLE",
+      "az1001": [],
+      "az1002": [],
+      "usage": [
+        {
+          "file": "outputs/prototype/import_workflow_menus.py",
+          "line": 47,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_workflow_menus.py",
+          "line": 50,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "outputs/prototype/import_workflow_menus.py",
+          "line": 54,
+          "role": "migration_or_audit"
+        },
+        {
+          "file": "work/refine_menu_guards.py",
+          "line": 10,
+          "role": "migration_or_audit"
+        }
+      ],
+      "runtimeIndirect": [],
+      "dependencies": [],
+      "columns": [
+        {
+          "COLUMN_NAME": "entry_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": "PRI"
+        },
+        {
+          "COLUMN_NAME": "menu_id",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "title",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "kind",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "target_key",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "feature_id",
+          "COLUMN_TYPE": "varchar(128)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "permission_flag",
+          "COLUMN_TYPE": "varchar(32)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "reason",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "sort_order",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_class",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_line",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        },
+        {
+          "COLUMN_NAME": "source_sha",
+          "COLUMN_TYPE": "char(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "COLUMN_KEY": ""
+        }
+      ],
+      "constraints": [
+        {
+          "CONSTRAINT_NAME": "PRIMARY",
+          "COLUMN_NAME": "entry_id",
+          "ORDINAL_POSITION": 1,
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null
+        }
+      ],
+      "rowCount": 641,
+      "category": "retired_or_support",
+      "priority": "P3",
+      "purpose": "Superseded first-pass Java menu import",
+      "recommendation": "No current runtime dependency. Archive/retire after review rather than register it as a second live menu model.",
+      "runtimeUsed": false,
+      "metadataCoverage": {
+        "az1001TableDefinition": false,
+        "az1002OwnedFieldDefinitions": false,
+        "dictionaryKeyDefinitions": false,
+        "dictionaryRelationshipDefinitions": false
+      },
+      "primaryKey": [
+        "entry_id"
+      ],
+      "foreignKeyCount": 0
+    }
+  ],
+  "recommendationOrder": [
+    "Enable explicit native/system storage in the metadata backend; retain protected bootstrap ownership.",
+    "Register the five application-definition tables with exact fields, keys and relations.",
+    "Model the two helper projections; add generated authoring for menus, launch links, layout overrides and metadata review.",
+    "Decide and document the two application-support entities and seven platform tables.",
+    "Retire or explicitly classify superseded import/recovery tables; do not delete recovery data as part of this audit."
+  ],
+  "limitations": [
+    "Static source evidence establishes code dependencies, not execution frequency. Dynamic migration backing-table use is classified using c5_migration_sources.",
+    "An AZ1001 SQL-name match identifies catalog coverage; generic native storage and DDL support require separate review."
+  ],
+  "changesMade": "No database, metadata, or runtime behavior changes; audit artifacts only.",
+  "auditedAtUtc": "2026-10-31T18:32:55.408491+00:00",
+  "workspace": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration",
+  "consolidationOptions": {
+    "toolbar_frame_targets": "May be folded into registered AZ1312 launch fields rather than introducing a separate editable entity.",
+    "direct_screen_links": "May be represented by declared container relations on their existing owner metadata tables.",
+    "layout_overrides": "May extend the existing AZ1033/AZ1333 layout model instead of retaining an uncataloged JSON sidecar.",
+    "metadata_interpretations": "The existing inference flags are already defined; register or extend the remaining review-state/provenance model."
+  }
+}

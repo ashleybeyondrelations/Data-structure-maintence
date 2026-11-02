@@ -1,0 +1,148 @@
+{
+  "table": "AZ9007",
+  "sqlName": "sql_dictionary_fields",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 19,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 15,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2069
+      },
+      "after": {
+        "revision": 16,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2070
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48229,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50047
+      },
+      "after": {
+        "revision": 48248,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50066
+      },
+      "addedRecords": 19
+    }
+  ],
+  "screen": "AZ9007MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "sql_dictionary_fields",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9007MASTER",
+    "hooks": {
+      "metadataEpoch": true
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "field_id"
+    },
+    {
+      "code": "N001",
+      "name": "ordinal_position"
+    },
+    {
+      "code": "N002",
+      "name": "nullable"
+    },
+    {
+      "code": "A001",
+      "name": "default_kind"
+    },
+    {
+      "code": "A002",
+      "name": "default_value"
+    },
+    {
+      "code": "A003",
+      "name": "extra"
+    },
+    {
+      "code": "A004",
+      "name": "charset"
+    },
+    {
+      "code": "A005",
+      "name": "collation"
+    },
+    {
+      "code": "N003",
+      "name": "read_only"
+    },
+    {
+      "code": "N004",
+      "name": "sensitive"
+    },
+    {
+      "code": "N005",
+      "name": "browse"
+    },
+    {
+      "code": "N006",
+      "name": "blank_is_null"
+    },
+    {
+      "code": "N007",
+      "name": "unsigned"
+    },
+    {
+      "code": "A006",
+      "name": "encoding"
+    },
+    {
+      "code": "N008",
+      "name": "converted"
+    },
+    {
+      "code": "N009",
+      "name": "reverse_source"
+    },
+    {
+      "code": "N010",
+      "name": "reverse_start"
+    },
+    {
+      "code": "N011",
+      "name": "reverse_length"
+    },
+    {
+      "code": "A007",
+      "name": "json_type"
+    }
+  ]
+}

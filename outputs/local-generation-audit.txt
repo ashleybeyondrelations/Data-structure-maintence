@@ -1,0 +1,30 @@
+Local generation audit — November 1, 2026
+
+Result: the current application generators use deterministic local code and local metadata. No external or local LLM service is required or called by the reviewed generation paths.
+
+Reviewed paths
+- Screen/container compilation and cached metadata definitions: erp/metadata.py, erp/frames.py, erp/screen_designer.py.
+- Browser/lookup definitions and column generation: erp/column_appearance.py, erp/browser_query.py and web/table_designer.js, plus shared web rendering scripts.
+- Menu generation: generate_menus.py, import_workflow_menus.py, erp/menu_generator.py and erp/menu_designer.py. Java menu files are read as local text/XML; Java code is not executed by this importer.
+- Mobile conversion: erp/frame_variants.py. Uses panel bounds, ordering, widths and local reflow rules; no model inference.
+- SQL bean/schema/adoption plans: erp/beans.py, erp/native_schema.py and register_native.py. Reads local AZ dictionary metadata and MySQL information_schema.
+- Sample-based field inference: erp/interpretation.py. Uses local numeric/string profiles and regex parsing, not an LLM.
+- The 25 readable legacy BDK generator listings under legacy-analysis/current-generators and the available local Java reference sources were searched for model-provider endpoints/SDK references. None were found. These legacy generators are not invoked by the web generation runtime.
+
+Verification
+work/verify_local_generation.py blocks non-loopback socket connections and remote DNS resolution, and blocks subprocess.Popen while executing representative read-only generation paths. Screen/designer definitions, frame cache, SQL bean descriptors, deterministic mobile reflow, deterministic BDK/Java menu generation, menu-designer library, browser columns, SQL schema/adoption planning and field inference all completed successfully. There were zero blocked connection attempts. The only observed destination was 127.0.0.1:3307, the local MySQL service.
+
+The report inventories and hashes the reviewed runtime/generator/frontend source files and records the runtime requirements: PyMySQL and cryptography. No model SDK, provider reference or model API endpoint was found in that source inventory. Browser API calls are same-origin /api paths. The database connector fixes the host to 127.0.0.1.
+
+An unused subprocess import was removed from generate_menus.py; no generation behavior changed.
+
+Network distinctions
+Cloudflare is an optional remote-access tunnel to the locally running application; it is not a generator or LLM provider. Initial pip installation and acquiring the mysql:8.4 Docker image may use external package registries. With dependencies and the database available locally, generation does not need those services. No tunnel, authentication or security settings were changed by this audit.
+
+Scope/limits
+This is source inspection plus execution of representative paths under in-process guards, not a kernel-enforced air-gap test or a claim about every original Java business routine. Unsupported stored Java hooks are not executed as an LLM fallback; affected operations require explicit local adapters.
+
+Reproduce from the project root
+work/venv/bin/python work/verify_local_generation.py
+
+Detailed evidence: outputs/local-generation-verification.json

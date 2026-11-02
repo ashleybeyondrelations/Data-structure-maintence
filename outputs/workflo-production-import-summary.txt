@@ -1,0 +1,47 @@
+Workflo production-browser import
+=================================
+
+Source: workflo-20261031.sql.gz; supplied SHA-256 verified.
+Scope: only apmfProductionBrowser (MF4017) and apmfProBrowserItems (MF4317).
+All other dump tables ignored. SQL decoded through connection-local temporary tables.
+
+Table | Dump rows | Inserted | Replaced | Final rows
+MF4017 | 109 | 87 | 22 | 111
+MF4317 | 1527 | 1525 | 2 | 1532
+
+Matching definitions replaced; unmatched BDK-only definitions retained.
+Before-images retained in cleared_legacy_records. Full source SQL row payloads,
+including notes, retained in raw_record; no unrelated database data imported.
+C5 child keys remain numeric without auto increment; no invented key allocations.
+No new permanent tables or dictionary fields were created.
+
+Validation
+----------
+Source/registry counts, key policies and source-manifest verification passed.
+Converted-reference audit: passed=True, dangling=0, semantic mismatches=0.
+Repeating the same dump import is a no-op.
+Four focused import mapping tests, six production-launch tests and nine toolbar tests passed.
+Live browser verification passed for imported System Colors -> AZ1066MASTER, including
+loaded target records, refresh, F1, double-click and return with selection restored.
+
+Review items
+------------
+78 imported browser-item references point to tables absent from the dictionary.
+Original values are preserved; physical FK components remain NULL and are flagged.
+1 nonnumeric child key: SCRIPTS / D-07. Preserved and flagged; typed child remains NULL.
+Existing 15 unresolved menu references remain, bringing unresolved converted references to 93.
+
+Launch coverage
+---------------
+605 of 643 literal toolbar references now resolve to production-browser definitions.
+38 still lack their referenced definition.
+1245 dump rows contain SQL filter, join or ordering expressions.
+Those expressions need a query adapter before their browser launches can run correctly.
+They remain guarded rather than opening unrestricted data. Data import alone does not
+make the previously blocked Workflow toolbar links operational.
+
+Reusable procedure
+------------------
+work/venv/bin/python outputs/prototype/import_workflo_production.py /path/to/workflo.sql.gz
+Review outputs/workflo-production-import-plan.json, then repeat with --apply.
+The script verifies a sibling .sha256 file if present and preserves recovery copies.

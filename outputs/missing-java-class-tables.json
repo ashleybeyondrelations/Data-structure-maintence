@@ -1,0 +1,1842 @@
+[
+  {
+    "table": "AA9004",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9004MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9008",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9008MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9009",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9009MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9010",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 2,
+    "entries": [
+      {
+        "javaClass": "EDITAA9010MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      },
+      {
+        "javaClass": "EDITAA9010RFQRFQ",
+        "frame": "RFQRFQ",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9012",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9012MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9014",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9014MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9032",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9032MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9034",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9034MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9048",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9048MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9075",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9075MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9093",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9093MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9094",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9094MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9097",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9097MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9308",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9308MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9310",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9310MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9332",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9332MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9408",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9408MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9410",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9410MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9508",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9508MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9608",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9608MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9910",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9910MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AA9932",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAA9932MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AP3031",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAP3031MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AR2080",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAR2080MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AR2313",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAR2313MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AR2330",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAR2330MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AR2380",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAR2380MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1020",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1020MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1025",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1025MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1041",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1041MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1046",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1046MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1091",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1091MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1092",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1092MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1093",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1093MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "AZ1325",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITAZ1325MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "IC5024",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITIC5024MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14011",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14011MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14012",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14012MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14013",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14013MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14016",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14016MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14017",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14017MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14022",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14022MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14034",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14034MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14035",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14035MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14039",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14039MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14040",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14040MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14048",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14048MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14058",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14058MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14093",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14093MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14099",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14099MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14335",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14335MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14340",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14340MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M14640",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM14640MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24004",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24004MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24006",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24006MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24011",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24011MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24025",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24025MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24031",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24031MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24033",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24033MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24035",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24035MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24054",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24054MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24071",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24071MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24072",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24072MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24073",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24073MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24074",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24074MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24075",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24075MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24080",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24080MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24375",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24375MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24380",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24380MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24480",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24480MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M24580",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM24580MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34008",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34008MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34009",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34009MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34010",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 2,
+    "entries": [
+      {
+        "javaClass": "EDITM34010MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      },
+      {
+        "javaClass": "EDITM34010SHOTPN",
+        "frame": "SHOTPN",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34012",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34012MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34013",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34013MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34015",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34015MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34018",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34018MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34030",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34030MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34040",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34040MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34059",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34059MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34063",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34063MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34065",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34065MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34067",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34067MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34070",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34070MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34071",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34071MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34073",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34073MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34074",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34074MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34075",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34075MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34076",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34076MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34077",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34077MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34078",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34078MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34079",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34079MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34305",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34305MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34308",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34308MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34309",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34309MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34310",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34310MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34340",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34340MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34365",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34365MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34408",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34408MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34409",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34409MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34418",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34418MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34518",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34518MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M34618",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM34618MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M44010",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM44010MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M54041",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 3,
+    "entries": [
+      {
+        "javaClass": "EDITM54041MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      },
+      {
+        "javaClass": "EDITM54041RESULT",
+        "frame": "RESULT",
+        "browser": ""
+      },
+      {
+        "javaClass": "EDITM54041REVIEW",
+        "frame": "REVIEW",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M54042",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM54042MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M54315",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM54315MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "M54621",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITM54621MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4007",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4007MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4024",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4024MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4026",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4026MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4045",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4045MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4046",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4046MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4047",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4047MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4057",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4057MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4064",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4064MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4097",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4097MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4334",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4334MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4345",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4345MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4397",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4397MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4414",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4414MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4428",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4428MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4445",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4445MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4514",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4514MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4614",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4614MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4714",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4714MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4810",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4810MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4814",
+    "status": "Keep: workflo data exists; edit screen never built",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4814MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  },
+  {
+    "table": "MF4999",
+    "status": "Confirmed transient object; no physical table expected",
+    "classCount": 1,
+    "entries": [
+      {
+        "javaClass": "EDITMF4999MASTER",
+        "frame": "MASTER",
+        "browser": ""
+      }
+    ],
+    "registryStatus": "retired_screen_class",
+    "currentTargetMechanism": "typed Java container links; no AZ1036 lookup"
+  }
+]

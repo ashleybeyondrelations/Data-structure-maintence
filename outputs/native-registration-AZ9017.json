@@ -1,0 +1,104 @@
+{
+  "table": "AZ9017",
+  "sqlName": "web_accounts",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 8,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 26,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2080
+      },
+      "after": {
+        "revision": 27,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2081
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48320,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50136
+      },
+      "after": {
+        "revision": 48328,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50144
+      },
+      "addedRecords": 8
+    }
+  ],
+  "screen": "AZ9017MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "web_accounts",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9017MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "username"
+    },
+    {
+      "code": "A001",
+      "name": "salt"
+    },
+    {
+      "code": "A002",
+      "name": "password_hash"
+    },
+    {
+      "code": "A003",
+      "name": "origin"
+    },
+    {
+      "code": "A004",
+      "name": "profile"
+    },
+    {
+      "code": "N001",
+      "name": "enabled"
+    },
+    {
+      "code": "N002",
+      "name": "failures"
+    },
+    {
+      "code": "N003",
+      "name": "locked_until"
+    }
+  ]
+}

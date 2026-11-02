@@ -1,0 +1,137 @@
+{
+  "registered": [
+    {
+      "table": "AZ9000",
+      "sqlName": "direct_screen_links",
+      "role": "platform",
+      "columns": 7
+    },
+    {
+      "table": "AZ9001",
+      "sqlName": "layout_overrides",
+      "role": "platform",
+      "columns": 4
+    },
+    {
+      "table": "AZ9002",
+      "sqlName": "metadata_epoch",
+      "role": "platform",
+      "columns": 2
+    },
+    {
+      "table": "AZ9003",
+      "sqlName": "metadata_interpretations",
+      "role": "platform",
+      "columns": 8
+    },
+    {
+      "table": "AZ9004",
+      "sqlName": "prototype_drafts",
+      "role": "platform",
+      "columns": 6
+    },
+    {
+      "table": "AZ9005",
+      "sqlName": "sources",
+      "role": "platform",
+      "columns": 10
+    },
+    {
+      "table": "AZ9006",
+      "sqlName": "sql_dictionary_choices",
+      "role": "platform",
+      "columns": 3
+    },
+    {
+      "table": "AZ9007",
+      "sqlName": "sql_dictionary_fields",
+      "role": "platform",
+      "columns": 19
+    },
+    {
+      "table": "AZ9008",
+      "sqlName": "sql_dictionary_key_parts",
+      "role": "platform",
+      "columns": 6
+    },
+    {
+      "table": "AZ9009",
+      "sqlName": "sql_dictionary_keys",
+      "role": "platform",
+      "columns": 8
+    },
+    {
+      "table": "AZ9010",
+      "sqlName": "sql_dictionary_reference_parts",
+      "role": "platform",
+      "columns": 4
+    },
+    {
+      "table": "AZ9011",
+      "sqlName": "sql_dictionary_rules",
+      "role": "platform",
+      "columns": 4
+    },
+    {
+      "table": "AZ9012",
+      "sqlName": "sql_dictionary_state",
+      "role": "platform",
+      "columns": 2
+    },
+    {
+      "table": "AZ9013",
+      "sqlName": "sql_dictionary_tables",
+      "role": "platform",
+      "columns": 15
+    },
+    {
+      "table": "AZ9014",
+      "sqlName": "sql_dictionary_technical_columns",
+      "role": "platform",
+      "columns": 11
+    },
+    {
+      "table": "AZ9015",
+      "sqlName": "toolbar_frame_targets",
+      "role": "platform",
+      "columns": 8
+    },
+    {
+      "table": "AZ9016",
+      "sqlName": "toolbar_target_provenance",
+      "role": "platform",
+      "columns": 5
+    },
+    {
+      "table": "AZ9017",
+      "sqlName": "web_accounts",
+      "role": "platform",
+      "columns": 8
+    },
+    {
+      "table": "AZ9018",
+      "sqlName": "web_sessions",
+      "role": "platform",
+      "columns": 6
+    },
+    {
+      "table": "AZ9019",
+      "sqlName": "temporary_control_bindings",
+      "role": "platform",
+      "columns": 7
+    },
+    {
+      "table": "AZ9020",
+      "sqlName": "temporary_object_values",
+      "role": "platform",
+      "columns": 5
+    },
+    {
+      "table": "AZ9021",
+      "sqlName": "temporary_objects",
+      "role": "platform",
+      "columns": 8
+    }
+  ],
+  "policy": "Protected schemas, read-only fields, no application screens or CRUD permissions added."
+}

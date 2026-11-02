@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "checkedColumns": 18889,
+    "removedColumns": 4,
+    "affectedBrowsers": 4,
+    "removedLedgerFlags": 3,
+    "recoveryCopiesRetained": true,
+    "computedColumnsPreserved": true,
+    "originalLegacyFilesUnchanged": true
+  },
+  "authorization": "User authorized removing browser-column records that reference nonexistent tables or fields",
+  "records": [
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "M44004MASTER001400",
+      "keyHash": "0ff7a2459ae82d6ce6ca4768c007d5c601b44831b1adbcebffbea246ade78cd1",
+      "description": "",
+      "browser": "M44004MASTER",
+      "reasons": [
+        {
+          "reason": "missing field",
+          "role": "display column",
+          "table": "M44004",
+          "field": "A016"
+        }
+      ]
+    },
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "M54355MASTER001300",
+      "keyHash": "48fc7815d8c5aa8b199d30dce8f7d55a3272a96b8f6bfd03a27a7ecad849ac9d",
+      "description": "Process Master ID",
+      "browser": "M54355MASTER",
+      "reasons": [
+        {
+          "reason": "missing table",
+          "role": "display column",
+          "table": "M54013",
+          "field": "A006"
+        }
+      ]
+    },
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "AA9068MASTER001300",
+      "keyHash": "c9992c2be2552f63bcc7c4fa50832060b822a4f5217cec7030887615a079ef4d",
+      "description": "N/A",
+      "browser": "AA9068MASTER",
+      "reasons": [
+        {
+          "reason": "missing table",
+          "role": "stored join source",
+          "table": "AA9075",
+          "field": null
+        }
+      ]
+    },
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "M54450ANIMAT001300",
+      "keyHash": "f62bb798a064c84f78366b2936eaa6216e05f3b94085ccba40e98cdde0d4dabe",
+      "description": "Asset ID",
+      "browser": "M54450ANIMAT",
+      "reasons": [
+        {
+          "reason": "missing table",
+          "role": "join source",
+          "table": "M54521",
+          "field": "A014"
+        }
+      ]
+    }
+  ],
+  "sourceTransitions": [
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "remove_browser_columns_with_missing_schema_references",
+      "before": {
+        "revision": 1,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18889
+      },
+      "after": {
+        "revision": 2,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18885
+      },
+      "removedRecords": 4
+    }
+  ]
+}

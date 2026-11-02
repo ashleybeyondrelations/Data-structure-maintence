@@ -1,0 +1,20 @@
+const fs=require('fs'),assert=require('node:assert/strict');
+const {chromium}=require('/home/devuser/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const credentials=JSON.parse(fs.readFileSync(0,'utf8'));const browser=await chromium.launch({executablePath:'/snap/bin/chromium',headless:true,args:['--no-sandbox']});try{
+ const page=await browser.newPage({viewport:{width:1365,height:950}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8766/');await page.locator('#username').fill(credentials.username);await page.locator('#password').fill(credentials.password);await page.locator('#signinButton').click();await page.locator('#menuCards button').first().waitFor({timeout:60000});
+ await page.locator('#applicationNav button').filter({hasText:'BDK menus'}).click();await page.getByRole('heading',{name:'System',exact:true}).waitFor();
+ assert.equal(await page.locator('#menuCards [data-menu-id="AZ0505"]').count(),0,'Child-page links must not be on System');
+ await page.screenshot({path:'outputs/bdk-system-menu-page.png'});
+ await page.locator('[data-menu-id="!!0505"]').click();await page.getByRole('heading',{name:'BDK Application Manager',exact:true}).waitFor();assert.ok(page.url().endsWith('#menu/AZ05'));
+ assert.equal(await page.locator('#menuCards [data-menu-id="!!0550"]').count(),0,'System siblings must not be on AZ05');
+ await page.screenshot({path:'outputs/bdk-application-manager-page.png'});
+ await page.locator('[data-menu-id="AZ0505"]').click();await page.getByRole('heading',{name:'System Menus & ToolBars',exact:true}).waitFor();assert.ok(page.url().endsWith('#menu/AZ10'));
+ assert.deepEqual(await page.locator('#menuBreadcrumbs button').allTextContents(),['Applications','System','BDK Application Manager','System Menus & ToolBars']);
+ assert.equal(await page.locator('#menuCards [data-menu-id="AZ0515"]').count(),0,'AZ05 siblings must not appear on AZ10');
+ await page.screenshot({path:'outputs/bdk-menus-and-toolbars-page.png'});
+ await page.reload();await page.getByRole('heading',{name:'System Menus & ToolBars',exact:true}).waitFor();assert.equal(await page.locator('#menuBreadcrumbs button').nth(2).innerText(),'BDK Application Manager');
+ await page.locator('#menuParentButton').click();await page.getByRole('heading',{name:'BDK Application Manager',exact:true}).waitFor();await page.goBack();await page.getByRole('heading',{name:'System Menus & ToolBars',exact:true}).waitFor();
+ await page.locator('#menuBreadcrumbs button').nth(1).click();await page.getByRole('heading',{name:'System',exact:true}).waitFor();
+ await page.locator('#signout').click();assert.deepEqual(errors,[]);console.log('PASS: System → BDK Application Manager → System Menus & ToolBars are separate pages; no parent/sibling/child leakage; actual breadcrumbs, refresh, parent button, browser back and breadcrumb jump.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

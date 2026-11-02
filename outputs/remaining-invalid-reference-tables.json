@@ -1,0 +1,389 @@
+{
+  "rowFlags": [
+    {
+      "table": "AZ1307",
+      "description": "Menu Line",
+      "flags": 14,
+      "fields": {
+        "AZ1307A006": "Table ID",
+        "AZ1307A016": "Menu Page ID"
+      },
+      "missingTargets": {
+        "AA / 32": 1,
+        "AA / 35": 1,
+        "AA / 36": 1,
+        "AA / 9012": 1,
+        "AP / 05": 1,
+        "AR / 05": 1,
+        "AZ / 90": 1,
+        "GL / 05": 1,
+        "IC / 05": 1,
+        "M1 / 05": 1,
+        "MF / 05": 1,
+        "PP / 01": 1,
+        "PP / 05": 1,
+        "SQ / 05": 1
+      },
+      "records": [
+        {
+          "key": "AA0610",
+          "description": "Project Details",
+          "field": "AZ1307A006",
+          "reference": [
+            "AA",
+            "9012"
+          ],
+          "targetTable": "AZ1001"
+        },
+        {
+          "key": "!!0510",
+          "description": "Process Planning",
+          "field": "AZ1307A016",
+          "reference": [
+            "PP",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0515",
+          "description": "RISE - Metal Finishing",
+          "field": "AZ1307A016",
+          "reference": [
+            "MF",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0520",
+          "description": "Inventory Control",
+          "field": "AZ1307A016",
+          "reference": [
+            "IC",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0525",
+          "description": "Lab",
+          "field": "AZ1307A016",
+          "reference": [
+            "M1",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0535",
+          "description": "Accounts Payable",
+          "field": "AZ1307A016",
+          "reference": [
+            "AP",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0540",
+          "description": "Accounts Receivable",
+          "field": "AZ1307A016",
+          "reference": [
+            "AR",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0545",
+          "description": "General Ledger",
+          "field": "AZ1307A016",
+          "reference": [
+            "GL",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0580",
+          "description": "Setup SQL Cube",
+          "field": "AZ1307A016",
+          "reference": [
+            "SQ",
+            "05"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "!!0590",
+          "description": "Perfect Work Instructions",
+          "field": "AZ1307A016",
+          "reference": [
+            "PP",
+            "01"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "AA3030",
+          "description": "Money and Tax",
+          "field": "AZ1307A016",
+          "reference": [
+            "AA",
+            "32"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "AA3040",
+          "description": "Problems",
+          "field": "AZ1307A016",
+          "reference": [
+            "AA",
+            "35"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "AA3045",
+          "description": "Unit of Measure",
+          "field": "AZ1307A016",
+          "reference": [
+            "AA",
+            "36"
+          ],
+          "targetTable": "AZ1007"
+        },
+        {
+          "key": "AZ0595",
+          "description": "Perfect Work Instructions",
+          "field": "AZ1307A016",
+          "reference": [
+            "AZ",
+            "90"
+          ],
+          "targetTable": "AZ1007"
+        }
+      ]
+    },
+    {
+      "table": "AZ1007",
+      "description": "Menu Page",
+      "flags": 1,
+      "fields": {
+        "AZ1007A005": "Menu Page ID"
+      },
+      "missingTargets": {
+        "AZ / 35": 1
+      },
+      "records": [
+        {
+          "key": "AZ36",
+          "description": "Program Generators",
+          "field": "AZ1007A005",
+          "reference": [
+            "AZ",
+            "35"
+          ],
+          "targetTable": "AZ1007"
+        }
+      ]
+    }
+  ],
+  "definitionWarnings": [
+    {
+      "table": "AZ1010",
+      "description": "System",
+      "warnings": [
+        {
+          "field": "AZ1010A095",
+          "fieldDescription": "To File Key",
+          "targetTable": "AA9850",
+          "targetDescription": "Folder Contents",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "AZ1010A099",
+          "fieldDescription": "Invoice Batch",
+          "targetTable": "AR2002",
+          "targetDescription": "Invoice Batch",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "M54051",
+      "description": "Stop Adjustments",
+      "warnings": [
+        {
+          "field": "M54051A005",
+          "fieldDescription": "Parent Stop",
+          "targetTable": "MF4051",
+          "targetDescription": "Work Order Stops",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "M54350",
+      "description": "Worx Load Steps",
+      "warnings": [
+        {
+          "field": "M54350A005",
+          "fieldDescription": "On Fail Goto Process",
+          "targetTable": "M54350",
+          "targetDescription": "Worx Load Steps",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "M54350A006",
+          "fieldDescription": "On Pass Goto Process",
+          "targetTable": "M54350",
+          "targetDescription": "Worx Load Steps",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "M54702",
+      "description": "Engine Required Fields",
+      "warnings": [
+        {
+          "field": "M54702A002",
+          "fieldDescription": "Engine Stop ID",
+          "targetTable": "M54003",
+          "targetDescription": "Engine Stop",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "M54702A003",
+          "fieldDescription": "Engine Step ID",
+          "targetTable": "M54004",
+          "targetDescription": "Engine Step",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "M54830",
+      "description": "Controller Configuration",
+      "warnings": [
+        {
+          "field": "M54830A020",
+          "fieldDescription": "Configuration Controller",
+          "targetTable": "M54830",
+          "targetDescription": "Controller Configuration",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "M64303",
+      "description": "Web View Columns",
+      "warnings": [
+        {
+          "field": "M64303A003",
+          "fieldDescription": "Field Table ID",
+          "targetTable": "AZ1001",
+          "targetDescription": "Table",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "M64303A017",
+          "fieldDescription": "Index Table",
+          "targetTable": "AZ1001",
+          "targetDescription": "Table",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "MF4000",
+      "description": "Settings",
+      "warnings": [
+        {
+          "field": "MF4000A078",
+          "fieldDescription": "enginePlanStepsTable",
+          "targetTable": "AZ1001",
+          "targetDescription": "Table",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "MF4000A099",
+          "fieldDescription": "Wo routing table",
+          "targetTable": "AZ1001",
+          "targetDescription": "Table",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "MF4061",
+      "description": "Quote Item",
+      "warnings": [
+        {
+          "field": "MF4061A041",
+          "fieldDescription": "Order Items ID",
+          "targetTable": "MF4388",
+          "targetDescription": "Order Items",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "MF4073",
+      "description": "Process Master Coupons",
+      "warnings": [
+        {
+          "field": "MF4073A003",
+          "fieldDescription": "Routing Stop",
+          "targetTable": "MF4051",
+          "targetDescription": "Work Order Stops",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "MF4540",
+      "description": "Plan Required Fields",
+      "warnings": [
+        {
+          "field": "MF4540A002",
+          "fieldDescription": "Part Plan Stops ID",
+          "targetTable": "MF4041",
+          "targetDescription": "Part Plan Stops",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "MF4540A003",
+          "fieldDescription": "Part Plan Steps ID",
+          "targetTable": "MF4042",
+          "targetDescription": "Part Plan Steps",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    },
+    {
+      "table": "MF4690",
+      "description": "Notification Stops",
+      "warnings": [
+        {
+          "field": "MF4690A107",
+          "fieldDescription": "Work Order Entry ID",
+          "targetTable": "MF4350",
+          "targetDescription": "Work Order Entry",
+          "reason": "Reference does not declare the full target key"
+        },
+        {
+          "field": "MF4690A108",
+          "fieldDescription": "Parent Stop ID",
+          "targetTable": "MF4051",
+          "targetDescription": "Work Order Stops",
+          "reason": "Reference does not declare the full target key"
+        }
+      ]
+    }
+  ],
+  "screenClassRetirement": "screen-class-retirement.json"
+}

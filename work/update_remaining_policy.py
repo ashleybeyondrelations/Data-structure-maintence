@@ -1,0 +1,17 @@
+from pathlib import Path
+p=Path('outputs/prototype/erp/migration_policy.py');s=p.read_text();s=s.replace("strings=definition['strings'];kind=", "table=definition['key_text'].strip()\n if table in LEGACY_TABLES:return LEGACY_TABLES[table][0]\n strings=definition['strings'];kind=")
+s=s.replace("def retired_kind(definition):", "LEGACY_TABLES={'AZ1034':('legacy_screen_style','JFRM field geometry and AZ1633 containers'),'AZ1334':('legacy_screen_style','JFRM field geometry and AZ1633 containers'),'AZ1301':('legacy_relation_registry','AZ1002 dictionary relationships, as used by beanAll.findLinks')}\n\ndef retired_kind(definition):")
+s=s.replace("else 'application-wide trace (AA9088)'", "else LEGACY_TABLES[r['key_text']][1] if r['key_text'] in LEGACY_TABLES else 'application-wide trace (AA9088)'")
+s=s.replace("return 'legacy_screen_related_record' if field_id in SCREEN_RELATED_FIELDS else None", "if field_id in SCREEN_RELATED_FIELDS:return 'legacy_screen_related_record'\n if field_id in {'AZ1018A023','AZ1018A024'}:return 'legacy_browser_notes'\n if field_id=='AZ1001A010':return 'legacy_table_trace'\n if field_id in {'AZ1333A013','AZ1333A014','AZ1033A012'}:return 'legacy_screen_style'\n return None")
+p.write_text(s)
+p=Path('outputs/prototype/retire_legacy_notes_trace.py');s=p.read_text().replace("('retired_note_or_trace' if excluded else None)", "('retired_legacy_structure' if excluded and (ignored.get(item['field_id'][:6],{}).get('kind','').startswith('legacy_') or ignored.get(relation_targets.get(item['field_id']),{}).get('kind','').startswith('legacy_')) else 'retired_note_or_trace' if excluded else None)")
+s=s.replace("old['ignoredLegacy']['issueCount']=report['ignoredIssues']+report['ignoredScreenRelationshipIssues']+report['ignoredConditionalSourceIssues']", "old['ignoredLegacy']['issueCount']=sum(i['count'] for i in archived)")
+p.write_text(s)
+# General retirement of typed projections, keeping the raw compatibility values.
+s=Path('outputs/prototype/retire_screen_table3.py').read_text().replace('from erp.migration_policy import SCREEN_RELATED_FIELDS','from erp.migration_policy import retired_relationship')
+s=s.replace("rows=query('SELECT * FROM c5_migration_sources WHERE table_id=%s',('AZ1033',));changes=[]", "rows=query('SELECT * FROM c5_migration_sources');changes=[]")
+s=s.replace("if row['table_id']+c in SCREEN_RELATED_FIELDS", "if retired_relationship(row['table_id']+c)")
+s=s.replace("   if row['active']:", "   if not retired:continue\n   if row['active']:")
+s=s.replace("sorted(SCREEN_RELATED_FIELDS)", "sorted({r['table_id']+c for r in rows for c in (json.loads(r['column_map']) if isinstance(r['column_map'],str) else r['column_map']) if retired_relationship(r['table_id']+c)})")
+s=s.replace("screen-table3-retirement.json", "remaining-legacy-retirement.json")
+Path('outputs/prototype/retire_remaining_legacy.py').write_text(s)

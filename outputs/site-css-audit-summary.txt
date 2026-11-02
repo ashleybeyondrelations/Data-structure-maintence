@@ -1,0 +1,39 @@
+Site-wide CSS audit — November 1, 2026
+
+Scope
+Parsed every stylesheet loaded by web/index.html, in actual load order, using tinycss2 and cssselect2. The initial five sheets contained 608 qualified rules. After consolidation and adding shared control states, the six sheets contain 605 qualified rules. The browser independently loaded the same 605 rules across all six sheets.
+
+Findings and fixes
+1. Removed 20 conflicting selector/property groups and 13 redundant groups. Examples included three different .menu-cards display declarations; repeated grid widths/gaps; query-builder minimum heights; preview-button padding/width; and screen-designer sizing/label metrics. Consolidation retained the existing winning declaration, importance and media context rather than imposing new geometry.
+2. Kept all menu cards in menu_cards.css, with no source-specific icon suppression or alternate card renderer.
+3. Standardized disabled buttons at the shared base. Removed toolbar/frame/embedded opacity overrides, restricted generic hover styling to enabled buttons, and shared disabled colors through control_states.css.
+4. Added consistent disabled input/select/textarea backgrounds, including authored Java-layout fields. Shared aria-invalid borders/outlines now cover generic forms as well as authored fields. Structured server field errors set aria-invalid too.
+5. Full-page and embedded record browsers now share selected-row and row-focus colors through CSS variables.
+6. Reformatted stylesheets into individual rules to make future cascade review practical.
+
+Final automated results
+- Six loaded stylesheets; 605 qualified rules.
+- Zero CSS parse errors.
+- Zero selector errors after distinguishing parser limitations from invalid selectors.
+- Zero unresolved variables; --columns and --span are set by the renderer.
+- Zero conflicting or redundant declarations for the same selector/property in the same at-rule context.
+- cssselect2 does not implement dialog::backdrop; the browser explicitly confirmed support. It is retained as valid CSS.
+
+Browser checks
+- Browser CSSOM rule counts exactly match the static audit: style.css 412, java_layout.css 32, embedded.css 14, layout_shared.css 133, menu_cards.css 10, control_states.css 4.
+- Generic Child editor: generated ID disabled background rgb(237,240,241); invalid quantity border/outline rgb(190,50,68). Test value restored from 4.251 to 4.25 without Save.
+- Parent lookup dialog opened and rendered normally.
+- Disabled browser pager background rgb(237,240,241); selected record row rgb(224,238,231).
+- At a requested 390px phone viewport, content/client widths both measured 375px after the vertical scrollbar; no page-level horizontal overflow. Desktop widths both measured 1265px after restoring the viewport. Wide record tables retain local scrolling.
+
+Intentional differences retained
+Authored metadata forms keep their coordinate-based 21px desktop controls and 32px mobile controls. Editor drag/selection outlines remain distinct from record selection. Dialog widths and viewport breakpoints vary by content: 480 login, 740 shell, 760 frame selection, 1000 sidebar, 1150 designers, and 1500 large-screen spacing. These are scoped layout decisions, not contradictory same-context overrides.
+
+Limits
+Static parsing cannot establish that every metadata-generated screen, record value, dynamic inline style or browser/device combination is visually correct. Scoped selectors can intentionally overlap. This audit fixes verified shared-state inconsistencies and removes ambiguous duplicate rules; it is not a claim that every possible rendered screen has been exhaustively tested.
+
+Reproduce
+Install audit-only tools: work/venv/bin/pip install -r work/css-audit-requirements.txt
+Run from the project root: work/venv/bin/python work/audit_site_css.py
+Reports: site-css-audit-before.json, site-css-audit.json, site-css-browser-verification.json.
+Screenshots: css-audit-control-states.jpg, css-audit-mobile.jpg, css-audit-browser.jpg.

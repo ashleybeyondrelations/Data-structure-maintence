@@ -1,0 +1,491 @@
+{
+  "dump": "workflo-20261031.sql.gz",
+  "dumpSha256": "088a779929a40fbb6dc0b552be52d84e1708d7aff47541cb1cf24eaa23d4310e",
+  "policy": "merge by composite identity; workflo replaces matching definitions; existing unmatched BDK definitions retained; nonnumeric child keys preserved and flagged, never assigned invented IDs",
+  "tables": {
+    "MF4017": {
+      "sourceId": 2241,
+      "dumpRows": 109,
+      "beforeRows": 24,
+      "inserted": 87,
+      "updated": 22,
+      "unchanged": 0,
+      "afterRows": 111,
+      "unmappedColumns": [
+        "notes"
+      ]
+    },
+    "MF4317": {
+      "sourceId": 2527,
+      "dumpRows": 1527,
+      "beforeRows": 7,
+      "inserted": 1525,
+      "updated": 2,
+      "unchanged": 0,
+      "afterRows": 1532,
+      "unmappedColumns": [
+        "notes"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "table": "MF4017",
+      "sourceId": 2241,
+      "operation": "import_workflo_production_metadata",
+      "before": {
+        "revision": 1,
+        "sha": "6e793baa149279302ba645820e85233a26cb0b2f55f8dd3246d4c558d515287b",
+        "rows": 24
+      },
+      "after": {
+        "revision": 2,
+        "sha": "6e793baa149279302ba645820e85233a26cb0b2f55f8dd3246d4c558d515287b",
+        "rows": 111
+      },
+      "dumpSha256": "088a779929a40fbb6dc0b552be52d84e1708d7aff47541cb1cf24eaa23d4310e"
+    },
+    {
+      "table": "MF4317",
+      "sourceId": 2527,
+      "operation": "import_workflo_production_metadata",
+      "before": {
+        "revision": 1,
+        "sha": "05f772d614ec904ab55794ed6f0c3cad3f45ae047b9a02b3fe8fa21beabd9a54",
+        "rows": 7
+      },
+      "after": {
+        "revision": 2,
+        "sha": "05f772d614ec904ab55794ed6f0c3cad3f45ae047b9a02b3fe8fa21beabd9a54",
+        "rows": 1532
+      },
+      "dumpSha256": "088a779929a40fbb6dc0b552be52d84e1708d7aff47541cb1cf24eaa23d4310e"
+    }
+  ],
+  "unresolvedTableReferences": [
+    {
+      "key": "ALUMINUM    1200",
+      "table": "M34408"
+    },
+    {
+      "key": "ALUMINUM    2000",
+      "table": "M34009"
+    },
+    {
+      "key": "ALUMINUM    2200",
+      "table": "M34409"
+    },
+    {
+      "key": "AP MENU     6100",
+      "table": "AP3088"
+    },
+    {
+      "key": "BAKING      1000",
+      "table": "M34008"
+    },
+    {
+      "key": "BAKING      1100",
+      "table": "M34308"
+    },
+    {
+      "key": "BAKING      1200",
+      "table": "M34408"
+    },
+    {
+      "key": "BAKING      2000",
+      "table": "M34009"
+    },
+    {
+      "key": "BAKING      2100",
+      "table": "M34309"
+    },
+    {
+      "key": "BAKING      2200",
+      "table": "M34409"
+    },
+    {
+      "key": "BAKING      3000",
+      "table": "M34010"
+    },
+    {
+      "key": "BROW BUTTONS0515",
+      "table": "AA9012"
+    },
+    {
+      "key": "BROW BUTTONS2520",
+      "table": "M54013"
+    },
+    {
+      "key": "BROW BUTTONS2560",
+      "table": "M54313"
+    },
+    {
+      "key": "BUNDLES     0200",
+      "table": "M54013"
+    },
+    {
+      "key": "ENICKEL     1000",
+      "table": "M34008"
+    },
+    {
+      "key": "ENICKEL     1100",
+      "table": "M34308"
+    },
+    {
+      "key": "ENICKEL     1200",
+      "table": "M34408"
+    },
+    {
+      "key": "ENICKEL     2000",
+      "table": "M34009"
+    },
+    {
+      "key": "ENICKEL     2100",
+      "table": "M34309"
+    },
+    {
+      "key": "ENICKEL     2200",
+      "table": "M34409"
+    },
+    {
+      "key": "ENICKEL     3000",
+      "table": "M34010"
+    },
+    {
+      "key": "EPLATE      1000",
+      "table": "M34008"
+    },
+    {
+      "key": "EPLATE      1100",
+      "table": "M34308"
+    },
+    {
+      "key": "EPLATE      1200",
+      "table": "M34408"
+    },
+    {
+      "key": "EPLATE      2000",
+      "table": "M34009"
+    },
+    {
+      "key": "EPLATE      2100",
+      "table": "M34309"
+    },
+    {
+      "key": "EPLATE      2200",
+      "table": "M34409"
+    },
+    {
+      "key": "EPLATE      3000",
+      "table": "M34010"
+    },
+    {
+      "key": "FLAME SPRAY 2000",
+      "table": "M44010"
+    },
+    {
+      "key": "FLAME SPRAY 5000",
+      "table": "M44010"
+    },
+    {
+      "key": "FLAME SPRAY 6500",
+      "table": "M34012"
+    },
+    {
+      "key": "GRINDING    1500",
+      "table": "M54023"
+    },
+    {
+      "key": "GRINDING    2000",
+      "table": "M44010"
+    },
+    {
+      "key": "HMI DISPLAY 3200",
+      "table": "M54021"
+    },
+    {
+      "key": "HMI DISPLAY 3700",
+      "table": "M54521"
+    },
+    {
+      "key": "MISC        1000",
+      "table": "M34008"
+    },
+    {
+      "key": "MISC        1100",
+      "table": "M34308"
+    },
+    {
+      "key": "MISC        1200",
+      "table": "M34408"
+    },
+    {
+      "key": "MISC        2000",
+      "table": "M34009"
+    },
+    {
+      "key": "MISC        2100",
+      "table": "M34309"
+    },
+    {
+      "key": "MISC        2200",
+      "table": "M34409"
+    },
+    {
+      "key": "MISC        3000",
+      "table": "M34010"
+    },
+    {
+      "key": "NDT         1100",
+      "table": "M34308"
+    },
+    {
+      "key": "NDT         1200",
+      "table": "M34408"
+    },
+    {
+      "key": "NDT         2000",
+      "table": "M34009"
+    },
+    {
+      "key": "NDT         2200",
+      "table": "M34409"
+    },
+    {
+      "key": "NDT_MA      2000",
+      "table": "M34009"
+    },
+    {
+      "key": "NDT_XR      1000",
+      "table": "M34008"
+    },
+    {
+      "key": "NIST 171    0800",
+      "table": "AA9310"
+    },
+    {
+      "key": "NIST 171    1000",
+      "table": "AA9012"
+    },
+    {
+      "key": "NIST 171    2200",
+      "table": "AA9032"
+    },
+    {
+      "key": "NIST 171    2205",
+      "table": "AA9332"
+    },
+    {
+      "key": "NIST 171    2990",
+      "table": "AA9032"
+    },
+    {
+      "key": "NIST 171    4000",
+      "table": "AA9910"
+    },
+    {
+      "key": "NIST 171    4100",
+      "table": "AA9932"
+    },
+    {
+      "key": "PROD LOADS  1000",
+      "table": "M54521"
+    },
+    {
+      "key": "PROJECT MAN 0800",
+      "table": "AA9310"
+    },
+    {
+      "key": "PROJECT MAN 1000",
+      "table": "AA9012"
+    },
+    {
+      "key": "PROJECT MAN 2200",
+      "table": "AA9032"
+    },
+    {
+      "key": "PROJECT MAN 2205",
+      "table": "AA9332"
+    },
+    {
+      "key": "PROJECT MAN 2990",
+      "table": "AA9032"
+    },
+    {
+      "key": "PROJECT MAN 4000",
+      "table": "AA9910"
+    },
+    {
+      "key": "PROJECT MAN 4100",
+      "table": "AA9932"
+    },
+    {
+      "key": "SHOT PEEN   2100",
+      "table": "M34309"
+    },
+    {
+      "key": "SHOT PEEN   3000",
+      "table": "M34010"
+    },
+    {
+      "key": "STOP LOTS   0100",
+      "table": "MF4351"
+    },
+    {
+      "key": "TITANIUM    1000",
+      "table": "M34008"
+    },
+    {
+      "key": "TITANIUM    1100",
+      "table": "M34308"
+    },
+    {
+      "key": "TITANIUM    1200",
+      "table": "M34408"
+    },
+    {
+      "key": "TITANIUM    2000",
+      "table": "M34009"
+    },
+    {
+      "key": "TITANIUM    2100",
+      "table": "M34309"
+    },
+    {
+      "key": "TITANIUM    2200",
+      "table": "M34409"
+    },
+    {
+      "key": "TITANIUM    3000",
+      "table": "M34010"
+    },
+    {
+      "key": "VACUUM      1200",
+      "table": "M34408"
+    },
+    {
+      "key": "VACUUM      1500",
+      "table": "M54021"
+    },
+    {
+      "key": "VACUUM      2000",
+      "table": "M44010"
+    },
+    {
+      "key": "WORX LOAD 200300",
+      "table": "M54321"
+    }
+  ],
+  "nonnumericChildKeys": [
+    "SCRIPTS     D-07"
+  ],
+  "productionItemGroups": {
+    "ADMIN": 8,
+    "ADMIN BROWSE": 8,
+    "ADMIN EVENT": 5,
+    "ADMIN FEAT": 2,
+    "ADMIN FIELD": 4,
+    "ADMIN FRAME": 6,
+    "ADMIN LOGS": 2,
+    "ADMIN LOOKUP": 2,
+    "ADMIN SITE": 3,
+    "ADMIN TABLE": 4,
+    "ALUMINUM": 20,
+    "AP MENU": 48,
+    "AR MENU": 14,
+    "BAKING": 33,
+    "BILLING": 16,
+    "BOL": 4,
+    "BROW BUTTONS": 229,
+    "BUNDLES": 1,
+    "CALIBRATIONS": 5,
+    "CUSTOM": 22,
+    "DIALOGS": 2,
+    "DOCUMENTS": 5,
+    "EMAILS": 5,
+    "ENICKEL": 33,
+    "EPLATE": 33,
+    "FACILITIES": 21,
+    "FLAME SPRAY": 32,
+    "GL MENU": 9,
+    "GOLDEN PATH": 8,
+    "GRINDING": 4,
+    "HARD CHROME": 1,
+    "HMI DISPLAY": 4,
+    "HR MENU": 20,
+    "IN CHEMICALS": 5,
+    "IN MAINT": 5,
+    "IN MASK": 5,
+    "IN MISC": 5,
+    "IN OFFICE": 5,
+    "IN OTHER": 9,
+    "IN PAINT": 5,
+    "IN SHOP": 5,
+    "IN TOOLING": 5,
+    "IN WASTE": 5,
+    "INTEGRITY": 7,
+    "INVENTORY": 45,
+    "LABOR": 18,
+    "LEGACY": 5,
+    "LOAD PROD": 11,
+    "LOAD SCHD": 3,
+    "LOAD STEPS": 7,
+    "MESSAGES": 5,
+    "MISC": 33,
+    "NDT": 23,
+    "NDT_MA": 1,
+    "NDT_PE": 1,
+    "NDT_XR": 5,
+    "NIST 171": 20,
+    "NIST ADMIN": 1,
+    "NIST TRAIN": 4,
+    "NOTIFY": 2,
+    "PAINT": 14,
+    "PARTS": 38,
+    "PERIOD": 1,
+    "PLANNING": 21,
+    "PMETALS": 4,
+    "PO MENU": 7,
+    "PR LOADS": 3,
+    "PRICING": 34,
+    "PROCESSES": 40,
+    "PROD LOADS": 7,
+    "PRODUCTION": 5,
+    "PROGRAMS": 5,
+    "PROJECT MAN": 19,
+    "QUALITY": 11,
+    "QUEREY": 1,
+    "REPORTS": 10,
+    "ROUTING": 13,
+    "ROUTING PROD": 39,
+    "ROUTING SCHD": 9,
+    "SALES": 26,
+    "SCHED LOADS": 1,
+    "SCRIPTS": 13,
+    "SERVICE": 11,
+    "SET-UPS": 25,
+    "SHOT PEEN": 6,
+    "SPECS": 24,
+    "STOP LOTS": 1,
+    "SYSTEM": 19,
+    "TECHNIQUES": 46,
+    "TEST ORDERS": 14,
+    "TITANIUM": 33,
+    "TOOLING": 4,
+    "VACUUM": 13,
+    "WO PRICING": 7,
+    "WO SCHEDULE": 4,
+    "WORK ORDER": 37,
+    "WORKFLO": 13,
+    "WORX CONTROL": 13,
+    "WORX DISPLAY": 7,
+    "WORX LOAD 10": 7,
+    "WORX LOAD 20": 20,
+    "WORX MENU": 30,
+    "WORX OVENS": 9,
+    "WORX TANKS": 4,
+    "WORX WO STOP": 1
+  },
+  "queryExpressionRows": 1245,
+  "applied": true
+}

@@ -1,0 +1,53 @@
+Production-browser toolbar launch
+=================================
+
+Implemented the original Java SCREEN_CODE.LAUNCH_PROBR path: the browser's
+AZ1312 action launches the selected MF4317 definition's AZ1018 browser, rather
+than assuming a container edit action. The destination uses MF4317 A002/A003/
+A004 and its description. The metadata remains the source of truth.
+
+Supported action references
+----------------------------
+- SCREEN_CODE LAUNCH_PROBR with the MF4317 selected-record argument.
+- SCREEN_CODE LAUNCHBROWSER with two literal group/item arguments.
+- Existing AZ1312 A019/A020 direct production-browser references take precedence.
+No Java code or arbitrary argument expressions execute. No new tables or
+dictionary fields were created. No business/source records were changed.
+
+Navigation and permissions
+---------------------------
+The server resolves the selected definition, validates record existence, and
+requires the destination to be reachable through an authorized toolbar action.
+Destination browser security, hidden flags and production-group/item feature
+flags are applied. The destination's own toolbar and screen permissions are
+derived through the same metadata graph. Canonical definition identities avoid
+cycles while expanding toolbar-reachable browser routes.
+The Previous browser control restores the original query/page/selection through
+temporary browser history state. Destination URLs survive refresh. Loading a
+child clears the old browser rows immediately rather than displaying stale data.
+Toolbar click, F1, and double-click default action share the server dispatcher.
+
+Current data coverage and limits
+--------------------------------
+Updated from workflo-20261031.sql.gz: 111 production groups and 1,532 items,
+including retained BDK-only definitions. 605 of 643 literal toolbar references
+now resolve; 38 remain missing. The import has 1,245 rows with query expressions
+that still require the query adapter. See workflo-production-import-summary.txt
+for integrity checks and review flags. Basic unfiltered production launches
+remain supported; filtered/joined/ordered launches stay explicitly guarded.
+
+Validation
+------------
+The full 136-test regression suite passed. Six focused unit tests passed for metadata references, numeric child identity,
+missing/filtered definitions, feature/security checks and launch-action exposure.
+The real browser verified selecting Order technique pricing and opening
+MF4035ORDERP, actual target-record loading, refresh, F1 activation, double-click,
+and return with selection restored. Screenshots: production-browser-launch-toolbar.png and
+production-browser-launched.png.
+
+Post-import verification
+-------------------------
+Verified the authoritative workflo dataset through System Colors / ADMIN BROWSE
+3000 -> AZ1066MASTER. Target records, F1, double-click, refresh and selection-
+preserving return passed. The new pricing definition contains joins and remains
+guarded; the earlier unfiltered pricing example is no longer the validation case.

@@ -1,0 +1,21 @@
+{
+  "status": "planned",
+  "origin": "interpreted_from_table_data",
+  "explicitlyDefined": false,
+  "excluded": {
+    "excludedAbandoned": [
+      "M34418"
+    ],
+    "excludedConfirmedObsolete": [
+      "AZ1225"
+    ]
+  },
+  "fieldCount": 3631,
+  "tableCount": 123,
+  "modeCounts": {
+    "native_arrays": 58,
+    "raw_delimited_text": 64,
+    "key_only": 1
+  },
+  "businessRecordsUnchanged": true
+}

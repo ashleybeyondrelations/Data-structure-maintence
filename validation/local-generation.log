@@ -1,0 +1,70 @@
+{
+  "verified": true,
+  "scope": "Current web runtime, generation entry points, local menu importer, metadata adapters and browser scripts. No writes performed.",
+  "checks": [
+    {
+      "path": "screen definition / designer",
+      "fields": 33
+    },
+    {
+      "path": "compiled frame and cache",
+      "screens": 1
+    },
+    {
+      "path": "SQL bean descriptor",
+      "fields": 322
+    },
+    {
+      "path": "mobile layout conversion",
+      "deterministic": true,
+      "fields": 33
+    },
+    {
+      "path": "BDK / Java menu generation",
+      "deterministic": true,
+      "nodes": 2148
+    },
+    {
+      "path": "menu designer library",
+      "loaded": true
+    },
+    {
+      "path": "browser / lookup columns",
+      "columns": 6
+    },
+    {
+      "path": "SQL schema generation / adoption planning",
+      "matches": true,
+      "columns": 7
+    },
+    {
+      "path": "sample-based field inference",
+      "localRules": true
+    }
+  ],
+  "guards": {
+    "nonLoopbackSockets": "denied",
+    "remoteDns": "denied",
+    "subprocesses": "denied"
+  },
+  "deniedAttempts": [],
+  "observedConnections": [
+    [
+      "127.0.0.1",
+      3307
+    ]
+  ],
+  "sourceFilesScanned": 80,
+  "providerReferences": [],
+  "runtimeDependencies": [
+    "PyMySQL==1.2.3",
+    "cryptography==50.0.2"
+  ],
+  "networkDistinctions": [
+    "Browser fetch calls target the same-origin application API.",
+    "The database connector is fixed to 127.0.0.1.",
+    "An optional Cloudflare tunnel provides external access to the local server; it is not a generation dependency.",
+    "Initial pip dependency installation or Docker image acquisition may require network access; generation itself does not."
+  ],
+  "limits": "Representative generation paths were executed under in-process guards, not every possible workflow or a kernel-level offline environment. Original legacy generator listings were inspected separately; they are not executed by the web runtime."
+}

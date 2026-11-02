@@ -1,0 +1,726 @@
+{
+  "status": "verified",
+  "rows": {
+    "AZ1033": [
+      {
+        "digest": "0A4D2B9A76C775363526B1E2B66DBD6A220E136A540C48695F8E99CDA339C735",
+        "__legacy_key": "AZ1790U00004"
+      },
+      {
+        "digest": "1CE8EC4F5F1BAED9F282CBCD9535C43F9FBC946C4B2B821097C863FC42BAEB06",
+        "__legacy_key": "AZ1790U00001"
+      },
+      {
+        "digest": "265D045267FF7C25C7B0E3C28473F2AA9D91D776EBA5A7412865E7FA089E5777",
+        "__legacy_key": "AZ1790U00007"
+      },
+      {
+        "digest": "2BC900270D00BE51B246B7DFC63B00CA2B2F466671C52F192AC09CC93EBA6B73",
+        "__legacy_key": "AZ1790U00016"
+      },
+      {
+        "digest": "2FE1CBCD9369CBDAE3E5D6A3EEA98CAC27A501A7725C349F4B992172D939F097",
+        "__legacy_key": "AZ1790U00014"
+      },
+      {
+        "digest": "3135800A94F79F01B3BEAF278A9BC66378E1F940DC264E35DC56653451DED142",
+        "__legacy_key": "AZ1790U00006"
+      },
+      {
+        "digest": "3E6819A621D07BAD498843D6F7838129465206D8AD85138F98D908060961D7E0",
+        "__legacy_key": "AZ1790U00013"
+      },
+      {
+        "digest": "45895CE8790889F4A5A36B9721B6936069878C2F37499571C26F1FADF45AE824",
+        "__legacy_key": "AZ1791CHILDS"
+      },
+      {
+        "digest": "4B3F84B1315D82B74C3F29F3018F7E49F7A266961C4C66BA7FFE32E0191A1AB4",
+        "__legacy_key": "AZ1790U00002"
+      },
+      {
+        "digest": "50FE5AC74272536F9A876291E7571FD34C57CBC10C7F4402AE8EFA6DE8B03AEE",
+        "__legacy_key": "AZ1790U00009"
+      },
+      {
+        "digest": "570542FD55D84122A3D558788FF428B6FBCC01C4A1AB60570C68BA0311846B9B",
+        "__legacy_key": "AZ1790U00010"
+      },
+      {
+        "digest": "5EBC62982778E164FCC6DE1BFA5A0C7B192403943721DD374E2A46D9AF506A31",
+        "__legacy_key": "AR2011MOBILE"
+      },
+      {
+        "digest": "5F16CB4B910C055D7CC7FD46B0AD5743079BD755841CCACB6BA8B3F09785CDA9",
+        "__legacy_key": "AZ1790U00008"
+      },
+      {
+        "digest": "71CD85B973FE3949F87571B706BC5D1EEBA462B9C57EC0D247F9857C1C826C1D",
+        "__legacy_key": "AZ1790U00017"
+      },
+      {
+        "digest": "80DE96CDE3A03E81BD330252291F68821DCB9C1E8624F17574B6988A90CC8EAE",
+        "__legacy_key": "AZ1790U00011"
+      },
+      {
+        "digest": "8F1AE2A8E2D3775AF9AFDD4C671DAEEA3A9A1FAA25EB79BAB732B9AD7DC2A693",
+        "__legacy_key": "AZ1790U00019"
+      },
+      {
+        "digest": "99C400D189E96617BDA21C31F36C1C7F0C92926287BCA732BCDC9DC8094B999A",
+        "__legacy_key": "AZ1790U00003"
+      },
+      {
+        "digest": "A3B2606179C6697E1EDE11037FE3200EDC05A8525280EDD0458FD0864F3E0F58",
+        "__legacy_key": "AZ1790U00018"
+      },
+      {
+        "digest": "A6516D94FA5E450CACF009BE870591B4A8B1AAD70FC49FADA5C0AB1CA518475C",
+        "__legacy_key": "AZ1790U00022"
+      },
+      {
+        "digest": "ACC713B79084F273CAFE54D49CE8B806A1F91851C1BD5557505147CF2726FD02",
+        "__legacy_key": "AZ1792MASTER"
+      },
+      {
+        "digest": "B47AEA7CFCDF35F91C45DF97212ED0215FB8C6C49A08187032B4BBA54F1E823E",
+        "__legacy_key": "AZ1790U00021"
+      },
+      {
+        "digest": "BF7C28272059C519F8412F1AAC1E9839BBAA9212BC5DA25F69F0535A3228B1C6",
+        "__legacy_key": "AZ1790U00023"
+      },
+      {
+        "digest": "D1E7326AEDFA36031186B26A002103793D95D7BF17EEEB823425B3FF12355035",
+        "__legacy_key": "AZ1790U00015"
+      },
+      {
+        "digest": "E93E27BC835E9E99F01651034A83EEBC7253B5ECEC546AE45E25EE13810FCEBF",
+        "__legacy_key": "AZ1790U00012"
+      },
+      {
+        "digest": "EAB19D905510118FA84159B722A33CB48350C35EA00D818BA6E7D5C8E4EE2B34",
+        "__legacy_key": "AZ1790U00005"
+      },
+      {
+        "digest": "EF8AE5AAD99AF2048EA1D791A2A539C4F28407468D68E1D61F0A274D11A88DFE",
+        "__legacy_key": "AZ1791MASTER"
+      },
+      {
+        "digest": "EF9F1F6722DE6126683854FC6C8BA592B6E89A6933F585EE4BCB5786701A38FF",
+        "__legacy_key": "AZ1790U00020"
+      }
+    ],
+    "AZ1333": [
+      {
+        "digest": "07B8902F7F80CA2F2FF2908675C6EBC55BEE3E175B8FB7B1F720B0594B73896D",
+        "__legacy_key": "AR2011MOBILE001600"
+      },
+      {
+        "digest": "09C55C296A244CDB3ACF1B10CF9C6D164A8DCB462F9DF0968E80E608AE565295",
+        "__legacy_key": "AR2011MOBILE002500"
+      },
+      {
+        "digest": "0B6CA86312084F24F9AB251357BBEDC45924AFE5AAE3850FCD1C8F23C1A0265C",
+        "__legacy_key": "AZ1792MASTER003000"
+      },
+      {
+        "digest": "137A63D02D1D017E4F5DD49B0D6C559BF7963E8371AF82FFF98E7E22A1C17F60",
+        "__legacy_key": "AZ1792MASTER006000"
+      },
+      {
+        "digest": "2134058108E5CBEB4A6A4658111E32990D90B5795030DBE718C8E1D1745E96FD",
+        "__legacy_key": "AZ1791MASTER004000"
+      },
+      {
+        "digest": "26AB91317E20B4514E05DC45FE78C8F3E733B482B6B46429B444D4F0751D7B8D",
+        "__legacy_key": "AR2011MOBILE002400"
+      },
+      {
+        "digest": "2C0756BD6ADEBC34EA4239247B2C0886577D505614ACFAA0863321EFB2A5FC42",
+        "__legacy_key": "AZ1039MASTER004700"
+      },
+      {
+        "digest": "35C7F5A61D280F6959F39D1D54DE55785629051FCE304D96F648470186C3E1E6",
+        "__legacy_key": "AR2011MOBILE002000"
+      },
+      {
+        "digest": "3A2BF2EF9F6F210F8B29C0C2E7879D9C5520FAB84E5F63B87984121DFDF4C19A",
+        "__legacy_key": "AR2011MOBILE001500"
+      },
+      {
+        "digest": "400ACFF82806BF4EB6A3D1A12FE548E86E7C292EF880C3234CE732DD342B0B59",
+        "__legacy_key": "AR2011MOBILE001000"
+      },
+      {
+        "digest": "519BAD3029879E7618ADF0DBEEC2470E8B6C6A0C002D89B09F1D22DB02D7BE0C",
+        "__legacy_key": "AZ1791MASTER003000"
+      },
+      {
+        "digest": "53DBFA2074A10AF11C2CC5B5508B48BFC16E89D7959CC05DCE251C173FDBBD38",
+        "__legacy_key": "AZ1792MASTER001000"
+      },
+      {
+        "digest": "6A307C49D2F1FAA055F6C6132EA7554C0D3CDCAA04AC3C16CB0360A0B3525EBA",
+        "__legacy_key": "AR2011MOBILE004000"
+      },
+      {
+        "digest": "727A36802DDFB0B7FB3D4F44FB3FDF649A72DECE801671722B02B372C49A7A94",
+        "__legacy_key": "AZ1791MASTER005000"
+      },
+      {
+        "digest": "78A947F036A4DC68DFD7CA7F47E11516D0768B1C647AA1CB9955A8C8110BE927",
+        "__legacy_key": "AZ1792MASTER004000"
+      },
+      {
+        "digest": "7CFB971922C439597689E6FB3BF3464D82E13CC25B7EC0AE045F3CF9B5EF83B4",
+        "__legacy_key": "AR2011MOBILE002700"
+      },
+      {
+        "digest": "8714D7F4981F8E938E477CFC555289B1DB82D2065EA824EE67A68A3095CCE7E5",
+        "__legacy_key": "AR2011MOBILE003400"
+      },
+      {
+        "digest": "87E0A1124E0813AE0BF3A4A115604B46CE7293EA51CE3BC922EDFF9E938F1253",
+        "__legacy_key": "AR2011MOBILE003900"
+      },
+      {
+        "digest": "8B7512EF6D8BF41005BC1EB4E07AD255DA03899E65542B8FCDC54D63565DCCB2",
+        "__legacy_key": "AZ1791MASTER002000"
+      },
+      {
+        "digest": "8C7FAFE946F3FDFC0866EBE9832990DE2FCE99958F0CEE2CFC2440AC2268EC93",
+        "__legacy_key": "AZ1792MASTER005000"
+      },
+      {
+        "digest": "96E9F81283BFC13315F18545B81443063124A82E59F2A4875899DF21DB577F00",
+        "__legacy_key": "AR2011MOBILE002300"
+      },
+      {
+        "digest": "99E735238F7B6CB776648C842526E2298955D8BAC37412B546638EBB2445B9D9",
+        "__legacy_key": "AR2011MOBILE002100"
+      },
+      {
+        "digest": "9F1D453CB8CEC4780C162C33029B45DB424B9B0BF71B393A78447F490488DEBD",
+        "__legacy_key": "AZ1791MASTER001000"
+      },
+      {
+        "digest": "A16E3F344143BE037DAB698F5DB59366A799308E4DAB017CC3443BD3D41BE128",
+        "__legacy_key": "AZ1039MASTER004800"
+      },
+      {
+        "digest": "A205D830120349D5E64183D8E4CFD1D825E1019390BCFA3BDF390D3086EA11E5",
+        "__legacy_key": "AR2011MOBILE003100"
+      },
+      {
+        "digest": "A6725C85A91FA147A70DA110D5BF6C8E26B484BA067648A135590DCB56C3679B",
+        "__legacy_key": "AR2011MOBILE002200"
+      },
+      {
+        "digest": "A75716BD1B11A046846C461F3B8940843A8225EFA417ACD53E9743F209301503",
+        "__legacy_key": "AR2011MOBILE003800"
+      },
+      {
+        "digest": "A88282792F0617A9749BE3856126FB59C62CD4D54AC3B5037745352B342629E0",
+        "__legacy_key": "AR2011MOBILE001300"
+      },
+      {
+        "digest": "A8D7EE64EF27F2CFFC8BD8697CED1D25D2A7E7D89A0B4190370029F76F725063",
+        "__legacy_key": "AR2011MOBILE002600"
+      },
+      {
+        "digest": "ACCA45C0ACAE54BD96C078CFBEC5FD331A76302BD42BF85ABF8C750EA6DA0ADF",
+        "__legacy_key": "AR2011MOBILE001100"
+      },
+      {
+        "digest": "B76A55077DF86B28BFA62206F8949568727FDCA6D29E4C72F0CDAE7BA5080FC3",
+        "__legacy_key": "AR2011MOBILE004200"
+      },
+      {
+        "digest": "C3DBC5FA626BBD90F205B1997643107D1B6E3BE75782EF7996D16FAF5A47114A",
+        "__legacy_key": "AZ1792MASTER007000"
+      },
+      {
+        "digest": "C941079DBFEF39F9918927874D7A5B24292CD0D6D92B2A1AEC86E43B9EEAC6F3",
+        "__legacy_key": "AR2011MOBILE001700"
+      },
+      {
+        "digest": "CD8F3F3983913F2504CF8CFEF6B103DB09D3226A3945022FBB82D9E0F81DEBC8",
+        "__legacy_key": "AR2011MOBILE004100"
+      },
+      {
+        "digest": "D22A65A6816D63A3052F8FD870AF89F423D42339D88BC7E7963138811890215C",
+        "__legacy_key": "AR2011MOBILE003600"
+      },
+      {
+        "digest": "D735A3D501E3AAF44407F57B6926CF3DC52CD9D429CCCEB8982E0E0B7D0EBEE3",
+        "__legacy_key": "AZ1792MASTER002000"
+      },
+      {
+        "digest": "D853DC2F467AB7DB74D48DC8C314555A5793394C8B4A78C3964E87CF6E2389DE",
+        "__legacy_key": "AR2011MOBILE001900"
+      },
+      {
+        "digest": "DA534EA37876FAAE237DAED6D1A4123BD17E1F14D735D93CB45D42E3E76ACB55",
+        "__legacy_key": "AR2011MOBILE002800"
+      },
+      {
+        "digest": "DBD7AE3BBAE377C2A8C099FB1129E9C508429D29E89A54D5491990F9A2038476",
+        "__legacy_key": "AR2011MOBILE003300"
+      },
+      {
+        "digest": "DC14FF9DE7E70429B77966BFB86282CD52996648D243180D6CB65F7BD2C7EAC3",
+        "__legacy_key": "AR2011MOBILE002900"
+      },
+      {
+        "digest": "DD86452BC68906205E721B6F35CC36690B1E798AA83084A5BAF9D000E7376819",
+        "__legacy_key": "AR2011MOBILE001200"
+      },
+      {
+        "digest": "DE146C5ECB0E9B481AC086E6D70843A7000FA397AE3CE47494D37FE56B093072",
+        "__legacy_key": "AR2011MOBILE003000"
+      },
+      {
+        "digest": "E0CB01ADFD996AF7FBFD3320133B04D7730AF0728E40F6F4F98AFE77FB7F7C08",
+        "__legacy_key": "AR2011MOBILE001800"
+      },
+      {
+        "digest": "E19E36AB458C6033BCA373E3797B79B0313AB830CA52896467718F642FB6B130",
+        "__legacy_key": "AR2011MOBILE003700"
+      },
+      {
+        "digest": "ECC0CF544C6E7EF6C30618D41F575D190FA96348A7723864C304545AF1E3F280",
+        "__legacy_key": "AR2011MOBILE001400"
+      },
+      {
+        "digest": "EFB276E925B8EC3A718D093FB7BC994E2A3E6CBF0A385678C8982BB3F2F0AF27",
+        "__legacy_key": "AR2011MOBILE003200"
+      },
+      {
+        "digest": "F3367958A059F37F2CC4CDCB331E54744E4DDE82F518A8EC6199E8B33ABD3145",
+        "__legacy_key": "AR2011MOBILE003500"
+      }
+    ],
+    "MF4317": [
+      {
+        "digest": "209638BA15714BD006FA12BD82D9EA24BA8E3DC11A3EB5F33C230395D655D07A",
+        "__legacy_key": "SCRIPTS     D-07"
+      }
+    ]
+  },
+  "textIdentifierFields": [
+    "MF4317C001",
+    "AZ1312A020",
+    "M24009A017",
+    "M24009A018",
+    "M24009A019",
+    "M24009A020",
+    "HR7020A017"
+  ],
+  "reason": "Optional references erased shared screen keys; D-07 is an opaque Java/browser item identifier.",
+  "backup": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/incomplete-key-backup.sql.gz",
+  "foreignKeys": [
+    {
+      "TABLE_NAME": "azToolbarTool",
+      "CONSTRAINT_NAME": "sqfk_206_601cc72ad366",
+      "COLUMN_NAME": "productionBrowserId",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "productionBrowserId"
+    },
+    {
+      "TABLE_NAME": "azToolbarTool",
+      "CONSTRAINT_NAME": "sqfk_206_601cc72ad366",
+      "COLUMN_NAME": "proBrowserItemsId",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "proBrowserItemsId"
+    },
+    {
+      "TABLE_NAME": "hrPerson",
+      "CONSTRAINT_NAME": "sqfk_1153_13a2a0aebec9",
+      "COLUMN_NAME": "launchProductionBrowser",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "productionBrowserId"
+    },
+    {
+      "TABLE_NAME": "hrPerson",
+      "CONSTRAINT_NAME": "sqfk_1153_13a2a0aebec9",
+      "COLUMN_NAME": "launchProductionItem",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "proBrowserItemsId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_28e2d555bed1",
+      "COLUMN_NAME": "browserGroup",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "productionBrowserId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_28e2d555bed1",
+      "COLUMN_NAME": "browser1",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "proBrowserItemsId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_2d688472e0b6",
+      "COLUMN_NAME": "browserGroup",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "productionBrowserId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_2d688472e0b6",
+      "COLUMN_NAME": "browser3",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "proBrowserItemsId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_bb2de087e610",
+      "COLUMN_NAME": "browserGroup",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "productionBrowserId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_bb2de087e610",
+      "COLUMN_NAME": "browser4",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "proBrowserItemsId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_d96d96219a6f",
+      "COLUMN_NAME": "browserGroup",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "productionBrowserId"
+    },
+    {
+      "TABLE_NAME": "m2ProcessLine",
+      "CONSTRAINT_NAME": "sqfk_1440_d96d96219a6f",
+      "COLUMN_NAME": "browser2",
+      "REFERENCED_TABLE_NAME": "mfProBrowserItems",
+      "REFERENCED_COLUMN_NAME": "proBrowserItemsId"
+    }
+  ],
+  "originalTrigger": "BEGIN IF NEW.__legacy_key='' AND (NEW.`productionBrowserId` IS NULL OR TRIM(CAST(NEW.`productionBrowserId` AS CHAR))='' OR NEW.`proBrowserItemsId` IS NULL OR TRIM(CAST(NEW.`proBrowserItemsId` AS CHAR))='') THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='A complete record key is required'; END IF; IF NEW.__legacy_key='' THEN SET NEW.__legacy_key=COALESCE(NULLIF(NEW.__legacy_key,''),CONCAT(RPAD(CAST(NEW.`productionBrowserId` AS CHAR),12,' '),IF(NEW.`proBrowserItemsId`<0,RPAD(CAST(NEW.`proBrowserItemsId` AS CHAR),4,' '),LPAD(CAST(NEW.`proBrowserItemsId` AS CHAR),4,'0')))); IF NEW.__legacy_key IS NOT NULL AND NEW.__legacy_key<>'' THEN SET NEW.__legacy_hash=UNHEX(SHA2(CONVERT(NEW.__legacy_key USING latin1),256)); END IF; END IF; IF NEW.__legacy_key IS NULL THEN SET NEW.__legacy_key=''; END IF; IF NEW.__legacy_key<>'' AND NEW._legacy_key IS NULL THEN SET NEW._legacy_key=NEW.__legacy_key; SET NEW._legacy_key_hex=HEX(CONVERT(NEW.__legacy_key USING latin1)); END IF; END",
+  "originalColumns": {
+    "MF4317C001": {
+      "version": 2,
+      "code": "C001",
+      "field": "MF4317C001",
+      "name": "proBrowserItemsId",
+      "label": "Pro Browser Items ID",
+      "position": 7,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "key",
+        "start": 12,
+        "length": 4
+      },
+      "converted": true,
+      "encoding": null,
+      "choices": []
+    },
+    "AZ1312A020": {
+      "version": 2,
+      "code": "A020",
+      "field": "AZ1312A020",
+      "name": "proBrowserItemsId",
+      "label": "Pro Browser Items ID",
+      "position": 11,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "strings",
+        "index": 20
+      },
+      "converted": true,
+      "encoding": null,
+      "reverse": {
+        "source": 2527,
+        "binding": {
+          "start": 12,
+          "length": 4
+        },
+        "columns": [
+          [
+            "productionBrowserId",
+            "productionBrowserId"
+          ],
+          [
+            "proBrowserItemsId",
+            "proBrowserItemsId"
+          ]
+        ]
+      },
+      "choices": []
+    },
+    "M24009A017": {
+      "version": 2,
+      "code": "A017",
+      "field": "M24009A017",
+      "name": "browser1",
+      "label": "Browser 1",
+      "position": 4,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "strings",
+        "index": 17
+      },
+      "converted": true,
+      "encoding": null,
+      "reverse": {
+        "source": 2527,
+        "binding": {
+          "start": 12,
+          "length": 4
+        },
+        "columns": [
+          [
+            "browserGroup",
+            "productionBrowserId"
+          ],
+          [
+            "browser1",
+            "proBrowserItemsId"
+          ]
+        ]
+      },
+      "choices": []
+    },
+    "M24009A018": {
+      "version": 2,
+      "code": "A018",
+      "field": "M24009A018",
+      "name": "browser2",
+      "label": "Browser 2",
+      "position": 5,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "strings",
+        "index": 18
+      },
+      "converted": true,
+      "encoding": null,
+      "reverse": {
+        "source": 2527,
+        "binding": {
+          "start": 12,
+          "length": 4
+        },
+        "columns": [
+          [
+            "browserGroup",
+            "productionBrowserId"
+          ],
+          [
+            "browser2",
+            "proBrowserItemsId"
+          ]
+        ]
+      },
+      "choices": []
+    },
+    "M24009A019": {
+      "version": 2,
+      "code": "A019",
+      "field": "M24009A019",
+      "name": "browser3",
+      "label": "Browser 3",
+      "position": 6,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "strings",
+        "index": 19
+      },
+      "converted": true,
+      "encoding": null,
+      "reverse": {
+        "source": 2527,
+        "binding": {
+          "start": 12,
+          "length": 4
+        },
+        "columns": [
+          [
+            "browserGroup",
+            "productionBrowserId"
+          ],
+          [
+            "browser3",
+            "proBrowserItemsId"
+          ]
+        ]
+      },
+      "choices": []
+    },
+    "M24009A020": {
+      "version": 2,
+      "code": "A020",
+      "field": "M24009A020",
+      "name": "browser4",
+      "label": "Browser 4",
+      "position": 7,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "strings",
+        "index": 20
+      },
+      "converted": true,
+      "encoding": null,
+      "reverse": {
+        "source": 2527,
+        "binding": {
+          "start": 12,
+          "length": 4
+        },
+        "columns": [
+          [
+            "browserGroup",
+            "productionBrowserId"
+          ],
+          [
+            "browser4",
+            "proBrowserItemsId"
+          ]
+        ]
+      },
+      "choices": []
+    },
+    "HR7020A017": {
+      "version": 2,
+      "code": "A017",
+      "field": "HR7020A017",
+      "name": "launchProductionItem",
+      "label": "launch production item",
+      "position": 6,
+      "sqlType": "bigint",
+      "nullable": true,
+      "default": {
+        "kind": "null"
+      },
+      "extra": "",
+      "charset": null,
+      "collation": null,
+      "readOnly": false,
+      "sensitive": false,
+      "browse": false,
+      "blankIsNull": false,
+      "binding": {
+        "kind": "strings",
+        "index": 17
+      },
+      "converted": true,
+      "encoding": null,
+      "reverse": {
+        "source": 2527,
+        "binding": {
+          "start": 12,
+          "length": 4
+        },
+        "columns": [
+          [
+            "launchProductionBrowser",
+            "productionBrowserId"
+          ],
+          [
+            "launchProductionItem",
+            "proBrowserItemsId"
+          ]
+        ]
+      },
+      "choices": []
+    }
+  },
+  "AZ1033Restored": 27,
+  "AZ1333Restored": 47,
+  "MF4317Restored": 1,
+  "repairedRows": 75,
+  "schemaTablesVerified": [
+    "AZ1033",
+    "AZ1333",
+    "MF4317",
+    "AZ1312",
+    "M24009",
+    "HR7020"
+  ],
+  "backupSha256": "5dba3b3365a4342e08210a8e8566859e58192447ebbecdc2df6b3374f2833de8",
+  "backupGzipVerified": true,
+  "validation": {
+    "focusedTestsPassed": 64,
+    "affectedSchemasMatch": 6,
+    "generatorsRerun": true,
+    "activeIncompleteKeyRows": 0,
+    "dataAuditPassed": true,
+    "foreignKeysChecked": 833,
+    "remainingHistoricalIncompleteKeyRows": 33174
+  }
+}

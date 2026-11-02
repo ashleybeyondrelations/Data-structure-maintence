@@ -1,0 +1,83 @@
+Shared SQL dictionary and writer — November 1, 2026
+
+Implemented
+All 2,062 mapped persistent tables compile through erp/dictionary_schema.py. SQL names,
+types, lengths and precision come from ordinary AZ1001/AZ1002 named SQL columns.
+48,126 field definitions were reconciled with the existing physical columns.
+Blank and sanitized/disambiguated SQL names are now recorded in AZ1002 itself.
+The Child quantity field now declares maximumLength=11/dataPrecision=2, compiling
+to DECIMAL(12,2). Business data and existing physical table types were preserved.
+
+Missing SQL properties have normalized relational metadata rows, not JSON schema:
+sql_dictionary_tables: bindings, SQL engine/collation, access and lifecycle policy.
+sql_dictionary_fields: nullability, defaults, unsigned flag and codec attributes.
+sql_dictionary_keys / sql_dictionary_key_parts: constraints and component order.
+sql_dictionary_rules / sql_dictionary_choices: scalar lifecycle rules and choices.
+sql_dictionary_reference_parts: compatibility identity translation components.
+sql_dictionary_technical_columns: preserved technical compatibility columns.
+These supplement the existing dictionary; they do not duplicate its names/types.
+
+The active nativeTableDefinition/nativeColumnDefinition JSON cells for AZ1790,
+AZ1791 and AZ1792 are empty. SQL journal descriptors are no longer operational
+schema authorities. Native registration now writes ordinary dictionary fields
+and relational attributes. The old entry-point names remain compatibility APIs.
+
+Both form layouts use /api/records/save, shared frame validation and
+row_writer.py. That engine executes column inserts, updates and deletes for
+direct column records and compatibility-coded records. Record codecs still
+preserve old keys/undeclared slots; that is a data encoding concern, not a
+competing schema. Java business hook adapters still run where configured.
+Column appearance now uses AZ1318/AZ1303 for both layouts, replacing the former
+new-table JSON appearance path. No external model calls are used.
+
+Schema reconciliation
+The shared planner compares SQL column names, types, lengths, precision,
+nullability, defaults, charset/collation, generated technical columns, complete
+index/PK/FK/CHECK definitions, engine and metadata invalidation hooks. Metadata
+renames/types/default changes no longer falsely report a matching schema.
+Writers fail closed on drift. Reviewed additive changes use the existing schema
+apply endpoint and plan tokens. Incompatible changes/renames require explicit
+data-preserving migrations; destructive changes are not applied automatically.
+
+Cache behavior
+Definitions are cached by detected metadata revision. The existing metadata
+triggers cover AZ tables; 24 additional triggers cover the eight relational
+attribute tables. Reads of unchanged definitions reuse the compiled schema.
+Saves check schema drift and metadata revision before changing records.
+
+Migration/rollback evidence
+unify_dictionary_schema.py is idempotent and performs metadata normalization in
+one transaction. sql_dictionary_azfield_backup and sql_dictionary_aztable_backup
+retain the prior definitions, including the old JSON. The earlier raw import
+and SQL migration journal remain archival. Do not rerun old import/rebuild tools
+over authoritative tables.
+
+Validation
+The complete schema comparison passed: 2,062 tables / 48,126 fields, no mismatches.
+See dictionary-schema-validation.json. Tests exercise standard metadata rename
+invalidation/recovery, both writer drift guards, decimal precision, null/default/
+key drift, absence of operational journal dependencies, shared HTTP create/edit,
+SQL transactions and scoped Parent/Child tab lookups. Final regression results
+are recorded in work/dictionary-unification-regression.log and follow-up logs.
+
+Remaining work outside this change
+Legacy Julian DATE encodings, technical hash primary keys and the previously
+reported unresolved reference records remain. Their existing physical SQL
+representations are now explicit in the dictionary. Full Java business routine
+porting and recurring SQL-aware reimports are also separate work.
+
+Final results: full regression ran 323 tests; 322 passed and one obsolete JSON
+ownership check failed. That check was corrected; all 40 final focused tests
+passed. The refreshed audit found zero blank SQL field names, zero column-name
+discrepancies and zero precision conflicts. The metadata rename probe now
+correctly reports matches=false. Final live storage verification passed for
+2,059 converted tables / 905,913 rows (two new SQL datatype metadata rows).
+Browser Save created Parent 46, sample code UNIFIED-UI-1101, in the SQL table.
+Reopening Parent 46 from its browser confirmed the saved values and SQL identity.
+Screenshot: dictionary-unification-browser.png. A final complete comparison after
+reference normalization again verified all 2,062 tables with no mismatches.
+
+Archive update: historical stores now reside in a separate, verified archive DB.
+All 2,081 retained tables, including 19 protected support tables, are described
+by the shared metadata. Schema, data and native-only generator audits passed;
+see migration-archive-summary.txt for current results and remaining findings.

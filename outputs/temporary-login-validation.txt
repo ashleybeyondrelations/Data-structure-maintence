@@ -1,0 +1,70 @@
+Temporary screen objects and HR7020 sign-in — November 1, 2026
+
+Implemented
+HR7020LOGTMP is now the default desktop sign-in container. HR7020LOGMOB is
+its linked mobile layout. Both retain the four main fields from Java LOGINS,
+its remember option and its registered USER_SEC LOGIN button. The original
+HR7020LOGINS container was copied without changing its source records.
+
+The action takes an SQL-named hrPerson input object plus a session-owned
+login temporary-object ID. Public sign-in creates a short-lived request object,
+validates it, and transfers its nonsecret properties into the new session.
+An authenticated screen can pass an existing ID directly to the receiver.
+Client-provided site, location and security group never grant authority;
+those values must match the authenticated account's allowed context.
+
+Temporary object storage
+The implementation uses the proposed pivot design:
+  temporary_objects: object identity, ownership, version and expiration
+  temporary_object_values: property name, type and nonsecret JSON value
+  temporary_control_bindings: UI control-to-property bindings only
+These three protected infrastructure tables have native SQL schema metadata.
+Individual objects and their properties do not create AZ1001/AZ1002 entries.
+Normal record Save and drafts exclude temporary fields. Changing temporary
+values does not invalidate the compiled screen metadata cache. Editing a
+control binding does invalidate that cache through the metadata epoch.
+
+Objects are available across screen/routine calls until their session ends.
+IDs are isolated even between two sessions for the same username. Updates
+use optimistic versions; logout and idle/absolute expiration revoke access.
+Password/secret values remain in server memory, with NULL SQL value storage,
+and are omitted from public object/evaluation responses. Login clears its
+password after either success or failure. A server restart requires secret
+reentry; this memory store currently assumes the prototype's single process.
+
+Designer and generation
+The Temporary fields palette supports text, integers, numbers, booleans,
+JSON objects and lists. Bindings specify the object slot, property, type and
+sensitivity, without a dictionary-backed business field. Save/reload/compile
+of a new integer property and typed default passed without AZ field growth.
+Mobile generation copies these bindings; existing object IDs and local
+password input survive desktop/mobile switches.
+
+Validation
+- 72 regression tests passed across temporary objects, login, SQL writes,
+  keys, mobile variants, designer and native archive boundaries.
+- Session isolation, typed properties, concurrent versions, owner-injection
+  rejection, secret redaction, expiration and receiver-by-ID tests passed.
+- Failed receiver login clears its password and retains the existing session.
+- Four-field public login, registered button/class, real authentication,
+  remembered HttpOnly session and logout are covered by browser validation.
+- Seven existing Studio browser checks passed, without saving business data.
+- Native schema audit: 991 tables / 33,876 fields, zero failures.
+- Native data audit: zero views, zero active incomplete keys, zero failures.
+  The two previously documented AZ1301 preserved-null exceptions remain.
+- Generator audit: 966 native record sources compiled, zero archive accesses
+  or executable historical SQL references; local generation checks passed.
+
+Related machine-readable evidence
+outputs/temporary-login-copy.json
+outputs/login-object-browser-validation.json
+outputs/dictionary-schema-validation.json
+outputs/native-data-audit.json
+outputs/native-generator-dependency-audit.json
+
+Dual Java/web binding update
+AZ1333 dictionary references AZ1030A002 and AZ1030N001 are retained on
+both HR7020LOGTMP and HR7020LOGMOB. Optional dictionary identities describe
+Java emission; the explicit temporary binding controls web storage. The
+designer preserves Java defaults/hooks and rejects incompatible types.
+See outputs/dual-login-bindings.json and outputs/az1030-session-binding-audit.json.

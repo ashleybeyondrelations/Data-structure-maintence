@@ -1,0 +1,115 @@
+BDK / Java / web generator cross-reference — November 1, 2026
+
+Purpose and evidence
+This is a source review of the current implementation, not a claim of complete
+Java parity. Reviewed current-generators/AZJFRM00, AZJFRM30, AZJFRM4B/4C,
+AZJBRO00; saved Java references editAA9001MASTER, BrFrame, BrBean, browserAll,
+Global; current Python metadata/frame/command/designer/native services and
+JavaScript frame state/event handling. Compared implementation reports and tests.
+No legacy generator, Java application, or business-data migration was run.
+The earlier java-screen-generator-gap-analysis.txt is a historical baseline;
+its inventory counts and MISSING labels must not be treated as current status.
+
+Source locations
+Original BDK: /home/devuser/bdk/u/jdkL
+Readable generators: /home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators
+Java reference extracts: work/java-reference
+Java source archive: /home/devuser/jar-sources-snapshot-20261030.tar.gz
+Current implementation: outputs/prototype/erp and outputs/prototype/web
+All relative paths below are relative to this ERP migration workspace.
+
+Generation model
+BDK AZ1001/AZ1002 describe tables, fields, keys and relations. AZJAVA45/46/51
+resolve those semantics and screen-field overrides. AZJFRM00 dispatches object
+declaration, setup/layout and events; AZBBJGEN stages/emits Java source.
+Java then combines generated edit classes with shared runtime/helper classes.
+The web replacement compiles the same metadata into runtime definitions consumed
+by shared Python services and DOM renderers. Visual authoring writes the existing
+AZ catalogs; it is not a collection of independently coded screen components.
+
+Cross-reference
+1. Tables/fields/keys: AZ1001/AZ1002 + AZJAVA45/51 + AZBEAN00 -> Java beans
+   -> erp/metadata.py, keys.py, c5_schema.py, native.py, native_schema.py.
+   Dictionary interpretation and native SQL administration exist. Imported ERP
+   record identity still uses compatibility keys; corrected SQL C5 views do not
+   imply the UI has migrated every identity and persistence contract.
+2. Containers and tabs: AZ1039/AZ1439 + AZJFRM00/2A -> generated edit classes
+   and BrFrame -> erp/frames.py, frame_variants.py, web/frames.js.
+   Header/tab composition, shared instance state and desktop/mobile metadata
+   variants exist. Feature-tagged panels are still withheld pending adapters.
+3. Content and placement: AZ1033/AZ1333/AZ1633 + AZJAVA46/AZJFRM2C
+   -> Swing panels/controls -> erp/layout.py, panel_layout.py, metadata.py,
+   shared web layout/control renderer. Geometry, panels and separate placements
+   exist; exact Swing rendering and all special objects remain outside parity.
+4. Control semantics: AZ1028/AZ1601 + AZJFRM1C/04/4C -> typed Swing widgets
+   -> erp/controls.py and web/controls.js. Text, decimal, calendar, multiline,
+   boolean/radio, static and bounded list behavior exist. Arbitrary field actions
+   and Java-specific formatting still need named adapters.
+5. Related reads/defaults: AZJFRM30 RELATED_READ/SET_DEFAULT -> bean reads and
+   repaint -> erp/frames.py, defaults.py, expressions.py, web/frames.js.
+   Composite relations, stale-value clearing and bounded default convergence
+   already have tests. Multiple aliases of the same table and arbitrary methods
+   remain gaps. Do not restart this work as though dependency handling is absent.
+6. Browsers/lookups: Java browserAll/lookupAll + AZ1018/AZ1318 and AZ1003/AZ1303,
+   index/filter metadata -> browser_query.py, query_adapters.py, browser_columns.py,
+   production.py, embedded.py and shared web browser components.
+   Parent-scoped embedded selection, paging, search and return state exist.
+   Unsupported query semantics need explicit adapters; predicates must not be
+   silently omitted. AZJBRO00 exits at BASIC statement 0111, so its downstream
+   generation code is not proof of the current Java browser execution path.
+7. Toolbars/commands: AZ1312 and AZ1339/AZ1063 + AZJFRM2B/4B -> Java actions
+   -> erp/toolbar.py, frame_commands.py, web/frame_commands.js.
+   Generic New, selection-dependent Edit, Save, Abandon, Close and native Delete
+   exist. Extra Java routines block unsupported composite actions. Record
+   first/previous/next/last navigation is deliberately excluded by prior request.
+8. Authoring/regeneration: BDK metadata editors + generators ->
+   erp/screen_designer.py, menu_designer.py, studio_actions.py and web designers.
+   Authoring uses AZ1039/AZ1439/AZ1033/AZ1333/AZ1339/AZ1633, with version checks.
+   The field Enabled flag and generated-key hints are already implemented.
+
+Behavior gaps that matter next
+* Enablement is more than AZ1333 N052: AZJFRM30 GET_ENABLED also checks key
+  completeness and panel editability; generated Java confirms these conditions.
+  Current frames.run applies the metadata flag and related-record availability
+  but is not a complete server field/tab authorization policy. Submitted values
+  are accepted from declared nonsensitive editable-type fields before that final
+  control state is computed. UI-disabled state alone cannot establish write parity.
+* Focus events are notifications in web/frames.js. The client change event drives
+  repaint; arbitrary before/after focus routines are not dispatched. Java's
+  focus/related-read/default/validation ordering still requires an explicit port.
+* Java Save is a lifecycle, not only an INSERT: AZJFRM4B SAVE_RECORD globalizes
+  fields, invokes configured pre-save code, confirms, formats, writes, traces,
+  invokes post-save code and may close. Native metadata CRUD has real writes;
+  ordinary ERP forms still save personal drafts and lack this full lifecycle.
+* Notes/attachments, printing and general custom business routines need services
+  and adapters. Child browser navigation does not imply child write support.
+
+Preserve established migration choices
+Do not resurrect retired AZ1036 frame-launch indirection, N/A placeholder fields,
+legacy screen-style tables, per-table notes/trace tables or screen-wide related
+record slots. Use current direct container links, named fields, inline notes and
+application trace. Original legacy files remain the reference, not the write target.
+Single owning C5 keys may auto-increment; multipart numeric key components do not.
+New opens a blank form and persistence belongs to Save.
+
+Recommended implementation sequence
+1. Finish browser validation of the current native New/Save/reopen lifecycle,
+   auto-generated keys, field disabled state and dirty/abandon behavior on disposable
+   fixtures. The Interface tests menu currently shows pending parent/child targets;
+   it is not yet a populated acceptance fixture.
+2. Establish shared server field/tab edit policy, preserving genuine new-record
+   editing and rejecting unauthorized mutations consistently across save paths.
+3. Specify and implement the event/dependency pipeline against one real lookup
+   example across tabs: change/clear key, stale response, related hydration,
+   descriptions/defaults and edit retention. Extend existing relation tests.
+4. Add inventoried, named focus and lifecycle adapters, then adopt business-table
+   transactions with validation/conflict/trace and parent-child context.
+Use the browser to prove behavior at each step; add tests for the meaningful
+semantic boundaries rather than treating rendering as proof of business parity.
+
+Validation limits
+This review did not rerun the historical regression suites or start the Java ERP.
+Prior reported test counts describe their respective snapshots. This chat's live
+checks verified login, New editor launch, selection-dependent Edit, existing key
+display/disable, provenance disablement and return to records. Save/auto-increment
+browser lifecycle remains outstanding.

@@ -1,0 +1,34 @@
+{
+  "backdropSupported": true,
+  "disabledButtonBackground": "rgb(237, 240, 241)",
+  "pageWidth": 1265,
+  "rules": 605,
+  "selectedRowBackground": "rgb(224, 238, 231)",
+  "sheets": [
+    {
+      "file": "style.css",
+      "rules": 412
+    },
+    {
+      "file": "java_layout.css",
+      "rules": 32
+    },
+    {
+      "file": "embedded.css",
+      "rules": 14
+    },
+    {
+      "file": "layout_shared.css",
+      "rules": 133
+    },
+    {
+      "file": "menu_cards.css",
+      "rules": 10
+    },
+    {
+      "file": "control_states.css",
+      "rules": 4
+    }
+  ],
+  "viewportWidth": 1265
+}

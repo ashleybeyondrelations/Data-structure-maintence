@@ -1,0 +1,8 @@
+{
+  "policy": "A runnable screen requires an explicit AZ1039 container. Header and tab content come only from AZ1039/AZ1439 links to AZ1033/AZ1333.",
+  "syntheticContainersRemoved": true,
+  "screenPicker": "AZ1039 containers only",
+  "missingContainer": "Launch rejected with a missing-container error; browser launch retains its originating browser.",
+  "databaseRecordsChanged": 0,
+  "previewPort": 8766
+}

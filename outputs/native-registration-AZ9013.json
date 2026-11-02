@@ -1,0 +1,143 @@
+{
+  "table": "AZ9013",
+  "sqlName": "sql_dictionary_tables",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 15,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 21,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2075
+      },
+      "after": {
+        "revision": 22,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2076
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48272,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50090
+      },
+      "after": {
+        "revision": 48287,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50105
+      },
+      "addedRecords": 15
+    }
+  ],
+  "screen": "AZ9013MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "sql_dictionary_tables",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "name": "source_id",
+        "unique": true,
+        "fields": [
+          {
+            "field": "N001",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9013MASTER",
+    "hooks": {
+      "metadataEpoch": true
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "table_id"
+    },
+    {
+      "code": "N001",
+      "name": "source_id"
+    },
+    {
+      "code": "A001",
+      "name": "adapter"
+    },
+    {
+      "code": "A002",
+      "name": "role"
+    },
+    {
+      "code": "A003",
+      "name": "engine"
+    },
+    {
+      "code": "A004",
+      "name": "charset"
+    },
+    {
+      "code": "A005",
+      "name": "collation"
+    },
+    {
+      "code": "A006",
+      "name": "description_field"
+    },
+    {
+      "code": "A007",
+      "name": "read_policy"
+    },
+    {
+      "code": "A008",
+      "name": "write_policy"
+    },
+    {
+      "code": "N002",
+      "name": "allow_create"
+    },
+    {
+      "code": "N003",
+      "name": "allow_delete"
+    },
+    {
+      "code": "N004",
+      "name": "affects_menus"
+    },
+    {
+      "code": "A009",
+      "name": "editor"
+    },
+    {
+      "code": "N005",
+      "name": "metadata_hook"
+    }
+  ]
+}

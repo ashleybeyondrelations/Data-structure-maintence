@@ -1,0 +1,38 @@
+Shared login renderer — November 1, 2026
+
+Public login and authenticated screens now call the same renderFrameFields,
+createTypedInput, renderJavaLayout and createFrameCommandButton functions.
+The public login adapter supplies context/DOM aliases and constructs its typed
+authentication payload; it no longer implements field geometry, widgets or a
+separate mobile grid. Branding and the outer sign-in shell remain app chrome.
+The shared renderer accepts an explicit host and instance rather than relying
+on the active authenticated frame. Control focus events stay instance-owned.
+
+Server-side prelogin projection
+/api/login-screen admits only registered login frames and projects their
+approved controls into the normal frame-definition shape with context=prelogin.
+Hidden/feature-disabled controls are skipped server-side. Tabs, embedded
+browsers, related descriptions/lookups, default expressions, Java hooks,
+SQL schemas, record values and general commands are omitted. Only the
+registered LOGIN action is emitted. No record/default evaluator runs to build
+this definition. Approved metadata geometry uses the normal layout compiler.
+
+Existing authentication guards remain authoritative. Anonymous callers cannot
+use record/frame evaluation, frame commands, lookups, drafts, temporary-object
+APIs or designers by supplying a forged context value. The restricted login
+handler performs credential validation; site/group authority remains server-owned.
+Temporary passwords stay out of business-record saves and are cleared on login.
+
+Validation
+- 28 API/integration tests passed (public projection, anonymous API denial,
+  login objects, sessions, temporary objects and app metadata).
+- Desktop/mobile real-browser login, receiver-by-ID, remembered cookie,
+  dictionary-backed temporary fields, designer palette and logout passed.
+  Browser instrumentation checks that public and authenticated screens invoke
+  the same renderFrameFields function.
+- All seven existing real-browser Studio checks passed after extraction,
+  preserving unsaved values, tabs/routes, designer return and mobile behavior.
+- Final projection tests and synthetic mobile screenshot are recorded in
+  work/shared-login-projection-final.log and outputs/shared-login-mobile.png.
+
+No screen metadata or business records were changed for this renderer migration.

@@ -1,0 +1,6149 @@
+{
+  "database": "bdk",
+  "mappedBaseTables": 2081,
+  "convertedTables": 2059,
+  "alreadyNativeTables": 22,
+  "activeTables": 966,
+  "protectedSupportTables": 19,
+  "archivalTables": 1096,
+  "javaEnabledMappedTables": 790,
+  "javaDisabledMappedTables": 1291,
+  "javaEnabledMissingTables": [],
+  "javaPrefix": "ap",
+  "javaPrefixedMetadataTableExists": false,
+  "convertedTablesWithTechnicalPrimaryKey": 1985,
+  "convertedTablesWithBusinessPrimaryKey": 74,
+  "convertedNonJavaFields": 17432,
+  "convertedFieldsWithoutDeclaredSqlName": 0,
+  "renamedPhysicalColumns": [],
+  "dateFieldsNotNativeDate": [
+    {
+      "field": "AA9001N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9002N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9002N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9003N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9005N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9006N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9007N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9011N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9013N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9015N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9016N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9017N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9018N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9019N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9020N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9021N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9022N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9023N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9024N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9025N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9026N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9027N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9028N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9029N029",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9029N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9029N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9030N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9030N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9031N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9033N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9035N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9037N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9038N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9039N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9041N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9042N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9043N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9044N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9045N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9045N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9046N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N131",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N132",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N133",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N134",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N135",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N136",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N137",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N138",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9050N226",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9051N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9051N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9052N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9055N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9056N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9057N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9065N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9068N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9069N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9069N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9069N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9069N054",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9070N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9071N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9077N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9078N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9079N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9080N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9081N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9082N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9083N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9084N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9085N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9086N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9087N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9088N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9089N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9090N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9091N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9092N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9095N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9096N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9098N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9099N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9101N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9102N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9169N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9201N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9202N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9269N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9301N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9301N064",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9311N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9316N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9326N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9330N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9342N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9345N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9350N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9379N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9387N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9389N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9401N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9401N064",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9411N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9416N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9445N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9445N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9450N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9465N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9469N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9469N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9479N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9487N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9501N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9545N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9545N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N009",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N015",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N017",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N019",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N023",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9550N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9579N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9601N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9750N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9750N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9811N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9850N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AA9850N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3001N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3001N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3001N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3002N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3002N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3002N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N015",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N017",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3003N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3004N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3004N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3004N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N061",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3010N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3011N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3012N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3013N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3014N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3014N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3015N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3015N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3015N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3020N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3020N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3020N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3020N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3020N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3020N045",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N009",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N026",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3030N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3040N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3040N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3086N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3087N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3089N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3090N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3091N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3092N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3093N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3094N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3095N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3096N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3097N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3302N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3303N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3303N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3310N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3310N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3310N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3320N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3320N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3330N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3330N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3330N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3330N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3330N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3340N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3340N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3340N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3340N015",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3340N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3340N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3410N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3410N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3420N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3420N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3440N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3510N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3510N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3510N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3540N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3540N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AP3540N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2002N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2003N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2003N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2003N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2003N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2003N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2003N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2004N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2004N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2004N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2004N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2004N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2005N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2005N058",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2006N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N017",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N063",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N064",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N070",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N071",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N075",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N076",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N077",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N078",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N079",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N080",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2010N200",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N009",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N150",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N151",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N152",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2011N251",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2012N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2012N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2012N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2012N045",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2013N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2014N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2014N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N045",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2015N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2016N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2017N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2018N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2018N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2019N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2019N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2019N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2020N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2020N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2020N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2020N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2020N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2020N045",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2030N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2030N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2030N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2030N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2030N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2035N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2035N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2040N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2040N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2040N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2040N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2041N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2041N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2050N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2051N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2052N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2053N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2054N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N023",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N026",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2055N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2056N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2057N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2058N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2059N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2060N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2077N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2078N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2079N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2082N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2085N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2086N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2088N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2090N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2091N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2092N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2093N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2094N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2095N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2096N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2096N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2097N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2302N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2303N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2303N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2303N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2303N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2310N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2310N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2311N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2311N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2311N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2312N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2314N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2315N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2315N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2318N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2320N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2340N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2341N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2355N096",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2377N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2377N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2392N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2392N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2392N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2410N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2411N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2415N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2415N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2415N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2420N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2420N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2420N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2420N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2440N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2455N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2477N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2510N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2515N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2515N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2520N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2520N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2555N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2577N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2577N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2610N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2655N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2677N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2677N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2710N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2810N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2810N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2910N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2910N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2920N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AR2920N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1000N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1000N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1001N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1001N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1001N061",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1002N031",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1003N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1003N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1004N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1004N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1005N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1006N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1007N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1008N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1009N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1009N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1010N031",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "AZ1010N032",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "AZ1010N060",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "AZ1010N500",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "AZ1012N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1013N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1014N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1015N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1016N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1016N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1017N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1018N150",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1021N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1022N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1023N080",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1024N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1026N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1026N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1027N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1028N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1029N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1029N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N061",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N062",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N063",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N064",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N065",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N066",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N067",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N068",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1030N150",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1031N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1032N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1033N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1033N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1034N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1035N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1036N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1036N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1037N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1037N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1038N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1039N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1039N096",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1040N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1042N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1043N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1044N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1045N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1047N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1048N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1050N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1051N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1051N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1052N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1052N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1053N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1055N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1055N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1056N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1056N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1057N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1058N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1058N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1060N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1062N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1063N084",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1064N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1065N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1066N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1068N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1069N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1070N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1071N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1072N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1073N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1080N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1081N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1082N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1090N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1090N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1095N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1095N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1095N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1102N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1103N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1115N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1128N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1133N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1139N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1163N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1202N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1203N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1215N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1228N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1233N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1239N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1263N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1301N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1302N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1303N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1304N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1305N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1306N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1307N015",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1309N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1311N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1312N023",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1318N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1323N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1326N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1334N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1336N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1337N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1339N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1342N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1345N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1350N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1358N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1366N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1381N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1395N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1401N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1402N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1403N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1409N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1418N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1433N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1437N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1439N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1501N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1502N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1504N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1505N009",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1509N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1518N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1533N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1601N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1604N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1609N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1633N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1701N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1718N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1801N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1802N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1818N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1901N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ1918N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "AZ9999N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8000N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8001N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8005N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8006N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8010N144",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8020N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8020N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8020N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8020N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8025N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8025N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8025N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8030N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8030N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8030N041",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8030N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8040N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8050N144",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8090N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8091N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "GL8301N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7005N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7010N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7011N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7015N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7016N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7020N096",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N015",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N017",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N019",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7025N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7030N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7035N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7035N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7040N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7050N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7055N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7060N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7060N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7065N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7065N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7070N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7070N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7070N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7120N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7220N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7315N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7320N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7320N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7320N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7325N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7325N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7355N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7355N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7355N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7360N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7420N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7425N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7520N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7525N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7620N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7720N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "HR7820N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5001N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5002N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5002N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5002N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5005N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5010N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5010N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5010N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5010N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5011N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5015N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N147",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N148",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N152",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N170",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N171",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N191",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N192",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5020N200",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5021N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5022N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5022N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5023N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5025N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5025N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5025N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5025N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5025N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5025N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5026N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5026N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5026N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5026N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5026N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5026N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5030N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5030N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5030N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5030N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5030N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5030N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5031N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5031N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5031N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5031N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5031N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5031N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5035N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5035N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5035N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5035N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5040N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5040N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5040N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5040N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5090N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5091N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5092N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5093N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5094N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5095N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5096N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5120N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5220N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5302N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5315N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5320N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5321N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5326N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5326N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5326N019",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5326N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5395N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5420N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N033",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N034",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N035",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N041",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N042",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5520N094",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5620N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5720N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5720N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5720N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5820N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5920N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5920N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "IC5920N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14001N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14002N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14003N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14004N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N023",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N029",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N145",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N155",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N166",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N167",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14005N185",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14006N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14007N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14008N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14009N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14009N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14009N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14009N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14009N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14010N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14014N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14015N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14018N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14019N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14020N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14020N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14020N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14020N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14020N145",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14021N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14023N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14024N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14025N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14026N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14026N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14026N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14028N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14030N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14030N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14030N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14033N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14041N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14042N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14043N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14067N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14068N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14069N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14070N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14091N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14092N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14094N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14095N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14105N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14110N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14205N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14210N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14301N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14301N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14305N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14305N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14305N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14307N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14310N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14401N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14405N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14405N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14410N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14505N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14505N059",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14605N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14705N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14705N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14805N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M14905N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24001N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24002N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24003N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24005N049",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24005N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24005N051",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24005N192",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24005N200",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24007N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24008N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24009N066",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24010N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24012N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24013N680",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "M24014N004",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24014N027",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24014N028",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24014N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24015N019",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24016N100",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24017N064",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24018N019",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24019N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24020N034",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24020N292",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24020N333",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24021N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24022N031",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24022N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24023N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24024N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24028N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24030N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24030N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24030N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24030N027",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24030N028",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24030N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24032N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24038N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24039N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24040N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24041N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24042N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24043N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24044N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24045N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24046N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24047N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24048N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24049N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24050N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24051N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24052N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24053N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24062N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24063N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24064N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24065N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24066N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24070N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24108N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24112N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24116N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24120N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24122N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24208N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24212N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24216N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24220N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24222N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24305N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24305N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24305N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24309N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24312N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24314N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24316N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24317N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24320N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24322N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24405N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24405N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24405N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24405N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24409N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24414N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24416N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24416N135",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24420N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24420N172",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24422N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24422N103",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24505N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24514N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24516N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24520N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24605N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24620N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24705N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24805N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24820N030",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M24905N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34001N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34001N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34002N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34002N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34003N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34004N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34005N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34006N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34007N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34007N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34011N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34011N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34014N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34016N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34017N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34019N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34019N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34020N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34021N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34022N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34023N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34024N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34025N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34026N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34027N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34028N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34029N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34031N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34032N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34033N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34034N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34035N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34036N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34037N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34038N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34039N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34041N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34042N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34043N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34045N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34050N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34051N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34052N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34053N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34054N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34055N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34056N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34057N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34058N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34060N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34061N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34062N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34064N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34066N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34069N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34072N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34080N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34081N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34082N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34083N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34084N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34085N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34090N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34091N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34307N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M34320N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44004N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44015N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44015N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44016N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44016N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44017N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44017N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44018N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44018N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44019N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44019N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44020N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44020N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44021N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44021N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44022N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44022N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44023N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44023N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44024N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44024N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44025N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44025N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44026N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44026N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44027N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44027N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44028N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44028N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44029N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44029N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44030N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44030N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44031N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44032N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44033N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44034N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44035N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44036N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44037N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44038N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44038N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44039N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44042N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44043N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44044N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44044N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M44045N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54001N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54002N066",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54002N067",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54002N249",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54003N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54003N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54003N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54003N209",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54004N125",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54008N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54009N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54009N040",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54010N060",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "M54010N061",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "M54010N210",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "M54011N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54029N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54030N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54031N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54032N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54033N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54034N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54035N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54035N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54035N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54036N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54037N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54038N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54039N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54040N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54040N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54043N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54048N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54048N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54049N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54049N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54050N057",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54050N096",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54051N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54055N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54060N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54060N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54060N013",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54060N051",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54060N053",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54060N090",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54070N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54093N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54302N079",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54303N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54304N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54309N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54330N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54331N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54343N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54350N080",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54355N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54370N066",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54402N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54403N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54409N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54410N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54430N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54431N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54450N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54470N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54502N045",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54509N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54510N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54530N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54531N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54550N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54570N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54602N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54609N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54610N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54630N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54702N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54710N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54730N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54802N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54830N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54902N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M54930N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64000N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64001N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64002N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64003N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64005N017",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64010N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64100N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64101N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64102N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64103N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64105N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64110N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64200N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64201N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64202N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64203N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64205N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64210N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "M64303N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4000N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4000N250",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4001N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4002N065",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4002N066",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4002N067",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4002N241",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4002N258",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4003N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4004N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4005N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4006N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4008N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4009N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N186",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N231",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N232",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4010N250",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4011N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4012N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4013N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4014N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4015N066",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4015N067",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4015N200",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4016N042",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4017N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4018N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4019N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4020N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4021N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4023N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4025N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4027N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4028N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4029N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4029N060",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4030N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4030N079",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4031N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4031N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4032N016",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4033N081",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4033N090",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4034N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4034N240",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4035N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4035N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4035N022",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4035N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4035N092",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4037N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4037N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4037N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4037N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4037N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4038N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4039N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4039N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4040N000",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N001",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N002",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N003",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N004",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N006",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N044",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N046",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N048",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N050",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N066",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N067",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N069",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N165",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N166",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N247",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N271",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N337",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4040N386",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4041N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4041N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4041N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4041N209",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4042N109",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4043N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4044N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4048N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4049N014",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4049N084",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4050N006",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N007",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N008",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N090",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N091",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N093",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N133",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N185",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N188",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N226",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N272",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N289",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N290",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N291",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N296",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N303",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N304",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N371",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4050N425",
+      "sql_type": "decimal(12,4)"
+    },
+    {
+      "field": "MF4051N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4051N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4051N269",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4052N160",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4053N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4054N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4055N042",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4056N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4058N042",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4059N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4060N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4060N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4060N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4060N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4061N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4061N072",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4062N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4063N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4065N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4065N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4066N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4067N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4068N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4069N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4070N120",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4071N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4072N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4073N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4074N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4074N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4075N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4076N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4077N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4080N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4081N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4082N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4083N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4084N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4085N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4086N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4087N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4088N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4088N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4088N029",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4088N080",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4089N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4090N023",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4090N031",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4090N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4090N050",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4091N096",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4092N094",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4093N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4094N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4095N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4096N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4099N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4099N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4102N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4108N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4110N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4112N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4114N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4118N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4129N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4138N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4170N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4175N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4177N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4193N003",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4202N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4208N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4210N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4212N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4214N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4218N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4229N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4238N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4270N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4275N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4277N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4279N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4293N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4300N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4302N079",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4310N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4314N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4316N017",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4317N021",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4317N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4320N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4328N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4333N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4340N079",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4350N079",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4361N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4363N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4370N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4376N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4388N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4388N032",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4390N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4391N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4392N070",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4393N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4393N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4393N002",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4393N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4400N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4400N007",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4400N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4402N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4410N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4410N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4415N036",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4416N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4440N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4441N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4450N055",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4451N025",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4461N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4470N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4490N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4492N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4493N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4500N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4502N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4509N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4509N010",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4509N011",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4509N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4510N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4510N059",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4515N045",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4540N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4541N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4550N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4551N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4561N180",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4570N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4590N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4593N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4600N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4602N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4609N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4610N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4615N008",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4640N065",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4650N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4661N109",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4670N020",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4690N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4690N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4690N240",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4692N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4693N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4702N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4709N048",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4710N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4710N099",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4740N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4750N005",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4750N006",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4750N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4761N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4788N018",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4790N160",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4809N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4840N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4850N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4902N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4910N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4914N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4915N012",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4940N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4940N001",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4940N024",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4950N000",
+      "sql_type": "decimal(65,30)"
+    },
+    {
+      "field": "MF4950N018",
+      "sql_type": "decimal(65,30)"
+    }
+  ],
+  "nativeJsonPrecisionConflicts": [],
+  "activeWithoutBrowserMetadata": [
+    "AA9004",
+    "AA9008",
+    "AA9009",
+    "AA9010",
+    "AA9014",
+    "AA9040",
+    "AA9048",
+    "AA9058",
+    "AA9060",
+    "AA9061",
+    "AA9062",
+    "AA9072",
+    "AA9073",
+    "AA9109",
+    "AA9140",
+    "AA9158",
+    "AA9204",
+    "AA9208",
+    "AA9209",
+    "AA9210",
+    "AA9214",
+    "AA9240",
+    "AA9258",
+    "AA9273",
+    "AA9372",
+    "AA9460",
+    "AP3080",
+    "AP3084",
+    "AP3284",
+    "AR2080",
+    "AR2380",
+    "AZ1019",
+    "AZ1020",
+    "AZ1041",
+    "AZ1061",
+    "AZ1119",
+    "AZ1161",
+    "AZ1211",
+    "AZ1219",
+    "AZ1220",
+    "AZ1241",
+    "AZ1300",
+    "AZ1319",
+    "AZ1419",
+    "AZ1438",
+    "AZ1519",
+    "AZ1702",
+    "AZ1719",
+    "AZ1733",
+    "AZ1919",
+    "BB2001",
+    "BB2002",
+    "BB2201",
+    "BB2202",
+    "IN5083",
+    "IN5088",
+    "IN5091",
+    "IN5095",
+    "IN5295",
+    "M14012",
+    "M14013",
+    "M14016",
+    "M14035",
+    "M14039",
+    "M14040",
+    "M14099",
+    "M14335",
+    "M14340",
+    "M24006",
+    "M24011",
+    "M24025",
+    "M24031",
+    "M24054",
+    "M24071",
+    "M24072",
+    "M24073",
+    "M24074",
+    "M24131",
+    "M24206",
+    "M24211",
+    "M24225",
+    "M24254",
+    "M24271",
+    "M24272",
+    "M24273",
+    "M24274",
+    "M34013",
+    "M34015",
+    "M34018",
+    "M34030",
+    "M34063",
+    "M34065",
+    "M34067",
+    "M34068",
+    "M34071",
+    "M34073",
+    "M34074",
+    "M34075",
+    "M34076",
+    "M34077",
+    "M34078",
+    "M34079",
+    "M34130",
+    "M34277",
+    "M34312",
+    "M34365",
+    "M34518",
+    "M54006",
+    "M54012",
+    "M54015",
+    "M54020",
+    "M54106",
+    "M54206",
+    "M54315",
+    "MF4007",
+    "MF4024",
+    "MF4026",
+    "MF4064",
+    "MF4097",
+    "MF4414",
+    "MF4514",
+    "MF4614",
+    "MF4814"
+  ],
+  "activeWithoutContainerMetadata": [
+    "AA9004",
+    "AA9008",
+    "AA9009",
+    "AA9010",
+    "AA9014",
+    "AA9040",
+    "AA9048",
+    "AA9058",
+    "AA9060",
+    "AA9061",
+    "AA9062",
+    "AA9072",
+    "AA9073",
+    "AA9109",
+    "AA9140",
+    "AA9158",
+    "AA9204",
+    "AA9208",
+    "AA9209",
+    "AA9210",
+    "AA9214",
+    "AA9240",
+    "AA9258",
+    "AA9273",
+    "AA9372",
+    "AA9460",
+    "AP3080",
+    "AP3084",
+    "AP3284",
+    "AR2080",
+    "AR2380",
+    "AZ1019",
+    "AZ1020",
+    "AZ1041",
+    "AZ1061",
+    "AZ1119",
+    "AZ1161",
+    "AZ1211",
+    "AZ1219",
+    "AZ1220",
+    "AZ1241",
+    "AZ1300",
+    "AZ1319",
+    "AZ1419",
+    "AZ1438",
+    "AZ1519",
+    "AZ1702",
+    "AZ1719",
+    "AZ1733",
+    "AZ1919",
+    "AZ9999",
+    "BB2001",
+    "BB2002",
+    "BB2201",
+    "BB2202",
+    "IN5083",
+    "IN5088",
+    "IN5091",
+    "IN5095",
+    "IN5295",
+    "M14012",
+    "M14013",
+    "M14016",
+    "M14035",
+    "M14039",
+    "M14040",
+    "M14099",
+    "M14335",
+    "M14340",
+    "M24006",
+    "M24011",
+    "M24025",
+    "M24031",
+    "M24054",
+    "M24071",
+    "M24072",
+    "M24073",
+    "M24074",
+    "M24131",
+    "M24206",
+    "M24211",
+    "M24225",
+    "M24254",
+    "M24271",
+    "M24272",
+    "M24273",
+    "M24274",
+    "M34013",
+    "M34015",
+    "M34018",
+    "M34030",
+    "M34063",
+    "M34065",
+    "M34067",
+    "M34068",
+    "M34071",
+    "M34073",
+    "M34074",
+    "M34075",
+    "M34076",
+    "M34077",
+    "M34078",
+    "M34079",
+    "M34130",
+    "M34277",
+    "M34312",
+    "M34365",
+    "M34518",
+    "M54006",
+    "M54012",
+    "M54015",
+    "M54020",
+    "M54106",
+    "M54206",
+    "M54315",
+    "MF4007",
+    "MF4024",
+    "MF4026",
+    "MF4064",
+    "MF4097",
+    "MF4414",
+    "MF4514",
+    "MF4614",
+    "MF4814"
+  ],
+  "schemaRenameProbe": {
+    "field": "AA9001A003",
+    "mockedChangeOnly": true,
+    "matches": false,
+    "blocked": [
+      "Live columns missing from dictionary: addressLine1"
+    ]
+  },
+  "nativeDatetimeColumns": 297,
+  "wholeSecondDatetimeColumns": [
+    "MF4050N211",
+    "MF4050N227",
+    "MF4050N229",
+    "MF4050N230",
+    "MF4050N273",
+    "MF4050N280",
+    "MF4050N330",
+    "MF4050N331",
+    "MF4050N417",
+    "MF4050N418",
+    "MF4050N420"
+  ],
+  "unresolvedActiveC5References": 94,
+  "remainingNonBackupViews": []
+}

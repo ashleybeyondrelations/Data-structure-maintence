@@ -1,0 +1,138 @@
+{
+  "table": "AZ9021",
+  "sqlName": "temporary_objects",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 8,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 29,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2083
+      },
+      "after": {
+        "revision": 30,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2084
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48352,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50157
+      },
+      "after": {
+        "revision": 48360,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50165
+      },
+      "addedRecords": 8
+    }
+  ],
+  "screen": "AZ9021MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "temporary_objects",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_bin",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "temporary_objects_ibfk_1",
+        "fields": [
+          "A002"
+        ],
+        "targetTable": "AZ9018",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "temporary_expiry",
+        "unique": false,
+        "fields": [
+          {
+            "field": "N004",
+            "prefix": null
+          }
+        ]
+      },
+      {
+        "name": "temporary_owner",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A002",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9021MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "object_id"
+    },
+    {
+      "code": "A001",
+      "name": "object_name"
+    },
+    {
+      "code": "A002",
+      "name": "session_hash"
+    },
+    {
+      "code": "A003",
+      "name": "request_scope"
+    },
+    {
+      "code": "N001",
+      "name": "revision"
+    },
+    {
+      "code": "N002",
+      "name": "created_at"
+    },
+    {
+      "code": "N003",
+      "name": "updated_at"
+    },
+    {
+      "code": "N004",
+      "name": "expires_at"
+    }
+  ]
+}

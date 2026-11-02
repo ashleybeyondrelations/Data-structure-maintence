@@ -1,0 +1,29 @@
+TAB_SOURCES [{"source_id": 229, "backing_table": "c5_numeric_229", "column_map": "{\"A011\": \"moduleId2\", \"A012\": \"tableId2\", \"C000\": \"moduleId\", \"C001\": \"tableId\", \"C002\": \"javaFrameId\", \"C003\": \"tabControlId\"}", "key_columns": "[\"moduleId\", \"tableId\", \"javaFrameId\", \"tabControlId\"]", "active": 1}]
+FRAME MF4002PLATER
+MIGRATED 229 ()
+FRAME MF4002REVIEW
+MIGRATED 229 ()
+FRAME MF4002HEATER
+MIGRATED 229 ()
+FRAME M14005MASTER
+RAW_TAB {"key": "M14005MASTER001000", "description": "<| Specification |>"}
+RAW_TAB {"key": "M14005MASTER001100", "description": "<| Quality System |>"}
+RAW_TAB {"key": "M14005MASTER001200", "description": "Edit Spec Revisions"}
+RAW_TAB {"key": "M14005MASTER001300", "description": "Edit Authorizations"}
+RAW_TAB {"key": "M14005MASTER001400", "description": "Edit Spec Adjustments"}
+RAW_TAB {"key": "M14005MASTER001500", "description": "Edit Spec Group Rules"}
+RAW_TAB {"key": "M14005MASTER001600", "description": "Technique Rule"}
+RAW_TAB {"key": "M14005MASTER001700", "description": "Edit Specification Time Warn"}
+RAW_TAB {"key": "M14005MASTER001800", "description": "Deviations"}
+RAW_TAB {"key": "M14005MASTER001900", "description": "Standard Inspections"}
+RAW_TAB {"key": "M14005MASTER002000", "description": "Notes and Comments"}
+RAW_TAB {"key": "M14005MASTER002100", "description": "Attachments"}
+MIGRATED 229 [{'__legacy_key': 'M14005MASTER001500', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1500}, {'__legacy_key': 'M14005MASTER001900', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1900}, {'__legacy_key': 'M14005MASTER001800', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1800}, {'__legacy_key': 'M14005MASTER001200', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1200}, {'__legacy_key': 'M14005MASTER001600', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1600}, {'__legacy_key': 'M14005MASTER002100', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 2100}, {'__legacy_key': 'M14005MASTER001100', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1100}, {'__legacy_key': 'M14005MASTER001300', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1300}, {'__legacy_key': 'M14005MASTER002000', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 2000}, {'__legacy_key': 'M14005MASTER001000', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1000}, {'__legacy_key': 'M14005MASTER001400', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1400}, {'__legacy_key': 'M14005MASTER001700', 'moduleId': 'M1', 'tableId': 4005, 'javaFrameId': 'MASTER', 'tabControlId': 1700}]
+REFERENCE {"class": "EDITMF4002PLATER", "raw": ["MF", "4002", "PLATER", "001000"], "issueValue": "[\"MF\", \"4002\", \"PLATER\", \"001000\"]", "converted": [{"moduleid": "MF", "tableid": 4002, "javaFrameId": null, "frameTab": null}]}
+REFERENCE {"class": "EDITMF4002REVIEW", "raw": ["MF", "4002", "REVIEW", "001000"], "issueValue": "[\"MF\", \"4002\", \"REVIEW\", \"001000\"]", "converted": [{"moduleid": "MF", "tableid": 4002, "javaFrameId": null, "frameTab": null}]}
+REFERENCE {"class": "EDITMF4002HEATER", "raw": ["MF", "4002", "HEATER", "001000"], "issueValue": "[\"MF\", \"4002\", \"HEATER\", \"001000\"]", "converted": [{"moduleid": "MF", "tableid": 4002, "javaFrameId": null, "frameTab": null}]}
+REFERENCE {"class": "EDITM14005MASTER TAB 2", "raw": ["M1", "4005", "MASTER", "000003"], "issueValue": "[\"M1\", \"4005\", \"MASTER\", \"000003\"]", "converted": [{"moduleid": "M1", "tableid": 4005, "javaFrameId": null, "frameTab": null}]}
+KEY_DEFINITION AZ1439C000 Module ID C1 moduleId ['1', '2']
+KEY_DEFINITION AZ1439C001 Table ID C5 tableId ['3', '4']
+KEY_DEFINITION AZ1439C002 Java Frame ID C1 javaFrameId ['7', '6']
+KEY_DEFINITION AZ1439C003 Tab Control ID C5 tabControlId ['13', '6']

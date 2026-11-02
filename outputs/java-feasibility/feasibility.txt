@@ -1,0 +1,79 @@
+Bill To Java emission feasibility — November 1, 2026
+
+Conclusion
+Current native SQL and UI metadata are sufficient to emit a typed Java bean
+and a substantial Swing screen skeleton. This is feasible as a generator target.
+This probe is not a drop-in Java ERP replacement: preserving existing Java
+business/UI code requires a dedicated legacy-compatible emission profile and
+the existing ERP runtime. No application data or Java reference files changed.
+
+Generated and executed
+- src/probe/beanAR2011.java: all 322 native columns, typed accessors,
+  nullable JDBC hydration, composite-key SELECT and dirty-column UPDATE.
+- src/probe/editAR2011MASTER.java: header, ten ordered tabs, 140 active data
+  controls, 31 static fields, panels, lookup affordances and browser placeholders.
+- metadata.json: full SQL/UI snapshot plus original field/button hook records.
+- Both generated classes compiled using javac 25.0.4.1 and ran headlessly.
+- Java validation exercised 322 getter/setter round trips, JDBC nulls, exact
+  composite-key binding, dirty UPDATE, key immutability and SQL-value binding.
+- Swing validation exercised bean binding, field coordinates, tab order and
+  action bridge dispatch, then rendered generated-billto.png. JDBC tests use
+  proxies for UPDATE tests. Separate read-only JDBC validation loaded three
+  existing native Bill To rows (966 property values) with the generated bean.
+  No live SQL writes were issued.
+
+Comparison with the generated Java ERP files
+- 320 existing column property names match; keys match: customerId, customerBilltoId.
+- All ten tab labels/order match, including both existing Quality tabs.
+- All 140 active nonstatic bindings occur in the reference Java widgets.
+  This compares field identities; it does not prove one-to-one instance/layout
+  equivalence or pixel parity. The reference also has an ignored related key.
+- Native-only fields: customerBilltoKey, legacy_A100.
+  These exist in the current dictionary but have no matching old bean getter.
+- Old bean SQL table is aparCustomerBillto; native SQL table is arCustomerBillto.
+  The ap prefix is intentional in AZJAVA45 statement 1005. A Java target needs
+  an explicit legacy-prefixed versus native SQL deployment profile.
+- Java type differences:
+  String -> Long: 2
+  String -> java.math.BigInteger: 1
+  java.sql.Date -> java.math.BigDecimal: 19
+  Double -> java.math.BigDecimal: 68
+  Integer -> Long: 25
+  Native exact-decimal and nullable/unsigned mappings differ from old Java
+  Double/Integer/String/Date APIs. Preserve old Java signatures with explicit
+  conversion adapters; changing those signatures would break existing code.
+  In particular, legacy dates currently use Julian-encoded decimal storage.
+
+What this probe deliberately leaves unresolved
+1. Runtime/API compatibility. Original bean extends BrBean and exposes A/N/C
+   fields, shadow values, property-change notifications, indexes, navigation,
+   attachments and lifecycle methods. Original screen extends BrFrame with
+   varArray constructors, Global context and SCREEN_CODE services. This probe
+   is isolated in package probe and does not implement those ABIs.
+2. Existing Java logic. 23 controls carry Java focus/default expressions;
+   validation, button methods, related reads and custom services need their
+   original generation conventions and class bindings. Metadata expressions
+   remain in the manifest; none is evaluated or silently translated.
+3. Full UI fidelity. This probe emits absolute metadata field bounds, rather
+   than GroupLayout panel/pinning algorithms. Custom riseDateChooser, list
+   data, related descriptions, security/feature state and browser runtime
+   still require ERP adapters. The PNG is a synthetic-data preview, not a
+   visual comparison with a running Java ERP screen.
+4. Persistence compatibility. SELECT and dirty UPDATE target native columns.
+   INSERT/DELETE and technical identity creation are intentionally absent;
+   production writes also need permission, validation, transaction and
+   concurrency/lifecycle semantics from the existing application.
+
+Recommendation for a next experiment (not implemented here)
+Keep one metadata compiler and add an explicit legacy-Java output target.
+Port the AZBEAN/AZJFRM template conventions into that target, retaining
+BrBean/BrFrame, method/field signatures and calls to existing handcode.
+Then compile Bill To against the actual ERP dependency/classpath and compare
+read-only behavior in its runtime. This lets Java code remain in Java while
+SQL/UI definitions are maintained by the new system. A separate native-Java
+target can use exact SQL types without forcing an immediate ABI migration.
+
+Reproduce
+work/venv/bin/python outputs/prototype/generate_java_probe.py
+work/venv/bin/python work/compare_java_billto_probe.py
+Compiler/execution commands are recorded in work/check_java_billto_probe.sh.

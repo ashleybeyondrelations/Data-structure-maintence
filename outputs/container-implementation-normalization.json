@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "explicitImplementationAliases": 136,
+    "derivedSelfImplementations": 1128
+  },
+  "updatedContainerRows": 1264,
+  "field": "AZ1039A006",
+  "sqlName": "implementationContainerId",
+  "legacySymbolComputedOnly": true,
+  "containerContentLinksUnchanged": true,
+  "sourceTransitions": [
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "native_container_implementation_references",
+      "before": {
+        "revision": 1,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1264
+      },
+      "after": {
+        "revision": 2,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1264
+      }
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "native_container_implementation_references",
+      "before": {
+        "revision": 3,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "after": {
+        "revision": 4,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      }
+    }
+  ]
+}

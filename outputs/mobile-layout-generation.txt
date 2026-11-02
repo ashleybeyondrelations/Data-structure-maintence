@@ -1,0 +1,17 @@
+Mobile layout generation — November 1, 2026
+
+Selecting Mobile without an existing linked variant now offers Generate mobile layout… for Studio users. The dialog selects a new frame ID and canvas width. Creation saves linked metadata and reopens the same record in the mobile layout. Dirty record edits block generation and mode switching. Existing generation permissions are retained.
+
+Conversion keeps source reading order, stacks sibling panels and fields, preserves nested groups, moves labels above inputs, constrains widths and reserves slots for descriptions, multiline controls and embedded browsers. Deep groups stop adding indentation before controls run out of width. Mobile tabs inherit the linked desktop frame’s tab permission identity. No desktop content fields or business records are changed.
+
+SQL copying now inserts panel objects before referencing fields. Legacy zero pane/scroll IDs become absent references in the new copy, preventing invalid foreign keys. Failure rolls back the metadata transaction. The normal metadata epoch invalidates caches after successful creation; no files are generated per screen.
+
+Verified:
+- 13 frame variant/conversion/permission tests.
+- 13 lifecycle and tab security regression tests.
+- 4 panel hierarchy tests.
+- Database integration: isolated clone, unchanged desktop content, reciprocal links, defaults, independent mobile edits, physical SQL backing rows, stale/permission guards and HTTP mobile launch/evaluate. Fixtures removed.
+- Live browser generated AR2011MOBILE from AR2011ADMINS, retained all 33 fields, showed the resulting mobile layout, and rejected mode changes with unsaved edits.
+- Phone viewport at 390 pixels: mobile canvas width and scrollWidth both 348 pixels.
+
+The generated BillTo mobile layout is retained for use. Refinements remain available through Edit layout. This is a deterministic first-pass conversion; unusual legacy compositions can require adjustment. Screenshots: mobile-layout-generated.jpg and mobile-layout-phone-fields.jpg.

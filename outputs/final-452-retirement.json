@@ -1,0 +1,1217 @@
+{
+  "summary": {
+    "removedDictionaryFields": 452,
+    "removedSQLViewColumns": 251,
+    "changedSQLViews": 75,
+    "droppedPhysicalColumns": 0,
+    "retainedNAFields": 0,
+    "businessRecordRowsChanged": 0,
+    "numericIssuesRemoved": 0,
+    "relabeledRealFields": 0,
+    "retiredGeneratedBindings": 756,
+    "updatedIndexDefinitions": 16,
+    "updatedGeneratorReferences": 202
+  },
+  "removedFields": [
+    "AA9002A008",
+    "AA9002A009",
+    "AA9002A013",
+    "AA9002A014",
+    "AA9002A015",
+    "AA9002A016",
+    "AA9002A017",
+    "AA9024A005",
+    "AA9024A006",
+    "AA9045A009",
+    "AA9045A020",
+    "AA9045A021",
+    "AA9050A035",
+    "AA9068A002",
+    "AA9068A003",
+    "AA9068A006",
+    "AA9068A007",
+    "AA9068A008",
+    "AA9068A009",
+    "AA9068A012",
+    "AA9068A013",
+    "AA9068A014",
+    "AA9068A015",
+    "AA9068A016",
+    "AA9068N014",
+    "AA9068N025",
+    "AA9068N026",
+    "AA9068N027",
+    "AA9069A002",
+    "AA9069A005",
+    "AA9069A006",
+    "AA9069A007",
+    "AA9069N008",
+    "AA9070A007",
+    "AA9090A011",
+    "AA9098A005",
+    "AA9098A006",
+    "AA9098A007",
+    "AA9487A003",
+    "AA9487N001",
+    "AA9487N002",
+    "AA9487N003",
+    "AP3001N001",
+    "AP3001N002",
+    "AP3001N005",
+    "AP3001N010",
+    "AP3001N011",
+    "AP3001N012",
+    "AP3002N001",
+    "AP3002N002",
+    "AP3002N005",
+    "AP3002N010",
+    "AP3002N011",
+    "AP3002N012",
+    "AP3091A002",
+    "AP3091A003",
+    "AP3091N008",
+    "AP3091N009",
+    "AP3091N010",
+    "AP3091N011",
+    "AP3091N014",
+    "AP3091N015",
+    "AP3091N016",
+    "AP3091N017",
+    "AP3091N018",
+    "AP3091N019",
+    "AP3420N003",
+    "AR2006A013",
+    "AR2006A018",
+    "AR2010N096",
+    "AR2018A007",
+    "AR2018N004",
+    "AR2020A003",
+    "AR2020A010",
+    "AR2020A014",
+    "AR2020A019",
+    "AR2035A003",
+    "AR2035A004",
+    "AR2035A005",
+    "AR2035A006",
+    "AR2035A008",
+    "AR2035A014",
+    "AR2035N001",
+    "AR2035N002",
+    "AR2035N003",
+    "AR2035N010",
+    "AR2035N011",
+    "AR2041A003",
+    "AR2041A004",
+    "AR2041A005",
+    "AR2041A006",
+    "AR2041A008",
+    "AR2041N001",
+    "AR2041N002",
+    "AR2041N003",
+    "AR2041N010",
+    "AR2041N011",
+    "AR2055A016",
+    "AR2055A034",
+    "AR2092A010",
+    "AR2097N001",
+    "AR2310A004",
+    "AR2315A011",
+    "AR2341A003",
+    "AR2341A004",
+    "AR2341A005",
+    "AR2341N000",
+    "AR2341N001",
+    "AR2341N002",
+    "AR2415A018",
+    "AR2555A010",
+    "AR2555N008",
+    "GL8025N004",
+    "GL8025N006",
+    "GL8050N000",
+    "GL8050N020",
+    "GL8050N040",
+    "HR7005A008",
+    "HR7020N076",
+    "HR7030N006",
+    "HR7035N001",
+    "HR7035N002",
+    "HR7035N003",
+    "HR7035N004",
+    "HR7035N006",
+    "HR7050N001",
+    "HR7050N002",
+    "HR7050N003",
+    "HR7050N004",
+    "HR7050N005",
+    "HR7050N006",
+    "HR7050N007",
+    "HR7050N008",
+    "HR7050N009",
+    "HR7050N010",
+    "HR7050N011",
+    "HR7050N012",
+    "HR7050N013",
+    "HR7050N014",
+    "HR7050N015",
+    "HR7050N016",
+    "HR7050N017",
+    "HR7050N018",
+    "HR7050N019",
+    "HR7050N020",
+    "HR7050N021",
+    "HR7050N022",
+    "HR7050N023",
+    "HR7050N024",
+    "HR7050N025",
+    "HR7050N026",
+    "HR7050N027",
+    "HR7050N028",
+    "HR7050N029",
+    "HR7050N030",
+    "HR7050N031",
+    "HR7050N032",
+    "HR7050N033",
+    "HR7050N034",
+    "HR7050N035",
+    "HR7050N036",
+    "HR7050N037",
+    "HR7050N038",
+    "HR7050N039",
+    "HR7050N040",
+    "HR7050N041",
+    "HR7050N042",
+    "HR7050N043",
+    "HR7050N044",
+    "HR7050N045",
+    "HR7050N046",
+    "HR7050N047",
+    "HR7050N048",
+    "HR7050N050",
+    "HR7050N051",
+    "HR7050N060",
+    "HR7050N061",
+    "HR7320N016",
+    "HR7320N017",
+    "IC5015N002",
+    "IC5021A002",
+    "IC5021A003",
+    "M14005N152",
+    "M14005N169",
+    "M14005N171",
+    "M14069N001",
+    "M14091N000",
+    "M14091N001",
+    "M14091N002",
+    "M14091N003",
+    "M14094N000",
+    "M14094N001",
+    "M14094N002",
+    "M14094N003",
+    "M14401N001",
+    "M14401N002",
+    "M14401N003",
+    "M14410A002",
+    "M14805N001",
+    "M14805N002",
+    "M14805N003",
+    "M24005N047",
+    "M24013A004",
+    "M24014A046",
+    "M24016A007",
+    "M24016A012",
+    "M24016A013",
+    "M24016A014",
+    "M24016A015",
+    "M24016A016",
+    "M24016A017",
+    "M24016A020",
+    "M24016N005",
+    "M24016N010",
+    "M24016N011",
+    "M24016N012",
+    "M24016N013",
+    "M24016N014",
+    "M24016N015",
+    "M24016N016",
+    "M24016N017",
+    "M24016N024",
+    "M24016N025",
+    "M24016N026",
+    "M24016N027",
+    "M24016N051",
+    "M24020A054",
+    "M24020N156",
+    "M24020N296",
+    "M24022N012",
+    "M24022N013",
+    "M24022N036",
+    "M24030A004",
+    "M24030A009",
+    "M24030A010",
+    "M24030A012",
+    "M24030A015",
+    "M24030A016",
+    "M24030A028",
+    "M24030A029",
+    "M24030A030",
+    "M24030A031",
+    "M24030N030",
+    "M24030N032",
+    "M24416A042",
+    "M24605A003",
+    "M24605A006",
+    "M24605N001",
+    "M34003A014",
+    "M34005A014",
+    "M34017A002",
+    "M34017A003",
+    "M34017A005",
+    "M34017A006",
+    "M34017N001",
+    "M34017N002",
+    "M34017N003",
+    "M34017N004",
+    "M34019A004",
+    "M34019A005",
+    "M34019A006",
+    "M34019N001",
+    "M34019N002",
+    "M34019N003",
+    "M34019N004",
+    "M34032A004",
+    "M34032A005",
+    "M34033A004",
+    "M34033A005",
+    "M34034A004",
+    "M34034A005",
+    "M34035A004",
+    "M34035A005",
+    "M34045A004",
+    "M34045A005",
+    "M34050A004",
+    "M34050A005",
+    "M34051A004",
+    "M34051A005",
+    "M34052A004",
+    "M34052A005",
+    "M34054A004",
+    "M34054A005",
+    "M34055A004",
+    "M34055A005",
+    "M34064A004",
+    "M34064A005",
+    "M34072A003",
+    "M34072N000",
+    "M34072N001",
+    "M34072N002",
+    "M34072N003",
+    "M34072N004",
+    "M34072N005",
+    "M34072N008",
+    "M34072N009",
+    "M34090N001",
+    "M34090N002",
+    "M34090N003",
+    "M34090N004",
+    "M34090N005",
+    "M34090N006",
+    "M54003A002",
+    "M54003A049",
+    "M54003A064",
+    "M54004A053",
+    "M54004A055",
+    "M54004N051",
+    "M54029A003",
+    "M54093A005",
+    "M54093A006",
+    "M54093A007",
+    "M54093A009",
+    "M54302A035",
+    "M54302N050",
+    "M54370A008",
+    "M54402A012",
+    "M54531N000",
+    "M64303A006",
+    "M64303A011",
+    "M64303A015",
+    "M64303A019",
+    "M64303A020",
+    "M64303A021",
+    "M64303A022",
+    "M64303A023",
+    "M64303A024",
+    "M64303A026",
+    "M64303A029",
+    "M64303A030",
+    "M64303N004",
+    "M64303N008",
+    "M64303N009",
+    "M64303N010",
+    "M64303N011",
+    "M64303N012",
+    "M64303N013",
+    "M64303N014",
+    "M64303N016",
+    "M64303N017",
+    "M64303N020",
+    "M64303N021",
+    "MF4002N162",
+    "MF4002N165",
+    "MF4002N166",
+    "MF4002N167",
+    "MF4002N168",
+    "MF4002N169",
+    "MF4002N249",
+    "MF4010N166",
+    "MF4010N173",
+    "MF4010N241",
+    "MF4010N242",
+    "MF4012N004",
+    "MF4012N008",
+    "MF4014A015",
+    "MF4027A002",
+    "MF4027A003",
+    "MF4027A004",
+    "MF4027N002",
+    "MF4027N003",
+    "MF4027N005",
+    "MF4027N006",
+    "MF4027N007",
+    "MF4029N025",
+    "MF4029N026",
+    "MF4029N027",
+    "MF4029N028",
+    "MF4029N029",
+    "MF4029N048",
+    "MF4034A040",
+    "MF4034A041",
+    "MF4034A042",
+    "MF4034A073",
+    "MF4040A073",
+    "MF4040A100",
+    "MF4040N225",
+    "MF4040N226",
+    "MF4040N296",
+    "MF4042A053",
+    "MF4050A103",
+    "MF4050A211",
+    "MF4050A213",
+    "MF4050A221",
+    "MF4050N024",
+    "MF4050N205",
+    "MF4051A055",
+    "MF4051A064",
+    "MF4051A071",
+    "MF4051N188",
+    "MF4051N189",
+    "MF4051N190",
+    "MF4051N192",
+    "MF4052N051",
+    "MF4056A005",
+    "MF4061N040",
+    "MF4070N005",
+    "MF4070N007",
+    "MF4070N021",
+    "MF4070N022",
+    "MF4070N023",
+    "MF4070N024",
+    "MF4070N041",
+    "MF4070N042",
+    "MF4070N043",
+    "MF4070N047",
+    "MF4070N049",
+    "MF4073A006",
+    "MF4077A006",
+    "MF4077N004",
+    "MF4086A002",
+    "MF4087A007",
+    "MF4087N001",
+    "MF4093A021",
+    "MF4093N090",
+    "MF4302N038",
+    "MF4310A002",
+    "MF4310A003",
+    "MF4310A004",
+    "MF4317N016",
+    "MF4320A004",
+    "MF4320A005",
+    "MF4320A006",
+    "MF4340A035",
+    "MF4340N050",
+    "MF4350A036",
+    "MF4350N050",
+    "MF4361A013",
+    "MF4370A008",
+    "MF4370A009",
+    "MF4370A010",
+    "MF4370A011",
+    "MF4370A012",
+    "MF4370A013",
+    "MF4370A014",
+    "MF4390A002",
+    "MF4390A004",
+    "MF4390N006",
+    "MF4392A016",
+    "MF4416N002",
+    "MF4416N003",
+    "MF4440A009",
+    "MF4450A009",
+    "MF4461A009",
+    "MF4500A004",
+    "MF4500A007",
+    "MF4561A018",
+    "MF4561A019",
+    "MF4561A021",
+    "MF4561A022",
+    "MF4600A002",
+    "MF4790A053"
+  ],
+  "retainedByPreflight": {},
+  "recoveryFile": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-field-recovery/20261101T133733Z/recovery.json.gz",
+  "sourceTransitions": [
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 95,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51759
+      },
+      "after": {
+        "revision": 96,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51186
+      },
+      "removedRecords": 573
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 56,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18669
+      },
+      "after": {
+        "revision": 57,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18522
+      },
+      "removedRecords": 147
+    },
+    {
+      "table": "AZ1303",
+      "sourceId": 201,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 14,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8503
+      },
+      "after": {
+        "revision": 15,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8475
+      },
+      "removedRecords": 28
+    },
+    {
+      "table": "AZ1304",
+      "sourceId": 364,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 2,
+        "sha": "1dcb042c54c45a205bbb3cc1f5e4dc43c4576b016eeb42156a0732752ecf5a48",
+        "rows": 555
+      },
+      "after": {
+        "revision": 3,
+        "sha": "1dcb042c54c45a205bbb3cc1f5e4dc43c4576b016eeb42156a0732752ecf5a48",
+        "rows": 553
+      },
+      "removedRecords": 2
+    },
+    {
+      "table": "AZ1504",
+      "sourceId": 371,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 2,
+        "sha": "61747151454bbdf8ea70d5040c587b970403d7f0973a08486da8ff0dccc0a04e",
+        "rows": 4630
+      },
+      "after": {
+        "revision": 3,
+        "sha": "61747151454bbdf8ea70d5040c587b970403d7f0973a08486da8ff0dccc0a04e",
+        "rows": 4624
+      },
+      "removedRecords": 6
+    },
+    {
+      "table": "AZ1004",
+      "sourceId": 331,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 2,
+        "sha": "aae5628eb494b090e10c8de410d20dbd853110c56071706dd8796d977b0d4b0b",
+        "rows": 6233
+      },
+      "after": {
+        "revision": 3,
+        "sha": "aae5628eb494b090e10c8de410d20dbd853110c56071706dd8796d977b0d4b0b",
+        "rows": 6233
+      },
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "remove_verified_unused_na_fields",
+      "before": {
+        "revision": 25,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50454
+      },
+      "after": {
+        "revision": 26,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50002
+      },
+      "removedRecords": 452
+    }
+  ],
+  "planSha256": "12eb776bcc6b9d61ebc3a68f5b06ed87068e36aa9245e60c940b5dee7808ce3c",
+  "originalBDKFilesChanged": false,
+  "rawImportPayloadSlotsRenumbered": false,
+  "views": [
+    {
+      "view": "m6WebViewColumns",
+      "removedColumns": [
+        "legacy_A006",
+        "legacy_A011",
+        "legacy_A015",
+        "legacy_A019",
+        "legacy_A020",
+        "legacy_A021",
+        "legacy_A022",
+        "legacy_A023",
+        "legacy_A024",
+        "legacy_A026",
+        "legacy_A029",
+        "legacy_A030",
+        "legacy_N004",
+        "legacy_N008",
+        "legacy_N009",
+        "legacy_N010",
+        "legacy_N011",
+        "legacy_N012",
+        "legacy_N013",
+        "legacy_N014",
+        "legacy_N016",
+        "legacy_N017",
+        "legacy_N020",
+        "legacy_N021"
+      ]
+    },
+    {
+      "view": "aaAIPrompts",
+      "removedColumns": [
+        "legacy_A008",
+        "legacy_A009",
+        "legacy_A013",
+        "legacy_A014",
+        "legacy_A015",
+        "legacy_A016",
+        "legacy_A017"
+      ]
+    },
+    {
+      "view": "aaNotificationOptions",
+      "removedColumns": [
+        "legacy_A007"
+      ]
+    },
+    {
+      "view": "aaAttachmentProperties",
+      "removedColumns": [
+        "legacy_A011"
+      ]
+    },
+    {
+      "view": "aaChangeReviewLog",
+      "removedColumns": [
+        "legacy_A005",
+        "legacy_A006",
+        "legacy_A007"
+      ]
+    },
+    {
+      "view": "aaOccasionEvents",
+      "removedColumns": [
+        "legacy_A003",
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N003"
+      ]
+    },
+    {
+      "view": "apVoucherBatch",
+      "removedColumns": [
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N005",
+        "legacy_N010",
+        "legacy_N011",
+        "legacy_N012"
+      ]
+    },
+    {
+      "view": "apInvoiceBatch",
+      "removedColumns": [
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N005",
+        "legacy_N010",
+        "legacy_N011",
+        "legacy_N012"
+      ]
+    },
+    {
+      "view": "apApInvoicePayment",
+      "removedColumns": [
+        "legacy_N003"
+      ]
+    },
+    {
+      "view": "arCustomer",
+      "removedColumns": [
+        "legacy_N096"
+      ]
+    },
+    {
+      "view": "arShipTicket",
+      "removedColumns": [
+        "legacy_A007",
+        "legacy_N004"
+      ]
+    },
+    {
+      "view": "arInvoice",
+      "removedColumns": [
+        "legacy_A003",
+        "legacy_A010",
+        "legacy_A014",
+        "legacy_A019"
+      ]
+    },
+    {
+      "view": "arHohmanOpportunity",
+      "removedColumns": [
+        "legacy_A003",
+        "legacy_A004",
+        "legacy_A005",
+        "legacy_A006",
+        "legacy_A008",
+        "legacy_A014",
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N003",
+        "legacy_N010",
+        "legacy_N011"
+      ]
+    },
+    {
+      "view": "arAsn",
+      "removedColumns": [
+        "legacy_A003",
+        "legacy_A004",
+        "legacy_A005",
+        "legacy_A006",
+        "legacy_A008",
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N003",
+        "legacy_N010",
+        "legacy_N011"
+      ]
+    },
+    {
+      "view": "arCustomerWorxProjects",
+      "removedColumns": [
+        "legacy_A016",
+        "legacy_A034"
+      ]
+    },
+    {
+      "view": "arQualityClauses",
+      "removedColumns": [
+        "legacy_A004"
+      ]
+    },
+    {
+      "view": "arPackingSlipItem",
+      "removedColumns": [
+        "legacy_A011"
+      ]
+    },
+    {
+      "view": "arAsnOrders",
+      "removedColumns": [
+        "legacy_A003",
+        "legacy_A004",
+        "legacy_A005",
+        "legacy_N000",
+        "legacy_N001",
+        "legacy_N002"
+      ]
+    },
+    {
+      "view": "arPackingSlipCharge",
+      "removedColumns": [
+        "legacy_A018"
+      ]
+    },
+    {
+      "view": "arCustomerAssetItems",
+      "removedColumns": [
+        "legacy_A010",
+        "legacy_N008"
+      ]
+    },
+    {
+      "view": "glCostJournal",
+      "removedColumns": [
+        "legacy_N004",
+        "legacy_N006"
+      ]
+    },
+    {
+      "view": "hrPerson",
+      "removedColumns": [
+        "legacy_N076"
+      ]
+    },
+    {
+      "view": "hrClientDeviceAuthenticatio",
+      "removedColumns": [
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N003",
+        "legacy_N004",
+        "legacy_N006"
+      ]
+    },
+    {
+      "view": "hrInspectorStamps",
+      "removedColumns": [
+        "legacy_N016",
+        "legacy_N017"
+      ]
+    },
+    {
+      "view": "m1Specification",
+      "removedColumns": [
+        "legacy_N152",
+        "legacy_N169",
+        "legacy_N171"
+      ]
+    },
+    {
+      "view": "m1PrimeStandards",
+      "removedColumns": [
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N003"
+      ]
+    },
+    {
+      "view": "m1EquipementGroupFixtures",
+      "removedColumns": [
+        "legacy_A002"
+      ]
+    },
+    {
+      "view": "m1Deviations",
+      "removedColumns": [
+        "legacy_N001",
+        "legacy_N002",
+        "legacy_N003"
+      ]
+    },
+    {
+      "view": "m2Asset",
+      "removedColumns": [
+        "legacy_N047"
+      ]
+    },
+    {
+      "view": "m2TestResultsEntry",
+      "removedColumns": [
+        "legacy_A004"
+      ]
+    },
+    {
+      "view": "m2TestOrder",
+      "removedColumns": [
+        "legacy_A046"
+      ]
+    },
+    {
+      "view": "m2ProcessType",
+      "removedColumns": [
+        "legacy_A007",
+        "legacy_A012",
+        "legacy_A013",
+        "legacy_A014",
+        "legacy_A015",
+        "legacy_A016",
+        "legacy_A017",
+        "legacy_A020",
+        "legacy_N005",
+        "legacy_N010",
+        "legacy_N011",
+        "legacy_N012",
+        "legacy_N013",
+        "legacy_N014",
+        "legacy_N015",
+        "legacy_N016",
+        "legacy_N017",
+        "legacy_N024",
+        "legacy_N025",
+        "legacy_N026",
+        "legacy_N027",
+        "legacy_N051"
+      ]
+    },
+    {
+      "view": "m2Process",
+      "removedColumns": [
+        "legacy_A054",
+        "legacy_N156",
+        "legacy_N296"
+      ]
+    },
+    {
+      "view": "m2ProcessGroup",
+      "removedColumns": [
+        "legacy_N012",
+        "legacy_N013",
+        "legacy_N036"
+      ]
+    },
+    {
+      "view": "m2Calibrations",
+      "removedColumns": [
+        "legacy_A004",
+        "legacy_A009",
+        "legacy_A010",
+        "legacy_A012",
+        "legacy_A015",
+        "legacy_A016",
+        "legacy_A028",
+        "legacy_A029",
+        "legacy_A030",
+        "legacy_A031",
+        "legacy_N030",
+        "legacy_N032"
+      ]
+    },
+    {
+      "view": "m2ProcessTypeRules",
+      "removedColumns": [
+        "legacy_A042"
+      ]
+    },
+    {
+      "view": "m2AssetCapability",
+      "removedColumns": [
+        "legacy_A003",
+        "legacy_A006",
+        "legacy_N001"
+      ]
+    },
+    {
+      "view": "m3LegacyPlanRevSteps",
+      "removedColumns": [
+        "legacy_A014"
+      ]
+    },
+    {
+      "view": "m3LegacyStep",
+      "removedColumns": [
+        "legacy_A014"
+      ]
+    },
+    {
+      "view": "m5EngineStop",
+      "removedColumns": [
+        "legacy_A002",
+        "legacy_A049",
+        "legacy_A064"
+      ]
+    },
+    {
+      "view": "m5EngineStep",
+      "removedColumns": [
+        "legacy_A053",
+        "legacy_A055",
+        "legacy_N051"
+      ]
+    },
+    {
+      "view": "m5WorxControllerConfigSett",
+      "removedColumns": [
+        "legacy_A005",
+        "legacy_A006",
+        "legacy_A007",
+        "legacy_A009"
+      ]
+    },
+    {
+      "view": "m5EngineEntry",
+      "removedColumns": [
+        "legacy_A035",
+        "legacy_N050"
+      ]
+    },
+    {
+      "view": "m5EngineOption",
+      "removedColumns": [
+        "legacy_A012"
+      ]
+    },
+    {
+      "view": "m5IoRegisterDefaultSetting",
+      "removedColumns": [
+        "legacy_N000"
+      ]
+    },
+    {
+      "view": "mfProcessMaster",
+      "removedColumns": [
+        "legacy_N162",
+        "legacy_N165",
+        "legacy_N166",
+        "legacy_N167",
+        "legacy_N168",
+        "legacy_N169",
+        "legacy_N249"
+      ]
+    },
+    {
+      "view": "mfTechnique",
+      "removedColumns": [
+        "legacy_N166",
+        "legacy_N173",
+        "legacy_N241",
+        "legacy_N242"
+      ]
+    },
+    {
+      "view": "mfMaterial",
+      "removedColumns": [
+        "legacy_A015"
+      ]
+    },
+    {
+      "view": "mfPartPlan",
+      "removedColumns": [
+        "legacy_A073",
+        "legacy_A100",
+        "legacy_N225",
+        "legacy_N226",
+        "legacy_N296"
+      ]
+    },
+    {
+      "view": "mfPartPlanSteps",
+      "removedColumns": [
+        "legacy_A053"
+      ]
+    },
+    {
+      "view": "mfWorkOrder",
+      "removedColumns": [
+        "legacy_A103",
+        "legacy_A211",
+        "legacy_A213",
+        "legacy_A221",
+        "legacy_N024",
+        "legacy_N205"
+      ]
+    },
+    {
+      "view": "mfWorkOrderStops",
+      "removedColumns": [
+        "legacy_A055",
+        "legacy_A064",
+        "legacy_A071",
+        "legacy_N188",
+        "legacy_N189",
+        "legacy_N190",
+        "legacy_N192"
+      ]
+    },
+    {
+      "view": "mfWorkOrderSteps",
+      "removedColumns": [
+        "legacy_N051"
+      ]
+    },
+    {
+      "view": "mfPartParameter",
+      "removedColumns": [
+        "legacy_A005"
+      ]
+    },
+    {
+      "view": "mfQuoteItem",
+      "removedColumns": [
+        "legacy_N040"
+      ]
+    },
+    {
+      "view": "mfProcessMasterCoupons",
+      "removedColumns": [
+        "legacy_A006"
+      ]
+    },
+    {
+      "view": "mfWorkOrderQualityClause",
+      "removedColumns": [
+        "legacy_A007",
+        "legacy_N001"
+      ]
+    },
+    {
+      "view": "mfProcessMasterEntry",
+      "removedColumns": [
+        "legacy_N038"
+      ]
+    },
+    {
+      "view": "mfLoadCost",
+      "removedColumns": [
+        "legacy_A002",
+        "legacy_A003",
+        "legacy_A004"
+      ]
+    },
+    {
+      "view": "mfProBrowserItems",
+      "removedColumns": [
+        "legacy_N016"
+      ]
+    },
+    {
+      "view": "mfPaintCoverage",
+      "removedColumns": [
+        "legacy_A004",
+        "legacy_A005",
+        "legacy_A006"
+      ]
+    },
+    {
+      "view": "mfPartPlanEntry",
+      "removedColumns": [
+        "legacy_A035",
+        "legacy_N050"
+      ]
+    },
+    {
+      "view": "mfWorkOrderEntry",
+      "removedColumns": [
+        "legacy_A036",
+        "legacy_N050"
+      ]
+    },
+    {
+      "view": "mfQuoteItemEntry",
+      "removedColumns": [
+        "legacy_A013"
+      ]
+    },
+    {
+      "view": "mfCertificationText",
+      "removedColumns": [
+        "legacy_A008",
+        "legacy_A009",
+        "legacy_A010",
+        "legacy_A011",
+        "legacy_A012",
+        "legacy_A013",
+        "legacy_A014"
+      ]
+    },
+    {
+      "view": "mfNotificationMessage",
+      "removedColumns": [
+        "legacy_A002",
+        "legacy_A004",
+        "legacy_N006"
+      ]
+    },
+    {
+      "view": "mfStyle",
+      "removedColumns": [
+        "legacy_A016"
+      ]
+    },
+    {
+      "view": "mfInspectionValues",
+      "removedColumns": [
+        "legacy_N002",
+        "legacy_N003"
+      ]
+    },
+    {
+      "view": "mfPartPlanOptions",
+      "removedColumns": [
+        "legacy_A009"
+      ]
+    },
+    {
+      "view": "mfWoOptions",
+      "removedColumns": [
+        "legacy_A009"
+      ]
+    },
+    {
+      "view": "mfQuoteItemOption",
+      "removedColumns": [
+        "legacy_A009"
+      ]
+    },
+    {
+      "view": "mfFeatures",
+      "removedColumns": [
+        "legacy_A004",
+        "legacy_A007"
+      ]
+    },
+    {
+      "view": "mfQuoteItemStop",
+      "removedColumns": [
+        "legacy_A018",
+        "legacy_A019",
+        "legacy_A021",
+        "legacy_A022"
+      ]
+    },
+    {
+      "view": "mfRequiredFieldsRules",
+      "removedColumns": [
+        "legacy_A002"
+      ]
+    },
+    {
+      "view": "mfNotificationSteps",
+      "removedColumns": [
+        "legacy_A053"
+      ]
+    }
+  ],
+  "relabels": []
+}

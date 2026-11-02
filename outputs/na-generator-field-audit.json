@@ -1,0 +1,556 @@
+{
+  "naDictionaryFields": 18422,
+  "generatorFiles": 45,
+  "categories": {
+    "read": {
+      "fields": 11,
+      "occurrences": 20
+    },
+    "write_or_initialization": {
+      "fields": 4,
+      "occurrences": 5
+    },
+    "allocation_only": {
+      "fields": 1,
+      "occurrences": 2
+    }
+  },
+  "fields": {
+    "AZ1002A030": [
+      {
+        "field": "AZ1002A030",
+        "category": "read",
+        "alias": "JF_DD",
+        "path": "work/na-generator-listings/AZJAVA46.BBR",
+        "line": 24,
+        "statement": "0165",
+        "code": "0165 IF JF_DD$[30]=\"JTEXTA\" THEN LET J_NOTES=TRUE ELSE LET J_NOTES=FALSE"
+      }
+    ],
+    "AZ1036A008": [
+      {
+        "field": "AZ1036A008",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJCALLS.BBR",
+        "line": 62,
+        "statement": "1255",
+        "code": "1255 IF CVS(AZ1036$[15],3)=\"\" THEN LET AZ1036$[15]=AZ1036$[8]"
+      }
+    ],
+    "AZ1036A009": [
+      {
+        "field": "AZ1036A009",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJCALLS.BBR",
+        "line": 63,
+        "statement": "1260",
+        "code": "1260 IF CVS(AZ1036$[16],3)=\"\" THEN LET AZ1036$[16]=AZ1036$[9]"
+      }
+    ],
+    "AZ1039A002": [
+      {
+        "field": "AZ1039A002",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM.BBR",
+        "line": 81,
+        "statement": "1210",
+        "code": "1210 LET R_KEY$=AZ1039$[2],RDW$=\"L\",CALL$=\"AZ1062.PUB\"; CALL CALL$"
+      },
+      {
+        "field": "AZ1039A002",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM00.BBR",
+        "line": 49,
+        "statement": "0305",
+        "code": "0305 LET R_KEY$=AZ1039$[2],RDW$=\"L\",CALL$=\"AZ1062.PUB\"; CALL CALL$"
+      }
+    ],
+    "AZ1039A019": [
+      {
+        "field": "AZ1039A019",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM.BBR",
+        "line": 217,
+        "statement": "3095",
+        "code": "3095 LET LINE$=\"0120 LET BASE_PROGRAM$=\"+$22$+CVS(AZ1039$[19],3)+$22$"
+      },
+      {
+        "field": "AZ1039A019",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM.BBR",
+        "line": 501,
+        "statement": "8070",
+        "code": "8070 LET PROGRAM$[3]=CVS(AZ1039$[19],3); REM         New Program ID"
+      },
+      {
+        "field": "AZ1039A019",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM.BBR",
+        "line": 505,
+        "statement": "8090",
+        "code": "8090 LET PROGRAM$[7]=CVS(AZ1039$[19],3); REM         New Program ID"
+      }
+    ],
+    "AZ1039A020": [
+      {
+        "field": "AZ1039A020",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM.BBR",
+        "line": 367,
+        "statement": "3980",
+        "code": "3980 IF CVS(AZ1039$[20],3)=\"\" THEN GOTO 4015"
+      },
+      {
+        "field": "AZ1039A020",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM.BBR",
+        "line": 368,
+        "statement": "3985",
+        "code": "3985 LET LINE$=\"0400 LET MESSAGE$=\"+$22$+AZ1039$[20]+$22$"
+      }
+    ],
+    "AZ1039N027": [
+      {
+        "field": "AZ1039N027",
+        "category": "write_or_initialization",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 57,
+        "statement": "2030",
+        "code": "2030 LET AZ1039[27]=AZ1039[27]; REM              Bottom Margin                  (Default 3)"
+      },
+      {
+        "field": "AZ1039N027",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 57,
+        "statement": "2030",
+        "code": "2030 LET AZ1039[27]=AZ1039[27]; REM              Bottom Margin                  (Default 3)"
+      },
+      {
+        "field": "AZ1039N027",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 95,
+        "statement": "2220",
+        "code": "2220 LET MARGINS=AZ1039[24]+AZ1039[27]; REM      Top and Bottom"
+      },
+      {
+        "field": "AZ1039N027",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 112,
+        "statement": "3055",
+        "code": "3055 PRINT @(5,8),\"                      Bottom = \",STR(AZ1039[27]:\"00000\")"
+      }
+    ],
+    "AZ1039N033": [
+      {
+        "field": "AZ1039N033",
+        "category": "write_or_initialization",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 87,
+        "statement": "2180",
+        "code": "2180 LET AZ1039[33]=MARGINS+AZ1039[43]; REM      Add TabControl Height"
+      },
+      {
+        "field": "AZ1039N033",
+        "category": "write_or_initialization",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 88,
+        "statement": "2185",
+        "code": "2185 LET AZ1039[33]=AZ1039[33]+TAB_CONTROL_LAYOUT_HEIGHT"
+      },
+      {
+        "field": "AZ1039N033",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 88,
+        "statement": "2185",
+        "code": "2185 LET AZ1039[33]=AZ1039[33]+TAB_CONTROL_LAYOUT_HEIGHT"
+      },
+      {
+        "field": "AZ1039N033",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 96,
+        "statement": "2225",
+        "code": "2225 LET AZ1039[23]=MARGINS+AZ1039[33]; REM      Add Tab Control Window Height"
+      },
+      {
+        "field": "AZ1039N033",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJFRM37.BBR",
+        "line": 117,
+        "statement": "3080",
+        "code": "3080 PRINT @(5,12),\"                     Height = \",STR(AZ1039[33]:\"00000\")"
+      }
+    ],
+    "AZ1303N030": [
+      {
+        "field": "AZ1303N030",
+        "category": "allocation_only",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJBRO02.BBR",
+        "line": 452,
+        "statement": "1991",
+        "code": "19910 DIM AZ1303$[20],AZ1303[30]"
+      },
+      {
+        "field": "AZ1303N030",
+        "category": "allocation_only",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJBRO03.BBR",
+        "line": 486,
+        "statement": "9910",
+        "code": "9910 DIM AZ1303$[12],AZ1303[30]"
+      }
+    ],
+    "AZ1312A011": [
+      {
+        "field": "AZ1312A011",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJBRO03.BBR",
+        "line": 179,
+        "statement": "1250",
+        "code": "1250 LET BDK_DOM_OK=TRUE,R_KEY$=AZ1312$[7]+AZ1312$[8]+AZ1312$[11],RDW$=\"X\",CALL$=\"AZ1015.PUB\"; CALL CALL$"
+      },
+      {
+        "field": "AZ1312A011",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJBRO03.BBR",
+        "line": 467,
+        "statement": "6350",
+        "code": "6350 LET LINE$=\"printJob.setPrintable(new printAll( new String[]{\"+$22$+AZ1312$[7]+$22$+\"},new String[]{\"+$22$+AZ1312$[8]+$22$+\"},new String[]{\"+$22$+CVS(AZ1312$[11],3)+$22$+\"},keyString  ) );\""
+      }
+    ],
+    "AZ1509A006": [
+      {
+        "field": "AZ1509A006",
+        "category": "write_or_initialization",
+        "alias": null,
+        "path": "work/na-generator-listings/AZBBJGEN.BBR",
+        "line": 160,
+        "statement": "4050",
+        "code": "4050 LET AZ1509$[6](1)=\"\""
+      }
+    ],
+    "AZ1509A007": [
+      {
+        "field": "AZ1509A007",
+        "category": "write_or_initialization",
+        "alias": null,
+        "path": "work/na-generator-listings/AZBBJGEN.BBR",
+        "line": 161,
+        "statement": "4055",
+        "code": "4055 LET AZ1509$[7](1)=\"\""
+      }
+    ],
+    "AZ1518A012": [
+      {
+        "field": "AZ1518A012",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJBRO04.BBR",
+        "line": 30,
+        "statement": "1045",
+        "code": "1045 LET STOP$=AZ1518$[12]"
+      }
+    ],
+    "AZ1518A014": [
+      {
+        "field": "AZ1518A014",
+        "category": "read",
+        "alias": null,
+        "path": "work/na-generator-listings/AZJBRO04.BBR",
+        "line": 28,
+        "statement": "1035",
+        "code": "1035 LET EDIT$=AZ1518$[14]"
+      }
+    ]
+  },
+  "rewriteExplicitFieldIdCandidates": [],
+  "manifest": [
+    {
+      "path": "work/na-generator-listings/AZBBJGEN.BBR",
+      "sha256": "c372d4101aa0d3255a44c07dc704f14563e98e3efd6aaa44f3a7e5ea86bef424"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN00.BBR",
+      "sha256": "9b4e5c5ce9f49ddb8a74ad00ec83049261a6a2fb2049180acff8fae946a73678"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN01.BBR",
+      "sha256": "8dbc86ae18513cdc85f1c7e870d041e5065305bf626e812dbf16a7b23cbcd961"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN02.BBR",
+      "sha256": "09f4e0ae93faeddc274f304633650ee997756817f613cbbaca35353d55db4335"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN03.BBR",
+      "sha256": "ccbb4387a1bfc5323b6fe567c9594094ed1a91ef515c410035d1fc5bf9a5d9bd"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN04.BBR",
+      "sha256": "fc0eca0622b1b58819c4515f348ed0f517908b4064d64a7b5e2779a1b4c19ba7"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN05.BBR",
+      "sha256": "de1279723fa5a361a4ec91e349c9fe1bf430e33fddb7a4ca8d2711c4f84edc58"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN06.BBR",
+      "sha256": "b78e62005c8a0ca38818976b28530d3c9d66ac16a2982bec691c6bf9a8ad8182"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEAN07.BBR",
+      "sha256": "ec664fd95f47d75dd90c9bc9df75a3533382873f4a1d59673e3805eec8c646e8"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANA1.BBR",
+      "sha256": "cc5e33c3cc8c5ef94743d18430ff5ecce06c83be8be83fcceb050b4a8ffb27f3"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANB1.BBR",
+      "sha256": "58b2a690de55f86d00a683db289d76bcd689d828a4855a4b353ac8344fbc8dd1"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANB2.BBR",
+      "sha256": "9504b709551114917cdc5c3b1d2bffb45802b6ecf11144a48b144edc2394d637"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANF1.BBR",
+      "sha256": "bbadf61a8db549cf7c8807e6f3492d150277f2403bf695332b0ec65a43007e86"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANF2.BBR",
+      "sha256": "428eaa80777ec91306b12ab6595ef6a311b46045ae9870378d89e354af6d44f0"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANG1.BBR",
+      "sha256": "8d61a233ee93afc3261bec4afd9d7027384d7177cd0f43a031e12e2989ef34b0"
+    },
+    {
+      "path": "work/na-generator-listings/AZBEANH1.BBR",
+      "sha256": "beab94610aad53c8f463cecb8340126a4fd9e2b85fb6f9a75240f61aa8739849"
+    },
+    {
+      "path": "work/na-generator-listings/AZJAVA45.BBR",
+      "sha256": "caf78c25d26733454a459b22f42ad300675876d67036766be57a7236b385ba3a"
+    },
+    {
+      "path": "work/na-generator-listings/AZJAVA46.BBR",
+      "sha256": "d4f9ee748c7f285ad366ccf8f701d11eed28bcddffb982c012bc1f9861fa0038"
+    },
+    {
+      "path": "work/na-generator-listings/AZJAVA51.BBR",
+      "sha256": "73b588e8a8d3696f3589b40d4165a9223bc42adb8f1828331a38724f2a58d2ac"
+    },
+    {
+      "path": "work/na-generator-listings/AZJBRO00.BBR",
+      "sha256": "ef88ce8a382ce45f43b47fdf4cf8f80ef53798b999cfb055b0f36bd7421cfeef"
+    },
+    {
+      "path": "work/na-generator-listings/AZJBRO01.BBR",
+      "sha256": "d96099922844533926caa867aa93e5ffedc6c05f750e07a88bad2b7a7b97779f"
+    },
+    {
+      "path": "work/na-generator-listings/AZJBRO02.BBR",
+      "sha256": "ddd8b2de01d0e61b31b1b3c24c6627c8c093351ce6de5728cf67c853d2e132e2"
+    },
+    {
+      "path": "work/na-generator-listings/AZJBRO03.BBR",
+      "sha256": "7866ab6e628328ee09314b407fe09d24a557c28f614b3a52a803c83173ef3147"
+    },
+    {
+      "path": "work/na-generator-listings/AZJBRO04.BBR",
+      "sha256": "a3f1d1cbeaeb77ce77c8536d982487c603329eb4441cc1a6bee471ede51d67ed"
+    },
+    {
+      "path": "work/na-generator-listings/AZJCALLS.BBR",
+      "sha256": "ac80badc1318d9b2e553974f449fc255fca2b73673cb8c52c41b4524d9a2727b"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM.BBR",
+      "sha256": "c73449645cb7937b3c01f31b2ee8c0d5cd658ce4c1dfaec3f4de389f744a544b"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM00.BBR",
+      "sha256": "b77e432c7586b3c3b8d4ecfe94f8d77a18b1877b06d15753699026756286ade9"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM01.BBR",
+      "sha256": "4aae7259e80b8e5cbbba61742653193e56ef960fd99c43b0b9b87acc89d6fc30"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM04.BBR",
+      "sha256": "242d339fc0f48ded87fc07f69efc813d7a0ae94b2b2efdd25bb12280ca3e7f4e"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM10.BBR",
+      "sha256": "a1180a84be9ae3d3e121bb77aaf08d16aee9ce89252c080a916937ea4013f5e2"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM1A.BBR",
+      "sha256": "8ddd0d3d6aa7d05162051df8a6289f95c5edd5d56d19346b8cf7ed00be8109c3"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM1B.BBR",
+      "sha256": "3b838829b1e3593019a76d7eefd4744a46ecdf2b37f071db00a11f2ddf188218"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM1C.BBR",
+      "sha256": "23645ef0e4deb484078e4e6adba3727e729b535d12913bfa6f2c0d0a06259ef9"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM20.BBR",
+      "sha256": "3d1f3264f83ee0333c93a556954c7752aa85bed447478d9fd2c6e96490564202"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM29.BBR",
+      "sha256": "c492f4786f98b9bbb94eb8d88b60e0f7bddbc082a4cb06989cc8b447a4340261"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM2A.BBR",
+      "sha256": "e57f58df5033832ecca0e743074dbbcf9c10888bc13c3318e4f154314b0c72df"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM2B.BBR",
+      "sha256": "7bb041261d1df5e57aa309c66b072ad91c208f4bb8a42adb00e4250858d89513"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM2C.BBR",
+      "sha256": "c49926ef3cce3db09989e02547c7f160bee5232f1c568b82081e2bc0de7b6c7d"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM2T.BBR",
+      "sha256": "da6d4807faad166b1d0de264793094dd86bbab10348466333acb96b93c20656a"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM30.BBR",
+      "sha256": "653d79906d46a6fb9ca11010581d89dfb752fdbbd1ab6a7637e068520368c050"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM37.BBR",
+      "sha256": "2ecbeb53e2771a837a6f8dc9e3a4017651e893080338c9f061a29e989f48f2f2"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM40.BBR",
+      "sha256": "541c35f0ecfa0790d4ee53184a7cb78d00956e879d46334bd507b35f67375629"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM4B.BBR",
+      "sha256": "5f7ba52799567aa44eb0000e8c4df23561b436bc7d128c721542fe186ad2bc19"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRM4C.BBR",
+      "sha256": "4451be837901071a517e932eac235555796d8db4eb58855f21d24c31f247916c"
+    },
+    {
+      "path": "work/na-generator-listings/AZJFRMC0.BBR",
+      "sha256": "1bd904b424233a410e72f02921945a672475ecbf023f51c5eb5ef9813d55ed83"
+    }
+  ],
+  "limits": [
+    "Static source audit of listed Java frame/browser/bean generators and shared helpers; not every historical BDK generator.",
+    "Reads do not prove a feature is currently exercised. AZ1518A012/A014 are copied into STOP$/EDIT$ with no later use in AZJBRO04.",
+    "DIM declarations and blank initialization are not semantic generator dependencies.",
+    "Verified DD/FF aliases included; dynamic indices, arbitrary aliases, business logic, expressions, data occupancy and all numeric-slot reads in the rewrite are not exhaustively resolved.",
+    "No reference found is not a safe-to-delete determination. No SQL data or metadata changed."
+  ],
+  "configurationCounts": {
+    "AZ1002A030": {
+      "records": 68424,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1036A008": {
+      "records": 1101,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1036A009": {
+      "records": 1101,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1039A002": {
+      "records": 3273,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1039A019": {
+      "records": 3273,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1039A020": {
+      "records": 3273,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1039N027": {
+      "records": 3273,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1039N033": {
+      "records": 3273,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1312A011": {
+      "records": 6456,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1518A012": {
+      "records": 972,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    },
+    "AZ1518A014": {
+      "records": 972,
+      "nonblankOrNonzero": 0,
+      "method": "metadata.records, including normalized storage reconstruction"
+    }
+  },
+  "interpretation": {
+    "semanticOrDerivedDependencies": [
+      "AZ1002A030",
+      "AZ1036A008",
+      "AZ1036A009",
+      "AZ1039A002",
+      "AZ1039A019",
+      "AZ1039A020",
+      "AZ1039N027",
+      "AZ1039N033",
+      "AZ1312A011"
+    ],
+    "copiedWithoutFurtherUseInRoutine": [
+      "AZ1518A012",
+      "AZ1518A014"
+    ],
+    "notes": "All eleven read slots are blank/zero in current imported metadata. This does not remove generator source dependencies: AZJFRM37 computes N033 before using it, and defaults/fallback behavior may depend on blank values."
+  }
+}

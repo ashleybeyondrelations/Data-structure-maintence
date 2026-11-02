@@ -1,0 +1,20 @@
+{
+  "status": "corrected_with_data_exceptions",
+  "verification": {
+    "passed": true,
+    "sources": 442,
+    "rows": 276891,
+    "singleKeyTables": 75,
+    "childTables": 367,
+    "childNumbersChecked": 167757,
+    "quarantinedChildKeys": 0,
+    "foreignKeys": 824,
+    "compositeForeignKeys": 386,
+    "publishedViews": 441,
+    "singleKeyAllocationVerified": true,
+    "allocationProbeRolledBack": true,
+    "failures": []
+  },
+  "invalidNumericKeys": 0,
+  "unresolvedReferences": 15
+}

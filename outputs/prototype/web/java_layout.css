@@ -1,0 +1,32 @@
+.java-region{max-width:100%;overflow:auto;background:#fafbfc;border:1px solid #d5dce3;border-radius:5px;margin:8px 0 14px;padding:8px;}
+.java-canvas{position:relative;min-width:320px;font:13px Arial,sans-serif;}
+.java-panel{position:absolute;margin:0;padding:0;border:1px solid #bbc7d2;border-radius:4px;pointer-events:none;box-sizing:border-box;min-width:0;background:rgba(233,239,245,.16);}
+.java-panel legend{font-size:12px;color:#3b536c;padding:0 6px;margin-left:8px;}
+.java-canvas .java-field{position:absolute;margin:0;padding:0;min-width:0;height:21px;display:block;}
+.java-field>label{position:absolute;white-space:nowrap;margin:0;font-size:13px;line-height:19px;width:max-content;max-width:none;}
+.java-field input:not([type=checkbox]),.java-field select,.java-field textarea{height:21px;min-height:21px;padding:0 5px;border-radius:3px;width:100%;font:inherit;box-sizing:border-box;}
+.java-field .field-control{display:flex;gap:2px;height:21px;}
+.java-field .field-control input{min-width:0;flex:1;}
+.java-field .field-control button{height:21px;min-height:21px;padding:0 7px;line-height:18px;border-radius:3px;}
+.java-field .check-control{height:21px;min-height:0;padding:0;background:none;border:0;}
+.java-field .check-control input{width:15px;height:15px;margin:2px 0;}
+.java-field .java-help{position:static;margin:0;min-height:0;}
+.java-field .relation-desc{position:absolute;white-space:nowrap;line-height:19px;color:#526579;}
+.java-field [hidden]{display:none!important;}
+.java-field[hidden]{display:none!important;}
+#fields>.tabs{margin:8px 0 0;border-bottom:2px solid #a9bbcc;}
+#fields>.tabs button{border-radius:5px 5px 0 0;}
+#fields>.tabs button.active{background:#e6eff8;color:#143e64;border-bottom-color:#143e64;}
+.java-panel[data-border=EMPTY_BORDER]{border-color:transparent;}
+.java-panel[data-border=ETCHED_BORDER]{border-style:groove;}
+.java-panel[data-border=BEVEL_BORDER]{border-style:inset;}
+.java-panel[data-border=LINE_BORDER]{border-radius:0;}
+.numeric-control{text-align:right;font-variant-numeric:tabular-nums;}
+.static-control{display:block;white-space:pre-wrap;line-height:19px;}
+.field-action{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.java-field .static-control{width:max-content;max-width:700px;}
+.java-field textarea{resize:both;overflow:auto;line-height:19px;}
+.java-field .check-control input[type=radio]{width:15px;height:15px;margin:2px 0;}
+.java-field .check-control:has(input[type=radio]){background:none;padding:0;border:0;}
+.java-field .field-action{height:23px;padding:1px 8px;font:inherit;}
+.java-field .field-control .calendar-helper{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;pointer-events:none;}

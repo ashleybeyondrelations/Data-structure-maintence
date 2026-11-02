@@ -1,0 +1,34 @@
+Remaining 452 legacy fields retired
+==================================
+
+All 452 previously retained/relabelled fields have been removed from the active AZ1002 dictionary.
+251 SQL view columns removed from 75 views.
+756 generated bindings removed (573 screen controls, 147 browser columns, 28 lookup columns, 2 templates, 6 filter rules).
+16 index definitions updated; 202 references redirected to existing, explicitly named visibility fields.
+All original 18,422 N/A placeholder definitions are now absent from the active dictionary.
+
+Legacy SQL naming fallback remains unchanged and was verified functional.
+Business/import record values remain intact; no slot indices were shifted.
+No new tables or fields were created. Named canonical isHidden fields, including HR7020N092, remain present.
+
+Validation: 260 regression tests passed; key/foreign-key verification passed; browser-reference audit found zero invalid references; live navigation, browser, edit form and lookup checks passed.
+All surviving SQL projection expressions and view row counts were preserved.
+
+Recovery copy outside the database:
+/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-field-recovery/20261101T133733Z/recovery.json.gz
+
+Removal details: outputs/final-452-retirement.json
+Verification: outputs/final-452-retirement-verification.json
+
+Existing named visibility fields used:
+AA9068N014 -> AA9068N032
+AR2010N096 -> AR2010N196
+AR2555N008 -> AR2555N014
+HR7020N076 -> HR7020N092
+M14005N171 -> M14005N181
+M24020N296 -> M24020N329
+M24022N036 -> M24022N044
+MF4012N004 -> MF4012N012
+MF4077N004 -> MF4077N008
+MF4093N090 -> MF4093N095
+MF4317N016 -> MF4317N028

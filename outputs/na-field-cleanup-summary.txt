@@ -1,0 +1,30 @@
+N/A field cleanup
+=================
+
+Removed 7,488 verified unused N/A dictionary definitions across 584 tables.
+Removed 5,019 SQL view columns from 346 views. No physical backing columns needed removal.
+Remaining N/A definitions: 10,934. Kept fields with data, source/metadata references, explicit names requiring review, or unresolved dynamic usage.
+
+Checks: all removed dictionary definitions absent; all surviving SQL projection expressions unchanged; changed-view row counts preserved; business source manifests unchanged; recovery copies verified.
+The original BDK files and raw imported record layouts remain intact; slot indices were not shifted.
+
+Coverage: 11,250 BASIC listings, 2,424 Java source files, 97 rewrite source/configuration files, and 1,014,671 relevant imported rows.
+
+Recovery copies (outside the database):
+/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-field-recovery/20261101T122316Z/recovery.json.gz
+/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-field-recovery/20261101T122956Z/recovery.json.gz
+
+Detailed removal lists: outputs/na-field-cleanup.json and outputs/na-named-placeholder-cleanup.json.
+Retained-field evidence: outputs/na-field-cleanup-plan.json (minus the named placeholders removed in the second batch).
+
+Validation completed:
+258-test regression suite passed; 7 targeted cleanup tests passed.
+C5 key/foreign-key verification passed (824 foreign keys).
+18,906 browser-column records checked: zero invalid references.
+Live page navigation, screen browser, edit form and lookup checks passed.
+
+Audit housekeeping:
+Distinct view counts exclude one archived registration sharing an active view.
+Twelve metadata revision checkpoints already present before this task were recorded in the source ledger; no database rows changed during that reconciliation. See outputs/na-cleanup-ledger-reconciliation.json.
+
+Follow-up generator-placeholder retirement completed: 10,482 more definitions removed; 452 real-field descriptions corrected; no N/A dictionary descriptions remain. See outputs/na-generator-retirement-summary.txt.

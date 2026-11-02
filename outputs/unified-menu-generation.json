@@ -1,0 +1,1910 @@
+{
+  "root": "APP:ROOT",
+  "nodeCounts": {
+    "page": 362,
+    "menu": 380,
+    "browser": 1250,
+    "unavailable": 116,
+    "group": 32,
+    "frame": 8
+  },
+  "sourceCounts": {
+    "bdk": 412,
+    "java": 1718,
+    "app": 18
+  },
+  "nodes": 2148,
+  "unavailableLinks": [
+    {
+      "id": "!!0510",
+      "title": "Process Planning",
+      "target": "PP05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0515",
+      "title": "RISE - Metal Finishing",
+      "target": "MF05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0520",
+      "title": "Inventory Control",
+      "target": "IC05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0525",
+      "title": "Lab",
+      "target": "M105",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0535",
+      "title": "Accounts Payable",
+      "target": "AP05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0540",
+      "title": "Accounts Receivable",
+      "target": "AR05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0545",
+      "title": "General Ledger",
+      "target": "GL05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0565",
+      "title": "Foreign Files",
+      "target": "PP00",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0580",
+      "title": "Setup SQL Cube",
+      "target": "SQ05",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "!!0590",
+      "title": "Perfect Work Instructions",
+      "target": "PP01",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AA0605",
+      "title": "Project",
+      "target": "AA9010BBXBDK",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AA0610",
+      "title": "Project Details",
+      "target": "AA9012BBXBDK",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AA3030",
+      "title": "Money and Tax",
+      "target": "AA32",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AA3040",
+      "title": "Problems",
+      "target": "AA35",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AA3045",
+      "title": "Unit of Measure",
+      "target": "AA36",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AA8015",
+      "title": "Browsers",
+      "target": "AZ1018SECURE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AA8020",
+      "title": "Reports",
+      "target": "AZ1019SECURE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AZ0570",
+      "title": "Foreign Files",
+      "target": "PP00",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AZ0595",
+      "title": "Perfect Work Instructions",
+      "target": "AZ90",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AZ1030",
+      "title": "JAVA ToolBar Tools",
+      "target": "AZ1312JAVABR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AZ2085",
+      "title": "Generate DAO Programs",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ2090",
+      "title": "Index Tables",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ2105",
+      "title": "Table Relations  AZ-1001",
+      "target": "AZ1001OPTION",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AZ2160",
+      "title": "Generate Indices & Filters",
+      "target": "AZ1004MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3005",
+      "title": "Generators",
+      "target": "00",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AZ3010",
+      "title": "Do it All for a Table",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3015",
+      "title": "Java Bean Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3020",
+      "title": "Java Screen Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3025",
+      "title": "Java Browser Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3030",
+      "title": "Java Global Bean List",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3040",
+      "title": "Editors",
+      "target": "00",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AZ3105",
+      "title": "A. Integrity Check",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3110",
+      "title": "B. Generate DAO",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3115",
+      "title": "C. Verify Data",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3120",
+      "title": "D. Index Tables",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3125",
+      "title": "E. Export Data to SQL",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3135",
+      "title": "Compare Specs",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3145",
+      "title": "Export Meta Data",
+      "target": "0000MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3205",
+      "title": "A. Integrity",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3210",
+      "title": "B. Generate DAO",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3215",
+      "title": "C. Verify Data",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3220",
+      "title": "D. Export data to SQL",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3230",
+      "title": "L. Java Global Bean List",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3235",
+      "title": "M. Java Bean Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3240",
+      "title": "N. Java Screen Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3245",
+      "title": "O. Java Browser Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3610",
+      "title": "Generate Edit Screens",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3615",
+      "title": "Generate Lookup View Screens",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3620",
+      "title": "Generate Lookup Edit Screens",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3625",
+      "title": "Generate Screen Print",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3630",
+      "title": "Generate Grid Screen Views",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ3640",
+      "title": "Generate All Screens",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ4155",
+      "title": "Generate BBx Browsers",
+      "target": "AZ1018MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ4235",
+      "title": "Generate Lookup Programs",
+      "target": "AZ1003MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ4410",
+      "title": "Report Layouts (Output View)",
+      "target": "AZ1019OUTPUT",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AZ4595",
+      "title": "Generate Programs",
+      "target": "AZ1033MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ4695",
+      "title": "Java Screen Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6005",
+      "title": "BBX Utilities",
+      "target": "0000MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6015",
+      "title": "Check BDK Integrity",
+      "target": "AZ1000MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6020",
+      "title": "Verify DATA Files OK to Run",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6025",
+      "title": "Verify Programs Exist",
+      "target": "AZ1009MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6030",
+      "title": "Create Files",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6040",
+      "title": "Compare Data Dictionaries",
+      "target": "AZ1002MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6060",
+      "title": "Launch a Program",
+      "target": "AZ1009MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6070",
+      "title": "Update AZ-1039 Records",
+      "target": "AZ1333MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6075",
+      "title": "Update AZ-1333 Records",
+      "target": "AZ1333MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ6560",
+      "title": "Security",
+      "target": "00",
+      "reason": "This menu page is missing."
+    },
+    {
+      "id": "AZ6570",
+      "title": "Browsers",
+      "target": "AZ1018SECURE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AZ6575",
+      "title": "Reports",
+      "target": "AZ1019SECURE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "AZ8585",
+      "title": "Generate restore keys",
+      "target": "0000MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "AZ8590",
+      "title": "Scan AP tables for non-ap flds",
+      "target": "0000MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA0510",
+      "title": "Do it All for a Table",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA0515",
+      "title": "Java Bean Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA0520",
+      "title": "Java Screen Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA0525",
+      "title": "Java Browser Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA0530",
+      "title": "Java Global Bean List",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA2090",
+      "title": "Generate DAO Programs",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA2095",
+      "title": "Index Tables",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA5010",
+      "title": "Do it All for a Table",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA5015",
+      "title": "Java Bean Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA5020",
+      "title": "Java Screen Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA5025",
+      "title": "Java Browser Classes",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JA5030",
+      "title": "Java Global Bean List",
+      "target": "AZ1001MASTER",
+      "reason": "This legacy action is not available yet."
+    },
+    {
+      "id": "JAVA:Menu:btnChemProcessg",
+      "title": "Chemical Processing",
+      "target": "M14005JAVA02",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnSpecMisc",
+      "title": "Miscellaneous",
+      "target": "M14005JAVA07",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnHeatTreat",
+      "title": "Heat Treat",
+      "target": "M14005JAVA04",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnNdtA",
+      "title": "N.D.T",
+      "target": "M14005JAVA06",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnInspection",
+      "title": "Inspection",
+      "target": "M14005JAVA03",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnHiddenSpec",
+      "title": "Hidden",
+      "target": "M14005HIDDEN",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton41",
+      "title": "N.D.T.",
+      "target": "MF4010JAVA06",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton34",
+      "title": "Chemical Processing",
+      "target": "MF4010JAVA02",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton40",
+      "title": "Paint",
+      "target": "MF4010JAVA05",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton36",
+      "title": "HeatTreat",
+      "target": "MF4010JAVA04",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton42",
+      "title": "Miscellaneous",
+      "target": "MF4010JAVA07",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton29",
+      "title": "Techniques - Production",
+      "target": "MF4010JAVA00",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton30",
+      "title": "Techniques - Lot Control",
+      "target": "MF4010LOTCTL",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTeqType1",
+      "title": "Technique Type II",
+      "target": "MF4070CERT01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdsyNcrStatus1",
+      "title": "Difficulty",
+      "target": "AA9014MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnThreadStyle",
+      "title": "Thread Style",
+      "target": "M34079MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnHeadStyle",
+      "title": "Head Style",
+      "target": "M34065MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnSlotSize",
+      "title": "Slot Size",
+      "target": "M34063MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnSortDefectCode",
+      "title": "Sort Defect Code",
+      "target": "M34068MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnSortCupSize",
+      "title": "Sort Cup Size",
+      "target": "M34071MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnScrapCode",
+      "title": "Scrap Code",
+      "target": "M24060MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnScrapCode1",
+      "title": "Calibration Shims",
+      "target": "M14016MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton184",
+      "title": "Harden Temperature Cycle",
+      "target": "M34073MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton186",
+      "title": "Temper Temperature Cycle",
+      "target": "M34075MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnHardenBeltSpeed",
+      "title": "Harden Belt Speed",
+      "target": "M34074MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTemperBeltSpeed",
+      "title": "Temper Belt Speed",
+      "target": "M34076MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton300",
+      "title": "Atmosphere",
+      "target": "M34077MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton301",
+      "title": "Ammonia",
+      "target": "M34078MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnCoolCycle",
+      "title": "Cool Cycle",
+      "target": "M34012MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton239",
+      "title": "Heat Treat",
+      "target": "M24020JAVA04",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnProcMask",
+      "title": "Mask",
+      "target": "M24020JAVA08",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnProcBlast",
+      "title": "Blast",
+      "target": "M24020JAVA09",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnProcHand",
+      "title": "Handling",
+      "target": "M24020JAVA10",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:jButton245",
+      "title": "N.D.T.",
+      "target": "M24020JAVA06",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnProcPack",
+      "title": "Packaging",
+      "target": "M24020JAVA11",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMatTemper",
+      "title": "Material Temper",
+      "target": "MF4514MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnCarburize",
+      "title": "Carburization",
+      "target": "MF4614MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnNitride",
+      "title": "Nitriding",
+      "target": "MF4814MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMatForm",
+      "title": "Material Forms",
+      "target": "MF4714MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnQuenches",
+      "title": "Quenchants",
+      "target": "MF4414MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAlloyTemper",
+      "title": "Alloy Tempers",
+      "target": "MF4024MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnHardAccep",
+      "title": "Hardness Acceptance",
+      "target": "MF4007JAVA01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnEctAccept",
+      "title": "ECT Acceptance",
+      "target": "MF4018JAVA01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnHardConv0",
+      "title": "Hardness Corrections",
+      "target": "M14011JAVA01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnEctGauge",
+      "title": "ECT Gauge Corrections",
+      "target": "M14012JAVA01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnEctCurve",
+      "title": "ECT Curve Corrections",
+      "target": "M14013JAVA01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnSoakTime",
+      "title": "Soak Time",
+      "target": "M34018MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnSoakDetail",
+      "title": "Soak Time Detail",
+      "target": "M34418MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnDewPoint",
+      "title": "Dew Point",
+      "target": "M24004MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnNitrPotent",
+      "title": "Nitriding Potiential",
+      "target": "M34067MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMatNitrClass",
+      "title": "Nitriding Class",
+      "target": "M34030MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnQuench",
+      "title": "Quenchant",
+      "target": "M34013MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMicroStruc",
+      "title": "MicroStructure Codes",
+      "target": "M34015MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnPartPlans4",
+      "title": "Part Plans - Summary",
+      "target": "MF4040SUMMAR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnParMaiPpTool",
+      "title": "Part Plan Tooling",
+      "target": "MF4045MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnParMaiPpInsp",
+      "title": "Part Plan Inspection",
+      "target": "MF4046MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling3",
+      "title": "Inspect Location",
+      "target": "M24074MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling4",
+      "title": "Case Depth Profile",
+      "target": "M24075MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMaterialCondition1",
+      "title": "Duplicate Plans",
+      "target": "MF4040DUPLIC",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnToolbarTools",
+      "title": "Tools",
+      "target": "AZ1312JAVABR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdsySettings",
+      "title": "Settings",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Menu:btnGlAccountType1",
+      "title": "No History Parts",
+      "target": "MF4034NOHIST",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdsyAssociaType1",
+      "title": "Comment Codes",
+      "target": "MF4097MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdsyAssociaType2",
+      "title": "Comment Lines",
+      "target": "MF4397MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnUtilCreateExceps",
+      "title": "Create Exceptions",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Menu:btnArchitecTest1",
+      "title": "Update database",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Menu:btnVsTeqPrice",
+      "title": "VS Technique Pricing",
+      "target": "MF4010VSPRIC",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnVsPPlanStop",
+      "title": "VS Pricing PartPlan Stop",
+      "target": "MF4041VSPRIC",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdPrjProjects",
+      "title": "Project Cost",
+      "target": "AA9010MONEYV",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdSyPrjPdetails",
+      "title": "Project Details",
+      "target": "AA9012MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdPrjProjects1",
+      "title": "Projects",
+      "target": "AA9010MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdPrjProjects3",
+      "title": "Track",
+      "target": "AA9004MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAdPrjProjects4",
+      "title": "Type",
+      "target": "AA9009MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAssets3",
+      "title": "Process Tanks",
+      "target": "M24005TANK01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAssets4",
+      "title": "Heat Treat Processing",
+      "target": "M24005HEAT01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnScrubber",
+      "title": "Scrubber",
+      "target": "M24054MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTankMater1",
+      "title": "Quenchants",
+      "target": "M34013MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAgitation1",
+      "title": "Instrumentation",
+      "target": "M24025MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAgitation3",
+      "title": "Com Command PLC",
+      "target": "M24006MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMachineCode1",
+      "title": "OpCode - Action",
+      "target": "M14035MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMachineCode2",
+      "title": "Recipe Type",
+      "target": "MF4026MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnMachineCode3",
+      "title": "OpCode - Option",
+      "target": "M14034MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnRectifier",
+      "title": "Rectifier",
+      "target": "M24011MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAstRcpRecipes",
+      "title": "Recipes",
+      "target": "M14040MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAstRcpSteps",
+      "title": "Recipe Steps",
+      "target": "M14340MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAstRcpDip",
+      "title": "Dip Spin Recipes",
+      "target": "M34365MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAsRecpRules",
+      "title": "Recipe Rules",
+      "target": "M34040MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnAssets1",
+      "title": "Assets for Calibration",
+      "target": "M24005CALIBR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling7",
+      "title": "Fixtures",
+      "target": "M24080MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling8",
+      "title": "Fixture - Tooling",
+      "target": "M24380MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling9",
+      "title": "Fixture - Tooling - Features",
+      "target": "M24580MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling10",
+      "title": "Fixture - Tooling - Riders",
+      "target": "M24480MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling6",
+      "title": "Tooling Feature",
+      "target": "M24073MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling5",
+      "title": "Tooling Rider",
+      "target": "M24072MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTooling2",
+      "title": "Tooling Location",
+      "target": "M24071MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnTordGenPerOrd",
+      "title": "Generate Periodic Orders",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Menu:btnTordTechniques",
+      "title": "Testing Techniques",
+      "target": "MF4010PANELS",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Menu:btnPartShipLabel",
+      "title": "Part Shipping Label",
+      "target": "MF4079MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:Cloud1:btnMenusIwa",
+      "title": "INTERNAL WEBAPP",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Cloud1:btCustService",
+      "title": "WorkOrders from ERP",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Cloud1:buttonOrderEntry",
+      "title": "Cloud Order",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:buttonSQuote",
+      "title": "A",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:buttonReceiving",
+      "title": "OE",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:buttonOrderEntry",
+      "title": "Create WO",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:buttonRQuote",
+      "title": "D",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:buttonSQuote1",
+      "title": "BC",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:buttonReceiving1",
+      "title": "QE",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:btnMenusIwa",
+      "title": "TRACKING*",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:Workflow3:btCustService",
+      "title": "Customer Service",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AdministrationMenu:btnArchitecTest1",
+      "title": "Update DataBase",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AdministrationMenu:btnAdsyTables",
+      "title": "Tables *",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AdministrationMenu:btnUtilEngine2",
+      "title": "UPDATE Report Designs",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WoMenu:btnMRBopen",
+      "title": "Open MRB records",
+      "target": "M54089OPEN_N",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnMRBall",
+      "title": "All MRB records",
+      "target": "M54089MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnShippedOrders1",
+      "title": "Delivered Work Orders",
+      "target": "MF4050DELVRD",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCredHoldOrd3",
+      "title": "Late Orders",
+      "target": "MF4050LATEWO",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnPreBillWoOrders",
+      "title": "WorkOrder Re-Pricing",
+      "target": "MF4050BILL01",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCreateWorkOrder1",
+      "title": "Single Estimate",
+      "target": "MF4050QUOTER",
+      "reason": "This action requires setup logic that is not available yet."
+    },
+    {
+      "id": "JAVA:WoMenu:btnReleaseWorkOrders1",
+      "title": "New Work Orders",
+      "target": "MF4050NEWNEW",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCreateWorkOrder",
+      "title": "Create a WorkOrder",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WoMenu:btnReceiving1",
+      "title": "Import Files",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WoMenu:btnPriceList1",
+      "title": "Price Brackets",
+      "target": "AR2080MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCreatePaintMix",
+      "title": "New Paint Mix",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCoatingMixes",
+      "title": "Active Paint Mixes",
+      "target": "M54010ACTIVE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnPaintOrders",
+      "title": "Paint Mix Work Orders",
+      "target": "M54310MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCoatingMixes1",
+      "title": "Paint Mix History",
+      "target": "M54010HISTOR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnCoatingMixes2",
+      "title": "Paint Action Items",
+      "target": "M54006MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders",
+      "title": "W.O. Stop Lots",
+      "target": "MF4351MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders19",
+      "title": "Techniques Lot Control",
+      "target": "MF4010LOTCTL",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders12",
+      "title": "Parts on a Load",
+      "target": "M54321MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders13",
+      "title": "Process Loads",
+      "target": "M54021MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders17",
+      "title": "Load Recipe",
+      "target": "M54421MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders18",
+      "title": "Load Steps",
+      "target": "M54521MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders20",
+      "title": "IOT Commands",
+      "target": "M54022MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders21",
+      "title": "IOT Exceptions",
+      "target": "M54025MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders22",
+      "title": "Steps Monitor",
+      "target": "M54521MONITO",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnProduOrders23",
+      "title": "Steps Portrait",
+      "target": "M54521PORTRA",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WoMenu:btnAllWoOrders4",
+      "title": "Part Plan Dimensions",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WoMenu:btnDashboard1",
+      "title": "DashBoard",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnVsPriceStyles1",
+      "title": "Price Brackets",
+      "target": "AR2080MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnDiameter12",
+      "title": "Accounts Receivable Reports",
+      "target": "AZ1037ARARAR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnPartShipLabel",
+      "title": "Part Shipping Label",
+      "target": "MF4079MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:AccountingMenu:jButton188",
+      "title": "Posted Transactions",
+      "target": "AP3030POSTED",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnDiameter13",
+      "title": "Accounts Payable Reports",
+      "target": "AZ1037APAPAP",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnSecurityGroup1",
+      "title": "Security Groups",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnLanguage1",
+      "title": "Languages",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnEmailGroup1",
+      "title": "Email Groups",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnSecurityGroup11",
+      "title": "Security Group Members",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnContactType1",
+      "title": "Contact Types",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnSecurLevels1",
+      "title": "Security Levels",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnAdsySecurSettings1",
+      "title": "Security Settings",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AccountingMenu:btnSystemUser5",
+      "title": "User Security",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders13",
+      "title": "All Loads",
+      "target": "M54021MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders12",
+      "title": "Parts on a Load",
+      "target": "M54321MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders2",
+      "title": "Orders in Production",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders14",
+      "title": "Parts on a Load",
+      "target": "M54321MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders16",
+      "title": "Process Loads",
+      "target": "M54021MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders17",
+      "title": "Load Recipe",
+      "target": "M54421MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders18",
+      "title": "Load Steps",
+      "target": "M54521MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders20",
+      "title": "IOT Commands",
+      "target": "M54022MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders21",
+      "title": "IOT Exceptions",
+      "target": "M54025MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders22",
+      "title": "Steps Monitor",
+      "target": "M54521MONITO",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnProduOrders23",
+      "title": "Steps Portrait",
+      "target": "M54521PORTRA",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ProductionMenu:btnOperatorActivity1",
+      "title": "Operator Activity",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton216",
+      "title": "Raw Spools to Inspect",
+      "target": "IC5025SPOOLN",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton223",
+      "title": "Raw Spools",
+      "target": "IC5025SPOOLJ",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton224",
+      "title": "Customer Spools",
+      "target": "IC5025SPOOLO",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton214",
+      "title": "Empty Spools",
+      "target": "IC5025SPOOLH",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton225",
+      "title": "Spools to Weigh",
+      "target": "IC5025SPOOLQ",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton211",
+      "title": "Select Spool for Machine",
+      "target": "MF4051SPOOLB",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton219",
+      "title": "SHIPPED",
+      "target": "IC5025SPOOLG",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton218",
+      "title": "READY TO SHIP",
+      "target": "IC5025SPOOLP",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton217",
+      "title": "On a Machine",
+      "target": "IC5025SPOOLE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton220",
+      "title": "Weigh/Inspect",
+      "target": "IC5025SPOOLA",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton221",
+      "title": "Re-Process",
+      "target": "IC5025SPOOLL",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PaintMenu:jButton222",
+      "title": "Final Inspection",
+      "target": "IC5025SPOOLI",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PlanningMenu:btSpecification4",
+      "title": "Shot Peen",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:PlanningMenu:buttonRoutingProduction1",
+      "title": "Nickel",
+      "target": "MF4317NDTPEN",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PlanningMenu:buttonTestOrders1",
+      "title": "Nickel Boron",
+      "target": "MF4317NDTPEN",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:PlanningMenu:buttonTestOrders2",
+      "title": "Other",
+      "target": "MF4317NDTPEN",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton209",
+      "title": "Options",
+      "target": "IN5520IN_VOP",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton218",
+      "title": "Options to Order",
+      "target": "IN5520IN_ORD",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton245",
+      "title": "Paint and Paint Kits",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton246",
+      "title": "Current Items",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton220",
+      "title": "Supplies - Receipts",
+      "target": "IN5030MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton221",
+      "title": "Demands - Issues",
+      "target": "IN5031MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton247",
+      "title": "Hidden",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton233",
+      "title": "NEW BUTTON 1",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton236",
+      "title": "NEW BUTTON 2",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton237",
+      "title": "NEW BUTTON 3",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton238",
+      "title": "NEW BUTTON 4",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton239",
+      "title": "NEW BUTTON 5",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton240",
+      "title": "NEW BUTTON 6",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton241",
+      "title": "NEW BUTTON 7",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton242",
+      "title": "NEW BUTTON 8",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:InventoryMenu:jButton243",
+      "title": "NEW BUTTON 9",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:BillingMenu:btnPriceList1",
+      "title": "Price Brackets",
+      "target": "AR2080MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:BillingMenu:btnActiveOrders2",
+      "title": "Active Work Orders",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:BillingMenu:btnQuoteBrowse2",
+      "title": "Estimates",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:BillingMenu:btnPartShipLabel",
+      "title": "Part Shipping Label",
+      "target": "MF4079MASTER",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:ReportMenu:jButton15",
+      "title": "Favorite Reports",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:ReportMenu:jButton22",
+      "title": "Work Order Value",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:ReportMenu:jButton23",
+      "title": "Sales",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:ReportMenu:jButton25",
+      "title": "CUSTOM ONE",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WorxMenu:btnPane1WebLine",
+      "title": "Line Manager",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WorxMenu:btnPane1WebData",
+      "title": "Data Manager",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WorxMenu:btWorxHmi",
+      "title": "HMI",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WorxMenu:btCustService8",
+      "title": "Process",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WorxMenu:btPartPlan15",
+      "title": "Work Order Stops",
+      "target": "MF4050WXWOSP",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:WorxMenu:btCustService2",
+      "title": "Equipment",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:WorxMenu:btCustService7",
+      "title": "Planning",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AutoplanMenu:buttonOrderEntry",
+      "title": "Create WO",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:AutoplanMenu:btnMenusIwa",
+      "title": "WEB APP",
+      "target": null,
+      "reason": "This Java action requires a business-logic adapter."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton206",
+      "title": "SPOOLS   [S]",
+      "target": "IC5025SPOOLS",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton216",
+      "title": "STOCKED  [B]",
+      "target": "IC5025SPOOLB",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton224",
+      "title": "Customer Spools  [O]",
+      "target": "IC5025SPOOLO",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton214",
+      "title": "EMPTY SPOOLS [E]",
+      "target": "IC5025SPOOLH",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton225",
+      "title": "RECEIVED NEW  [Q]",
+      "target": "IC5025SPOOLQ",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton215",
+      "title": "PROCESS SPOOLS  [K]",
+      "target": "IC5025SPOOLK",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton230",
+      "title": "MANUAL [M]",
+      "target": "IC5025SPOOLM",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton223",
+      "title": "Hidden OnHand",
+      "target": "IC5026HIDDEN",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton207",
+      "title": "Items",
+      "target": "IC5020WIRMAS",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton212",
+      "title": "Items to Order",
+      "target": "IC5020WIREOR",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton210",
+      "title": "NEW Requisitions",
+      "target": "AP3040WIRE02",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton211",
+      "title": "Select Spool for Machine",
+      "target": "MF4051SPOOLB",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton231",
+      "title": "Issued Requisitions",
+      "target": "AP3040WIRE03",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton219",
+      "title": "SHIPPED  [G]",
+      "target": "IC5025SPOOLG",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton218",
+      "title": "READY TO SHIP  [P]",
+      "target": "IC5025SPOOLP",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton221",
+      "title": "SET-UP TEST  [T]",
+      "target": "IC5025SPOOLT",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton222",
+      "title": "FINAL NEW  [I]",
+      "target": "IC5025SPOOLI",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton217",
+      "title": "IN-PROCESS  [E]",
+      "target": "IC5025SPOOLE",
+      "reason": "This browser layout is missing."
+    },
+    {
+      "id": "JAVA:SpoolInventoryMenu:jButton220",
+      "title": "PROCESS NEW  [A]",
+      "target": "IC5025SPOOLA",
+      "reason": "This browser layout is missing."
+    }
+  ],
+  "policy": "BDK pages and Java panels normalize into app_menu_nodes. Native browser/container foreign keys enforce resolved targets. local_override rows survive source regeneration. No legacy code is executed."
+}

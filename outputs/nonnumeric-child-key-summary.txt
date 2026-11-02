@@ -1,0 +1,28 @@
+Bulk review: nonnumeric multipart C5 child keys
+
+Checked 1,387 tables, 1,426 imported sources and 768,004 records.
+Active migration scope: 0 nonnumeric child keys after correcting Clone Tool ID to 3.
+Not-yet-migrated scope: 0 flagged records among assessable tables.
+Retired legacy scope: 8,490 flagged records; no new migration repair needed for these.
+No data changed. Single-part C5 identities and referenced parent components are excluded.
+
+Table | Description | Field | Scope | Flagged records | Blank values
+M24112 | Ramp Cycle Note | M24112C001 | retired_legacy | 5223 | 5223
+M14109 | General Procedure Note | M14109C001 | retired_legacy | 3039 | 3039
+AZ1213 | Installation Type Log | AZ1213C001 | retired_legacy | 145 | 25
+AA9243 | Priority Log | AA9243C001 | retired_legacy | 29 | 12
+MF4118 | material Alias Names Note | MF4118C001 | retired_legacy | 20 | 20
+MF4128 | Part Type Note | MF4128C001 | retired_legacy | 15 | 15
+MF4216 | Inspection Type Log | MF4216C001 | retired_legacy | 6 | 6
+MF4263 | Invoice Descriptions Log | MF4263C001 | retired_legacy | 6 | 0
+MF4289 | NCR Type Log | MF4289C001 | retired_legacy | 5 | 5
+AZ1112 | ToolBar Note | AZ1112C003 | retired_legacy | 1 | 1
+AZ1118 | Browser Note | AZ1118C003 | retired_legacy | 1 | 1
+
+Clone Process Suppliers corrected to AP3089MASTER03 (Tool ID 3). Existing Edit ID 1 and Clone ID 10 are unchanged.
+
+Coverage limits:
+125 nonempty source tables have no usable current dictionary/key layout. They are not reported as verified clean. See full JSON for the table list.
+Retired log/note records are sliced using current dictionary positions; historical layout differences may explain some nonnumeric slices. They are not automatically classified as corrupt business data.
+
+Detailed records: nonnumeric-child-keys.json / nonnumeric-child-keys.txt

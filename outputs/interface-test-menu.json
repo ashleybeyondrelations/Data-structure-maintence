@@ -1,0 +1,142 @@
+{
+  "page": "APP:INTERFACE_TESTS",
+  "path": [
+    "Applications",
+    "Design and administration",
+    "Interface tests"
+  ],
+  "createdNodes": [],
+  "thirdMenuLocationVerified": true,
+  "renderedItems": [
+    {
+      "id": "APP:INTERFACE_TESTS_PARENT",
+      "title": "Parent test records",
+      "source": "app",
+      "order": 0,
+      "kind": "browser",
+      "table": "AZ1791",
+      "browser": "AZ1791MASTER",
+      "toolbar": "AZ1791MASTER",
+      "defaultAction": "AZ1791:edit",
+      "screen": "AZ1791MASTER",
+      "frameAction": {
+        "id": "AZ1791:edit",
+        "label": "Edit",
+        "screen": "AZ1791MASTER",
+        "containerKey": "AZ1791MASTER",
+        "tab": null,
+        "create": false,
+        "requiresSelection": true,
+        "reason": null
+      },
+      "frameActions": [
+        {
+          "id": "AZ1791:edit",
+          "label": "Edit",
+          "screen": "AZ1791MASTER",
+          "containerKey": "AZ1791MASTER",
+          "tab": null,
+          "create": false,
+          "requiresSelection": true,
+          "reason": null
+        },
+        {
+          "id": "AZ1791:create",
+          "label": "New record",
+          "reason": null,
+          "kind": "frame",
+          "screen": "AZ1791MASTER",
+          "containerKey": "AZ1791MASTER",
+          "tab": null,
+          "create": true,
+          "copyOnCreate": false,
+          "requiresSelection": false,
+          "selection": "none",
+          "recordOperation": "new",
+          "persistence": "on-save"
+        }
+      ],
+      "native": {
+        "table": "AZ1791",
+        "schemaToken": "405b833142f2dd064e6c7eb9b6777c12a99fcbb51f13e4059ed7d3414819d6b7",
+        "access": {
+          "read": "studio",
+          "write": "studio"
+        },
+        "editor": "AZ1791MASTER",
+        "allowCreate": true,
+        "allowDelete": true,
+        "affectsMenus": false
+      },
+      "launchParameters": {},
+      "destinationTitle": "Parent test records"
+    },
+    {
+      "id": "APP:INTERFACE_TESTS_CHILD",
+      "title": "Child test records",
+      "source": "app",
+      "order": 1,
+      "kind": "browser",
+      "table": "AZ1792",
+      "browser": "AZ1792MASTER",
+      "toolbar": "AZ1792MASTER",
+      "defaultAction": "AZ1792:edit",
+      "screen": "AZ1792MASTER",
+      "frameAction": {
+        "id": "AZ1792:edit",
+        "label": "Edit",
+        "screen": "AZ1792MASTER",
+        "containerKey": "AZ1792MASTER",
+        "tab": null,
+        "create": false,
+        "requiresSelection": true,
+        "reason": null
+      },
+      "frameActions": [
+        {
+          "id": "AZ1792:edit",
+          "label": "Edit",
+          "screen": "AZ1792MASTER",
+          "containerKey": "AZ1792MASTER",
+          "tab": null,
+          "create": false,
+          "requiresSelection": true,
+          "reason": null
+        },
+        {
+          "id": "AZ1792:create",
+          "label": "New record",
+          "reason": null,
+          "kind": "frame",
+          "screen": "AZ1792MASTER",
+          "containerKey": "AZ1792MASTER",
+          "tab": null,
+          "create": true,
+          "copyOnCreate": false,
+          "requiresSelection": false,
+          "selection": "none",
+          "recordOperation": "new",
+          "persistence": "on-save"
+        }
+      ],
+      "native": {
+        "table": "AZ1792",
+        "schemaToken": "2a64c94fd7d82d9cbcbf8a1b5220dcfdd59f650b8823bd5456968ceed4737434",
+        "access": {
+          "read": "studio",
+          "write": "studio"
+        },
+        "editor": "AZ1792MASTER",
+        "allowCreate": true,
+        "allowDelete": true,
+        "affectsMenus": false
+      },
+      "launchParameters": {},
+      "destinationTitle": "Child test records"
+    }
+  ],
+  "parentChildTablesCreated": true,
+  "status": "Browser links installed.",
+  "newTables": [],
+  "newFields": []
+}

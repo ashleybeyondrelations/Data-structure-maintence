@@ -1,0 +1,67 @@
+# Validation
+
+## Current checkpoint checks
+
+`validation/regression-372.log`: **372 tests passed** in the full default discovery run against the running application and active native database. This includes the durable Chromium Parent/Child and touch regression, server permissions, login/session/temporary binding security, cache invalidation, SQL schema drift, save lifecycles, browser queries, menus, layouts, mobile conversion and designer checks.
+
+Two old assertions were corrected: catalog coverage now matches registered native source IDs after archive removal; inactive related-read source references are tested for runtime inactivity rather than forced SQL NULL storage. Focused reruns passed (`validation/corrected-regressions.log`).
+
+## Run the regression suite
+
+Start MySQL and the application first. From repository root:
+
+```sh
+PYTHONPATH=outputs/prototype work/venv/bin/python -m unittest discover -s outputs/prototype -p 'test_*.py' -v
+```
+
+Integration tests create disposable records/accounts and clean them up, but several temporarily edit and restore metadata. Run on a development copy, with interactive authoring idle. Concurrent tests can correctly make an open designer's metadata token stale.
+
+The browser regression needs Node, Playwright and Chromium. Configure `ERP_NODE_BIN`, `ERP_PLAYWRIGHT_MODULE` (path to installed Playwright module) and `ERP_CHROMIUM_BIN` when the original local defaults are unavailable. Missing browser dependencies fail instead of silently skipping. Python requirements are in outputs/prototype/requirements.txt. Browser/toolchain versions are environment prerequisites, not bundled binaries.
+
+Focused browser command:
+
+```sh
+PYTHONPATH=outputs/prototype work/venv/bin/python -m unittest discover -s outputs/prototype -p test_parent_touch_ui.py -v
+```
+
+Its assertions cover actual scoped child rows, browser-only and no-layout rendering, child list inspector/column dialog, add/Undo, drag/resize, containing-panel moves, child-container return, real touch events without scroll, touch cancellation and desktop mouse dragging. Credentials pass through stdin; fixtures/artifacts are disposable.
+
+## Other checks
+
+- `outputs/prototype/audit_native_data.py`: native row counts, logical keys, enforced foreign keys/checks and live link identities. Run with the app idle after test cleanup.
+- `work/verify_local_generation.py`: read-only representative generation with remote networking/process creation denied. Generation itself is local; dependency/toolchain installation and Git backup require network access.
+- `work/audit_native_generator_dependencies.py`: an integration audit that also runs setup/menu publishers. It is **not read-only**; use only on a development copy and back up first.
+- `work/audit_java_frame_editor_exposure.py`: direct generator-input inventory and manual review requirements. Dynamic indices/shared Java services are not exhaustively covered; source references do not prove functional Java parity.
+- `outputs/java-feasibility/`: generated bean/Swing sources, source comparison and prior compilation/JDBC evidence. Java probe verification needs a JDK; `work/check_java_billto_probe.sh` retains the original local Java path, which may need adjustment. No live Java writes were used for the feasibility test.
+- `tools/verify_checkpoint_restore.py`: independent MySQL 8.4 restore, every table's row count and extended checksum, database/view/archive exclusion. The temporary container is removed afterward.
+
+The guide is validated by direct interface exercises plus the corresponding functional tests. No test compares prose to UI wording, as requested. Historical reports under outputs retain their original dates/scopes; they are not all fresh execution evidence for this checkpoint.
+
+## Guide walkthrough evidence
+
+Direct browser exercise on this checkpoint created and saved `AZ1002GUIDE1` using **New container**, **New content frame**, dictionary field selection and inspector properties. The resulting eight-control form created `AZ1791A099` (`guide_note`, VARCHAR, length 80) using **New/Save**. **SQL projection → Apply generated view** reported “Native schema verified; 1 changes applied.” A direct SQL inspection confirmed `guide_note varchar(80)` and a matching dictionary schema.
+
+The same UI then added `AZ1791A099` to the Parent container as control `AZ1791MASTER005200`, saved the design, returned and refreshed the runtime form. A new `GUIDE-20261102` Parent record (ID 148) was saved with “Saved from the user guide UI walkthrough”. Refresh reloaded that same value; SQL independently confirmed the named column value. These clearly named example definitions/data remain in the database backup. Disposable login accounts/sessions/drafts were removed.
+
+The exercise exposed stale catalog/runtime refresh, incomplete legacy field forms, schema dialog wording/plan visibility and cold-load delays. They are documented as pending bugs, with tested workarounds in USER_GUIDE.md. Concurrent test metadata edits correctly rejected the first stale save; the successful walkthrough was repeated after full regression completion. No guide-prose comparison was added to regression testing.
+
+| Guide topic | Functional evidence |
+| --- | --- |
+| Login, Studio authorization, prelogin boundary | test_sessions, test_prelogin_renderer, test_login_objects; direct sign-in/Studio walkthrough |
+| Menus, unavailable cards and guarded launches | test_unified_menus, test_legacy_navigation, test_toolbar, test_launch_guard |
+| Browser queries, As key, lookup search/paging | test_browser_query, test_query_adapters, test_runtime |
+| Shared column editing | test_column_appearance, test_visual_columns; child-column dialog in live browser regression |
+| Native record create/save/reopen/conflicts | test_native_backend, test_save_lifecycle, test_dictionary_schema; guide record save/reload |
+| New container/content, field placement/defaults | test_screen_designer and direct AZ1002GUIDE1 creation/save/reopen |
+| Field dictionary → native column → control | Direct guide walkthrough and schema/SQL inspection recorded above |
+| Child tabs, geometry, touch and Undo | test_child_browser_designer, test_native_embedded, test_parent_touch_ui |
+| Desktop/mobile selection and conversion | test_frame_variants; prior feature-specific browser evidence retained in outputs/prototype/MOBILE_FRAMES.md and associated development reports |
+| Menu authoring | test_menu_designer and prior designer browser validation described in outputs/prototype/MENU_DESIGNER.md |
+| Temporary/session bindings | test_temporary_objects, test_login_objects; generated Java login dual-binding probe evidence |
+| Interpreted metadata evidence | test_interpretation, test_interpreted_metadata_db; UI remains evidence review, not an implemented general schema wizard |
+
+Post-walkthrough: **30 focused tests passed** after the guide field/layout changes, including the real Parent/Child touch browser regression (`validation/post-guide-functional-tests.log`). The 194 packaged application/test/asset files match the tested working source byte for byte (`validation/source-copy-verification.json`). The packaged Java bean/Swing probe was recompiled and exercised successfully (`validation/java-probe.log`), and representative local-only generation was rerun (`validation/local-generation.log`).
+
+Final native audit: 991 base tables, 375,788 rows, 836 foreign keys and five CHECK constraints inspected; zero views, historical runtime stores, active incomplete key rows or audit failures. Two preserved historical null logical-key rows remain explicitly reported. Every one of the 991 native schema plans matches (`validation/native-schema-audit.json`).
+
+Independent restore: **passed**. Restored `bdk-20261102T115655Z.sql.gz` into a separate MySQL 8.4 container and compared all 991 table counts and extended checksums: zero mismatches, 375,788 restored rows, zero views and no archive database. The temporary container was removed. See `backups/restore-validation.json` and `validation/restore-check.log`.

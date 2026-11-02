@@ -1,0 +1,18 @@
+{
+  "scope": "AZ1318 browser columns across all imported sources; current explicit and interpreted AZ1001/AZ1002 definitions accepted",
+  "blankReferencePolicy": "Blank module/table values inherit from the browser key; blank computed-field slots and 0000 no-table placeholders are not treated as missing references. X-prefixed virtual columns are preserved. Explicit stored join table pointers are checked even when inactive.",
+  "checkedRecords": 18522,
+  "invalidRecords": 0,
+  "affectedBrowsers": 0,
+  "reasonCounts": {},
+  "sources": [
+    {
+      "id": 208,
+      "path": "data/AZ1318",
+      "row_count": 18522,
+      "revision": 57,
+      "export_sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1"
+    }
+  ],
+  "records": []
+}

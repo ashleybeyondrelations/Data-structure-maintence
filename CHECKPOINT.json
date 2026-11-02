@@ -1,0 +1,32 @@
+{
+  "project": "Data-structure-maintence",
+  "repository": "https://github.com/ashleybeyondrelations/Data-structure-maintence",
+  "snapshotUTC": "20261102T115655Z",
+  "applicationDatabase": "bdk",
+  "dump": "bdk-20261102T115655Z.sql.gz",
+  "dumpSHA256": "69f2ee841336a770b50f3587a5b69c423eff850a64560f20ebdfa25ad3bf3cbb",
+  "dumpBytes": 60238402,
+  "baseTables": 991,
+  "rows": 375788,
+  "archiveIncluded": false,
+  "restoreVerified": true,
+  "fullRegressionTestsPassed": 372,
+  "postGuideTestsPassed": 30,
+  "nativeSchemaMismatches": 0,
+  "nativeDataAuditFailures": 0,
+  "javaFrameReviewGroups": 22,
+  "guideExample": {
+    "container": "AZ1002GUIDE1",
+    "field": "AZ1791A099",
+    "sampleCode": "GUIDE-20261102",
+    "sampleKey": "148"
+  },
+  "excluded": [
+    "migration archive database/dumps",
+    "original raw import files",
+    "private connection configuration",
+    "SSH keys",
+    "virtualenvs and downloaded toolchains"
+  ],
+  "liveWorkspace": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration"
+}

@@ -1,0 +1,65 @@
+Remaining tables with invalid references
+
+15 deferred menu row flags. Screen class reference flags have been cleared.
+
+AZ1307 — Menu Line — 14 flags
+  AA0610 | Project Details | ['AA', '9012']
+  !!0510 | Process Planning | ['PP', '05']
+  !!0515 | RISE - Metal Finishing | ['MF', '05']
+  !!0520 | Inventory Control | ['IC', '05']
+  !!0525 | Lab | ['M1', '05']
+  !!0535 | Accounts Payable | ['AP', '05']
+  !!0540 | Accounts Receivable | ['AR', '05']
+  !!0545 | General Ledger | ['GL', '05']
+  !!0580 | Setup SQL Cube | ['SQ', '05']
+  !!0590 | Perfect Work Instructions | ['PP', '01']
+  AA3030 | Money and Tax | ['AA', '32']
+  AA3040 | Problems | ['AA', '35']
+  AA3045 | Unit of Measure | ['AA', '36']
+  AZ0595 | Perfect Work Instructions | ['AZ', '90']
+
+AZ1007 — Menu Page — 1 flags
+  AZ36 | Program Generators | ['AZ', '35']
+
+Separate incomplete-key definition warnings (18):
+
+AZ1010 — System
+  AZ1010A095 To File Key -> AA9850 Folder Contents
+  AZ1010A099 Invoice Batch -> AR2002 Invoice Batch
+
+M54051 — Stop Adjustments
+  M54051A005 Parent Stop -> MF4051 Work Order Stops
+
+M54350 — Worx Load Steps
+  M54350A005 On Fail Goto Process -> M54350 Worx Load Steps
+  M54350A006 On Pass Goto Process -> M54350 Worx Load Steps
+
+M54702 — Engine Required Fields
+  M54702A002 Engine Stop ID -> M54003 Engine Stop
+  M54702A003 Engine Step ID -> M54004 Engine Step
+
+M54830 — Controller Configuration
+  M54830A020 Configuration Controller -> M54830 Controller Configuration
+
+M64303 — Web View Columns
+  M64303A003 Field Table ID -> AZ1001 Table
+  M64303A017 Index Table -> AZ1001 Table
+
+MF4000 — Settings
+  MF4000A078 enginePlanStepsTable -> AZ1001 Table
+  MF4000A099 Wo routing table -> AZ1001 Table
+
+MF4061 — Quote Item
+  MF4061A041 Order Items ID -> MF4388 Order Items
+
+MF4073 — Process Master Coupons
+  MF4073A003 Routing Stop -> MF4051 Work Order Stops
+
+MF4540 — Plan Required Fields
+  MF4540A002 Part Plan Stops ID -> MF4041 Part Plan Stops
+  MF4540A003 Part Plan Steps ID -> MF4042 Part Plan Steps
+
+MF4690 — Notification Stops
+  MF4690A107 Work Order Entry ID -> MF4350 Work Order Entry
+  MF4690A108 Parent Stop ID -> MF4051 Work Order Stops
+

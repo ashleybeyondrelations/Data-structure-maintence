@@ -1,0 +1,25 @@
+{
+  "authorization": "User confirmed Order Charges data stale after reviewing record 00000001 with two invalid references",
+  "removedKey": "00000001",
+  "table": "MF4066",
+  "removedLedgerFlags": 2,
+  "dependentRecords": 0,
+  "recoveryCopyRetained": true,
+  "originalLegacyFilesUnchanged": true,
+  "sourceTransition": {
+    "table": "MF4066",
+    "sourceId": 2291,
+    "operation": "remove_single_stale_order_charge",
+    "before": {
+      "revision": 1,
+      "sha": "3bfe4339e027aac6e48d8e73e49e8587a8c29a1294c9a4e7aa025529e8f6c336",
+      "rows": 1
+    },
+    "after": {
+      "revision": 2,
+      "sha": "3bfe4339e027aac6e48d8e73e49e8587a8c29a1294c9a4e7aa025529e8f6c336",
+      "rows": 0
+    },
+    "removedRecords": 1
+  }
+}

@@ -1,0 +1,134 @@
+N/A field generator audit
+=========================
+
+Current dictionary N/A fields: 18,422
+Original generator/helper listings inspected: 45
+
+{
+  "read": {
+    "fields": 11,
+    "occurrences": 20
+  },
+  "write_or_initialization": {
+    "fields": 4,
+    "occurrences": 5
+  },
+  "allocation_only": {
+    "fields": 1,
+    "occurrences": 2
+  }
+}
+
+AZ1002A030 | read
+  work/na-generator-listings/AZJAVA46.BBR:24 (BASIC 0165): 0165 IF JF_DD$[30]="JTEXTA" THEN LET J_NOTES=TRUE ELSE LET J_NOTES=FALSE
+AZ1036A008 | read
+  work/na-generator-listings/AZJCALLS.BBR:62 (BASIC 1255): 1255 IF CVS(AZ1036$[15],3)="" THEN LET AZ1036$[15]=AZ1036$[8]
+AZ1036A009 | read
+  work/na-generator-listings/AZJCALLS.BBR:63 (BASIC 1260): 1260 IF CVS(AZ1036$[16],3)="" THEN LET AZ1036$[16]=AZ1036$[9]
+AZ1039A002 | read
+  work/na-generator-listings/AZJFRM.BBR:81 (BASIC 1210): 1210 LET R_KEY$=AZ1039$[2],RDW$="L",CALL$="AZ1062.PUB"; CALL CALL$
+  work/na-generator-listings/AZJFRM00.BBR:49 (BASIC 0305): 0305 LET R_KEY$=AZ1039$[2],RDW$="L",CALL$="AZ1062.PUB"; CALL CALL$
+AZ1039A019 | read
+  work/na-generator-listings/AZJFRM.BBR:217 (BASIC 3095): 3095 LET LINE$="0120 LET BASE_PROGRAM$="+$22$+CVS(AZ1039$[19],3)+$22$
+  work/na-generator-listings/AZJFRM.BBR:501 (BASIC 8070): 8070 LET PROGRAM$[3]=CVS(AZ1039$[19],3); REM         New Program ID
+  work/na-generator-listings/AZJFRM.BBR:505 (BASIC 8090): 8090 LET PROGRAM$[7]=CVS(AZ1039$[19],3); REM         New Program ID
+AZ1039A020 | read
+  work/na-generator-listings/AZJFRM.BBR:367 (BASIC 3980): 3980 IF CVS(AZ1039$[20],3)="" THEN GOTO 4015
+  work/na-generator-listings/AZJFRM.BBR:368 (BASIC 3985): 3985 LET LINE$="0400 LET MESSAGE$="+$22$+AZ1039$[20]+$22$
+AZ1039N027 | read, write_or_initialization
+  work/na-generator-listings/AZJFRM37.BBR:57 (BASIC 2030): 2030 LET AZ1039[27]=AZ1039[27]; REM              Bottom Margin                  (Default 3)
+  work/na-generator-listings/AZJFRM37.BBR:57 (BASIC 2030): 2030 LET AZ1039[27]=AZ1039[27]; REM              Bottom Margin                  (Default 3)
+  work/na-generator-listings/AZJFRM37.BBR:95 (BASIC 2220): 2220 LET MARGINS=AZ1039[24]+AZ1039[27]; REM      Top and Bottom
+  work/na-generator-listings/AZJFRM37.BBR:112 (BASIC 3055): 3055 PRINT @(5,8),"                      Bottom = ",STR(AZ1039[27]:"00000")
+AZ1039N033 | read, write_or_initialization
+  work/na-generator-listings/AZJFRM37.BBR:87 (BASIC 2180): 2180 LET AZ1039[33]=MARGINS+AZ1039[43]; REM      Add TabControl Height
+  work/na-generator-listings/AZJFRM37.BBR:88 (BASIC 2185): 2185 LET AZ1039[33]=AZ1039[33]+TAB_CONTROL_LAYOUT_HEIGHT
+  work/na-generator-listings/AZJFRM37.BBR:88 (BASIC 2185): 2185 LET AZ1039[33]=AZ1039[33]+TAB_CONTROL_LAYOUT_HEIGHT
+  work/na-generator-listings/AZJFRM37.BBR:96 (BASIC 2225): 2225 LET AZ1039[23]=MARGINS+AZ1039[33]; REM      Add Tab Control Window Height
+  work/na-generator-listings/AZJFRM37.BBR:117 (BASIC 3080): 3080 PRINT @(5,12),"                     Height = ",STR(AZ1039[33]:"00000")
+AZ1303N030 | allocation_only
+  work/na-generator-listings/AZJBRO02.BBR:452 (BASIC 1991): 19910 DIM AZ1303$[20],AZ1303[30]
+  work/na-generator-listings/AZJBRO03.BBR:486 (BASIC 9910): 9910 DIM AZ1303$[12],AZ1303[30]
+AZ1312A011 | read
+  work/na-generator-listings/AZJBRO03.BBR:179 (BASIC 1250): 1250 LET BDK_DOM_OK=TRUE,R_KEY$=AZ1312$[7]+AZ1312$[8]+AZ1312$[11],RDW$="X",CALL$="AZ1015.PUB"; CALL CALL$
+  work/na-generator-listings/AZJBRO03.BBR:467 (BASIC 6350): 6350 LET LINE$="printJob.setPrintable(new printAll( new String[]{"+$22$+AZ1312$[7]+$22$+"},new String[]{"+$22$+AZ1312$[8]+$22$+"},new String[]{"+$22$+CVS(AZ1312$[11],3)+$22$+"},keyString  ) );"
+AZ1509A006 | write_or_initialization
+  work/na-generator-listings/AZBBJGEN.BBR:160 (BASIC 4050): 4050 LET AZ1509$[6](1)=""
+AZ1509A007 | write_or_initialization
+  work/na-generator-listings/AZBBJGEN.BBR:161 (BASIC 4055): 4055 LET AZ1509$[7](1)=""
+AZ1518A012 | read
+  work/na-generator-listings/AZJBRO04.BBR:30 (BASIC 1045): 1045 LET STOP$=AZ1518$[12]
+AZ1518A014 | read
+  work/na-generator-listings/AZJBRO04.BBR:28 (BASIC 1035): 1035 LET EDIT$=AZ1518$[14]
+
+Limits:
+Static source audit of listed Java frame/browser/bean generators and shared helpers; not every historical BDK generator.
+Reads do not prove a feature is currently exercised. AZ1518A012/A014 are copied into STOP$/EDIT$ with no later use in AZJBRO04.
+DIM declarations and blank initialization are not semantic generator dependencies.
+Verified DD/FF aliases included; dynamic indices, arbitrary aliases, business logic, expressions, data occupancy and all numeric-slot reads in the rewrite are not exhaustively resolved.
+No reference found is not a safe-to-delete determination. No SQL data or metadata changed.
+
+Review findings
+---------------
+Nine N/A slots have semantic or derived generator/helper dependencies. Two more are read into temporary variables not used later in that routine.
+All eleven read slots are blank/zero in the current imported metadata (checked through metadata.records including normalized storage reconstruction). Empty input is not proof of no dependency: frame height N033 is computed before use.
+The rewrite scan only checks explicit field IDs; it is not a complete table-aware audit of numeric-slot reads.
+
+Configuration counts:
+{
+  "AZ1002A030": {
+    "records": 68424,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1036A008": {
+    "records": 1101,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1036A009": {
+    "records": 1101,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1039A002": {
+    "records": 3273,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1039A019": {
+    "records": 3273,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1039A020": {
+    "records": 3273,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1039N027": {
+    "records": 3273,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1039N033": {
+    "records": 3273,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1312A011": {
+    "records": 6456,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1518A012": {
+    "records": 972,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  },
+  "AZ1518A014": {
+    "records": 972,
+    "nonblankOrNonzero": 0,
+    "method": "metadata.records, including normalized storage reconstruction"
+  }
+}

@@ -1,0 +1,1766 @@
+{
+  "summary": {
+    "createdTableDefinitions": 123,
+    "createdInterpretedFields": 3631,
+    "createdExplicitFlagDefinitions": 2,
+    "createdAZ1002Records": 3633,
+    "interpretedRecordOverlays": 9939,
+    "provisionallyResolvedReferences": 60,
+    "modeCounts": {
+      "native_arrays": 58,
+      "raw_delimited_text": 64,
+      "key_only": 1
+    },
+    "metadataFlagFields": [
+      "AZ1001N062",
+      "AZ1002N033"
+    ],
+    "allGuessedDefinitionsRequireReview": true,
+    "businessRecordsUnchanged": true,
+    "originalLegacyFilesUnchanged": true,
+    "missingModuleDefinitions": [
+      "BB",
+      "IN"
+    ]
+  },
+  "tables": [
+    {
+      "record": "AA9004",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 627,
+        "path": "appdataJ/AA9004J",
+        "rowCount": 17
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9008",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 376,
+        "path": "appdata/AA9008",
+        "rowCount": 138
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9009",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1,
+        "path": "data/AA9009",
+        "rowCount": 93
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9010",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2,
+        "path": "data/AA9010",
+        "rowCount": 132
+      },
+      "layoutMode": "key_only",
+      "warnings": [
+        "No reliable body layout; only the complete legacy key is defined.",
+        "132 record bodies require layout review and are not decoded."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9014",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 379,
+        "path": "appdata/AA9014",
+        "rowCount": 9
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9040",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 400,
+        "path": "appdata/AA9040",
+        "rowCount": 43
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9048",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 644,
+        "path": "appdataJ/AA9048J",
+        "rowCount": 10
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9058",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 406,
+        "path": "appdata/AA9058",
+        "rowCount": 118
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9060",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 650,
+        "path": "appdataJ/AA9060J",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9061",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 651,
+        "path": "appdataJ/AA9061J",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9062",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 652,
+        "path": "appdataJ/AA9062J",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9072",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 409,
+        "path": "appdata/AA9072",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9073",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 410,
+        "path": "appdata/AA9073",
+        "rowCount": 3
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9109",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 682,
+        "path": "appdataJ/AA9109J",
+        "rowCount": 5
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9140",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 450,
+        "path": "appdata/AA9140S",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9158",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 456,
+        "path": "appdata/AA9158",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9204",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 730,
+        "path": "appdataJ/AA9204J",
+        "rowCount": 17
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9208",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 473,
+        "path": "appdata/AA9208",
+        "rowCount": 331
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9209",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 474,
+        "path": "appdata/AA9209",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9210",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 8,
+        "path": "data/AA9210",
+        "rowCount": 64
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9214",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 476,
+        "path": "appdata/AA9214",
+        "rowCount": 13
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9240",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 498,
+        "path": "appdata/AA9240",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9258",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 506,
+        "path": "appdata/AA9258",
+        "rowCount": 72
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9273",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 510,
+        "path": "appdata/AA9273",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9372",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 525,
+        "path": "appdata/AA9372",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AA9460",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 795,
+        "path": "appdataJ/AA9460J",
+        "rowCount": 6
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AP3080",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 534,
+        "path": "appdata/AP3080",
+        "rowCount": 9
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AP3084",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 535,
+        "path": "appdata/AP3084",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AP3284",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 541,
+        "path": "appdata/AP3284",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AR2080",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 940,
+        "path": "appdataJ/AR2080J",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AR2380",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1065,
+        "path": "appdataJ/AR2380J",
+        "rowCount": 6
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1019",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 24,
+        "path": "data/AZ1019",
+        "rowCount": 338
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1020",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 25,
+        "path": "data/AZ1020",
+        "rowCount": 91
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1041",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 43,
+        "path": "data/AZ1041",
+        "rowCount": 12
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1061",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 57,
+        "path": "data/AZ1061",
+        "rowCount": 62
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1119",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 86,
+        "path": "data/AZ1119",
+        "rowCount": 7
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1161",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 120,
+        "path": "data/AZ1161",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1211",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 144,
+        "path": "data/AZ1211",
+        "rowCount": 81
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1219",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 149,
+        "path": "data/AZ1219",
+        "rowCount": 124
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1220",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 150,
+        "path": "data/AZ1220",
+        "rowCount": 184
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1241",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 168,
+        "path": "data/AZ1241",
+        "rowCount": 23
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1300",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 198,
+        "path": "data/AZ1300",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1319",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 209,
+        "path": "data/AZ1319",
+        "rowCount": 935
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1419",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 225,
+        "path": "data/AZ1419",
+        "rowCount": 29
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1438",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 228,
+        "path": "data/AZ1438",
+        "rowCount": 33
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1519",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 294,
+        "path": "data/AZ1519",
+        "rowCount": 1073
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1702",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 304,
+        "path": "data/AZ1702",
+        "rowCount": 16
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1719",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 307,
+        "path": "data/AZ1719",
+        "rowCount": 42
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1733",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 308,
+        "path": "data/AZ1733",
+        "rowCount": 5218
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "AZ1919",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 316,
+        "path": "data/AZ1919",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "BB2001",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 551,
+        "path": "appdata/BB2001",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "BB2002",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 552,
+        "path": "appdata/BB2002",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "BB2201",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 557,
+        "path": "appdata/BB2201",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "BB2202",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 558,
+        "path": "appdata/BB2202",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "IN5083",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 580,
+        "path": "appdata/IN5083",
+        "rowCount": 3
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "IN5088",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 581,
+        "path": "appdata/IN5088",
+        "rowCount": 8
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "IN5091",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 582,
+        "path": "appdata/IN5091",
+        "rowCount": 8
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "IN5095",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 583,
+        "path": "appdata/IN5095",
+        "rowCount": 5
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "IN5295",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 591,
+        "path": "appdata/IN5295",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14012",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1283,
+        "path": "appdataJ/M14012J",
+        "rowCount": 4554
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14013",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1284,
+        "path": "appdataJ/M14013J",
+        "rowCount": 1517
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14016",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1287,
+        "path": "appdataJ/M14016J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14035",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1302,
+        "path": "appdataJ/M14035J",
+        "rowCount": 79
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14039",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1303,
+        "path": "appdataJ/M14039J",
+        "rowCount": 18
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14040",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1304,
+        "path": "appdataJ/M14040J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14099",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1319,
+        "path": "appdataJ/M14099J",
+        "rowCount": 15
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14335",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1420,
+        "path": "appdataJ/M14335J",
+        "rowCount": 7
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M14340",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1421,
+        "path": "appdataJ/M14340J",
+        "rowCount": 18
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24006",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1437,
+        "path": "appdataJ/M24006J",
+        "rowCount": 24
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24011",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1442,
+        "path": "appdataJ/M24011J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24025",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1456,
+        "path": "appdataJ/M24025J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24031",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1459,
+        "path": "appdataJ/M24031J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24054",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1479,
+        "path": "appdataJ/M24054J",
+        "rowCount": 3
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24071",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1487,
+        "path": "appdataJ/M24071J",
+        "rowCount": 9
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24072",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1488,
+        "path": "appdataJ/M24072J",
+        "rowCount": 6
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24073",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1489,
+        "path": "appdataJ/M24073J",
+        "rowCount": 24
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24074",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1490,
+        "path": "appdataJ/M24074J",
+        "rowCount": 19
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24131",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1520,
+        "path": "appdataJ/M24131J",
+        "rowCount": 27
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24206",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1559,
+        "path": "appdataJ/M24206J",
+        "rowCount": 25
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24211",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1564,
+        "path": "appdataJ/M24211J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24225",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1578,
+        "path": "appdataJ/M24225J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24254",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1601,
+        "path": "appdataJ/M24254J",
+        "rowCount": 3
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24271",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1609,
+        "path": "appdataJ/M24271J",
+        "rowCount": 10
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24272",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1610,
+        "path": "appdataJ/M24272J",
+        "rowCount": 9
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24273",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1611,
+        "path": "appdataJ/M24273J",
+        "rowCount": 69
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M24274",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1612,
+        "path": "appdataJ/M24274J",
+        "rowCount": 42
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34013",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1655,
+        "path": "appdataJ/M34013J",
+        "rowCount": 44
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34015",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1657,
+        "path": "appdataJ/M34015J",
+        "rowCount": 8
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34018",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1660,
+        "path": "appdataJ/M34018J",
+        "rowCount": 102
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34030",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1672,
+        "path": "appdataJ/M34030J",
+        "rowCount": 9
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34063",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1700,
+        "path": "appdataJ/M34063J",
+        "rowCount": 5
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34065",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1702,
+        "path": "appdataJ/M34065J",
+        "rowCount": 47
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34067",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1704,
+        "path": "appdataJ/M34067J",
+        "rowCount": 17
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34068",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1705,
+        "path": "appdataJ/M34068J",
+        "rowCount": 172
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34071",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1708,
+        "path": "appdataJ/M34071J",
+        "rowCount": 5
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34073",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1710,
+        "path": "appdataJ/M34073J",
+        "rowCount": 11
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34074",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1711,
+        "path": "appdataJ/M34074J",
+        "rowCount": 25
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34075",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1712,
+        "path": "appdataJ/M34075J",
+        "rowCount": 71
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34076",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1713,
+        "path": "appdataJ/M34076J",
+        "rowCount": 20
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34077",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1714,
+        "path": "appdataJ/M34077J",
+        "rowCount": 46
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34078",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1715,
+        "path": "appdataJ/M34078J",
+        "rowCount": 10
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34079",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1716,
+        "path": "appdataJ/M34079J",
+        "rowCount": 34
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34130",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1755,
+        "path": "appdataJ/M34130J",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34277",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1880,
+        "path": "appdataJ/M34277J",
+        "rowCount": 2
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34312",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1898,
+        "path": "appdataJ/M34312J",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34365",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1902,
+        "path": "appdataJ/M34365J",
+        "rowCount": 60
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M34518",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 1907,
+        "path": "appdataJ/M34518J",
+        "rowCount": 64
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54006",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2025,
+        "path": "appdataJ/M54006J",
+        "rowCount": 16
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54012",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2031,
+        "path": "appdataJ/M54012J",
+        "rowCount": 33
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54015",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2034,
+        "path": "appdataJ/M54015J",
+        "rowCount": 1
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54020",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2036,
+        "path": "appdataJ/M54020J",
+        "rowCount": 6
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54106",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2073,
+        "path": "appdataJ/M54106J",
+        "rowCount": 67
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54206",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2121,
+        "path": "appdataJ/M54206J",
+        "rowCount": 21
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "M54315",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2171,
+        "path": "appdataJ/M54315J",
+        "rowCount": 13
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4007",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2231,
+        "path": "appdataJ/MF4007J",
+        "rowCount": 3616
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4024",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2248,
+        "path": "appdataJ/MF4024J",
+        "rowCount": 3394
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4026",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2250,
+        "path": "appdataJ/MF4026J",
+        "rowCount": 3
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4064",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2289,
+        "path": "appdataJ/MF4064J",
+        "rowCount": 5
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4097",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2320,
+        "path": "appdataJ/MF4097J",
+        "rowCount": 63
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4414",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2548,
+        "path": "appdataJ/MF4414J",
+        "rowCount": 3074
+      },
+      "layoutMode": "native_arrays",
+      "warnings": [],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4514",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2566,
+        "path": "appdataJ/MF4514J",
+        "rowCount": 1491
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4614",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2580,
+        "path": "appdataJ/MF4614J",
+        "rowCount": 1
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    },
+    {
+      "record": "MF4814",
+      "origin": "interpreted_from_table_data",
+      "explicitlyDefined": false,
+      "source": {
+        "id": 2599,
+        "path": "appdataJ/MF4814J",
+        "rowCount": 2
+      },
+      "layoutMode": "raw_delimited_text",
+      "warnings": [
+        "Raw delimiter positions interpreted as text slots; native string/number boundary and semantic names are unknown."
+      ],
+      "keyPolicy": "Complete text key retained; no inferred C5 auto increment or foreign key rules."
+    }
+  ],
+  "excluded": {
+    "excludedAbandoned": [
+      "M34418"
+    ],
+    "excludedConfirmedObsolete": [
+      "AZ1225"
+    ]
+  }
+}

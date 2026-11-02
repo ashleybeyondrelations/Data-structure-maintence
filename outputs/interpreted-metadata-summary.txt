@@ -1,0 +1,143 @@
+Interpreted AZ1001 / AZ1002 metadata
+
+123 table headers and 3,631 candidate field definitions created, plus two explicit flag-field definitions.
+Flag: isInterpretedMetadata = true on all interpreted records; false/default on original explicit definitions.
+AZ1002 field flag: N033. AZ1001 table flag: N062. Both SQL metadata views expose isInterpretedMetadata.
+All interpreted definitions have review status needs_review and stored evidence/confidence.
+No original business records or legacy files changed. 9,939 inferred record-array overlays are fingerprinted against source raw payloads.
+
+Coverage: 58 tables use native decoded arrays, 64 use inferred raw delimiter positions, and AA9010 (Project) is key-only.
+Section M34418 and confirmed-obsolete AZ1225 were excluded.
+Module definitions BB and IN remain missing and require separate review.
+Names such as text001 / number000 are provisional positional names, not recovered business semantics.
+Unknown complete keys are retained as C0 text; no inferred auto-increment or relationship constraints.
+
+Review: Application studio > Interpreted metadata, on the existing port 8766.
+
+Table | Description | Fields | Layout | Source records
+AA9004 | Project Track | 22 | native_arrays | 17
+AA9008 | Master Project | 62 | raw_delimited_text | 138
+AA9009 | Project Type | 18 | raw_delimited_text | 93
+AA9010 | Project | 1 | key_only | 132
+AA9014 | Difficulty | 18 | native_arrays | 9
+AA9040 | VS DataBase | 18 | raw_delimited_text | 43
+AA9048 | Web Page Type | 18 | native_arrays | 10
+AA9058 | (description unavailable) | 29 | raw_delimited_text | 118
+AA9060 | Service Center | 122 | native_arrays | 1
+AA9061 | Warehouse | 122 | native_arrays | 1
+AA9062 | Warehouse Location | 26 | native_arrays | 1
+AA9072 | (description unavailable) | 22 | raw_delimited_text | 2
+AA9073 | (description unavailable) | 18 | raw_delimited_text | 3
+AA9109 | Project Type Note | 8 | native_arrays | 5
+AA9140 | VS DataBase Note | 8 | raw_delimited_text | 1
+AA9158 | (description unavailable) | 8 | raw_delimited_text | 2
+AA9204 | Project Track Log | 14 | native_arrays | 17
+AA9208 | Master Project Log | 14 | raw_delimited_text | 331
+AA9209 | Project Type Log | 14 | raw_delimited_text | 2
+AA9210 | Project Log | 14 | raw_delimited_text | 64
+AA9214 | Difficulty Log | 14 | native_arrays | 13
+AA9240 | VS DataBase Log | 14 | raw_delimited_text | 1
+AA9258 | (description unavailable) | 14 | raw_delimited_text | 72
+AA9273 | (description unavailable) | 14 | raw_delimited_text | 2
+AA9372 | (description unavailable) | 26 | raw_delimited_text | 1
+AA9460 | Service Center Address | 56 | native_arrays | 6
+AP3080 | (description unavailable) | 18 | raw_delimited_text | 9
+AP3084 | (description unavailable) | 18 | raw_delimited_text | 1
+AP3284 | (description unavailable) | 14 | raw_delimited_text | 2
+AR2080 | Price Brackets | 38 | native_arrays | 1
+AR2380 | Bracket | 26 | native_arrays | 6
+AZ1019 | Report | 146 | native_arrays | 338
+AZ1020 | Java Variable | 44 | native_arrays | 91
+AZ1041 | Report Style | 146 | native_arrays | 12
+AZ1061 | Control | 22 | native_arrays | 62
+AZ1119 | Report Note | 8 | native_arrays | 7
+AZ1161 | Control Note | 8 | native_arrays | 1
+AZ1211 | A P I Interface Map Log | 14 | native_arrays | 81
+AZ1219 | Report Log | 14 | native_arrays | 124
+AZ1220 | Java Variable Log | 14 | native_arrays | 184
+AZ1241 | Report Style Log | 14 | native_arrays | 23
+AZ1300 | (description unavailable) | 26 | raw_delimited_text | 2
+AZ1319 | Report Column | 44 | native_arrays | 935
+AZ1419 | Report Code | 26 | native_arrays | 29
+AZ1438 | (description unavailable) | 14 | raw_delimited_text | 33
+AZ1519 | Report Header | 38 | native_arrays | 1073
+AZ1702 | (description unavailable) | 26 | raw_delimited_text | 16
+AZ1719 | Report Pick Screen | 38 | native_arrays | 42
+AZ1733 | Screen Button | 50 | native_arrays | 5218
+AZ1919 | Edit Report Article | 20 | raw_delimited_text | 1
+BB2001 | (description unavailable) | 38 | raw_delimited_text | 1
+BB2002 | (description unavailable) | 52 | raw_delimited_text | 1
+BB2201 | (description unavailable) | 14 | raw_delimited_text | 1
+BB2202 | (description unavailable) | 14 | raw_delimited_text | 1
+IN5083 | (description unavailable) | 18 | raw_delimited_text | 3
+IN5088 | (description unavailable) | 18 | raw_delimited_text | 8
+IN5091 | (description unavailable) | 18 | raw_delimited_text | 8
+IN5095 | (description unavailable) | 18 | raw_delimited_text | 5
+IN5295 | (description unavailable) | 14 | raw_delimited_text | 1
+M14012 | Gauge Corrections | 26 | native_arrays | 4554
+M14013 | Curve Corrections | 26 | native_arrays | 1517
+M14016 | Edit Shim | 18 | raw_delimited_text | 1
+M14035 | SSI OpCodes | 38 | raw_delimited_text | 79
+M14039 | Edit Recipe Type | 26 | raw_delimited_text | 18
+M14040 | Recipe | 38 | raw_delimited_text | 1
+M14099 | Edit PreTreatment | 18 | raw_delimited_text | 15
+M14335 | OPCODE Option | 26 | raw_delimited_text | 7
+M14340 | Recipe Steps | 74 | raw_delimited_text | 18
+M24006 | Com Command | 18 | raw_delimited_text | 24
+M24011 | Edit Rectifier | 26 | raw_delimited_text | 1
+M24025 | Edit Instrumentation Type | 18 | raw_delimited_text | 1
+M24031 | Edit Asset Events | 26 | raw_delimited_text | 1
+M24054 | Edit Scrubber | 18 | raw_delimited_text | 3
+M24071 | Tooling Location | 18 | native_arrays | 9
+M24072 | Tooling Rider | 18 | native_arrays | 6
+M24073 | Tooling Feature | 18 | native_arrays | 24
+M24074 | Inspection Location | 18 | native_arrays | 19
+M24131 | (description unavailable) | 8 | raw_delimited_text | 27
+M24206 | (description unavailable) | 14 | raw_delimited_text | 25
+M24211 | (description unavailable) | 14 | raw_delimited_text | 1
+M24225 | (description unavailable) | 14 | raw_delimited_text | 1
+M24254 | (description unavailable) | 14 | raw_delimited_text | 3
+M24271 | Tooling Location Log | 14 | native_arrays | 10
+M24272 | Tooling Rider Log | 14 | native_arrays | 9
+M24273 | Tooling Feature Log | 14 | native_arrays | 69
+M24274 | Inspection Location Log | 14 | native_arrays | 42
+M34013 | Quenchant | 47 | native_arrays | 44
+M34015 | Structure Codes | 18 | native_arrays | 8
+M34018 | Time to Temp | 26 | native_arrays | 102
+M34030 | Nitride Class | 18 | native_arrays | 9
+M34063 | Edit Slot Size | 18 | raw_delimited_text | 5
+M34065 | Edit Head Style | 18 | raw_delimited_text | 47
+M34067 | Nitriding Potential | 32 | native_arrays | 17
+M34068 | Sort Defects | 50 | native_arrays | 172
+M34071 | Edit Cup Size | 18 | raw_delimited_text | 5
+M34073 | Harden Temperature | 32 | native_arrays | 11
+M34074 | High Heat Belt Speed | 26 | native_arrays | 25
+M34075 | Draw Temperature | 32 | native_arrays | 71
+M34076 | Draw Belt Speed | 26 | native_arrays | 20
+M34077 | Atmosphere | 32 | native_arrays | 46
+M34078 | Ammonia | 32 | native_arrays | 10
+M34079 | Edit Thread Style | 18 | raw_delimited_text | 34
+M34130 | Nitride Class Note | 8 | native_arrays | 1
+M34277 | Atmosphere Log | 14 | native_arrays | 2
+M34312 | Edit Cool Step | 26 | raw_delimited_text | 2
+M34365 | Edit Machine Code Select | 26 | raw_delimited_text | 60
+M34518 | Quench Delay | 50 | native_arrays | 64
+M54006 | Paint Mix Action | 18 | native_arrays | 16
+M54012 | Cart | 18 | native_arrays | 33
+M54015 | Paint Recipe | 38 | native_arrays | 1
+M54020 | Flame Spray Parameters | 200 | raw_delimited_text | 6
+M54106 | Paint Mix Action Note | 8 | native_arrays | 67
+M54206 | Paint Mix Action Log | 14 | native_arrays | 21
+M54315 | Paint Recipe Actions | 26 | raw_delimited_text | 13
+MF4007 | Hardness Acceptance | 50 | raw_delimited_text | 3616
+MF4024 | Material Temper | 38 | raw_delimited_text | 3394
+MF4026 | Controller Type | 26 | raw_delimited_text | 3
+MF4064 | Quality Level | 18 | raw_delimited_text | 5
+MF4097 | Comment Code | 36 | raw_delimited_text | 63
+MF4414 | Quenchants | 50 | native_arrays | 3074
+MF4514 | Temper | 62 | raw_delimited_text | 1491
+MF4614 | Carburize | 56 | raw_delimited_text | 1
+MF4814 | Nitriding Potential | 74 | raw_delimited_text | 2
+
+Validation: 75 Python regression tests, structural key verification, semantic reference audit, and authenticated Chromium review UI smoke check passed.
+60 old missing-parent references were structurally resolved to provisional headers; provenance remains interpreted/needs_review. 100 previous active migration flags remain, separately from the new interpretation-review queue.

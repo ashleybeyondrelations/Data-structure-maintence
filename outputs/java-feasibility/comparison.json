@@ -1,0 +1,1155 @@
+{
+  "passed": true,
+  "scope": "Source/metadata comparison and isolated compiled probe; not live legacy Java UI/runtime parity.",
+  "referenceBean": "work/na-java-source/rise/beanAR2011.java",
+  "referenceScreen": "work/na-java-source/rise/editAR2011MASTER.java",
+  "referenceHashes": {
+    "work/na-java-source/rise/beanAR2011.java": "1e78b54e568e30bde2692f2957f31ef39669bcf9c622f73c02941a46719f80c8",
+    "work/na-java-source/rise/editAR2011MASTER.java": "e1a73ed45e561ce48520228060f4250960207b031ca6e83eee5486b3ffd632f1"
+  },
+  "generatorReadsLegacyJava": false,
+  "nativeSqlTable": "arCustomerBillto",
+  "legacySqlTable": "aparCustomerBillto",
+  "legacyPrefixEvidence": "AZJAVA45.BBR BASIC statement 1005 prepends ap to AZ1001 SQL name.",
+  "keyColumns": [
+    "customerId",
+    "customerBilltoId"
+  ],
+  "columnsGenerated": 322,
+  "commonPropertyNames": 320,
+  "nativeOnlyProperties": [
+    {
+      "field": "AR2011A000",
+      "sqlColumn": "customerBilltoKey",
+      "sqlType": "varchar(14)",
+      "encoding": null,
+      "legacyJavaType": null,
+      "nativeJavaType": "String"
+    },
+    {
+      "field": "AR2011A100",
+      "sqlColumn": "legacy_A100",
+      "sqlType": "varchar(1)",
+      "encoding": null,
+      "legacyJavaType": null,
+      "nativeJavaType": "String"
+    }
+  ],
+  "typeChanges": [
+    {
+      "field": "AR2011A020",
+      "sqlColumn": "attention",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "String",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011A021",
+      "sqlColumn": "contact",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "String",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011A039",
+      "sqlColumn": "lastWorkOrder",
+      "sqlType": "bigint unsigned",
+      "encoding": null,
+      "legacyJavaType": "String",
+      "nativeJavaType": "java.math.BigInteger"
+    },
+    {
+      "field": "AR2011N000",
+      "sqlColumn": "customerSince",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N001",
+      "sqlColumn": "firstOrderDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N002",
+      "sqlColumn": "firstPaymentDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N003",
+      "sqlColumn": "firstContactDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N004",
+      "sqlColumn": "firstStatementDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N005",
+      "sqlColumn": "historyStartDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N006",
+      "sqlColumn": "lastOrderDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N007",
+      "sqlColumn": "lastPaymentDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N008",
+      "sqlColumn": "lastContactDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N009",
+      "sqlColumn": "lastStatementDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N010",
+      "sqlColumn": "firstInvoiceDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N011",
+      "sqlColumn": "lastInvoiceDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N012",
+      "sqlColumn": "arTicklerDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N013",
+      "sqlColumn": "agingDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N014",
+      "sqlColumn": "paymentPromiseDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N018",
+      "sqlColumn": "paymentPromiseAmount",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N019",
+      "sqlColumn": "financeChargeDaysLimit",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N020",
+      "sqlColumn": "currentDue",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N021",
+      "sqlColumn": "balance3160Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N022",
+      "sqlColumn": "balance6190Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N023",
+      "sqlColumn": "balance91120Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N024",
+      "sqlColumn": "balance121150Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N025",
+      "sqlColumn": "balance151180Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N026",
+      "sqlColumn": "balance181210Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N027",
+      "sqlColumn": "balance211240Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N028",
+      "sqlColumn": "balance241Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N029",
+      "sqlColumn": "newFinanceCharge",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N030",
+      "sqlColumn": "unpaidFinanceCharges",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N031",
+      "sqlColumn": "onAccount",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N032",
+      "sqlColumn": "ytdFinanceCharge",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N033",
+      "sqlColumn": "lyFinanceCharge",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N034",
+      "sqlColumn": "balanceDue",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N035",
+      "sqlColumn": "creditLimit",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N036",
+      "sqlColumn": "highCreditBalance",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N037",
+      "sqlColumn": "oldInvoiceDaysAllow",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N038",
+      "sqlColumn": "backlogDollars",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N039",
+      "sqlColumn": "daysSinceLastWo",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N044",
+      "sqlColumn": "amountOfLastOrder",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N045",
+      "sqlColumn": "amountOfLastInvoice",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N046",
+      "sqlColumn": "amountOfLastPayment",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N047",
+      "sqlColumn": "amountOfLastStatement",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N048",
+      "sqlColumn": "amountOfLastContact",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N049",
+      "sqlColumn": "turnaroundDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N050",
+      "sqlColumn": "over90Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N051",
+      "sqlColumn": "percentOver90",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N052",
+      "sqlColumn": "over120Days",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N053",
+      "sqlColumn": "over120Percent",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N054",
+      "sqlColumn": "quotesGoodForDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N055",
+      "sqlColumn": "retentionYears",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N056",
+      "sqlColumn": "quantityThreshold",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N059",
+      "sqlColumn": "freeExpedites",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N060",
+      "sqlColumn": "salesToday",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N061",
+      "sqlColumn": "salesPtd",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N062",
+      "sqlColumn": "salesQtd",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N063",
+      "sqlColumn": "salesYtd",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N064",
+      "sqlColumn": "salesLy",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N065",
+      "sqlColumn": "expeditesUsed",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N085",
+      "sqlColumn": "paymentsToday",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N086",
+      "sqlColumn": "paymentsPeriodToDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N087",
+      "sqlColumn": "paymentsQuarterToDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N088",
+      "sqlColumn": "paymentsYearToDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N089",
+      "sqlColumn": "paymentsLastYear",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N090",
+      "sqlColumn": "wasteTreatmentPercent",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N095",
+      "sqlColumn": "certificationCopies",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N099",
+      "sqlColumn": "creditsToday",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N100",
+      "sqlColumn": "creditsPeriodToDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N101",
+      "sqlColumn": "creditsQuarterToDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N102",
+      "sqlColumn": "creditsYearToDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N103",
+      "sqlColumn": "creditsLastYear",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N105",
+      "sqlColumn": "customerInvoiceMinimum",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N110",
+      "sqlColumn": "quoteFollowUpDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N123",
+      "sqlColumn": "ignorePartsQuotedForDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N140",
+      "sqlColumn": "minimumBilling",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N145",
+      "sqlColumn": "htSampleSize",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N146",
+      "sqlColumn": "zincSampleSize",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N150",
+      "sqlColumn": "surchargeEffectiveDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N151",
+      "sqlColumn": "creditHoldDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N152",
+      "sqlColumn": "priceIncreaseEffectiveDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N160",
+      "sqlColumn": "statementDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N161",
+      "sqlColumn": "holdDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N162",
+      "sqlColumn": "unitPriceChangeValue",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N163",
+      "sqlColumn": "minimumPriceChangeValue",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N164",
+      "sqlColumn": "poMinimumPriceChangeValue",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N170",
+      "sqlColumn": "boxesPerPallet",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N171",
+      "sqlColumn": "quantityPerBox",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N172",
+      "sqlColumn": "lbsPerPallet",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N173",
+      "sqlColumn": "priceVarianceAllowance",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N174",
+      "sqlColumn": "unpostedAppliedCredits",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N181",
+      "sqlColumn": "minimumLot1",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N182",
+      "sqlColumn": "minimumLot2",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N183",
+      "sqlColumn": "minimumLot3",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N216",
+      "sqlColumn": "qtyDiscrepancyAllowance",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N222",
+      "sqlColumn": "invoicePercentAllow",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N225",
+      "sqlColumn": "totalPartPlans",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N226",
+      "sqlColumn": "activePartPlans",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N227",
+      "sqlColumn": "plansNeverRun",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N228",
+      "sqlColumn": "oldPartPlans",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N230",
+      "sqlColumn": "fuelCharge",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N231",
+      "sqlColumn": "boxCharge",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N232",
+      "sqlColumn": "certCharge",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N233",
+      "sqlColumn": "deliveryChargeAmount",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N237",
+      "sqlColumn": "openInvoiceDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N238",
+      "sqlColumn": "openInvoices",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N239",
+      "sqlColumn": "openInvoicesAverageAge",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N240",
+      "sqlColumn": "averagePayDays",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N241",
+      "sqlColumn": "invoicesYtdPlusLastyear",
+      "sqlType": "bigint",
+      "encoding": null,
+      "legacyJavaType": "Integer",
+      "nativeJavaType": "Long"
+    },
+    {
+      "field": "AR2011N242",
+      "sqlColumn": "averageInvoiceAmount",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N243",
+      "sqlColumn": "highestInvoiceAmount",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N244",
+      "sqlColumn": "highestOpenBalance",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N245",
+      "sqlColumn": "highestOpenInvoice",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N250",
+      "sqlColumn": "revisedTime",
+      "sqlType": "decimal(65,30)",
+      "encoding": null,
+      "legacyJavaType": "Double",
+      "nativeJavaType": "java.math.BigDecimal"
+    },
+    {
+      "field": "AR2011N251",
+      "sqlColumn": "revisedDate",
+      "sqlType": "decimal(65,30)",
+      "encoding": "julian",
+      "legacyJavaType": "java.sql.Date",
+      "nativeJavaType": "java.math.BigDecimal"
+    }
+  ],
+  "typeChangeSummary": {
+    "String -> Long": 2,
+    "String -> java.math.BigInteger": 1,
+    "java.sql.Date -> java.math.BigDecimal": 19,
+    "Double -> java.math.BigDecimal": 68,
+    "Integer -> Long": 25
+  },
+  "legacyNonColumnGetters": [
+    "AllAttachmentPaths",
+    "AttachmentsPath"
+  ],
+  "tabsMatchExactly": true,
+  "tabLabels": [
+    "Address",
+    "Details",
+    "Billing",
+    "Credit",
+    "Quality",
+    "Quality",
+    "Charge Limit",
+    "Price Increase",
+    "SurCharges",
+    "Comment"
+  ],
+  "contentScreens": 11,
+  "metadataFields": 172,
+  "ignoredFields": 1,
+  "activeStaticFields": 31,
+  "activeDataControls": 140,
+  "legacyDataWidgetDeclarations": 141,
+  "missingActiveDataBindingsInReference": [],
+  "controlKinds": {
+    "text": 47,
+    "boolean": 49,
+    "list": 2,
+    "radio": 15,
+    "static": 31,
+    "date": 4,
+    "decimal": 12,
+    "integer": 9,
+    "textarea": 2
+  },
+  "layoutPanels": 30,
+  "lookupBindings": 24,
+  "embeddedBrowsers": 2,
+  "javaExpressionHooks": [
+    {
+      "control": "AR2011TABCTL001200",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A001"
+    },
+    {
+      "control": "AR2011TABCTL001300",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A002"
+    },
+    {
+      "control": "AR2011TABCTL001500",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A044"
+    },
+    {
+      "control": "AR2011TABCTL001700",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A014"
+    },
+    {
+      "control": "AR2011TABCTL001800",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A016"
+    },
+    {
+      "control": "AR2011TAB001001000",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A008"
+    },
+    {
+      "control": "AR2011TAB001001100",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A003"
+    },
+    {
+      "control": "AR2011TAB001001200",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A004"
+    },
+    {
+      "control": "AR2011TAB001001300",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A005"
+    },
+    {
+      "control": "AR2011TAB001001400",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A007"
+    },
+    {
+      "control": "AR2011TAB001001500",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A009"
+    },
+    {
+      "control": "AR2011TAB001001600",
+      "focusGain": "",
+      "focusLoss": "AR_UTILITIES COMBINE_AS_CSZ",
+      "default": "AR2010.A011"
+    },
+    {
+      "control": "AR2011TAB001001700",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "rise.services.TransformsText.combineAsCityStateZip( AR2011.A007, AR2011.A009, AR2011.A011)"
+    },
+    {
+      "control": "AR2011TAB001001800",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A024"
+    },
+    {
+      "control": "AR2011TAB001002100",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A028"
+    },
+    {
+      "control": "AR2011TAB001002800",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A035"
+    },
+    {
+      "control": "AR2011TAB001003200",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A045"
+    },
+    {
+      "control": "AR2011TAB006001000",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.A045"
+    },
+    {
+      "control": "AR2011TAB003002000",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.N013"
+    },
+    {
+      "control": "AR2011TAB003002200",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.N043"
+    },
+    {
+      "control": "AR2011TAB003002400",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.N018"
+    },
+    {
+      "control": "AR2011TAB003002500",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "AR2010.N018"
+    },
+    {
+      "control": "AR2011TAB009002100",
+      "focusGain": "",
+      "focusLoss": "",
+      "default": "27.0"
+    }
+  ],
+  "legacyBeanIndexDeclarations": 28,
+  "limitations": [
+    "Isolated package probe; does not extend legacy BrBean/BrFrame or replace their public ABI.",
+    "No Java business/default/focus/validation code is executed or translated; raw hook references are preserved here for adapters.",
+    "Absolute Swing field bounds; GroupLayout pane sizing/pinning and full description styling are not reproduced.",
+    "Lists/embedded browsers require bridge population; related beans must be supplied by caller.",
+    "JDBC read/dirty-column UPDATE only; no inserts, deletes, technical identity synthesis, authorization or transaction manager."
+  ],
+  "validationLog": "work/java-feasibility-validation.log",
+  "readOnlyJdbcLog": "work/java-feasibility-jdbc-validation.log"
+}

@@ -1,0 +1,13 @@
+# App frame links and login
+
+The public sign-in adapter reads **HR7020LOGINS** (AZ1039), its current header panel **HR7020TABSEC** (AZ1033/AZ1333), and its LOGIN action (AZ1339). Use the existing Screen containers browser and visual editor to change those records, then refresh the app. Titles, User ID/Password labels, coordinates, widths, font sizes/styles and the Submit caption follow the records.
+
+The adapter recognizes the existing HR7020C000 user identifier and transient AZ1030A002 password bindings. Authentication still uses the existing server login service. Site/location/group and remember-me processing are not implemented by this presentation change. Password masking and required credentials are enforced independently of the layout. `/api/login-screen` exposes only the presentation of these two recognized controls and the login action. It never returns business records, defaults, lookups, hooks or Java source.
+
+`erp/app_surfaces.json` contains adapter identities (DOM IDs → catalog record IDs). Presentation values come from SQL. Twenty-three utility surfaces have AZ1039 containers, AZ1033 panels and AZ1339 action records under AZ1790U00001–AZ1790U00023. The browser and lookup adapters continue using their existing per-definition column metadata. Utility actions retain their existing code and server permissions; their captions can be edited through the container designer. Fixed utility dialog titles follow frame titles; record/page-specific headings continue showing the active record/page. Utility adapters do not turn arbitrary fields or Java code added to a frame into executable application features.
+
+`install_app_surfaces.py` seeds missing utility records and preserves existing edits. `link_unframed_panels.py` gives every otherwise unreferenced AZ1033 panel an AZ1039 container. It uses the panel ID when free and a Wnnnnn suffix when another container already owns that ID. It preserves existing containers, tab links, SQL names and menu routes. Same-table container security/display settings are copied when available, without inheriting implementation classes or tab controls. Existing server navigation permissions still govern access; these records do not create menu grants.
+
+The initial adoption created 1,823 panel containers. The complete mapping and source revision transitions are recorded in `work/panel-container-links.json`. Rerunning both installers adds zero records. No SQL tables or fields were added.
+
+Validation: `test_app_surfaces.py` checks all utility links, absence of orphan panels and the public login allowlist. `work/check_app_surfaces.py` checks actual sign-in, metadata rendering, password masking and both visual editors in Chromium with disposable accounts.

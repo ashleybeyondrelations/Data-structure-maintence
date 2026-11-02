@@ -1,0 +1,93 @@
+Browser selection and toolbar comparison
+========================================
+
+Inspected the original Java browserAll implementation and imported BDK menu/
+toolbar definitions. This is an implementation assessment; no runtime behavior
+or metadata was changed by this review.
+
+Java behavior
+-------------
+AZ1018 selects an AZ1012 toolbar; its AZ1312 tool records define the actions.
+The toolbar belongs to the browser, rather than to each displayed row.
+readSelected() loads the first selected record and its separate key parts.
+getSelectedKeys() also supplies the complete selected list; getAllKeys supplies
+the displayed list. Java argument expressions decide which list an action uses.
+If exactly one result exists, readSelected() uses it without an explicit click.
+Ordinary actions require a valid selected record unless N009 allows no selection
+or N008 marks creation. These exceptions do not imply that an action is a batch
+operation. Selection is restored by key when the browser refreshes.
+
+Tools 01 and 99 supply the default double-click/Alt-click action. In the observed
+iteration, 99 replaces 01 when both exist; 99 is not shown as a toolbar button.
+The default is an action, not necessarily an edit or a non-create action.
+Tools 01-12 map to F1-F12; 13-24 map to Alt+1 through Alt+=.
+Feature gating and toolbar security apply to buttons and default activation.
+
+An action can open a frame, open another browser, execute a Java action/method,
+or process selected/displayed records. Frame launch carries separate key parts,
+optional arguments and tab selection. N008 creation and N010 do-not-copy are
+distinct; creation must not always discard selected source values. On return,
+Java refreshes the originating browser using its window-close escrow.
+Standard browser tools (batch edit/delete, export, notes, etc.) are separate from
+the application toolbar and have their own permissions.
+
+Current app gaps
+----------------
+The browser renders row-local Open and ... controls, with no shared selection.
+frame_actions exposes only actions with converted container references; actions
+without a frame target disappear rather than reporting their capabilities.
+primary_edit prefers non-create 01 then 99, differing from Java default behavior.
+Create currently launches with an empty key; clone/copy semantics are absent.
+All feature-tagged tools are currently omitted rather than checking feature state.
+Argument expressions and cross-table key mapping are explicitly guarded.
+No selected/displayed key-list action context, shortcuts or batch dispatch exists.
+
+BDK compatibility
+-----------------
+AZMENU passes AZ1307 A008 as PASS_TOOLBOX$ and builds TOOLBOX$ from module,
+table and that toolbar ID before calling AZTOOL12. The unified importer already
+stores this toolbar in menu parameters, but browser_route currently resolves
+only AZ1018 A027. Thus two BDK menu links to the same browser cannot currently
+choose different toolbars. Effective toolbar must use the explicit menu override,
+then the browser definition, then the established MASTER fallback.
+BDK program-backed launches already have container/provenance mappings. These
+can share the web action dispatcher while preserving their preview-only status;
+opening the target does not implement the legacy program's processing logic.
+
+Recommended implementation
+--------------------------
+1. Return a full authorized toolbar definition on each browser route, respecting
+   BDK menu overrides, feature state, tool ordering and explicit default action.
+   Keep unavailable actions visible with reasons; do not guess their behavior.
+2. Add shared selection, visible selected count, keyboard navigation, Ctrl/Shift
+   multi-selection and a responsive toolbar above records. Preserve selection
+   by stable key on refresh; make page/search selection scope explicit.
+3. Use one action dispatcher for toolbar clicks and double-click/default action.
+   Supply origin route, toolbar/action identity, first/selected/displayed keys
+   with composite components. Re-resolve authorization and selection requirements
+   server-side before any mutation or processing.
+4. First support explicit container open/new, tab targeting, missing-target warnings
+   and return/refresh. Treat copy/create independently; guard clone behavior until
+   record initialization and key exclusion are implemented correctly.
+5. Add browser-target actions and a registry of implemented business operations.
+   Port selected-list and cross-table argument mappings declaratively, rather than
+   executing arbitrary Java or BDK code. Batch edit/delete/export remain separate
+   capabilities and should not be enabled merely by exposing row selection.
+6. Both menu systems use this same toolbar/selection/dispatcher contract. Keep
+   their metadata provenance and source-specific action adapters.
+
+Evidence locations (workspace-relative)
+---------------------------------------
+work/java-reference/browserAll.java:700 getSelectedKeys
+work/java-reference/browserAll.java:810 readSelected
+work/java-reference/browserAll.java:1261 restore selection on refresh
+work/java-reference/browserAll.java:1587 buildActionString
+work/java-reference/browserAll.java:3367 prepToolbarButtons
+work/java-reference/browserAll.java:4272 checkToolBarSecurity
+work/java-reference/browserAll.java:4740 dataTableMouseClicked
+work/java-reference/browserAll.java:5030 withBehavior; frame/create/argument handling
+work/bdk-runtime/programs/azmenu.txt: BDK lines 3105-3110 and 3410
+outputs/prototype/generate_menus.py: BDK toolbar import into menu parameters
+outputs/prototype/erp/toolbar.py: current frame-only action conversion
+outputs/prototype/erp/navigation.py: browser_route
+outputs/prototype/web/app.js: renderBrowser, showRecordActions, openToolbarAction

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+work/venv/
+work/mysql-config.json
+work/mysql-config.env
+work/*session*.json
+work/*account*.json
+work/server.log
+*.pem
+*.key
+.env

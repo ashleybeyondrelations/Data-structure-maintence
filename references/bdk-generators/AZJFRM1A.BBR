@@ -1,0 +1,226 @@
+0010 REM ' 03.24.2026 - AZJFRM1A.BBR - Window Object Declaration
+0020 REM SDP
+0030 REM 
+0040 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0050 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0060 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0070 REM 
+0080 REM                           All Rights Reserved
+0090 REM            April 1, 2004      Version 4.00.00
+0100 REM 
+0200 REM 200
+0210 ENTER ; PRECISION 8
+0220 LET JDK_TRACE$=FILL(1)+"Called "+PGM(-2)+"Window Object Declaration "; CALL "JDK_TRACE.BBX"
+0230 LET JDK_TRACE$=FILL(10)+"Panels called for a panel, does sub panels also"; CALL "JDK_TRACE.BBX"
+0240 REM 
+0250 LET LINE$=" "
+0260 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0270 REM 
+0280 LET LINE$="// Window Object Declaration "
+0290 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0300 REM 
+0310 LET LINE$=$09$+"beanAZ1039 javaEditFrame = new beanAZ1039(); "
+0320 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0330 REM 
+0340 LET LINE$=$09$+"varArray passParams = new varArray(); "
+0350 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0360 REM 
+0370 LET LINE$=$09$+"lookupAll dataLookup; "
+0380 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0390 REM 
+0400 LET LINE$=$09$+"/* this convention of adding to a collection simplifies bbr generator */ "
+0410 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0420 REM 
+0430 LET LINE$=$09$+"varArray<lookupAll> addedLookups = new varArray<>( dataLookup ); "
+0440 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0450 REM 
+0460 LET LINE$=$09$+"Set<String> cachedEnabledFeatures = new HashSet<>(); "
+0470 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0480 REM 
+0490 LET LINE$=$09$+"varArray<FocusAdapter> addedFocusAdapters = new varArray<>(); "
+0500 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0510 REM 
+0520 LET LINE$=$09$+"varArray<ActionListener> addedActionListeners = new varArray<>(); "
+0530 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0540 REM 
+0550 LET LINE$=$09$+"public varArray<JTextField> addedTextFields = new varArray<>(); "
+0560 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0570 REM 
+0580 LET LINE$=$09$+"public varArray<dateTimeChooser> addedDateTimeFields = new varArray<>(); "
+0590 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0600 REM 
+0610 LET LINE$=$09$+"public varArray<riseDateChooser> addedRiseDateFields = new varArray<>(); "
+0620 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0630 REM 
+0640 LET LINE$=$09$+"public varArray<JTextArea> addedTextAreas = new varArray<>(); "
+0650 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0660 REM 
+0670 LET LINE$=$09$+"private Collection<MouseAdapterForBrFrame> "
+0680 LET LINE$=LINE$+"mouseAdapters = new LinkedList<>(); "
+0690 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0700 REM 
+0710 LET LINE$=$09$+"private Collection<ShowsAttachments> addedAttachmentPanes "
+0720 LET LINE$=LINE$+"= new LinkedList<>(); "
+0730 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0740 REM                                                                         
+0750 LET LINE$=$09$+"JMenuBar MenuBar = new JMenuBar(); "
+0760 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0770 REM 
+0780 LET LINE$=$09$+"JPanel DataHeader = new JPanel(); "
+0790 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0800 REM 
+0810 LET LINE$=$09$+"boolean DataHeaderEditable = true; "
+0820 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0830 REM 
+0840 LET PANEL$="DataHeader",BDK_SCREEN$=AZ1039$[0](1,6)+AZ1039$[15]
+0850 GOSUB DECLARE_SUBPANELS
+0860 REM 
+0870 LET LINE$=$09$+"JScrollPane DataHeaderScroll = new JScrollPane(); "
+0880 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0890 REM 
+0900 LET LINE$=$09$+"public JTabbedPane TabbedPane = new JTabbedPane(); "
+0910 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0920 REM 
+0930 LET LINE$=$09$+"JPanel ToolBar = new JPanel(); "
+0940 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0950 REM 
+0960 LET LINE$=$09$+"JPanel NavigationPanel = new JPanel(); "
+0970 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0980 REM 
+0990 LET LINE$=$09$+"JPanel RecordControlPanel = new JPanel(); "
+1000 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1010 REM 
+1020 LET LINE$=$09$+"JPanel CustomButtonPanel = new JPanel(); "
+1030 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1040 REM 
+1050 LET LINE$=$09$+"JPanel StatusBar = new JPanel(); "
+1060 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1070 REM 
+1080 LET LINE$=$09$+"JLabel Status1 = new JLabel(); "
+1090 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1100 REM 
+1110 LET LINE$=$09$+"JLabel Status2 = new JLabel(); "
+1120 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1130 REM 
+1140 LET LINE$=$09$+"JLabel Status3 = new JLabel(); "
+1150 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1160 REM 
+1170 LET LINE$=$09$+"JLabel Status4 = new JLabel(); "
+1180 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1190 REM 
+1200 LET LINE$=$09$+"JSeparator StatusSeparator1 = new JSeparator(); "
+1210 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1220 REM 
+1230 LET LINE$=$09$+"JSeparator StatusSeparator2 = new JSeparator(); "
+1240 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1250 REM 
+1260 LET LINE$=$09$+"JSeparator StatusSeparator3 = new JSeparator(); "
+1270 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1280 REM 
+1290 LET LINE$=$09$+"private EditPanels panelContainer = new EditPanels(); "
+1300 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1310 REM 
+1320 LET O_CHAN=1439,O_FILE$="AZ1439",O_CHECK$="AZ1439",CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+1330 READ (1439,KEY=AZ1039$[0],DOM=NEXT_TAB)
+1340 NEXT_TAB: READ (1439,END=EOTABS)AZ1439$[ALL],AZ1439[ALL]
+1350 IF AZ1439$[0](1,12)<>AZ1039$[0] THEN GOTO EOTABS
+1360 LET LINE$=$09$+"JPanel "+CVS(AZ1439$[15],3)+" = new JPanel(); "
+1370 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1380 REM 
+1390 LET LINE$=$09$+"boolean "+CVS(AZ1439$[15],3)+"Editable = true; "
+1400 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1410 REM 
+1420 LET PANEL$=CVS(AZ1439$[15],3),BDK_SCREEN$=AZ1439$[11]+AZ1439$[12]+AZ1439$[13]
+1430 IF !(AZ1439[1]) THEN GOSUB DECLARE_SUBPANELS
+1440 REM 
+1450 REM 
+1460 IF !(AZ1439[1]) THEN GOTO EOATTACHMENTSC
+1470 REM 
+1480 IF AZ1439$[11]+AZ1439$[12]<>"MF4050" THEN LET LINE$=$09$+"attachmentsPanel "+CVS(AZ1439$[15],3)+"Attachments = new attachmentsPanel( "+$22$+AZ1439$[11]+$22$+", "+$22$+AZ1439$[12]+$22$+" ); "
+1490 IF AZ1439$[11]+AZ1439$[12]="MF4050" THEN LET LINE$=$09$+"Console "+CVS(AZ1439$[15],3)+"Attachments = new Console(); "
+1500 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1510 REM 
+1520 EOATTACHMENTSC: 
+1530 REM 
+1540 LET LINE$=$09$+"JScrollPane "+CVS(AZ1439$[15],3)+"Scroll = new JScrollPane(); "
+1550 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1560 GOTO NEXT_TAB
+1570 EOTABS: 
+1580 REM 
+1590 REM 
+1600 LET LINE$=$09$+"private JInternalFrame messageDisplay; "
+1610 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1620 REM 
+1630 REM 
+1640 LET LINE$="private void popMessages() "
+1650 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1660 REM 
+1670 LET LINE$="{ "
+1680 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1690 REM 
+1700 REM  LET LINE$=$09$+"messageDisplay = new PopupBus().showMessagesFor( messageDisplay, ""edit"+CVS(AZ1039$[6](5),3)+""", "+AZ1039$[0](1,6)+" ); "
+1710 LET LINE$=$09$+"messageDisplay = new PopupBus()."
+1720 LET LINE$=LINE$+"showMessagesFor( messageDisplay,"+$22$+"edit"+AZ1039$[0]+$22$
+1730 LET LINE$=LINE$+", "+AZ1039$[0](1,6)+" ); "
+1740 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1750 REM 
+1760 LET LINE$="} "
+1770 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1780 REM 
+1790 LET LINE$="public void setVisible( boolean visible ) { "
+1800 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1810 REM 
+1820 LET LINE$=$09$+"if (visible) focusChecker.setLast( 0, true ); "
+1830 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1840 REM 
+1850 LET LINE$=$09$+"super.setVisible( visible ); "
+1860 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1870 REM 
+1880 LET LINE$=$09$+"if ( visible ) repaint_screen(); "
+1890 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1900 REM 
+1910 LET LINE$=$09$+"if ( visible ) popMessages(); "
+1920 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1930 REM 
+1940 LET LINE$="} "
+1950 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1960 REM 
+1970 GOTO CLEAN_UP; REM <<<<<<<<<<<<<<<<<<<<<<< Program Exit
+1980 REM 
+2000 DECLARE_SUBPANELS: REM 2000
+2010 REM 
+2020 LET LINE$=$09$+"JPanel "+PANEL$+"Misc = new JPanel(); "
+2030 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2040 REM 
+2050 LET RDW$="O",CALL$="AZ1633.PUB"; CALL CALL$
+2060 READ (AZ1633,KEY=BDK_SCREEN$,DOM=NEXT_OBJECT)AZ1633$[ALL],AZ1633[ALL]
+2070 NEXT_OBJECT: READ (AZ1633,END=EOOBJECTS)AZ1633$[ALL],AZ1633[ALL]
+2080 REM 
+2090 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOOBJECTS
+2100 REM 
+2110 IF !(AZ1633[16]) THEN GOTO DECLARE_SUBPANELS_CHECK_SCROLL
+2120 LET LINE$=$09$+"JPanel "+PANEL$+"hpane"+AZ1633$[0](13)+" = new JPanel(); "
+2130 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2140 REM 
+2150 DECLARE_SUBPANELS_CHECK_SCROLL: 
+2160 IF !(AZ1633[5]) THEN GOTO NEXT_OBJECT
+2170 REM 
+2180 LET LINE$=$09$+"JPanel "+PANEL$+"HpaneScroll"+AZ1633$[0](13)+" = new JPanel(); "
+2190 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2200 REM 
+2210 GOTO NEXT_OBJECT
+2220 EOOBJECTS: 
+2230 RETURN 
+2240 REM 
+9900 CLEAN_UP: REM 9900,5
+9905 REM 
+9910 EXIT 
+9915 REM 
+10000 WRITE_LINE: REM 10000,5
+10005 LET CT$[0]=" AZJFRM1A."+CT$[0]
+10010 LET LINE$=STR(CODE_LINE:"000000")+BDK_TAB$[TAB]+LINE$
+10015 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+10020 LET CODE_LINE=CODE_LINE+2
+10025 RETURN 
+10030 REM 
+10035 REM 

@@ -1,0 +1,161 @@
+0010 REM '08.26.201008.25.2010 - AZJBRO01.BBR - Screen Object Declaration
+0015 REM 0 SDP
+0030 REM 
+0035 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0040 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0045 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0050 REM 
+0055 REM                           All Rights Reserved
+0060 REM            April 1, 2004      Version 4.00.00
+0065 REM 
+0100 BEGINNING: REM 0100,5 
+0105 REM 
+0110 ENTER 
+0115 PRECISION 8
+0120 REM 
+0125 LET LINE$=" "
+0130 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+0135 REM 
+0140 LET LINE$="//AZJBRO01 Screen Object Declaration"
+0145 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+0150 REM 
+0155 LET CALL$="AZ1312.PAD"; CALL CALL$
+0160 LET RDW$="O",CALL$="AZ1312.PUB"; CALL CALL$
+0165 REM 
+0170 GOSUB PANELS
+0175 REM 
+0180 LET R_KEY$=AZ1018$[0](1,6)+AZ1018$[27],RDW$="X",CALL$="AZ1012.PUB"; CALL CALL$
+0185 GOSUB SCAN_ITEM
+0190 REM 
+0195 SCAN_TOOLBAR: 
+0200 REM     LET RDW$="L",CALL$="AZ1X18.PUB"; CALL CALL$
+0205 REM     READ (AZ1X18,KEY=AZ1039$[0],DOM=NEXT_TOOLBAR)
+0210 REM     NEXT_TOOLBAR: READ (AZ1X18,END=EOTOOLBARS)AZ1X18$[ALL],AZ1X18[ALL]
+0215 REM     IF AZ1X18$[0](1,12)<>AZ1018$[0] THEN GOTO EOTOOLBARS
+0220 REM 
+0225 REM     LET R_KEY$=AZ1018$[0](1,6)+AZ1018$[27],RDW$="X",CALL$="AZ1012.PUB"; CALL CALL$
+0230 REM     GOSUB SCAN_ITEM
+0235 REM 
+0240 REM     GOTO NEXT_TOOLBAR
+0245 EOTOOLBARS: 
+0250 GOTO CLEAN_UP
+0255 REM 
+0260 REM 
+0265 REM 
+0270 SCAN_ITEM: 
+0275 READ (AZ1312,KEY=AZ1012$[0],DOM=NEXT_ITEM)
+0280 NEXT_ITEM: READ (AZ1312,END=EOITEMS)AZ1312$[ALL],AZ1312[ALL]
+0285 IF AZ1312$[0](1,12)<>AZ1012$[0] THEN GOTO EOITEMS
+0290 REM 
+0295 IF CVS(AZ1312$[9],3)>"" OR LEN(CVS(AZ1312$[14]+AZ1312$[15]+AZ1312$[16],3))>6 THEN GOSUB TOOL_BUTTON
+0300 GOTO NEXT_ITEM
+0305 EOITEMS: 
+0310 RETURN 
+0315 REM 
+1000 TOOL_BUTTON: REM 1000,5
+1005 REM 
+1010 LET LINE$="javax.swing.JButton "+AZ1312$[0]+"_Button = "
+1015 LET LINE$=LINE$+"new javax.swing.JButton(new javax.swing.ImageIcon(getClass().getResource("
+1020 LET LINE$=LINE$+$22$+"/rise/resources/BDK.png"+$22$+")));"
+1025 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+1030 REM 
+1035 RETURN 
+1040 REM 
+1045 REM 
+8000 PANELS: REM 8000,5  Window with panels
+8005 REM 
+8010 LET LINE$="javax.swing.JPanel Header = new javax.swing.JPanel();"
+8015 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8020 REM 
+8025 LET LINE$="javax.swing.JTabbedPane TabbedPane = new javax.swing.JTabbedPane();"
+8030 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8035 REM 
+8040 LET LINE$="javax.swing.JPanel toolBar = new javax.swing.JPanel();"
+8045 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8050 REM 
+8055 LET LINE$="javax.swing.JPanel filterPanel = new javax.swing.JPanel();"
+8060 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8065 REM 
+8070 LET LINE$="javax.swing.JPanel dataPanel = new javax.swing.JPanel();"
+8075 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8080 REM 
+8085 LET LINE$="javax.swing.JPanel statusBar = new javax.swing.JPanel();"
+8090 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8095 REM 
+8100 LET LINE$="private rTable dataTable = new rTable();"
+8105 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8110 REM 
+8115 LET LINE$="private javax.swing.JScrollPane dataScroll = new javax.swing.JScrollPane();"
+8120 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8125 REM 
+8130 LET LINE$="private rTable filterTable = new rTable();"
+8135 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8140 REM 
+8145 LET LINE$="private javax.swing.JScrollPane filterScroll = new javax.swing.JScrollPane();"
+8150 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8155 REM 
+8160 LET LINE$="javax.swing.JLabel Status1 = new javax.swing.JLabel();"
+8165 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8170 REM 
+8175 LET LINE$="javax.swing.JLabel Status2 = new javax.swing.JLabel();"
+8180 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8185 REM 
+8190 LET LINE$="javax.swing.JLabel Status3 = new javax.swing.JLabel();"
+8195 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8200 REM 
+8205 LET LINE$="javax.swing.JLabel Status4 = new javax.swing.JLabel();"
+8210 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8215 REM 
+8220 LET LINE$="javax.swing.JSeparator statusSeparator1 = new javax.swing.JSeparator();"
+8225 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8230 REM 
+8235 LET LINE$="javax.swing.JSeparator statusSeparator2 = new javax.swing.JSeparator();"
+8240 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8245 REM 
+8250 LET LINE$="javax.swing.JSeparator statusSeparator3 = new javax.swing.JSeparator();"
+8255 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8260 REM 
+8265 LET LINE$="Object [][] browserData;"
+8270 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8275 REM 
+8280 LET LINE$="javax.swing.JButton xlDump=new javax.swing.JButton("+$22$+"Dump To Excel"+$22$+");"
+8285 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8290 REM 
+8295 LET LINE$="javax.swing.JButton browserSettings=new javax.swing.JButton("+$22$+"Settings"+$22$+");"
+8300 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8305 REM 
+8310 LET LINE$="javax.swing.JButton Reveal=new javax.swing.JButton("+$22$+"Reveal"+$22$+");"
+8315 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8320 REM 
+8325 LET LINE$="javax.swing.JButton finder=new javax.swing.JButton("+$22$+"Find Links"+$22$+");"
+8330 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8335 REM 
+8340 LET LINE$="javax.swing.JButton changeIndex=new javax.swing.JButton("+$22$+"Change Index"+$22$+");"
+8345 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8350 REM 
+8355 LET LINE$="javax.swing.JButton hide=new javax.swing.JButton("+$22$+"Hide"+$22$+");"
+8360 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8365 REM 
+8370 LET LINE$="javax.swing.JButton deleteSelection=new javax.swing.JButton("+$22$+"Delete Selected"+$22$+");"
+8375 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8376 REM 
+8377 LET LINE$="javax.swing.JButton editNotes=new javax.swing.JButton("+$22$+"Notes"+$22$+");"
+8378 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8380 REM 
+8385 LET LINE$="javax.swing.JButton multiEdit=new javax.swing.JButton("+$22$+"Edit Selected"+$22$+");"
+8390 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8395 LET LINE$="javax.swing.JPanel options=new javax.swing.JPanel();"
+8400 LET CT$[0]="JBRO01."+STR(TCB(4)); GOSUB WRITE_LINE
+8405 REM 
+8410 RETURN 
+8415 REM 
+9900 CLEAN_UP: REM 9900,5
+9905 REM 
+9910 EXIT 
+9915 REM 
+10000 WRITE_LINE: REM 10000,5
+10005 LET LINE$=STR(CODE_LINE:"000000")+TAB$[TAB]+LINE$
+10010 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+10015 LET CODE_LINE=CODE_LINE+2
+10020 RETURN 
+10025 REM 

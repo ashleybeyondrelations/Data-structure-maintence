@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "fields": 48126,
+  "tables": 2062,
+  "authority": "AZ1001/AZ1002 plus normalized SQL attributes",
+  "backupTables": [
+    "sql_dictionary_azfield_backup",
+    "sql_dictionary_aztable_backup"
+  ],
+  "runtimeJsonSchemaDefinitions": 0,
+  "blankSqlFieldNames": 0,
+  "sqlColumnNameDiscrepancies": 0,
+  "precisionConflicts": 0,
+  "metadataInvalidationTriggers": 24,
+  "sharedSaveEndpoint": "/api/records/save",
+  "compiler": "erp/dictionary_schema.py",
+  "writer": "erp/row_writer.py",
+  "schemaComparison": {
+    "tables": 2062,
+    "fields": 48126,
+    "failures": [],
+    "seconds": 136.9
+  },
+  "storageVerification": {
+    "status": "verified",
+    "tables": 2059,
+    "rows": 905913,
+    "failures": [],
+    "rollback": "Original view definitions, _sql_prior_* views, original backing tables and immutable legacy_records retained."
+  },
+  "regression": {
+    "fullSuite": {
+      "tests": 323,
+      "passed": 322,
+      "errors": 1,
+      "error": "Obsolete ownership check depended on the removed JSON adoption marker; corrected."
+    },
+    "finalFocused": {
+      "tests": 40,
+      "passed": 40
+    },
+    "fullLog": "work/dictionary-unification-regression.log",
+    "focusedLog": "work/dictionary-unification-final-checks.log"
+  },
+  "browserVerification": {
+    "parentId": 46,
+    "sampleCode": "UNIFIED-UI-1101",
+    "sqlSaveVerified": true,
+    "reopened": true,
+    "screenshot": "dictionary-unification-browser.png"
+  }
+}

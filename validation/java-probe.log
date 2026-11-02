@@ -1,0 +1,2 @@
+PASS Swing: 11 content panels, 10 tabs, 204 controls/actions; bean binding, geometry, action bridge and PNG rendering.
+PASS bean: 322 typed property round trips, nullable JDBC hydration, parameterized composite-key read and dirty UPDATE, immutable loaded keys, no-op update and SQL injection-value binding.

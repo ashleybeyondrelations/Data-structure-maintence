@@ -1,0 +1,24 @@
+Metadata-driven typed controls — October 31, 2026
+
+The shared renderer now reads control semantics from AZ1333, AZ1002, AZ1028 and AZ1601. There are no new persistent tables or screen-specific templates.
+
+Implemented
+- INPUTE: text, dictionary case rules, maximum length, password protection and existing related-field lookup buttons.
+- INPUTN: integer/decimal input, declared precision and unsigned validation, right alignment, grouping and the supported Java numeric currency/decimal masks. Values remain decimal strings; formatting never converts them through JavaScript Number or rounds away digits. Existing values outside the declared format remain intact until edited. Modern C5 key controls are integers and do not use legacy-width padding.
+- INPUTD/INPUTX: calendars for dates; exact text timestamp entry with a calendar helper. Recognized integer PRO/5 JUL dates and ISO date/timestamp values display as dates. Unknown/fractional legacy encodings remain visible and read-only with diagnostics. Unedited values retain their original representation; edits to ERP test drafts use ISO date/timestamp strings. No production date migration was performed. Timestamp text supports six fractional digits; the native calendar helper offers browser-supported millisecond precision when explicitly used.
+- CHECKB/RADIOB: booleans and dictionary-defined mutually exclusive radio groups, including AZ1601 defaults when creating a new instance. Group membership spans the container's tabs. Server validation rejects multiple edited selections without trusting client touched flags.
+- INPUTB/JTEXTA: multiline text with metadata rows/columns. Display width is not imposed as the maximum paragraph length. The owning panel expands to contain multiline controls.
+- STATIC: plain rendered labels, excluded from capture and saved draft payloads.
+- ACTION: disabled buttons carrying their value/label and an explanation that the Java business routine adapter is still needed.
+- LISTBN: populated selects for simple single-key relations with at most 200 records, retaining an unknown current value. Custom lookup definitions, compound-key context and larger lists retain the existing ... search route. Ordinary related text fields remain lookup fields.
+
+Validation
+The client retains invalid edits when a tab switch or Save is attempted. Abandon/Close can still discard invalid edits. The frame runtime and frame-draft endpoint validate changed typed values, preserve existing imported values and exclude display-only controls. Native SQL writes retain their existing schema validation.
+
+162 regression tests passed. Authenticated Chromium checks passed for calendar and multiline editing, static labels, grouped radio selection, exact large decimal formatting, invalid integer/tab-switch guards, server rejection, timestamp microseconds, calendar-helper changes, populated production lists and unavailable field actions. Existing record command browser checks passed for native New/Save/Delete, Abandon, ERP draft Save and forged-command rejection. Disposable draft checks verified exact date/timestamp/multiline round-trips, static exclusion, invalid integer rejection and forged radio-group rejection; their drafts were removed.
+
+Limits
+Arbitrary custom Java format masks, field business routines, context-filtered/compound list queries and unverified legacy timestamp encodings still need adapters. Full Java/Swing layout parity and embedded child browsers remain separate work. ERP Save remains a personal test draft; native metadata administration still saves live.
+
+Preview remains http://127.0.0.1:8766/.
+Screenshots: typed-controls-calendar-text.png, typed-controls-radio-groups.png and typed-controls-production-lists.png.

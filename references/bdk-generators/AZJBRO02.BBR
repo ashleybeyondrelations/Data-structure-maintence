@@ -1,0 +1,456 @@
+0010 REM '01.22.2016 - AZJBRO02.BBR - actions
+0015 REM 0 SDP
+0030 REM 
+0035 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0040 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0045 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0050 REM 
+0055 REM                           All Rights Reserved
+0060 REM            April 1, 2004      Version 4.00.00
+0095 REM 
+0100 BEGINNING: REM 0100,5 
+0105 ENTER 
+0110 PRECISION 8
+0115 REM 
+0120 LET CT$[1]="setup window/actions"
+0125 LET CT$[2]="AZJBRO02.BBR"
+0130 REM 
+0135 REM 
+0140 LET LINE$="//AZBRO02 setup window/actions"
+0145 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0150 REM 
+0155 LET LINE$="private void initComponents() {"
+0160 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0165 REM 
+0166 LET LINE$="this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);"
+0167 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0168 REM 
+0170 REM 
+0175 LET LINE$="beanAZ1018 javaBrowser=new beanAZ1018();"
+0180 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0185 REM 
+0190 LET LINE$="javaBrowser.readData("+$22$+AZ1018$[0](1,2)+$22$+","+$22$+AZ1018$[0](3,4)+$22$+","+$22$+AZ1018$[0](7)+$22$+");"
+0195 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0200 REM 
+0205 LET LINE$="if (Global.userGroup.compareTo(javaBrowser.A022)<0){"
+0210 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0215 REM 
+0220 LET LINE$="javax.swing.JOptionPane.showInternalMessageDialog(Global.mainFrame, "+$22$+"This Browser requires a security Group level of "+$22$+"+javaBrowser.A022,"+$22$+"Higher Security required"+$22$+",javax.swing.JOptionPane.INFORMATION_MESSAGE);"
+0225 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0230 REM 
+0235 LET LINE$="return;}"
+0240 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0245 REM 
+0250 REM 
+0255 REM 
+0260 REM 
+0265 REM 
+0270 REM  Setup toolbar layout
+0275 LET LINE$="toolBar.setLayout(new AbsoluteLayout());"
+0280 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0285 REM 
+0290 LET LINE$="changeIndex.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {changeIndexActionPerformed(evt);}});"
+0295 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0300 REM 
+0305 LET LINE$="hide.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {hideRevealCall(false);}});"
+0310 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0315 REM 
+0320 LET LINE$="Reveal.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {hideRevealCall(true);}});"
+0325 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0330 REM 
+0335 LET LINE$="xlDump.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {new rise.handcode.dumpToExcel().dump(FilterHeadings,browserData,FilterWidths); }});"
+0340 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0345 REM 
+0350 LET LINE$="browserSettings.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {Global.launchBrowserSettings("+$22$+AZ1018$[0](1,2)+$22$+","+$22$+AZ1018$[0](3,4)+$22$+","+$22$+AZ1018$[0](7)+$22$+"); }});"
+0355 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0360 REM 
+0365 LET LINE$="finder.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {finderCall();}});"
+0370 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0375 REM 
+0380 LET LINE$="deleteSelection.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {new rise.handcode.SCREEN_CODE().DELETE_RANGE("+$22$+AZ1018$[0](1,2)+$22$+","+$22$+AZ1018$[0](3,4)+$22$+",getSelectedKeys());}});"
+0385 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0390 REM 
+0395 LET LINE$="multiEdit.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {new rise.handcode.MULTI_EDITOR().main("+$22$+AZ1018$[0](1,2)+$22$+","+$22$+AZ1018$[0](3,4)+$22$+",getSelectedKeys());}});"
+0400 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0401 REM 
+0402 LET LINE$="editNotes.addActionListener(new java.awt.event.ActionListener() {public void actionPerformed(java.awt.event.ActionEvent evt) {editNotesCall();}});"
+0403 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0405 REM 
+0406 LET LINE$="this.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke('N',java.awt.event.InputEvent.CTRL_DOWN_MASK),""ctrlnpressed"");"
+0407 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0408 LET LINE$="this.getActionMap().put(""ctrlnpressed"",new javax.swing.Action() {public Object getValue(String string) {return 0;}public void putValue(String string, Object o) {}public void setEnabled(boolean bln) {}public boolean isEnabled() {return true;}public void addPropertyChangeListener(PropertyChangeListener pl) {}public void removePropertyChangeListener(PropertyChangeListener pl) {}public void actionPerformed(ActionEvent ae) {editNotesCall();}});"
+0409 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0410 REM 
+0415 REM 
+0420 REM 
+0425 REM 
+0430 LET RDW$="O",CALL$="AZ1312.PUB"; CALL CALL$
+0435 LET R_KEY$=AZ1018$[0](1,6)+AZ1018$[27],RDW$="X",CALL$="AZ1012.PUB"; CALL CALL$
+0440 GOSUB SCAN_ITEM
+0445 REM 
+0450 SCAN_TOOLBAR: 
+0455 REM     LET RDW$="L",CALL$="AZ1X18.PUB"; CALL CALL$
+0460 REM     READ (AZ1X18,KEY=AZ1039$[0],DOM=NEXT_TOOLBAR)
+0465 REM     NEXT_TOOLBAR: READ (AZ1X18,END=EOTOOLBARS)AZ1X18$[ALL],AZ1X18[ALL]
+0470 REM     IF AZ1X18$[0](1,12)<>AZ1018$[0] THEN GOTO EOTOOLBARS
+0475 REM 
+0480 REM     LET R_KEY$=AZ1018$[0](1,6)+AZ1018$[27],RDW$="X",CALL$="AZ1012.PUB"; CALL CALL$
+0485 REM     GOSUB SCAN_ITEM
+0490 REM 
+0495 REM     GOTO NEXT_TOOLBAR
+0500 EOTOOLBARS: 
+0505 REM 
+0510 GOSUB PANELS
+0515 REM 
+0520 LET LINE$="}"
+0525 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+0530 REM 
+0535 GOTO CLEAN_UP
+0540 REM 
+0545 REM 
+0550 REM 
+1500 SCAN_ITEM: REM 1500,5
+1505 REM 
+1510 LET PANEL_ID$="toolBar"
+1515 LET BUTTON_WIDTH=80,BUTTON_HEIGHT=70,BUTTONS_PER_LINE=12
+1520 REM 
+1525 READ (AZ1312,KEY=AZ1012$[0],DOM=NEXT_ITEM)
+1530 NEXT_ITEM: READ (AZ1312,END=EOITEMS)AZ1312$[ALL],AZ1312[ALL]
+1535 IF AZ1312$[0](1,12)<>AZ1012$[0] THEN GOTO EOITEMS
+1540 REM 
+1545 IF (CVS(AZ1312$[9],3)>"" OR LEN(CVS(AZ1312$[14]+AZ1312$[15]+AZ1312$[16],3))>6) AND AZ1312$[0](13)<>"99" THEN GOSUB TOOL_BUTTON
+1550 REM 
+1555 REM 
+1560 GOTO NEXT_ITEM
+1565 EOITEMS: 
+1570 RETURN 
+1575 REM 
+1580 LET LINE$=LINE$+"filterTable.setOpaque(false);"
+2500 REM 2500,5
+2505 TOOL_BUTTON: 
+2510 REM 
+2515 LET BUTTON_ID$=AZ1312$[0]+"_Button"
+2520 LET BUTTON_FONT$="new java.awt.Font("+$22$+"Tahoma"+$22$+",0,10)"
+2525 REM 
+2530 REM  Set button lines
+2535 LET LINE1$="",LINE2$="",LABEL$=CVS(AZ1312$[2],3),LABEL_TMP$=AZ1312$[2]+" "; DIM HB$[24]
+2540 LET HB$[1]="F1",HB$[2]="F2",HB$[3]="F3",HB$[4]="F4",HB$[5]="F5",HB$[6]="F6",HB$[7]="F7"
+2545 LET HB$[8]="F8",HB$[9]="F9",HB$[10]="F10",HB$[11]="F11",HB$[12]="F12",HB$[13]="1",HB$[14]="2"
+2550 LET HB$[15]="3",HB$[16]="4",HB$[17]="5",HB$[18]="6",HB$[19]="7",HB$[20]="8",HB$[21]="9"
+2555 LET HB$[22]="0",HB$[23]="-",HB$[24]="="
+2560 REM 
+2565 LET LINE1$=HB$[NUM(AZ1312$[0](13))]+" "
+2570 IF LEN(LINE1$+LABEL$)<15 THEN LET LINE2$=LABEL$; GOTO EOBUTTON_LINES FI
+2575 IF POS(" "=LABEL_TMP$)>10 THEN LET LABEL_TMP$=LABEL_TMP$(1,8)+"- "+LABEL_TMP$(9)
+2580 LET LINE1$=LINE1$+LABEL_TMP$(1,POS(" "=LABEL_TMP$(1,10),-1)-1)
+2585 LET LINE2$=CVS(LABEL_TMP$(POS(" "=LABEL_TMP$(1,10),-1)),3)
+2590 REM 
+2595 EOBUTTON_LINES: 
+2600 REM 
+2605 REM   Set Lines/font
+2610 LET LINE$=BUTTON_ID$+".setFont("+BUTTON_FONT$+");"
+2615 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2620 LET LINE$=BUTTON_ID$+".setToolTipText("+$22$+LABEL$+$22$+");"
+2625 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2630 LET LINE$=BUTTON_ID$+".setText("+$22$+LINE1$+$22$+");"
+2635 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2640 LET LINE$=BUTTON_ID$+".setBorder(javax.swing.BorderFactory.createTitledBorder(null, "+$22$
+2645 LET LINE$=LINE$+LINE2$+$22$+", javax.swing.border.TitledBorder.CENTER, "
+2650 LET LINE$=LINE$+"javax.swing.border.TitledBorder.ABOVE_BOTTOM,"+BUTTON_FONT$+","
+2655 LET LINE$=LINE$+"new java.awt.Color(0,0,0)));"
+2660 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2665 REM 
+2670 REM   Set Spacing
+2675 LET LINE$=BUTTON_ID$+".setAlignmentY(0);"
+2680 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2685 LET LINE$=BUTTON_ID$+".setIconTextGap(2);"
+2690 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2695 LET LINE$=BUTTON_ID$+".setMargin(new java.awt.Insets(0, 0, 0, 0));"
+2700 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2705 LET LINE$=BUTTON_ID$+".setPreferredSize(new java.awt.Dimension("+STR(BUTTON_WIDTH)+","
+2710 LET LINE$=LINE$+STR(BUTTON_HEIGHT)+"));"
+2715 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2720 LET LINE$=BUTTON_ID$+".setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);"
+2725 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2730 LET LINE$=BUTTON_ID$+".setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);"
+2735 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2740 REM 
+2745 LET LINE$=BUTTON_ID$+".setName("+$22$+BUTTON_ID$+$22$+");"
+2750 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2755 REM 
+2760 LET LINE$=BUTTON_ID$+".addActionListener(new java.awt.event.ActionListener() {"
+2765 LET LINE$=LINE$+"public void actionPerformed"
+2770 LET LINE$=LINE$+"(java.awt.event.ActionEvent evt) {"
+2775 LET LINE$=LINE$+BUTTON_ID$+"ActionPerformed();}});"
+2780 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2785 REM 
+2790 LET LINE$="this.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("+$22$+HB$[NUM(AZ1312$[0](13))]+$22$+"),"+$22$+HB$[NUM(AZ1312$[0](13))]+"pressed"+$22$+");"
+2795 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2800 REM 
+2805 LET LINE$="this.getActionMap().put("+$22$+HB$[NUM(AZ1312$[0](13))]+"pressed"+$22$+",new javax.swing.Action() {public Object getValue(String string) {return 0;}public void putValue(String string, Object o) {}public void setEnabled(boolean bln) {}public boolean isEnabled() {return true;}public void addPropertyChangeListener(PropertyChangeListener pl) {}public void removePropertyChangeListener(PropertyChangeListener pl) {}public void actionPerformed(ActionEvent ae) {"+BUTTON_ID$+"ActionPerformed();}});"
+2810 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2815 REM 
+2820 LET BX=NUM(AZ1312$[0](13)),BY=1
+2825 IF BX>12 THEN LET BX=BX-12,BY=2
+2830 LET BX=(BX-1)*BUTTON_WIDTH+BX*2,BY=(BY-1)*BUTTON_HEIGHT+BY*2
+2835 LET LINE$=PANEL_ID$+".add("+BUTTON_ID$+",new AbsoluteConstraints("+STR(BX)+","+STR(BY)+",-1,-1));"
+2840 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+2845 REM 
+2850 RETURN 
+6000 PANELS: REM 6000,5
+6005 REM 
+6010 REM  Setup header
+6015 REM 
+6020 LET LINE$="Header.setLayout(new AbsoluteLayout());"
+6025 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6030 LET LINE$="Header.add(new imagePanel("+$22$+"/rise/resources/header.jpg"+$22$+"),new AbsoluteConstraints(0,0,1020,180));"
+6035 LET LINE$="Header.add(new imagePanel(Global.headerImageString,Global.headerImageInJar),new AbsoluteConstraints(0,0,Global.headerImage.width,Global.headerImage.height));"
+6040 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6045 REM 
+6050 LET LINE$="addInternalFrameListener(new javax.swing.event.InternalFrameListener() {"
+6055 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6060 LET LINE$="public void internalFrameActivated(javax.swing.event.InternalFrameEvent evt) {refresh();}"
+6065 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6070 LET LINE$="public void internalFrameClosed(javax.swing.event.InternalFrameEvent evt) {close();}"
+6075 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6080 LET LINE$="public void internalFrameClosing(javax.swing.event.InternalFrameEvent evt) {}"
+6085 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6090 LET LINE$="public void internalFrameDeactivated(javax.swing.event.InternalFrameEvent evt) {}"
+6095 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6100 LET LINE$="public void internalFrameDeiconified(javax.swing.event.InternalFrameEvent evt) {}"
+6105 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6110 LET LINE$="public void internalFrameIconified(javax.swing.event.InternalFrameEvent evt) {}"
+6115 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6120 LET LINE$="public void internalFrameOpened(javax.swing.event.InternalFrameEvent evt) {}});"
+6125 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6130 REM 
+6135 REM 
+6140 REM  Setup filtertable/datatable
+6145 LET LINE$="filterTable.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);"
+6150 LET LINE$=LINE$+"filterTable.setRowSelectionAllowed(false);"
+6155 LET LINE$=LINE$+"filterTable.setFillsViewportHeight(true);"
+6160 LET LINE$=LINE$+"filterTable.setOpaque(false);"
+6165 LET LINE$=LINE$+"filterTable.setName("+$22$+"filterTable"+$22$+");"
+6170 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6175 LET LINE$="filterTable.setModel(new javax.swing.table.DefaultTableModel(FilterHeadings, 1));"
+6180 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6185 LET LINE$="filterTable.addKeyListener(new java.awt.event.KeyAdapter() {"
+6190 LET LINE$=LINE$+"public void keyReleased(java.awt.event.KeyEvent evt) {"
+6195 LET LINE$=LINE$+"filterTableKeyReleased(evt);}});"
+6200 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6205 REM 
+6210 LET LINE$="dataTable.addMouseListener(new java.awt.event.MouseAdapter() {"
+6215 LET LINE$=LINE$+"public void mouseClicked(java.awt.event.MouseEvent evt) {"
+6220 LET LINE$=LINE$+"dataTableMouseClicked(evt);}});"
+6225 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6230 REM 
+6235 LET LINE$="dataTable.setAutoCreateRowSorter(true);"
+6240 LET LINE$=LINE$+"dataTable.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);"
+6245 LET LINE$=LINE$+"dataTable.setFillsViewportHeight(true);"
+6250 LET LINE$=LINE$+"dataTable.setOpaque(false);"
+6255 LET LINE$=LINE$+"dataTable.setName("+$22$+"dataTable"+$22$+");"
+6260 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6265 LET LINE$="dataTable.setFont(new java.awt.Font("+$22$+"Tahoma"+$22$+", 0, 14));"
+6270 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6275 LET LINE$="dataTable.getTableHeader().setFont(new java.awt.Font("+$22$+"Tahoma"+$22$+",1,14));"
+6280 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6285 REM 
+6290 LET LINE$="this.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW)"
+6295 LET LINE$=LINE$+".put(KeyStroke.getKeyStroke("+$22$+"ctrl F"+$22$+"),"+$22$+"ctrlF"+$22$+");"
+6300 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6305 LET LINE$="this.getActionMap().put("+$22$+"ctrlF"+$22$+",new javax.swing.Action() {public Object getValue(String string) {return 0;}public void putValue(String string, Object o) {}public void setEnabled(boolean bln) {}public boolean isEnabled() {return true;}public void addPropertyChangeListener(PropertyChangeListener pl) {}public void removePropertyChangeListener(PropertyChangeListener pl) {}"
+6310 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6315 LET LINE$="public void actionPerformed(ActionEvent ae) {"
+6320 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6325 LET LINE$="TabbedPane.setSelectedIndex(1);filterTable.editCellAt(0, "+J_BDK_TABLE$+"all.numberOfKeys);filterTable.getEditorComponent().requestFocusInWindow();}});"
+6330 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6335 REM 
+6340 LET LINE$="this.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW)"
+6345 LET LINE$=LINE$+".put(KeyStroke.getKeyStroke("+$22$+"ctrl B"+$22$+"),"+$22$+"ctrlB"+$22$+");"
+6350 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6355 LET LINE$="this.getActionMap().put("+$22$+"ctrlB"+$22$+",new javax.swing.Action() {public Object getValue(String string) {return 0;}public void putValue(String string, Object o) {}public void setEnabled(boolean bln) {}public boolean isEnabled() {return true;}public void addPropertyChangeListener(PropertyChangeListener pl) {}public void removePropertyChangeListener(PropertyChangeListener pl) {}"
+6360 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6365 LET LINE$="public void actionPerformed(ActionEvent ae) {"
+6370 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6375 LET LINE$="TabbedPane.setSelectedIndex(0);}});"
+6380 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6385 REM 
+6390 LET LINE$="this.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW)"
+6395 LET LINE$=LINE$+".put(KeyStroke.getKeyStroke("+$22$+"ctrl T"+$22$+"),"+$22$+"ctrlT"+$22$+");"
+6400 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6405 LET LINE$="this.getActionMap().put("+$22$+"ctrlT"+$22$+",new javax.swing.Action() {public Object getValue(String string) {return 0;}public void putValue(String string, Object o) {}public void setEnabled(boolean bln) {}public boolean isEnabled() {return true;}public void addPropertyChangeListener(PropertyChangeListener pl) {}public void removePropertyChangeListener(PropertyChangeListener pl) {}"
+6410 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6415 LET LINE$="public void actionPerformed(ActionEvent ae) {"
+6420 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6425 LET LINE$="TabbedPane.setSelectedIndex(2);}});"
+6430 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6435 REM 
+6440 REM 
+6445 REM 
+6450 LET LINE$="dataScroll.setName("+$22$+"dataScroll"+$22$+");"
+6455 LET LINE$=LINE$+"dataScroll.setViewportView(dataTable);"
+6460 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6465 REM 
+6470 LET LINE$="filterScroll.setName("+$22$+"filterScroll"+$22$+");"
+6475 LET LINE$=LINE$+"filterScroll.setViewportView(filterTable);"
+6480 LET LINE$=LINE$+"filterScroll.setHorizontalScrollBar(null);"
+6485 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6490 REM 
+6495 REM  Setup filterPanes/dataPanes
+6500 LET LINE$="javax.swing.GroupLayout filterPanelLayout=new javax.swing.GroupLayout(filterPanel);"
+6505 LET LINE$=LINE$+"filterPanel.setLayout(filterPanelLayout);"
+6510 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6515 LET LINE$="filterPanelLayout.setHorizontalGroup(filterPanelLayout.createParallelGroup("
+6520 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.LEADING).addComponent(filterScroll,"
+6525 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.TRAILING,"
+6530 LET LINE$=LINE$+"javax.swing.GroupLayout.DEFAULT_SIZE, 989,Short.MAX_VALUE));"
+6535 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6540 REM 
+6545 LET LINE$="filterPanelLayout.setVerticalGroup(filterPanelLayout.createParallelGroup("
+6550 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.LEADING).addComponent(filterScroll,"
+6555 LET LINE$=LINE$+"javax.swing.GroupLayout.PREFERRED_SIZE, 73,"
+6560 LET LINE$=LINE$+"javax.swing.GroupLayout.PREFERRED_SIZE));"
+6565 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6570 REM 
+6575 LET LINE$="javax.swing.GroupLayout dataPanelLayout = new javax.swing.GroupLayout(dataPanel);"
+6580 LET LINE$=LINE$+"dataPanel.setLayout(dataPanelLayout);"
+6585 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6590 LET LINE$="dataPanelLayout.setHorizontalGroup(dataPanelLayout.createParallelGroup("
+6595 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.LEADING).addComponent(dataScroll,"
+6600 LET LINE$=LINE$+"javax.swing.GroupLayout.DEFAULT_SIZE, 994, Short.MAX_VALUE));"
+6605 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6610 REM 
+6615 LET LINE$="dataPanelLayout.setVerticalGroup(dataPanelLayout.createParallelGroup("
+6620 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.LEADING).addComponent(dataScroll,"
+6625 LET LINE$=LINE$+"javax.swing.GroupLayout.DEFAULT_SIZE, 601, Short.MAX_VALUE));"
+6630 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6635 REM 
+6640 REM   Setup tool Options panel
+6645 REM 
+6650 LET LINE$="javax.swing.GroupLayout optionsLayout = new javax.swing.GroupLayout(options);"
+6655 LET LINE$=LINE$+"options.setLayout(optionsLayout);"
+6660 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6665 REM 
+6670 LET LINE$="optionsLayout.setHorizontalGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(optionsLayout.createSequentialGroup()"
+6675 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6680 REM 
+6685 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(changeIndex).addComponent(finder)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6690 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6695 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(Reveal).addComponent(hide)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6700 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6705 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(xlDump).addComponent(browserSettings)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6710 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6715 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(deleteSelection).addComponent(multiEdit)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6720 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6721 REM 
+6722 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(editNotes)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6723 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6725 REM 
+6730 LET LINE$=".addContainerGap(540, Short.MAX_VALUE)));"
+6735 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6740 REM 
+6745 LET LINE$="optionsLayout.setVerticalGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(optionsLayout.createSequentialGroup()"
+6750 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6755 REM 
+6760 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(changeIndex).addComponent(hide).addComponent(xlDump).addComponent(deleteSelection)"
+6761 LET LINE$=LINE$+".addComponent(editNotes)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6765 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6770 LET LINE$=".addGroup(optionsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(finder).addComponent(Reveal).addComponent(browserSettings).addComponent(multiEdit)).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+6775 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6780 LET LINE$=".addContainerGap(99, Short.MAX_VALUE)));"
+6785 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6790 REM 
+6795 REM 
+6800 REM   TabbedPane
+6805 LET LINE$="TabbedPane.setPreferredSize(new java.awt.Dimension(1024, "
+6810 LET LINE$=LINE$+"Math.max(toolBar.getPreferredSize().height+30,70)));"
+6815 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6820 LET LINE$="TabbedPane.addTab("+$22$+"Tool Bar"+$22$+", toolBar);"
+6825 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6830 LET LINE$="TabbedPane.addTab("+$22$+"Filter"+$22$+", filterPanel);"
+6835 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6840 LET LINE$="TabbedPane.addTab("+$22$+"Tools"+$22$+", options);"
+6845 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6850 REM 
+6855 REM 
+6860 REM 
+6865 REM 
+6870 REM 
+6875 REM   Setup statusbar
+6880 LET LINE$="statusBar.setBorder(javax.swing.BorderFactory.createBevelBorder("
+6885 LET LINE$=LINE$+"javax.swing.border.BevelBorder.LOWERED));"
+6890 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6895 LET LINE$="statusBar.setPreferredSize(new java.awt.Dimension(1022, 0));"
+6900 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6905 LET LINE$="statusBar.setLayout(new AbsoluteLayout());"
+6910 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6915 REM 
+6920 FOR K=0 TO 3
+6925 LET LINE$="Status"+STR(K+1)+".setText("+$22$+"Status"+STR(K+1)+$22$+");"
+6930 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6935 LET LINE$="statusSeparator"+STR(K+1)+".setOrientation(javax.swing.SwingConstants.VERTICAL);"
+6940 IF K<3 THEN LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6945 LET LINE$="statusBar.add(Status"+STR(K+1)+",new AbsoluteConstraints("+STR(250*K+10)+",8,-1,-1));"
+6950 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6955 LET LINE$="statusBar.add(statusSeparator"+STR(K+1)+",new AbsoluteConstraints("+STR(250*(K+1)+6)+",2,-1,22));"
+6960 IF K<3 THEN LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+6965 NEXT K
+6970 REM 
+6975 REM    Screen layout
+6980 LET LINE$="setClosable(true);setIconifiable(true);setMaximizable(true);setResizable(true);"
+6985 LET LINE$=LINE$+"setAutoscrolls(true);setPreferredSize(new java.awt.Dimension(1020, 700));"
+6990 LET LINE$=LINE$+"setTitle("+$22$+""+CVS(AZ1018$[1],3)+$22$+");"
+6995 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+7000 REM 
+7005 LET LINE$="javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());"
+7010 LET LINE$=LINE$+"getContentPane().setLayout(layout);"
+7015 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+7020 REM 
+7025 LET LINE$="layout.setHorizontalGroup(layout.createParallelGroup("
+7030 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.LEADING).addComponent(Header,"
+7035 LET LINE$=LINE$+"0, javax.swing.GroupLayout.DEFAULT_SIZE, "
+7040 LET LINE$=LINE$+"Short.MAX_VALUE).addComponent(statusBar, javax.swing.GroupLayout.DEFAULT_SIZE, "
+7045 LET LINE$=LINE$+"javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE).addGroup("
+7050 LET LINE$=LINE$+"layout.createSequentialGroup().addContainerGap().addComponent(TabbedPane, "
+7055 LET LINE$=LINE$+"0, javax.swing.GroupLayout.DEFAULT_SIZE, "
+7060 LET LINE$=LINE$+"Short.MAX_VALUE).addContainerGap()).addComponent(dataPanel, "
+7065 LET LINE$=LINE$+"0, javax.swing.GroupLayout.DEFAULT_SIZE, "
+7070 LET LINE$=LINE$+"Short.MAX_VALUE));"
+7075 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+7080 REM 
+7085 LET LINE$="layout.setVerticalGroup(layout.createParallelGroup("
+7090 LET LINE$=LINE$+"javax.swing.GroupLayout.Alignment.LEADING).addGroup("
+7095 LET LINE$=LINE$+"layout.createSequentialGroup().addComponent(Header, javax.swing.GroupLayout.PREFERRED_SIZE, "
+7100 LET LINE$=LINE$+"javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)"
+7105 LET LINE$=LINE$+".addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+7110 LET LINE$=LINE$+".addComponent(dataPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 547, Short.MAX_VALUE)"
+7115 LET LINE$=LINE$+".addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+7120 LET LINE$=LINE$+".addComponent(TabbedPane, javax.swing.GroupLayout.PREFERRED_SIZE, "
+7125 LET LINE$=LINE$+"javax.swing.GroupLayout.PREFERRED_SIZE,javax.swing.GroupLayout.PREFERRED_SIZE)"
+7130 LET LINE$=LINE$+".addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)"
+7135 LET LINE$=LINE$+".addComponent(statusBar, 24, 24, javax.swing.GroupLayout.PREFERRED_SIZE)));"
+7140 REM 
+7145 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+7150 REM 
+7155 LET LINE$="TabbedPane.getAccessibleContext().setAccessibleName("+$22$+"Filter"+$22$+");"
+7160 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+7165 REM 
+7170 LET LINE$="pack();"
+7175 LET CT$[0]="JBRO02."+STR(TCB(4)); GOSUB WRITE_LINE
+7180 REM 
+7185 REM 
+7190 RETURN 
+7195 REM 
+7900 WRITE_LINE: REM 7900
+7910 LET LINE$=STR(CODE_LINE:"000000")+TAB$[TAB]+LINE$
+7920 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+7930 LET CODE_LINE=CODE_LINE+2
+7940 RETURN 
+7950 REM 
+19900 CLEAN_UP: REM 19900,5
+19905 REM 
+19910 DIM AZ1303$[20],AZ1303[30]
+19915 REM 
+19920 EXIT 
+19925 REM 
+19930 REM 

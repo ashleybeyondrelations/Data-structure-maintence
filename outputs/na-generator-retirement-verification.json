@@ -1,0 +1,66 @@
+{
+  "removedDictionaryFields": 10482,
+  "removedSQLViewColumns": 6071,
+  "changedSQLViews": 435,
+  "droppedPhysicalColumns": 0,
+  "retainedNAFields": 0,
+  "businessRecordRowsChanged": 0,
+  "numericIssuesRemoved": 0,
+  "relabeledRealFields": 452,
+  "retiredGeneratedBindings": 357,
+  "updatedIndexDefinitions": 50,
+  "updatedGeneratorReferences": 0,
+  "remainingNAFields": 0,
+  "AZ1039A002RemovedFromDictionaryAndView": true,
+  "survivingSQLExpressionsUnchanged": true,
+  "viewRowCountsPreserved": true,
+  "businessSourceManifestsUnchanged": true,
+  "activeBindingsHaveNoRetiredFieldReferences": true,
+  "recoveryCopyVerified": true,
+  "affectedSources": [
+    13,
+    201,
+    208,
+    212,
+    331,
+    364,
+    371
+  ],
+  "validation": {
+    "regressionSuite": {
+      "passed": true,
+      "tests": 260
+    },
+    "keyAndForeignKeyChecks": {
+      "passed": true,
+      "sources": 442,
+      "rows": 262048,
+      "singleKeyTables": 75,
+      "childTables": 367,
+      "childNumbersChecked": 169013,
+      "quarantinedChildKeys": 0,
+      "foreignKeys": 824,
+      "compositeForeignKeys": 386,
+      "publishedViews": 441,
+      "singleKeyAllocationVerified": true,
+      "allocationProbeRolledBack": true,
+      "failures": []
+    },
+    "browserReferences": {
+      "checked": 18669,
+      "invalid": 0
+    },
+    "liveUI": {
+      "passed": true,
+      "pageNavigation": true,
+      "screenBrowser": true,
+      "form": {
+        "screen": "AA9001MASTER",
+        "fields": 16,
+        "missing": []
+      },
+      "lookupRows": 1,
+      "pageErrors": []
+    }
+  }
+}

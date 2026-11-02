@@ -1,0 +1,26 @@
+Interface definition / Parent–Child workflow validation
+November 1, 2026
+
+Menu: Applications → Design and administration → Interface tests
+Parent: AZ1791, interface_test_parents, AZ1791MASTER browser and editor.
+Child: AZ1792, interface_test_children, AZ1792MASTER browser and editor.
+
+Registration uses the existing AZ1001/AZ1002 dictionary, AZ1018/AZ1318 browser definitions, AZ1033/AZ1039/AZ1333 screen definitions, and AZ1790 menu storage. Shared runtime compilation and metadata-version caches render both workflows. Existing native SQL metadata declares column types, defaults, generated keys, access and the actual parent foreign key; the normal toolbar and native writer perform create/edit/save. The setup installer creates the physical test tables; a general interactive SQL table builder is not added here.
+
+Retained sample data: four parents and five children. Three parents and four children are seeded with stable sample codes. An additional parent/child pair was created through the live browser: SAMPLE-UI-PARENT / SAMPLE-UI-CHILD. The Child Parent lookup selected the new parent; Save persisted quantity 4.25 and notes. The Child browser showed the saved row. All verification-only CHECK/REGRESSION records and temporary accounts were removed.
+
+Shared fixes:
+- Native edit controls use declared DECIMAL precision/scale.
+- Numeric native parent references use SQL record keys rather than imported key padding.
+- Record browser/form guidance distinguishes editable data from menu-definition updates.
+
+Validation passed:
+- 12 native backend tests, including opening a numeric parent/child relation.
+- 13 control tests, including decimal edit-control precision.
+- 9 existing frame tests, including related record changes and state isolation.
+- Authenticated HTTP: both populated browsers; toolbar Edit/New launches; no insert before Save; generated keys; Parent lookup; decimal save/read/update; stale conflict; invalid foreign key rejection; referenced-parent delete protection; server Studio access checks.
+- Live browser: Parent creation/Save, Child Parent selection/Save, saved form re-open through mode change, and Child browser refresh.
+- Installer no-op rerun preserved metadata epoch, existing sample edits and browser-created records; resulting counts 4 / 5.
+
+Registration report: interface-tests-implementation.json
+Saved Child screenshot: interface-child-saved.jpg

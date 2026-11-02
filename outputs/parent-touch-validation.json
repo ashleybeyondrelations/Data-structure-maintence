@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scopedChildren": 2,
+  "browserOnlyTabRendered": true,
+  "noLayoutFallbackRendered": true,
+  "realTouchDragPassed": true,
+  "touchScrollUnchanged": true,
+  "undoPassed": true,
+  "touchCancelPassed": true,
+  "mouseDragPassed": true,
+  "noDesignOrBusinessSaves": true,
+  "javascriptErrors": []
+}

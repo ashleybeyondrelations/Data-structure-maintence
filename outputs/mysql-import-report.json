@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "files": 2605,
+  "records": 1136934,
+  "unresolved": 304,
+  "raw_only_records": 10184,
+  "text_files": 2,
+  "checks": [
+    "Every table record count, raw/key byte lengths, and CRC32 sums match TSV exports",
+    "Exact first-record key/raw bytes for each nonempty source",
+    "Decoded JSON array shapes match confirmed layouts"
+  ],
+  "failures": [],
+  "original_files_modified": false
+}

@@ -1,0 +1,163 @@
+20 missing table IDs referenced by 120 Program (AZ1009) records.
+User confirmed all referenced tables obsolete. All 120 listed Program registrations removed from prototype; recovery copies retained.
+
+9012 [module is blank] (2 program records)
+  AAJOBS91.BBR — AA9112 Notes - Job
+  AAJOBS93.BBR — AA9312 Notes - HowTo
+
+AZ1096 (1 program records)
+  AZPRFLDS.PUB — Print Field Use Report
+
+AZ1225 (2 program records)
+  AZ1225.EXP — Export
+  AZ1225.IMP — Import
+
+AZ1514 (1 program records)
+  AZRTN215.PUB — Clear Backup Directory
+
+AZ9020 (1 program records)
+  AZRTN046.PUB — Unit of Measure Conversion
+
+PM9004 (9 program records)
+  PM9004W1.TAB — Project Track
+  PMAE9004 — EDIT Project Track
+  PMEE9004 — Edit Project Track
+  PMEE9004.EXT — Edit Project Track
+  PMEE9004.PRT — Edit Project Track
+  PMEE9004.SCN — Edit Project Track
+  PMEE9004.TBV — Edit Project Track
+  PMMG9004 — Merge Project Track
+  PMRN9008 — Rename Transaction Status
+
+PM9008 (8 program records)
+  PM9008W1.TAB — Master Project
+  PMAE9008 — EDIT Master Project
+  PMEE9008 — Edit Master Project
+  PMEE9008.EXT — Edit Master Project
+  PMEE9008.PRT — Edit Master Project
+  PMEE9008.SCN — Edit Master Project
+  PMEE9008.TBV — Edit Master Project
+  PMMG9008 — Merge Master Project
+
+PM9009 (9 program records)
+  PM9009W1.TAB — Project Type
+  PMAE9009 — EDIT Project Type
+  PMEE9009 — Edit Project Type
+  PMEE9009.EXT — Edit Project Type
+  PMEE9009.PRT — Edit Project Type
+  PMEE9009.SCN — Edit Project Type
+  PMEE9009.TBV — Edit Project Type
+  PMMG9009 — Merge Project Type
+  PMRN9010 — Rename Project
+
+PM9010 (8 program records)
+  PM9010W1.TAB — Project
+  PMAE9010 — EDIT Project
+  PMEE9010 — Edit Project
+  PMEE9010.EXT — Edit Project
+  PMEE9010.PRT — Edit Project
+  PMEE9010.SCN — Edit Project
+  PMEE9010.TBV — Edit Project
+  PMM19012 — Project Details
+
+PM9012 [module is blank] (7 program records)
+  PM9012W1.TAB — Project Details
+  PMAE9012 — EDIT Project Details
+  PMEE9012 — Edit Project Details
+  PMEE9012.EXT — Edit Project Details
+  PMEE9012.PRT — Edit Project Details
+  PMEE9012.SCN — Edit Project Details
+  PMEE9012.TBV — Edit Project Details
+
+PM9032 (8 program records)
+  PM9032W1.TAB — Security Controls
+  PMAE9032 — EDIT Security Controls
+  PMEE9032 — Edit Security Controls
+  PMEE9032.EXT — Edit Security Controls
+  PMEE9032.PRT — Edit Security Controls
+  PMEE9032.SCN — Edit Security Controls
+  PMEE9032.TBV — Edit Security Controls
+  PMMG9032 — Merge Security Controls
+
+PM9045 (7 program records)
+  PM9045W1.TAB — Project Documentation
+  PMAE9045 — EDIT Project Documentation
+  PMEE9045 — Edit Documentation
+  PMEE9045.EXT — Edit Documentation
+  PMEE9045.PRT — Edit Documentation
+  PMEE9045.SCN — Edit Documentation
+  PMEE9045.TBV — Edit Documentation
+
+PM9050 (8 program records)
+  PM9050W1.TAB — Training Program
+  PMAE9050 — EDIT Training Program
+  PMEE9050 — Edit Documentation
+  PMEE9050.EXT — Edit Documentation
+  PMEE9050.PRT — Edit Documentation
+  PMEE9050.SCN — Edit Documentation
+  PMEE9050.TBV — Edit Documentation
+  PMRN9009 — Rename Transaction Status
+
+PM9093 (7 program records)
+  PM9093W1.TAB — Tailoring Criteria
+  PMAE9093 — EDIT Tailoring Criteria
+  PMEE9093 — Edit Tailoring Criteria
+  PMEE9093.EXT — Edit Tailoring Criteria
+  PMEE9093.PRT — Edit Tailoring Criteria
+  PMEE9093.SCN — Edit Tailoring Criteria
+  PMEE9093.TBV — Edit Tailoring Criteria
+
+PM9094 (7 program records)
+  PM9094W1.TAB — Capability
+  PMAE9094 — EDIT Capability
+  PMEE9094 — Edit Capability
+  PMEE9094.EXT — Edit Capability
+  PMEE9094.PRT — Edit Capability
+  PMEE9094.SCN — Edit Capability
+  PMEE9094.TBV — Edit Capability
+
+PM9095 (7 program records)
+  PM9095W1.TAB — Governing Body
+  PMAE9095 — EDIT Governing Body
+  PMEE9095 — Edit Governing Body
+  PMEE9095.EXT — Edit Governing Body
+  PMEE9095.PRT — Edit Governing Body
+  PMEE9095.SCN — Edit Governing Body
+  PMEE9095.TBV — Edit Governing Body
+
+PM9096 (7 program records)
+  PM9096W1.TAB — Domain
+  PMAE9096 — EDIT Domain
+  PMEE9096 — Edit Domain
+  PMEE9096.EXT — Edit Domain
+  PMEE9096.PRT — Edit Domain
+  PMEE9096.SCN — Edit Domain
+  PMEE9096.TBV — Edit Domain
+
+PM9310 (7 program records)
+  PM9310W1.TAB — Applied Controls
+  PMAE9310 — EDIT Applied Controls
+  PMEE9310 — Edit Project Details
+  PMEE9310.EXT — Edit Project Details
+  PMEE9310.PRT — Edit Project Details
+  PMEE9310.SCN — Edit Project Details
+  PMEE9310.TBV — Edit Project Details
+
+PM9350 (7 program records)
+  PMAE9350 — EDIT Training Materials
+  PMEE9350 — Edit Project Details
+  PMEE9350.EXT — Edit Project Details
+  PMEE9350.PRT — Edit Project Details
+  PMEE9350.SCN — Edit Project Details
+  PMEE9350.TBV — Edit Project Details
+  PMRN9004 — Rename Transaction Status
+
+PM9999 (7 program records)
+  PM9999W1.TAB — EndofFiles
+  PMAE9999 — EDIT EndofFiles
+  PMEE9999 — Edit EndofFiles
+  PMEE9999.EXT — Edit EndofFiles
+  PMEE9999.PRT — Edit EndofFiles
+  PMEE9999.SCN — Edit EndofFiles
+  PMEE9999.TBV — Edit EndofFiles
+

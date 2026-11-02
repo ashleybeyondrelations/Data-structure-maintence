@@ -1,0 +1,86 @@
+{
+  "scope": "AZ1318 browser columns across all imported sources; current explicit and interpreted AZ1001/AZ1002 definitions accepted",
+  "blankReferencePolicy": "Blank module/table values inherit from the browser key; blank computed-field slots and 0000 no-table placeholders are not treated as missing references. X-prefixed virtual columns are preserved. Explicit stored join table pointers are checked even when inactive.",
+  "checkedRecords": 18889,
+  "invalidRecords": 4,
+  "affectedBrowsers": 4,
+  "reasonCounts": {
+    "missing field": 1,
+    "missing table": 3
+  },
+  "sources": [
+    {
+      "id": 208,
+      "path": "data/AZ1318",
+      "row_count": 18889,
+      "revision": 1,
+      "export_sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1"
+    }
+  ],
+  "records": [
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "M44004MASTER001400",
+      "keyHash": "0ff7a2459ae82d6ce6ca4768c007d5c601b44831b1adbcebffbea246ade78cd1",
+      "description": "",
+      "browser": "M44004MASTER",
+      "reasons": [
+        {
+          "reason": "missing field",
+          "role": "display column",
+          "table": "M44004",
+          "field": "A016"
+        }
+      ]
+    },
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "M54355MASTER001300",
+      "keyHash": "48fc7815d8c5aa8b199d30dce8f7d55a3272a96b8f6bfd03a27a7ecad849ac9d",
+      "description": "Process Master ID",
+      "browser": "M54355MASTER",
+      "reasons": [
+        {
+          "reason": "missing table",
+          "role": "display column",
+          "table": "M54013",
+          "field": "A006"
+        }
+      ]
+    },
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "AA9068MASTER001300",
+      "keyHash": "c9992c2be2552f63bcc7c4fa50832060b822a4f5217cec7030887615a079ef4d",
+      "description": "N/A",
+      "browser": "AA9068MASTER",
+      "reasons": [
+        {
+          "reason": "missing table",
+          "role": "stored join source",
+          "table": "AA9075",
+          "field": null
+        }
+      ]
+    },
+    {
+      "sourceId": 208,
+      "source": "data/AZ1318",
+      "key": "M54450ANIMAT001300",
+      "keyHash": "f62bb798a064c84f78366b2936eaa6216e05f3b94085ccba40e98cdde0d4dabe",
+      "description": "Asset ID",
+      "browser": "M54450ANIMAT",
+      "reasons": [
+        {
+          "reason": "missing table",
+          "role": "join source",
+          "table": "M54521",
+          "field": "A014"
+        }
+      ]
+    }
+  ]
+}

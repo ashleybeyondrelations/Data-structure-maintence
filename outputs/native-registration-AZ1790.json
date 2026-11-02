@@ -1,0 +1,386 @@
+{
+  "table": "AZ1790",
+  "sqlName": "app_menu_nodes",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 24,
+  "dictionaryExtensions": [
+    "AZ1001A008",
+    "AZ1002A058"
+  ],
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 2,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2060
+      },
+      "after": {
+        "revision": 3,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "after": {
+        "revision": 5,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "addedRecords": 24
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1762
+      },
+      "after": {
+        "revision": 2,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1763
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1033",
+      "sourceId": 36,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4147
+      },
+      "after": {
+        "revision": 2,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4148
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1426
+      },
+      "after": {
+        "revision": 5,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1427
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 2,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18885
+      },
+      "after": {
+        "revision": 3,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18891
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51838
+      },
+      "after": {
+        "revision": 2,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51862
+      },
+      "addedRecords": 24
+    }
+  ],
+  "screen": "AZ1790MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "app_menu_nodes",
+    "role": "application",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "A003",
+    "foreignKeys": [
+      {
+        "name": "app_menu_nodes_ibfk_1",
+        "fields": [
+          "A001"
+        ],
+        "targetTable": "AZ1790",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION"
+      },
+      {
+        "name": "app_menu_nodes_ibfk_2",
+        "fields": [
+          "A004"
+        ],
+        "targetTable": "AZ1790",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION"
+      },
+      {
+        "name": "app_menu_nodes_ibfk_3",
+        "fields": [
+          "A006",
+          "N002",
+          "A007"
+        ],
+        "targetTable": "AZ1018",
+        "targetFields": [
+          "C000",
+          "C001",
+          "C002"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION"
+      },
+      {
+        "name": "app_menu_nodes_ibfk_4",
+        "fields": [
+          "A008",
+          "N003",
+          "A009"
+        ],
+        "targetTable": "AZ1039",
+        "targetFields": [
+          "C000",
+          "C001",
+          "C002"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "browser_module",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A006",
+            "prefix": null
+          },
+          {
+            "field": "N002",
+            "prefix": null
+          },
+          {
+            "field": "A007",
+            "prefix": null
+          }
+        ]
+      },
+      {
+        "name": "container_module",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A008",
+            "prefix": null
+          },
+          {
+            "field": "N003",
+            "prefix": null
+          },
+          {
+            "field": "A009",
+            "prefix": null
+          }
+        ]
+      },
+      {
+        "name": "parent_id",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A001",
+            "prefix": null
+          }
+        ]
+      },
+      {
+        "name": "target_menu_id",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A004",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "name": "app_menu_nodes_chk_1",
+        "expression": "(((`browser_module` is null) and (`browser_table` is null) and (`browser_id` is null)) or ((`browser_module` is not null) and (`browser_table` is not null) and (`browser_id` is not null)))"
+      },
+      {
+        "name": "app_menu_nodes_chk_2",
+        "expression": "(((`container_module` is null) and (`container_table` is null) and (`container_id` is null)) or ((`container_module` is not null) and (`container_table` is not null) and (`container_id` is not null)))"
+      },
+      {
+        "name": "app_menu_nodes_chk_3",
+        "expression": "((`browser_module` is null) or (`container_module` is null))"
+      }
+    ],
+    "access": {
+      "read": "studio",
+      "write": "studio"
+    },
+    "allowCreate": true,
+    "allowDelete": true,
+    "editor": "AZ1790MASTER",
+    "hooks": {
+      "metadataEpoch": true
+    },
+    "insertDefaults": {
+      "A015": "app",
+      "N004": true,
+      "N005": true
+    },
+    "onWrite": {
+      "N004": true
+    },
+    "affectsMenus": true
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "node_id"
+    },
+    {
+      "code": "A001",
+      "name": "parent_id"
+    },
+    {
+      "code": "A002",
+      "name": "node_kind"
+    },
+    {
+      "code": "A003",
+      "name": "title"
+    },
+    {
+      "code": "N001",
+      "name": "sort_order"
+    },
+    {
+      "code": "A004",
+      "name": "target_menu_id"
+    },
+    {
+      "code": "A005",
+      "name": "requested_target"
+    },
+    {
+      "code": "A006",
+      "name": "browser_module"
+    },
+    {
+      "code": "N002",
+      "name": "browser_table"
+    },
+    {
+      "code": "A007",
+      "name": "browser_id"
+    },
+    {
+      "code": "A008",
+      "name": "container_module"
+    },
+    {
+      "code": "N003",
+      "name": "container_table"
+    },
+    {
+      "code": "A009",
+      "name": "container_id"
+    },
+    {
+      "code": "A010",
+      "name": "required_group"
+    },
+    {
+      "code": "A011",
+      "name": "feature_id"
+    },
+    {
+      "code": "A012",
+      "name": "permission_flag"
+    },
+    {
+      "code": "A013",
+      "name": "disabled_reason"
+    },
+    {
+      "code": "A014",
+      "name": "parameters"
+    },
+    {
+      "code": "A015",
+      "name": "source_system"
+    },
+    {
+      "code": "A016",
+      "name": "source_key"
+    },
+    {
+      "code": "A017",
+      "name": "source_panel"
+    },
+    {
+      "code": "A018",
+      "name": "source_sha"
+    },
+    {
+      "code": "N004",
+      "name": "local_override"
+    },
+    {
+      "code": "N005",
+      "name": "active"
+    }
+  ]
+}

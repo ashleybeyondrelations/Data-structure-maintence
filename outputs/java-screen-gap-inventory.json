@@ -1,0 +1,3456 @@
+{
+  "scope": "Canonical imported metadata, all declared containers and content linked to them; not a claim that every definition is used or valid in production",
+  "tableCounts": {
+    "AZ1039": 1427,
+    "AZ1439": 2800,
+    "AZ1033": 4148,
+    "AZ1333": 51862,
+    "AZ1633": 16837,
+    "AZ1339": 42422,
+    "AZ1433": 608,
+    "AZ1533": 265,
+    "AZ1063": 61,
+    "AZ1069": 26,
+    "AZ1342": 8
+  },
+  "linkedContentScreens": 2325,
+  "unlinkedContentScreens": 1823,
+  "missingContentReferences": [
+    {
+      "frame": "M14705MASHPM",
+      "screen": "M14705TAB100",
+      "role": "tab"
+    },
+    {
+      "frame": "MF4088MASTER",
+      "screen": "MF4088TABG10",
+      "role": "tab"
+    },
+    {
+      "frame": "MF4088MASTER",
+      "screen": "MF4088TABG20",
+      "role": "tab"
+    }
+  ],
+  "connectedFieldRecords": 28196,
+  "nonIgnoredConnectedFieldRecords": 28112,
+  "controlCounts": {
+    "INPUTE": 13033,
+    "CHECKB": 3515,
+    "INPUTN": 6862,
+    "INPUTB": 847,
+    "INPUTD": 862,
+    "STATIC": 1383,
+    "RADIOB": 702,
+    "INPUTX": 165,
+    "LISTBN": 676,
+    "ACTION": 67
+  },
+  "fieldCapabilities": {
+    "dataXConfigured": 25549,
+    "dataYConfigured": 28105,
+    "labelXConfigured": 25050,
+    "labelYConfigured": 25042,
+    "dataFontSizeConfigured": 10917,
+    "labelFontOrColor": 11251,
+    "dataFontOrColor": 10935,
+    "relatedFields": 9297,
+    "descriptionXConfigured": 4596,
+    "descriptionYConfigured": 4596,
+    "staticallyDisabledFields": 6079,
+    "descriptionFontOrColor": 5776,
+    "javaDefaults": 2480,
+    "relatedFieldsRejectedByLetterOnlyModuleRegex": 2029,
+    "ignoredFields": 84,
+    "focusLostHooks": 495,
+    "featureTaggedFields": 1426,
+    "focusGainedHooks": 95,
+    "javaVisibilityConditions": 178
+  },
+  "lookupModuleCounts": {
+    "MF": 2482,
+    "AA": 1381,
+    "HR": 706,
+    "AZ": 1211,
+    "AP": 215,
+    "AR": 949,
+    "M1": 685,
+    "M2": 719,
+    "GL": 108,
+    "IC": 216,
+    "M3": 318,
+    "M5": 222,
+    "M4": 75,
+    "M6": 10
+  },
+  "connectedObjectRecords": 8965,
+  "objectFlags": {
+    "4": {
+      "field": "Is Header End Line",
+      "records": 11
+    },
+    "5": {
+      "field": "Scroll",
+      "records": 439
+    },
+    "6": {
+      "field": "Line",
+      "records": 254
+    },
+    "7": {
+      "field": "Box",
+      "records": 15
+    },
+    "8": {
+      "field": "Window Object",
+      "records": 2689
+    },
+    "9": {
+      "field": "Is Search Box",
+      "records": 0
+    },
+    "10": {
+      "field": "Pen Width",
+      "records": 0
+    },
+    "15": {
+      "field": "Is Vertical Pane",
+      "records": 2605
+    },
+    "16": {
+      "field": "Is Horizontal Pane",
+      "records": 2658
+    }
+  },
+  "featureTaggedTabs": 406,
+  "configuredFrameSizes": 1264,
+  "examples": {
+    "javaDefaults": [
+      {
+        "screen": "AA9011TAB000",
+        "field": "AA9011TAB000001100",
+        "label": "Ready"
+      },
+      {
+        "screen": "AA9011TAB000",
+        "field": "AA9011TAB000001200",
+        "label": "Show Attachments"
+      },
+      {
+        "screen": "AA9011TAB000",
+        "field": "AA9011TAB000001300",
+        "label": "Request Prepared"
+      },
+      {
+        "screen": "AA9030TAB040",
+        "field": "AA9030TAB040001400",
+        "label": "Revised By"
+      },
+      {
+        "screen": "AA9030TAB040",
+        "field": "AA9030TAB040001500",
+        "label": "Date"
+      }
+    ],
+    "focusLostHooks": [
+      {
+        "screen": "AP3010TAB000",
+        "field": "AP3010TAB000001600",
+        "label": "Zip"
+      },
+      {
+        "screen": "AP3011TAB010",
+        "field": "AP3011TAB010002000",
+        "label": "Zip"
+      },
+      {
+        "screen": "AP3012TAB010",
+        "field": "AP3012TAB010002000",
+        "label": "Zip"
+      },
+      {
+        "screen": "AP3013TAB010",
+        "field": "AP3013TAB010002000",
+        "label": "Zip"
+      },
+      {
+        "screen": "AP3340TAB100",
+        "field": "AP3340TAB100001000",
+        "label": "Our Item"
+      }
+    ],
+    "featureTaggedFields": [
+      {
+        "screen": "AR2010BIG001",
+        "field": "AR2010BIG001002800",
+        "label": "Site ID"
+      },
+      {
+        "screen": "AR2010SPL010",
+        "field": "AR2010SPL010004100",
+        "label": "Lot Control"
+      },
+      {
+        "screen": "AR2010TABSEC",
+        "field": "AR2010TABSEC001200",
+        "label": "Nickname"
+      },
+      {
+        "screen": "AR2011TAB003",
+        "field": "AR2011TAB003001800",
+        "label": "Make Orders for Items"
+      },
+      {
+        "screen": "AR2011TAB003",
+        "field": "AR2011TAB003001900",
+        "label": "Break Multi-Item Orders into single orders"
+      }
+    ],
+    "focusGainedHooks": [
+      {
+        "screen": "HR7020TABSEC",
+        "field": "HR7020TABSEC001300",
+        "label": "Location"
+      },
+      {
+        "screen": "M14405MASHPM",
+        "field": "M14405MASHPM001300",
+        "label": "Technique ID"
+      },
+      {
+        "screen": "M14405MASTER",
+        "field": "M14405MASTER001300",
+        "label": "Technique ID"
+      },
+      {
+        "screen": "M54050TABCT2",
+        "field": "M54050TABCT2001500",
+        "label": "Line"
+      },
+      {
+        "screen": "M54302TABCTH",
+        "field": "M54302TABCTH002100",
+        "label": "Equipment Group"
+      }
+    ],
+    "javaVisibilityConditions": [
+      {
+        "screen": "MF4050SPL052",
+        "field": "MF4050SPL052006600",
+        "label": "OK"
+      },
+      {
+        "screen": "MF4050SPL052",
+        "field": "MF4050SPL052006800",
+        "label": "OK"
+      },
+      {
+        "screen": "MF4050SPL052",
+        "field": "MF4050SPL052007200",
+        "label": "COD paid"
+      },
+      {
+        "screen": "MF4050SPL052",
+        "field": "MF4050SPL052007300",
+        "label": "COD Amount"
+      },
+      {
+        "screen": "MF4050WOL052",
+        "field": "MF4050WOL052006000",
+        "label": "OK"
+      }
+    ]
+  },
+  "metadataFieldCatalog": {
+    "AZ1039": [
+      {
+        "id": "AZ1039A000",
+        "label": "Java Frame Key",
+        "sqlName": "javaFrameKey"
+      },
+      {
+        "id": "AZ1039A001",
+        "label": "Java Frame Desc",
+        "sqlName": "javaFrameDesc"
+      },
+      {
+        "id": "AZ1039A002",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A003",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A004",
+        "label": "Trace Text",
+        "sqlName": "traceText"
+      },
+      {
+        "id": "AZ1039A005",
+        "label": "Trace Tag",
+        "sqlName": "traceTag"
+      },
+      {
+        "id": "AZ1039A006",
+        "label": "Implementation Container ID",
+        "sqlName": "implementationContainerId"
+      },
+      {
+        "id": "AZ1039A007",
+        "label": "KeyWord",
+        "sqlName": "keyword"
+      },
+      {
+        "id": "AZ1039A008",
+        "label": "Company ID",
+        "sqlName": "companyId"
+      },
+      {
+        "id": "AZ1039A009",
+        "label": "Menu Tag",
+        "sqlName": "menuTag"
+      },
+      {
+        "id": "AZ1039A010",
+        "label": "Documentation ID",
+        "sqlName": "documentationId"
+      },
+      {
+        "id": "AZ1039A011",
+        "label": "Documentation Folder",
+        "sqlName": "documentationFolder"
+      },
+      {
+        "id": "AZ1039A012",
+        "label": "Help File",
+        "sqlName": "helpFile"
+      },
+      {
+        "id": "AZ1039A013",
+        "label": "Qualified Name",
+        "sqlName": "qualifiedName"
+      },
+      {
+        "id": "AZ1039A014",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A015",
+        "label": "Screen ID",
+        "sqlName": "screenId"
+      },
+      {
+        "id": "AZ1039A016",
+        "label": "Index ID",
+        "sqlName": "indexId"
+      },
+      {
+        "id": "AZ1039A017",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A018",
+        "label": "ToolBar ID",
+        "sqlName": "toolbarId"
+      },
+      {
+        "id": "AZ1039A019",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A020",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A021",
+        "label": "Frame Status",
+        "sqlName": "frameStatus"
+      },
+      {
+        "id": "AZ1039A022",
+        "label": "Image ID",
+        "sqlName": "imageId"
+      },
+      {
+        "id": "AZ1039A023",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A024",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A025",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A026",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A027",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A028",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A029",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A030",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A031",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A032",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A033",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A034",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A035",
+        "label": "PreLaunch Class",
+        "sqlName": "prelaunchClass"
+      },
+      {
+        "id": "AZ1039A036",
+        "label": "PreLaunch Parameters",
+        "sqlName": "prelaunchParameters"
+      },
+      {
+        "id": "AZ1039A037",
+        "label": "Swap Frame",
+        "sqlName": "swapFrame"
+      },
+      {
+        "id": "AZ1039A038",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A039",
+        "label": "Security Group ID",
+        "sqlName": "securityGroupId"
+      },
+      {
+        "id": "AZ1039A040",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A041",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A042",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A043",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A044",
+        "label": "Frame Action",
+        "sqlName": "frameAction"
+      },
+      {
+        "id": "AZ1039A045",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A046",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1039A047",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039A048",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1039C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1039C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1039C002",
+        "label": "Java Frame ID",
+        "sqlName": "javaFrameId"
+      },
+      {
+        "id": "AZ1039N000",
+        "label": "Generate Date",
+        "sqlName": "generateDate"
+      },
+      {
+        "id": "AZ1039N001",
+        "label": "Tabs",
+        "sqlName": "tabs"
+      },
+      {
+        "id": "AZ1039N002",
+        "label": "Is Skip when Generating",
+        "sqlName": "isSkipWhenGenerating"
+      },
+      {
+        "id": "AZ1039N003",
+        "label": "Is Close on Save",
+        "sqlName": "isCloseOnSave"
+      },
+      {
+        "id": "AZ1039N004",
+        "label": "Is Close on Cancel",
+        "sqlName": "isCloseOnCancel"
+      },
+      {
+        "id": "AZ1039N005",
+        "label": "Is Close on Delete",
+        "sqlName": "isCloseOnDelete"
+      },
+      {
+        "id": "AZ1039N006",
+        "label": "Is Cancel Copy",
+        "sqlName": "isCancelCopy"
+      },
+      {
+        "id": "AZ1039N007",
+        "label": "Is Load On Start",
+        "sqlName": "isLoadOnStart"
+      },
+      {
+        "id": "AZ1039N008",
+        "label": "Is Single Instance",
+        "sqlName": "isSingleInstance"
+      },
+      {
+        "id": "AZ1039N009",
+        "label": "Is Lock Frame",
+        "sqlName": "isLockFrame"
+      },
+      {
+        "id": "AZ1039N010",
+        "label": "Is Menu Bar",
+        "sqlName": "isMenuBar"
+      },
+      {
+        "id": "AZ1039N011",
+        "label": "Is Custom Code",
+        "sqlName": "isCustomCode"
+      },
+      {
+        "id": "AZ1039N012",
+        "label": "Is Verify Abort",
+        "sqlName": "isVerifyAbort"
+      },
+      {
+        "id": "AZ1039N013",
+        "label": "Is Verify Save",
+        "sqlName": "isVerifySave"
+      },
+      {
+        "id": "AZ1039N014",
+        "label": "Is Delete",
+        "sqlName": "isDelete"
+      },
+      {
+        "id": "AZ1039N015",
+        "label": "Is Tab Control",
+        "sqlName": "isTabControl"
+      },
+      {
+        "id": "AZ1039N016",
+        "label": "Is Java",
+        "sqlName": "isJava"
+      },
+      {
+        "id": "AZ1039N017",
+        "label": "Is Remove Frame",
+        "sqlName": "isRemoveFrame"
+      },
+      {
+        "id": "AZ1039N018",
+        "label": "Is Approved",
+        "sqlName": "isApproved"
+      },
+      {
+        "id": "AZ1039N019",
+        "label": "Is Ok",
+        "sqlName": "isOk"
+      },
+      {
+        "id": "AZ1039N020",
+        "label": "Frame X Pos",
+        "sqlName": "frameXPos"
+      },
+      {
+        "id": "AZ1039N021",
+        "label": "Frame Y Pos",
+        "sqlName": "frameYPos"
+      },
+      {
+        "id": "AZ1039N022",
+        "label": "Frame Width",
+        "sqlName": "frameWidth"
+      },
+      {
+        "id": "AZ1039N023",
+        "label": "Frame Height",
+        "sqlName": "frameHeight"
+      },
+      {
+        "id": "AZ1039N024",
+        "label": "Frame Left Margin",
+        "sqlName": "frameLeftMargin"
+      },
+      {
+        "id": "AZ1039N025",
+        "label": "Is Always Repaint Frame",
+        "sqlName": "isAlwaysRepaintFrame"
+      },
+      {
+        "id": "AZ1039N026",
+        "label": "Is Show Pop Detail Screen",
+        "sqlName": "isShowPopDetailScreen"
+      },
+      {
+        "id": "AZ1039N027",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N028",
+        "label": "Is Enforce Security",
+        "sqlName": "isEnforceSecurity"
+      },
+      {
+        "id": "AZ1039N029",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N030",
+        "label": "Is Re Use the Frame",
+        "sqlName": "isReUseTheFrame"
+      },
+      {
+        "id": "AZ1039N031",
+        "label": "Is begin maximized",
+        "sqlName": "isBeginMaximized"
+      },
+      {
+        "id": "AZ1039N032",
+        "label": "Is Disable Close Button",
+        "sqlName": "isDisableCloseButton"
+      },
+      {
+        "id": "AZ1039N033",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N034",
+        "label": "TabCtl Window Top Margin",
+        "sqlName": "tabctlWindowTopMargin"
+      },
+      {
+        "id": "AZ1039N035",
+        "label": "TabCtl Window Left Margin",
+        "sqlName": "tabctlWindowLeftMargin"
+      },
+      {
+        "id": "AZ1039N036",
+        "label": "TabCtl Window Right Margin",
+        "sqlName": "tabctlWindowRightMargin"
+      },
+      {
+        "id": "AZ1039N037",
+        "label": "TabCtl Window Bottom Margin",
+        "sqlName": "tabctlWindowBottomMargin"
+      },
+      {
+        "id": "AZ1039N038",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N039",
+        "label": "Is Update Frame",
+        "sqlName": "isUpdateFrame"
+      },
+      {
+        "id": "AZ1039N040",
+        "label": "TabControl X Pos",
+        "sqlName": "tabcontrolXPos"
+      },
+      {
+        "id": "AZ1039N041",
+        "label": "TabControl Y Pos",
+        "sqlName": "tabcontrolYPos"
+      },
+      {
+        "id": "AZ1039N042",
+        "label": "TabControl Width",
+        "sqlName": "tabcontrolWidth"
+      },
+      {
+        "id": "AZ1039N043",
+        "label": "TabControl Height",
+        "sqlName": "tabcontrolHeight"
+      },
+      {
+        "id": "AZ1039N044",
+        "label": "TabControl Top Margin",
+        "sqlName": "tabcontrolTopMargin"
+      },
+      {
+        "id": "AZ1039N045",
+        "label": "TabControl Left Margin",
+        "sqlName": "tabcontrolLeftMargin"
+      },
+      {
+        "id": "AZ1039N046",
+        "label": "TabControl Right Margin",
+        "sqlName": "tabcontrolRightMargin"
+      },
+      {
+        "id": "AZ1039N047",
+        "label": "TabControl Bottom Margin",
+        "sqlName": "tabcontrolBottomMargin"
+      },
+      {
+        "id": "AZ1039N048",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N049",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N050",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N051",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N052",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N053",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N054",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N055",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N056",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N057",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N058",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N059",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N060",
+        "label": "Is Hide Navigation",
+        "sqlName": "isHideNavigation"
+      },
+      {
+        "id": "AZ1039N061",
+        "label": "Is Hide Lookup",
+        "sqlName": "isHideLookup"
+      },
+      {
+        "id": "AZ1039N062",
+        "label": "Is Hide New",
+        "sqlName": "isHideNew"
+      },
+      {
+        "id": "AZ1039N063",
+        "label": "Is Hide Save",
+        "sqlName": "isHideSave"
+      },
+      {
+        "id": "AZ1039N064",
+        "label": "Is Hide Delete",
+        "sqlName": "isHideDelete"
+      },
+      {
+        "id": "AZ1039N065",
+        "label": "Is Hide Notes",
+        "sqlName": "isHideNotes"
+      },
+      {
+        "id": "AZ1039N066",
+        "label": "Is Hide Trace",
+        "sqlName": "isHideTrace"
+      },
+      {
+        "id": "AZ1039N067",
+        "label": "Is Hide Browse",
+        "sqlName": "isHideBrowse"
+      },
+      {
+        "id": "AZ1039N068",
+        "label": "Is Hide Print",
+        "sqlName": "isHidePrint"
+      },
+      {
+        "id": "AZ1039N069",
+        "label": "Is Hide Print Preview",
+        "sqlName": "isHidePrintPreview"
+      },
+      {
+        "id": "AZ1039N070",
+        "label": "Is Hide Help",
+        "sqlName": "isHideHelp"
+      },
+      {
+        "id": "AZ1039N071",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N072",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N073",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N074",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N075",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N076",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N077",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N078",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N079",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N080",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N081",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N082",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N083",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N084",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N085",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N086",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N087",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N088",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N089",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N090",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N091",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039N092",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1039N093",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1039N094",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1039N095",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1039N096",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1039X000",
+        "label": "Java Frame Key",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1039X001",
+        "label": "Description OK",
+        "sqlName": "descriptionOk"
+      }
+    ],
+    "AZ1439": [
+      {
+        "id": "AZ1439A000",
+        "label": "Tab Control Key",
+        "sqlName": "tabControlKey"
+      },
+      {
+        "id": "AZ1439A001",
+        "label": "Tab Control Desc",
+        "sqlName": "tabControlDesc"
+      },
+      {
+        "id": "AZ1439A002",
+        "label": "Title  from AZ1033",
+        "sqlName": "titleFromAz1033"
+      },
+      {
+        "id": "AZ1439A003",
+        "label": "Control Flags",
+        "sqlName": "controlFlags"
+      },
+      {
+        "id": "AZ1439A004",
+        "label": "Event Mask",
+        "sqlName": "eventMask"
+      },
+      {
+        "id": "AZ1439A005",
+        "label": "Image ID",
+        "sqlName": "imageId"
+      },
+      {
+        "id": "AZ1439A006",
+        "label": "Background Color ID",
+        "sqlName": "backgroundColorId"
+      },
+      {
+        "id": "AZ1439A007",
+        "label": "ForeGround Color ID",
+        "sqlName": "foregroundColorId"
+      },
+      {
+        "id": "AZ1439A008",
+        "label": "FontFace",
+        "sqlName": "fontface"
+      },
+      {
+        "id": "AZ1439A009",
+        "label": "Font Style ID",
+        "sqlName": "fontStyleId"
+      },
+      {
+        "id": "AZ1439A010",
+        "label": "Justify Text",
+        "sqlName": "justifyText"
+      },
+      {
+        "id": "AZ1439A011",
+        "label": "Module ID2",
+        "sqlName": "moduleId2"
+      },
+      {
+        "id": "AZ1439A012",
+        "label": "Table ID2",
+        "sqlName": "tableId2"
+      },
+      {
+        "id": "AZ1439A013",
+        "label": "Screen ID",
+        "sqlName": "screenId"
+      },
+      {
+        "id": "AZ1439A014",
+        "label": "Subroutine  ON_SELECT",
+        "sqlName": "subroutineOn_select"
+      },
+      {
+        "id": "AZ1439A015",
+        "label": "Tab Object  TabZero",
+        "sqlName": "tabObjectTabzero"
+      },
+      {
+        "id": "AZ1439A016",
+        "label": "TAB    0",
+        "sqlName": "tab0"
+      },
+      {
+        "id": "AZ1439A017",
+        "label": "Tab Label  TAB_CONTROL_ZERO",
+        "sqlName": "tabLabelTab_control_zero"
+      },
+      {
+        "id": "AZ1439A018",
+        "label": "Tab Var   TAB_ZERO_STATE",
+        "sqlName": "tabVarTab_zero_state"
+      },
+      {
+        "id": "AZ1439A019",
+        "label": "TabMen editor",
+        "sqlName": "tabmenEditor"
+      },
+      {
+        "id": "AZ1439A020",
+        "label": "Enable Feature",
+        "sqlName": "enableFeature"
+      },
+      {
+        "id": "AZ1439A021",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439A022",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1439A023",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439A024",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1439C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1439C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1439C002",
+        "label": "Java Frame ID",
+        "sqlName": "javaFrameId"
+      },
+      {
+        "id": "AZ1439C003",
+        "label": "Tab Control ID",
+        "sqlName": "tabControlId"
+      },
+      {
+        "id": "AZ1439N000",
+        "label": "Tab",
+        "sqlName": "tab"
+      },
+      {
+        "id": "AZ1439N001",
+        "label": "Is Attachment Tab",
+        "sqlName": "isAttachmentTab"
+      },
+      {
+        "id": "AZ1439N002",
+        "label": "Is Expand Frame Size",
+        "sqlName": "isExpandFrameSize"
+      },
+      {
+        "id": "AZ1439N003",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N004",
+        "label": "Is Skip Parent Read for Lookups",
+        "sqlName": "isSkipParentReadForLookups"
+      },
+      {
+        "id": "AZ1439N005",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N006",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N007",
+        "label": "Font Size",
+        "sqlName": "fontSize"
+      },
+      {
+        "id": "AZ1439N008",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N009",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N010",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N011",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N012",
+        "label": "Control ID  ADD",
+        "sqlName": "controlIdAdd"
+      },
+      {
+        "id": "AZ1439N013",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N014",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N015",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N016",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N017",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N018",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N019",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N020",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N021",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N022",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N023",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N024",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N025",
+        "label": "Is Show Modus",
+        "sqlName": "isShowModus"
+      },
+      {
+        "id": "AZ1439N026",
+        "label": "Is Edit Modus",
+        "sqlName": "isEditModus"
+      },
+      {
+        "id": "AZ1439N027",
+        "label": "Is No Modus",
+        "sqlName": "isNoModus"
+      },
+      {
+        "id": "AZ1439N028",
+        "label": "Is Key Modus",
+        "sqlName": "isKeyModus"
+      },
+      {
+        "id": "AZ1439N029",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N030",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N031",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N032",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N033",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N034",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N035",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N036",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N037",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N038",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N039",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N040",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N041",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N042",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N043",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1439N044",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1439N045",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1439N046",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1439N047",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1439N048",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1439X000",
+        "label": "Tab Control Key",
+        "sqlName": ""
+      }
+    ],
+    "AZ1333": [
+      {
+        "id": "AZ1333A000",
+        "label": "Screen Field Key",
+        "sqlName": "screenFieldKey"
+      },
+      {
+        "id": "AZ1333A001",
+        "label": "Screen Field Desc",
+        "sqlName": "screenFieldDesc"
+      },
+      {
+        "id": "AZ1333A002",
+        "label": "Module ID2",
+        "sqlName": "moduleId2"
+      },
+      {
+        "id": "AZ1333A003",
+        "label": "Table ID2",
+        "sqlName": "tableId2"
+      },
+      {
+        "id": "AZ1333A004",
+        "label": "Field ID2",
+        "sqlName": "fieldId2"
+      },
+      {
+        "id": "AZ1333A005",
+        "label": "Key Field ID",
+        "sqlName": "keyFieldId"
+      },
+      {
+        "id": "AZ1333A006",
+        "label": "Default Prompt",
+        "sqlName": "defaultPrompt"
+      },
+      {
+        "id": "AZ1333A007",
+        "label": "Mask for Data",
+        "sqlName": "maskForData"
+      },
+      {
+        "id": "AZ1333A008",
+        "label": "Label",
+        "sqlName": "label"
+      },
+      {
+        "id": "AZ1333A009",
+        "label": "Data Attribute ID",
+        "sqlName": "dataAttributeId"
+      },
+      {
+        "id": "AZ1333A010",
+        "label": "Desc Attribute ID",
+        "sqlName": "descAttributeId"
+      },
+      {
+        "id": "AZ1333A011",
+        "label": "Label Attribute",
+        "sqlName": "labelAttribute"
+      },
+      {
+        "id": "AZ1333A012",
+        "label": "Field Group",
+        "sqlName": "fieldGroup"
+      },
+      {
+        "id": "AZ1333A013",
+        "label": "VPane",
+        "sqlName": "vpane"
+      },
+      {
+        "id": "AZ1333A014",
+        "label": "HPane",
+        "sqlName": "hpane"
+      },
+      {
+        "id": "AZ1333A015",
+        "label": "After Routine",
+        "sqlName": "afterRoutine"
+      },
+      {
+        "id": "AZ1333A016",
+        "label": "Lookup ID",
+        "sqlName": "lookupId"
+      },
+      {
+        "id": "AZ1333A017",
+        "label": "Field Rule ID",
+        "sqlName": "fieldRuleId"
+      },
+      {
+        "id": "AZ1333A018",
+        "label": "Dom Routine",
+        "sqlName": "domRoutine"
+      },
+      {
+        "id": "AZ1333A019",
+        "label": "Before Routine Parameters",
+        "sqlName": "beforeRoutineParameters"
+      },
+      {
+        "id": "AZ1333A020",
+        "label": "After Routine Parameters",
+        "sqlName": "afterRoutineParameters"
+      },
+      {
+        "id": "AZ1333A021",
+        "label": "DOM Routine Parameters",
+        "sqlName": "domRoutineParameters"
+      },
+      {
+        "id": "AZ1333A022",
+        "label": "Action on Routine Error",
+        "sqlName": "actionOnRoutineError"
+      },
+      {
+        "id": "AZ1333A023",
+        "label": "Rule Condition",
+        "sqlName": "ruleCondition"
+      },
+      {
+        "id": "AZ1333A024",
+        "label": "Field Contents Save",
+        "sqlName": "fieldContentsSave"
+      },
+      {
+        "id": "AZ1333A025",
+        "label": "Default Value",
+        "sqlName": "defaultValue"
+      },
+      {
+        "id": "AZ1333A026",
+        "label": "Default Condition",
+        "sqlName": "defaultCondition"
+      },
+      {
+        "id": "AZ1333A027",
+        "label": "RequireEntryCondition",
+        "sqlName": "requireentrycondition"
+      },
+      {
+        "id": "AZ1333A028",
+        "label": "After SubRoutine",
+        "sqlName": "afterSubroutine"
+      },
+      {
+        "id": "AZ1333A029",
+        "label": "Dom SubRoutine",
+        "sqlName": "domSubroutine"
+      },
+      {
+        "id": "AZ1333A030",
+        "label": "Control Type ID",
+        "sqlName": "controlTypeId"
+      },
+      {
+        "id": "AZ1333A031",
+        "label": "Before Parameters",
+        "sqlName": "beforeParameters"
+      },
+      {
+        "id": "AZ1333A032",
+        "label": "After Parameters",
+        "sqlName": "afterParameters"
+      },
+      {
+        "id": "AZ1333A033",
+        "label": "Enable Condition",
+        "sqlName": "enableCondition"
+      },
+      {
+        "id": "AZ1333A034",
+        "label": "After Routine Condition",
+        "sqlName": "afterRoutineCondition"
+      },
+      {
+        "id": "AZ1333A035",
+        "label": "Force Condition",
+        "sqlName": "forceCondition"
+      },
+      {
+        "id": "AZ1333A036",
+        "label": "Before Routine Condition",
+        "sqlName": "beforeRoutineCondition"
+      },
+      {
+        "id": "AZ1333A037",
+        "label": "Before Routine",
+        "sqlName": "beforeRoutine"
+      },
+      {
+        "id": "AZ1333A038",
+        "label": "Before SubRoutine",
+        "sqlName": "beforeSubroutine"
+      },
+      {
+        "id": "AZ1333A039",
+        "label": "Scroll Box ID",
+        "sqlName": "scrollBoxId"
+      },
+      {
+        "id": "AZ1333A040",
+        "label": "Module ID 3",
+        "sqlName": "moduleId3"
+      },
+      {
+        "id": "AZ1333A041",
+        "label": "Table ID3",
+        "sqlName": "tableId3"
+      },
+      {
+        "id": "AZ1333A042",
+        "label": "Lookup ID3",
+        "sqlName": "lookupId3"
+      },
+      {
+        "id": "AZ1333A043",
+        "label": "Java Before Class",
+        "sqlName": "javaBeforeClass"
+      },
+      {
+        "id": "AZ1333A044",
+        "label": "Java After Class",
+        "sqlName": "javaAfterClass"
+      },
+      {
+        "id": "AZ1333A045",
+        "label": "Java Default",
+        "sqlName": "javaDefault"
+      },
+      {
+        "id": "AZ1333A046",
+        "label": "Before Method",
+        "sqlName": "beforeMethod"
+      },
+      {
+        "id": "AZ1333A047",
+        "label": "After Method",
+        "sqlName": "afterMethod"
+      },
+      {
+        "id": "AZ1333A048",
+        "label": "Java Enable Condition",
+        "sqlName": "javaEnableCondition"
+      },
+      {
+        "id": "AZ1333A049",
+        "label": "Language ID",
+        "sqlName": "languageId"
+      },
+      {
+        "id": "AZ1333A050",
+        "label": "Label FontFace",
+        "sqlName": "labelFontface"
+      },
+      {
+        "id": "AZ1333A051",
+        "label": "Label FontType",
+        "sqlName": "labelFonttype"
+      },
+      {
+        "id": "AZ1333A052",
+        "label": "Label FontColor",
+        "sqlName": "labelFontcolor"
+      },
+      {
+        "id": "AZ1333A053",
+        "label": "Label Java Attribute",
+        "sqlName": "labelJavaAttribute"
+      },
+      {
+        "id": "AZ1333A054",
+        "label": "Java Disable Feature",
+        "sqlName": "javaDisableFeature"
+      },
+      {
+        "id": "AZ1333A055",
+        "label": "Data FontFace",
+        "sqlName": "dataFontface"
+      },
+      {
+        "id": "AZ1333A056",
+        "label": "Data FontType",
+        "sqlName": "dataFonttype"
+      },
+      {
+        "id": "AZ1333A057",
+        "label": "Data FontColor",
+        "sqlName": "dataFontcolor"
+      },
+      {
+        "id": "AZ1333A058",
+        "label": "Data Java Attribute",
+        "sqlName": "dataJavaAttribute"
+      },
+      {
+        "id": "AZ1333A059",
+        "label": "Java Enable Feature",
+        "sqlName": "javaEnableFeature"
+      },
+      {
+        "id": "AZ1333A060",
+        "label": "Desc FontFace",
+        "sqlName": "descFontface"
+      },
+      {
+        "id": "AZ1333A061",
+        "label": "Desc FontType",
+        "sqlName": "descFonttype"
+      },
+      {
+        "id": "AZ1333A062",
+        "label": "Desc FontColor",
+        "sqlName": "descFontcolor"
+      },
+      {
+        "id": "AZ1333A063",
+        "label": "Desc Java Atribute",
+        "sqlName": "descJavaAtribute"
+      },
+      {
+        "id": "AZ1333A064",
+        "label": "Java Show Feature",
+        "sqlName": "javaShowFeature"
+      },
+      {
+        "id": "AZ1333A065",
+        "label": "Gain Focus Enable Feature",
+        "sqlName": "gainFocusEnableFeature"
+      },
+      {
+        "id": "AZ1333A066",
+        "label": "Lost Focus Enable Feature",
+        "sqlName": "lostFocusEnableFeature"
+      },
+      {
+        "id": "AZ1333A067",
+        "label": "Java Format Mask",
+        "sqlName": "javaFormatMask"
+      },
+      {
+        "id": "AZ1333A068",
+        "label": "Key Field Module",
+        "sqlName": "keyFieldModule"
+      },
+      {
+        "id": "AZ1333A069",
+        "label": "Key Field Table",
+        "sqlName": "keyFieldTable"
+      },
+      {
+        "id": "AZ1333A070",
+        "label": "Format Tags ID",
+        "sqlName": "formatTagsId"
+      },
+      {
+        "id": "AZ1333A071",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A072",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A073",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A074",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A075",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A076",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A077",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A078",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A079",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A080",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A081",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A082",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A083",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A084",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A085",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A086",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1333A087",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333A088",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1333C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1333C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1333C002",
+        "label": "Screen Form ID",
+        "sqlName": "screenFormId"
+      },
+      {
+        "id": "AZ1333C003",
+        "label": "Screen Field ID",
+        "sqlName": "screenFieldId"
+      },
+      {
+        "id": "AZ1333N000",
+        "label": "Is Data Read Record",
+        "sqlName": "isDataReadRecord"
+      },
+      {
+        "id": "AZ1333N001",
+        "label": "Data Column",
+        "sqlName": "dataColumn"
+      },
+      {
+        "id": "AZ1333N002",
+        "label": "Data Row",
+        "sqlName": "dataRow"
+      },
+      {
+        "id": "AZ1333N003",
+        "label": "Data Length",
+        "sqlName": "dataLength"
+      },
+      {
+        "id": "AZ1333N004",
+        "label": "Description Column",
+        "sqlName": "descriptionColumn"
+      },
+      {
+        "id": "AZ1333N005",
+        "label": "Description Row",
+        "sqlName": "descriptionRow"
+      },
+      {
+        "id": "AZ1333N006",
+        "label": "Description Length",
+        "sqlName": "descriptionLength"
+      },
+      {
+        "id": "AZ1333N007",
+        "label": "Label Column",
+        "sqlName": "labelColumn"
+      },
+      {
+        "id": "AZ1333N008",
+        "label": "Label Row",
+        "sqlName": "labelRow"
+      },
+      {
+        "id": "AZ1333N009",
+        "label": "Label Length",
+        "sqlName": "labelLength"
+      },
+      {
+        "id": "AZ1333N010",
+        "label": "Label Object Width",
+        "sqlName": "labelObjectWidth"
+      },
+      {
+        "id": "AZ1333N011",
+        "label": "Label Object Height",
+        "sqlName": "labelObjectHeight"
+      },
+      {
+        "id": "AZ1333N012",
+        "label": "Label X Tweak",
+        "sqlName": "labelXTweak"
+      },
+      {
+        "id": "AZ1333N013",
+        "label": "Label Y Tweak",
+        "sqlName": "labelYTweak"
+      },
+      {
+        "id": "AZ1333N014",
+        "label": "Is Label Object Disable",
+        "sqlName": "isLabelObjectDisable"
+      },
+      {
+        "id": "AZ1333N015",
+        "label": "Is Label Object Invisible",
+        "sqlName": "isLabelObjectInvisible"
+      },
+      {
+        "id": "AZ1333N016",
+        "label": "Is Label Client Edge",
+        "sqlName": "isLabelClientEdge"
+      },
+      {
+        "id": "AZ1333N017",
+        "label": "Label Size",
+        "sqlName": "labelSize"
+      },
+      {
+        "id": "AZ1333N018",
+        "label": "Is SetFocus Here",
+        "sqlName": "isSetfocusHere"
+      },
+      {
+        "id": "AZ1333N019",
+        "label": "Column_",
+        "sqlName": "column_"
+      },
+      {
+        "id": "AZ1333N020",
+        "label": "Data Object Width",
+        "sqlName": "dataObjectWidth"
+      },
+      {
+        "id": "AZ1333N021",
+        "label": "Data Object Height",
+        "sqlName": "dataObjectHeight"
+      },
+      {
+        "id": "AZ1333N022",
+        "label": "Data X Tweak",
+        "sqlName": "dataXTweak"
+      },
+      {
+        "id": "AZ1333N023",
+        "label": "Data Y Tweak",
+        "sqlName": "dataYTweak"
+      },
+      {
+        "id": "AZ1333N024",
+        "label": "Is Data Object Disable",
+        "sqlName": "isDataObjectDisable"
+      },
+      {
+        "id": "AZ1333N025",
+        "label": "Is Data Object Invisible",
+        "sqlName": "isDataObjectInvisible"
+      },
+      {
+        "id": "AZ1333N026",
+        "label": "Is Data Client Edge",
+        "sqlName": "isDataClientEdge"
+      },
+      {
+        "id": "AZ1333N027",
+        "label": "Data Size",
+        "sqlName": "dataSize"
+      },
+      {
+        "id": "AZ1333N028",
+        "label": "DataW",
+        "sqlName": "dataw"
+      },
+      {
+        "id": "AZ1333N029",
+        "label": "DataH",
+        "sqlName": "datah"
+      },
+      {
+        "id": "AZ1333N030",
+        "label": "Desc Object Width",
+        "sqlName": "descObjectWidth"
+      },
+      {
+        "id": "AZ1333N031",
+        "label": "Desc Object Height",
+        "sqlName": "descObjectHeight"
+      },
+      {
+        "id": "AZ1333N032",
+        "label": "Desc X Tweak",
+        "sqlName": "descXTweak"
+      },
+      {
+        "id": "AZ1333N033",
+        "label": "Desc Y Tweak",
+        "sqlName": "descYTweak"
+      },
+      {
+        "id": "AZ1333N034",
+        "label": "Is Desc Object Disable",
+        "sqlName": "isDescObjectDisable"
+      },
+      {
+        "id": "AZ1333N035",
+        "label": "Is Desc Object Invisible",
+        "sqlName": "isDescObjectInvisible"
+      },
+      {
+        "id": "AZ1333N036",
+        "label": "Is Desc Client Edge",
+        "sqlName": "isDescClientEdge"
+      },
+      {
+        "id": "AZ1333N037",
+        "label": "Desc Size",
+        "sqlName": "descSize"
+      },
+      {
+        "id": "AZ1333N038",
+        "label": "Is AutoShow Lookup",
+        "sqlName": "isAutoshowLookup"
+      },
+      {
+        "id": "AZ1333N039",
+        "label": "Is Ignore Time",
+        "sqlName": "isIgnoreTime"
+      },
+      {
+        "id": "AZ1333N040",
+        "label": "List Box Width",
+        "sqlName": "listBoxWidth"
+      },
+      {
+        "id": "AZ1333N041",
+        "label": "List Box Height",
+        "sqlName": "listBoxHeight"
+      },
+      {
+        "id": "AZ1333N042",
+        "label": "List Box X Pos",
+        "sqlName": "listBoxXPos"
+      },
+      {
+        "id": "AZ1333N043",
+        "label": "List Box Y Pos",
+        "sqlName": "listBoxYPos"
+      },
+      {
+        "id": "AZ1333N044",
+        "label": "Is List Box Disable",
+        "sqlName": "isListBoxDisable"
+      },
+      {
+        "id": "AZ1333N045",
+        "label": "Is List Box Invisible",
+        "sqlName": "isListBoxInvisible"
+      },
+      {
+        "id": "AZ1333N046",
+        "label": "Is List Box Client Edge",
+        "sqlName": "isListBoxClientEdge"
+      },
+      {
+        "id": "AZ1333N047",
+        "label": "Focus Flow Order",
+        "sqlName": "focusFlowOrder"
+      },
+      {
+        "id": "AZ1333N048",
+        "label": "Is Clear on False",
+        "sqlName": "isClearOnFalse"
+      },
+      {
+        "id": "AZ1333N049",
+        "label": "Is Conditional Show",
+        "sqlName": "isConditionalShow"
+      },
+      {
+        "id": "AZ1333N050",
+        "label": "Is Stop  J",
+        "sqlName": "isStopJ"
+      },
+      {
+        "id": "AZ1333N051",
+        "label": "Is Enable Record Copy",
+        "sqlName": "isEnableRecordCopy"
+      },
+      {
+        "id": "AZ1333N052",
+        "label": "Is Enable Control",
+        "sqlName": "isEnableControl"
+      },
+      {
+        "id": "AZ1333N053",
+        "label": "Is Lookup on DOM",
+        "sqlName": "isLookupOnDom"
+      },
+      {
+        "id": "AZ1333N054",
+        "label": "Is Repaint Display",
+        "sqlName": "isRepaintDisplay"
+      },
+      {
+        "id": "AZ1333N055",
+        "label": "Is Ignore Control",
+        "sqlName": "isIgnoreControl"
+      },
+      {
+        "id": "AZ1333N056",
+        "label": "Is Save Gui Settings",
+        "sqlName": "isSaveGuiSettings"
+      },
+      {
+        "id": "AZ1333N057",
+        "label": "Is Overwrite Data",
+        "sqlName": "isOverwriteData"
+      },
+      {
+        "id": "AZ1333N058",
+        "label": "Is Edit Options",
+        "sqlName": "isEditOptions"
+      },
+      {
+        "id": "AZ1333N059",
+        "label": "Is Refresh Pseudo Variables",
+        "sqlName": "isRefreshPseudoVariables"
+      },
+      {
+        "id": "AZ1333N060",
+        "label": "Is Create Missing Record",
+        "sqlName": "isCreateMissingRecord"
+      },
+      {
+        "id": "AZ1333N061",
+        "label": "Is UnPin Label",
+        "sqlName": "isUnpinLabel"
+      },
+      {
+        "id": "AZ1333N062",
+        "label": "Is Cancel Related Read",
+        "sqlName": "isCancelRelatedRead"
+      },
+      {
+        "id": "AZ1333N063",
+        "label": "Is Freeze Label",
+        "sqlName": "isFreezeLabel"
+      },
+      {
+        "id": "AZ1333N064",
+        "label": "Is Edit Only",
+        "sqlName": "isEditOnly"
+      },
+      {
+        "id": "AZ1333N065",
+        "label": "Is Cancel P",
+        "sqlName": "isCancelP"
+      },
+      {
+        "id": "AZ1333N066",
+        "label": "Is hide input",
+        "sqlName": "isHideInput"
+      },
+      {
+        "id": "AZ1333N067",
+        "label": "Is Disable Lookup",
+        "sqlName": "isDisableLookup"
+      },
+      {
+        "id": "AZ1333N068",
+        "label": "Is Use notes field",
+        "sqlName": "isUseNotesField"
+      },
+      {
+        "id": "AZ1333N069",
+        "label": "Numeric Precision",
+        "sqlName": "numericPrecision"
+      },
+      {
+        "id": "AZ1333N070",
+        "label": "Is Repaint on Lost Focus",
+        "sqlName": "isRepaintOnLostFocus"
+      },
+      {
+        "id": "AZ1333N071",
+        "label": "Is Skip validating foreign key",
+        "sqlName": "isSkipValidatingForeignKey"
+      },
+      {
+        "id": "AZ1333N072",
+        "label": "Is Disable Horizontal Scroll",
+        "sqlName": "isDisableHorizontalScroll"
+      },
+      {
+        "id": "AZ1333N073",
+        "label": "Is Disable Vertical Scroll",
+        "sqlName": "isDisableVerticalScroll"
+      },
+      {
+        "id": "AZ1333N074",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N075",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N076",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N077",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N078",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N079",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N080",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N081",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N082",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N083",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333N084",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1333N085",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1333N086",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1333N087",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1333N088",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1333X000",
+        "label": "Screen Field Key",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333X001",
+        "label": "Module File Field",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333X002",
+        "label": "Label Col-Row-Len",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333X003",
+        "label": "Data Col-Row-Len",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1333X004",
+        "label": "Desc Col-Row-Len",
+        "sqlName": ""
+      }
+    ],
+    "AZ1633": [
+      {
+        "id": "AZ1633A000",
+        "label": "Screen Object Key",
+        "sqlName": "screenObjectKey"
+      },
+      {
+        "id": "AZ1633A001",
+        "label": "Screen Object Desc",
+        "sqlName": "screenObjectDesc"
+      },
+      {
+        "id": "AZ1633A002",
+        "label": "Object ID",
+        "sqlName": "objectId"
+      },
+      {
+        "id": "AZ1633A003",
+        "label": "Top Title",
+        "sqlName": "topTitle"
+      },
+      {
+        "id": "AZ1633A004",
+        "label": "Top Title Justify",
+        "sqlName": "topTitleJustify"
+      },
+      {
+        "id": "AZ1633A005",
+        "label": "Bottom Title",
+        "sqlName": "bottomTitle"
+      },
+      {
+        "id": "AZ1633A006",
+        "label": "Bottom Title Justify",
+        "sqlName": "bottomTitleJustify"
+      },
+      {
+        "id": "AZ1633A007",
+        "label": "Attribute ID",
+        "sqlName": "attributeId"
+      },
+      {
+        "id": "AZ1633A008",
+        "label": "Java Border Edge",
+        "sqlName": "javaBorderEdge"
+      },
+      {
+        "id": "AZ1633A009",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A010",
+        "label": "Module ID2",
+        "sqlName": "moduleId2"
+      },
+      {
+        "id": "AZ1633A011",
+        "label": "Table ID 2",
+        "sqlName": "tableId2"
+      },
+      {
+        "id": "AZ1633A012",
+        "label": "Lookup ID2",
+        "sqlName": "lookupId2"
+      },
+      {
+        "id": "AZ1633A013",
+        "label": "Default Command in Scroll Box",
+        "sqlName": "defaultCommandInScrollBox"
+      },
+      {
+        "id": "AZ1633A014",
+        "label": "Edit screen",
+        "sqlName": "editScreen"
+      },
+      {
+        "id": "AZ1633A015",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A016",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A017",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A018",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A019",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A020",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A021",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A022",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1633A023",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1633A024",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1633C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1633C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1633C002",
+        "label": "Screen Form ID",
+        "sqlName": "screenFormId"
+      },
+      {
+        "id": "AZ1633C003",
+        "label": "Screen Object ID",
+        "sqlName": "screenObjectId"
+      },
+      {
+        "id": "AZ1633N000",
+        "label": "Start Column",
+        "sqlName": "startColumn"
+      },
+      {
+        "id": "AZ1633N001",
+        "label": "Column Count",
+        "sqlName": "columnCount"
+      },
+      {
+        "id": "AZ1633N002",
+        "label": "Start Row",
+        "sqlName": "startRow"
+      },
+      {
+        "id": "AZ1633N003",
+        "label": "num Rows",
+        "sqlName": "numRows"
+      },
+      {
+        "id": "AZ1633N004",
+        "label": "Is Header End Line",
+        "sqlName": "isHeaderEndLine"
+      },
+      {
+        "id": "AZ1633N005",
+        "label": "Scroll",
+        "sqlName": "scroll"
+      },
+      {
+        "id": "AZ1633N006",
+        "label": "Line",
+        "sqlName": "line"
+      },
+      {
+        "id": "AZ1633N007",
+        "label": "Box",
+        "sqlName": "box"
+      },
+      {
+        "id": "AZ1633N008",
+        "label": "Window Object",
+        "sqlName": "windowObject"
+      },
+      {
+        "id": "AZ1633N009",
+        "label": "Is Search Box",
+        "sqlName": "isSearchBox"
+      },
+      {
+        "id": "AZ1633N010",
+        "label": "Pen Width",
+        "sqlName": "penWidth"
+      },
+      {
+        "id": "AZ1633N011",
+        "label": "X Pos",
+        "sqlName": "xPos"
+      },
+      {
+        "id": "AZ1633N012",
+        "label": "Y Pos",
+        "sqlName": "yPos"
+      },
+      {
+        "id": "AZ1633N013",
+        "label": "Width",
+        "sqlName": "width"
+      },
+      {
+        "id": "AZ1633N014",
+        "label": "Height",
+        "sqlName": "height"
+      },
+      {
+        "id": "AZ1633N015",
+        "label": "Is Vertical Pane",
+        "sqlName": "isVerticalPane"
+      },
+      {
+        "id": "AZ1633N016",
+        "label": "Is Horizontal Pane",
+        "sqlName": "isHorizontalPane"
+      },
+      {
+        "id": "AZ1633N017",
+        "label": "Is Image",
+        "sqlName": "isImage"
+      },
+      {
+        "id": "AZ1633N018",
+        "label": "Is Chart",
+        "sqlName": "isChart"
+      },
+      {
+        "id": "AZ1633N019",
+        "label": "Status Bar",
+        "sqlName": "statusBar"
+      },
+      {
+        "id": "AZ1633N020",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1633N021",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1633N022",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1633N023",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1633N024",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1633X000",
+        "label": "Screen Object Key",
+        "sqlName": ""
+      }
+    ],
+    "AZ1339": [
+      {
+        "id": "AZ1339A000",
+        "label": "Tool Button Key",
+        "sqlName": "toolButtonKey"
+      },
+      {
+        "id": "AZ1339A001",
+        "label": "Tool Button Desc",
+        "sqlName": "toolButtonDesc"
+      },
+      {
+        "id": "AZ1339A002",
+        "label": "Title",
+        "sqlName": "title"
+      },
+      {
+        "id": "AZ1339A003",
+        "label": "Control Flags",
+        "sqlName": "controlFlags"
+      },
+      {
+        "id": "AZ1339A004",
+        "label": "Event Mask",
+        "sqlName": "eventMask"
+      },
+      {
+        "id": "AZ1339A005",
+        "label": "Image ID",
+        "sqlName": "imageId"
+      },
+      {
+        "id": "AZ1339A006",
+        "label": "Color 1 ID",
+        "sqlName": "color1Id"
+      },
+      {
+        "id": "AZ1339A007",
+        "label": "Color 2 ID",
+        "sqlName": "color2Id"
+      },
+      {
+        "id": "AZ1339A008",
+        "label": "FontFace",
+        "sqlName": "fontface"
+      },
+      {
+        "id": "AZ1339A009",
+        "label": "Font Style ID",
+        "sqlName": "fontStyleId"
+      },
+      {
+        "id": "AZ1339A010",
+        "label": "Justify Text",
+        "sqlName": "justifyText"
+      },
+      {
+        "id": "AZ1339A011",
+        "label": "Control Type ID",
+        "sqlName": "controlTypeId"
+      },
+      {
+        "id": "AZ1339A012",
+        "label": "Object Group ID",
+        "sqlName": "objectGroupId"
+      },
+      {
+        "id": "AZ1339A013",
+        "label": "Standard Control ID",
+        "sqlName": "standardControlId"
+      },
+      {
+        "id": "AZ1339A014",
+        "label": "Subroutine",
+        "sqlName": "subroutine"
+      },
+      {
+        "id": "AZ1339A015",
+        "label": "Program ID",
+        "sqlName": "programId"
+      },
+      {
+        "id": "AZ1339A016",
+        "label": "Java Method",
+        "sqlName": "javaMethod"
+      },
+      {
+        "id": "AZ1339A017",
+        "label": "Menu ID",
+        "sqlName": "menuId"
+      },
+      {
+        "id": "AZ1339A018",
+        "label": "Menu Item",
+        "sqlName": "menuItem"
+      },
+      {
+        "id": "AZ1339A019",
+        "label": "Mnemonic",
+        "sqlName": "mnemonic"
+      },
+      {
+        "id": "AZ1339A020",
+        "label": "Java Action on press",
+        "sqlName": "javaActionOnPress"
+      },
+      {
+        "id": "AZ1339A021",
+        "label": "Arguments",
+        "sqlName": "arguments"
+      },
+      {
+        "id": "AZ1339A022",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A023",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A024",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A025",
+        "label": "KeyBoard Shortcut",
+        "sqlName": "keyboardShortcut"
+      },
+      {
+        "id": "AZ1339A026",
+        "label": "Enable Feature",
+        "sqlName": "enableFeature"
+      },
+      {
+        "id": "AZ1339A027",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A028",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A029",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A030",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A031",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A032",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A033",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A034",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1339A035",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339A036",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1339C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1339C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1339C002",
+        "label": "Java Frame ID",
+        "sqlName": "javaFrameId"
+      },
+      {
+        "id": "AZ1339C003",
+        "label": "Tool Button ID",
+        "sqlName": "toolButtonId"
+      },
+      {
+        "id": "AZ1339N000",
+        "label": "Location X",
+        "sqlName": "locationX"
+      },
+      {
+        "id": "AZ1339N001",
+        "label": "Location Y",
+        "sqlName": "locationY"
+      },
+      {
+        "id": "AZ1339N002",
+        "label": "Size W",
+        "sqlName": "sizeW"
+      },
+      {
+        "id": "AZ1339N003",
+        "label": "Size H",
+        "sqlName": "sizeH"
+      },
+      {
+        "id": "AZ1339N004",
+        "label": "Clear Space",
+        "sqlName": "clearSpace"
+      },
+      {
+        "id": "AZ1339N005",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N006",
+        "label": "Padding Character  CHR",
+        "sqlName": "paddingCharacterChr"
+      },
+      {
+        "id": "AZ1339N007",
+        "label": "Font Size",
+        "sqlName": "fontSize"
+      },
+      {
+        "id": "AZ1339N008",
+        "label": "Rows  For Grid",
+        "sqlName": "rowsForGrid"
+      },
+      {
+        "id": "AZ1339N009",
+        "label": "Columns  For Grid",
+        "sqlName": "columnsForGrid"
+      },
+      {
+        "id": "AZ1339N010",
+        "label": "Is Disabled",
+        "sqlName": "isDisabled"
+      },
+      {
+        "id": "AZ1339N011",
+        "label": "Is Invisible",
+        "sqlName": "isInvisible"
+      },
+      {
+        "id": "AZ1339N012",
+        "label": "Control ID  ADD",
+        "sqlName": "controlIdAdd"
+      },
+      {
+        "id": "AZ1339N013",
+        "label": "Is Client Edge",
+        "sqlName": "isClientEdge"
+      },
+      {
+        "id": "AZ1339N014",
+        "label": "Is Raised Edge",
+        "sqlName": "isRaisedEdge"
+      },
+      {
+        "id": "AZ1339N015",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N016",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N017",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N018",
+        "label": "Is Add Menu Seperator After",
+        "sqlName": "isAddMenuSeperatorAfter"
+      },
+      {
+        "id": "AZ1339N019",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N020",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N021",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N022",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N023",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N024",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N025",
+        "label": "Is Show Modus",
+        "sqlName": "isShowModus"
+      },
+      {
+        "id": "AZ1339N026",
+        "label": "Is Edit Modus",
+        "sqlName": "isEditModus"
+      },
+      {
+        "id": "AZ1339N027",
+        "label": "Is No Modus",
+        "sqlName": "isNoModus"
+      },
+      {
+        "id": "AZ1339N028",
+        "label": "Is Key Modus",
+        "sqlName": "isKeyModus"
+      },
+      {
+        "id": "AZ1339N029",
+        "label": "Is Accelerator_Control",
+        "sqlName": "isAccelerator_control"
+      },
+      {
+        "id": "AZ1339N030",
+        "label": "Is Accelerator_Alt",
+        "sqlName": "isAccelerator_alt"
+      },
+      {
+        "id": "AZ1339N031",
+        "label": "Is Accelerator_Shift",
+        "sqlName": "isAccelerator_shift"
+      },
+      {
+        "id": "AZ1339N032",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N033",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N034",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N035",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N036",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N037",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N038",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N039",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N040",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N041",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N042",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N043",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1339N044",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1339N045",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1339N046",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1339N047",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1339N048",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1339X000",
+        "label": "Tool Button Key",
+        "sqlName": ""
+      }
+    ],
+    "AZ1433": [
+      {
+        "id": "AZ1433A000",
+        "label": "Screen Code Key",
+        "sqlName": "screenCodeKey"
+      },
+      {
+        "id": "AZ1433A001",
+        "label": "Screen Code Desc",
+        "sqlName": "screenCodeDesc"
+      },
+      {
+        "id": "AZ1433A002",
+        "label": "Program ID",
+        "sqlName": "programId"
+      },
+      {
+        "id": "AZ1433A003",
+        "label": "SubRoutine ID",
+        "sqlName": "subroutineId"
+      },
+      {
+        "id": "AZ1433A004",
+        "label": "Code",
+        "sqlName": "code"
+      },
+      {
+        "id": "AZ1433A005",
+        "label": "Code",
+        "sqlName": "code"
+      },
+      {
+        "id": "AZ1433A006",
+        "label": "Code",
+        "sqlName": "code"
+      },
+      {
+        "id": "AZ1433A007",
+        "label": "Code",
+        "sqlName": "code"
+      },
+      {
+        "id": "AZ1433A008",
+        "label": "Code",
+        "sqlName": "code"
+      },
+      {
+        "id": "AZ1433A009",
+        "label": "Code",
+        "sqlName": "code"
+      },
+      {
+        "id": "AZ1433A010",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A011",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A012",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A013",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A014",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A015",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A016",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1433A017",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433A018",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1433C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1433C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1433C002",
+        "label": "Screen Form ID",
+        "sqlName": "screenFormId"
+      },
+      {
+        "id": "AZ1433C003",
+        "label": "Screen Code ID",
+        "sqlName": "screenCodeId"
+      },
+      {
+        "id": "AZ1433N000",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433N001",
+        "label": "Is View Screen",
+        "sqlName": "isViewScreen"
+      },
+      {
+        "id": "AZ1433N002",
+        "label": "Is Lookup Edit",
+        "sqlName": "isLookupEdit"
+      },
+      {
+        "id": "AZ1433N003",
+        "label": "Is Edit Screen",
+        "sqlName": "isEditScreen"
+      },
+      {
+        "id": "AZ1433N004",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433N005",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433N006",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433N007",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1433N008",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1433N009",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1433N010",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1433N011",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1433N012",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1433X000",
+        "label": "Screen Code Key",
+        "sqlName": ""
+      }
+    ],
+    "AZ1533": [
+      {
+        "id": "AZ1533A000",
+        "label": "Screen Test Key",
+        "sqlName": "screenTestKey"
+      },
+      {
+        "id": "AZ1533A001",
+        "label": "Screen Test Desc",
+        "sqlName": "screenTestDesc"
+      },
+      {
+        "id": "AZ1533A002",
+        "label": "Test Routine",
+        "sqlName": "testRoutine"
+      },
+      {
+        "id": "AZ1533A003",
+        "label": "Test Code 1",
+        "sqlName": "testCode1"
+      },
+      {
+        "id": "AZ1533A004",
+        "label": "Test Code 2",
+        "sqlName": "testCode2"
+      },
+      {
+        "id": "AZ1533A005",
+        "label": "Message ID",
+        "sqlName": "messageId"
+      },
+      {
+        "id": "AZ1533A006",
+        "label": "Action",
+        "sqlName": "action"
+      },
+      {
+        "id": "AZ1533A007",
+        "label": "Results Routine",
+        "sqlName": "resultsRoutine"
+      },
+      {
+        "id": "AZ1533A008",
+        "label": "Result Code 1",
+        "sqlName": "resultCode1"
+      },
+      {
+        "id": "AZ1533A009",
+        "label": "Result Code 2",
+        "sqlName": "resultCode2"
+      },
+      {
+        "id": "AZ1533A010",
+        "label": "Test SubRoutine",
+        "sqlName": "testSubroutine"
+      },
+      {
+        "id": "AZ1533A011",
+        "label": "Results SubRoutine",
+        "sqlName": "resultsSubroutine"
+      },
+      {
+        "id": "AZ1533A012",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533A013",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533A014",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533A015",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533A016",
+        "label": "Site ID",
+        "sqlName": "siteId"
+      },
+      {
+        "id": "AZ1533A017",
+        "label": "Reserved BDK",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533A018",
+        "label": "Revised By",
+        "sqlName": "revisedBy"
+      },
+      {
+        "id": "AZ1533C000",
+        "label": "Module ID",
+        "sqlName": "moduleId"
+      },
+      {
+        "id": "AZ1533C001",
+        "label": "Table ID",
+        "sqlName": "tableId"
+      },
+      {
+        "id": "AZ1533C002",
+        "label": "Screen Form ID",
+        "sqlName": "screenFormId"
+      },
+      {
+        "id": "AZ1533C003",
+        "label": "Screen Test ID",
+        "sqlName": "screenTestId"
+      },
+      {
+        "id": "AZ1533N000",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533N001",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533N002",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533N003",
+        "label": "N/A",
+        "sqlName": ""
+      },
+      {
+        "id": "AZ1533N004",
+        "label": "Is Hidden",
+        "sqlName": "isHidden"
+      },
+      {
+        "id": "AZ1533N005",
+        "label": "Is Select Tick",
+        "sqlName": "isSelectTick"
+      },
+      {
+        "id": "AZ1533N006",
+        "label": "Is Select Flag",
+        "sqlName": "isSelectFlag"
+      },
+      {
+        "id": "AZ1533N007",
+        "label": "Revised Time",
+        "sqlName": "revisedTime"
+      },
+      {
+        "id": "AZ1533N008",
+        "label": "Revised Date",
+        "sqlName": "revisedDate"
+      },
+      {
+        "id": "AZ1533X000",
+        "label": "Screen Test Key",
+        "sqlName": ""
+      }
+    ]
+  },
+  "containersWithoutSameNamedContentScreen": 288,
+  "sameNamedContentScreenExamples": [
+    "AP3010NEWNEW",
+    "AP30403PCREA",
+    "AP30403PMAST",
+    "AP3040BEYMAS",
+    "AP3040BEYSOF",
+    "AP3040CREATE"
+  ],
+  "connectedFrameButtonRecords": 42422,
+  "connectedTabRecords": 2800
+}

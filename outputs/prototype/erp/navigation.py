@@ -1,0 +1,118 @@
+from .relational_links import toolbar_links,menu_links
+"""Legacy menu graph and runtime routes, interpreted from imported metadata."""
+import re,threading
+from .auth import allowed
+from . import metadata as m
+from .toolbar import frame_actions,default_action,new_record_action
+from . import menu_permissions,menu_generator,native,production
+LOCK=threading.RLock();CACHE={}
+def _graph(user):
+ version=m.epoch();features,workflow_token=menu_permissions.state(user);cachekey=(version,user['group'],user['studio'],workflow_token)
+ with LOCK:
+  if cachekey in CACHE:return CACHE[cachekey]
+ definitions=m.records('AZ1033');screens={r['key_text']:{'id':r['key_text'],'title':r['strings'][1].strip()} for r in definitions}
+ browsers={r['key_text']:r for r in m.records('AZ1018')}
+ direct_targets={r['toolbar_key']:r for r in m.query('SELECT toolbar_key,frame_id,tab_id,container_key,legacy_program FROM '+toolbar_links())}
+ tools_by_toolbar={}
+ for tool in m.records('AZ1312'):tools_by_toolbar.setdefault(tool['key_text'][:12],[]).append(tool)
+ from .migration_policy import archived_note_log_tables
+ archived={t:'These legacy notes/logs have been archived. Use the current inline notes or application trace.' for t in archived_note_log_tables()}
+ browser_routes={}
+ def browser_route(browser,parameters=None):
+  table=browser[:6];header=browsers[browser];toolbar=(parameters or {}).get('toolbar') or header['strings'][27].strip() or 'MASTER';prefix=table+toolbar.ljust(6)
+  route_key=(browser,toolbar,(parameters or {}).get('editor'))
+  if route_key in browser_routes:return browser_routes[route_key]
+  actions=frame_actions(browser,user,direct_targets,header=header,tools=tools_by_toolbar.get(prefix,[]),toolbar=toolbar,features=features);edit=default_action(actions)
+  if (parameters or {}).get('editor')=='screen-container':
+   require_studio(user)
+   actions=[a for a in actions if a.get('studioOperation') in {'screen-edit','screen-new','screen-panel'}]
+   edit=next((a for a in actions if a.get('studioOperation')=='screen-edit'),None)
+  native_spec=native.definition(table)
+  if native_spec:
+   native.require_access(native_spec,user)
+   if not edit:
+    edit={'id':table+':edit','label':'Edit','screen':native_spec['editor'],'containerKey':native_spec['editor'],'tab':None,'create':False,'requiresSelection':True,'reason':None};actions.append(edit)
+   if native_spec.get('allowCreate'):actions.append(new_record_action({'id':table+':create','label':'New record','reason':None},native_spec['editor']))
+  value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};browser_routes[route_key]=value;return value
+ nodes=m.query('SELECT * FROM '+menu_links()+' WHERE active=TRUE ORDER BY sort_order,node_id')
+ root,result,routes=menu_generator.render(nodes,user,browsers,browser_route,features,archived)
+ # Resolve browser destinations reachable through authorized toolbar actions.
+ # Canonical MF4317 identities prevent cycles and require no new metadata table.
+ production_rows=m.records('MF4317');production_groups={r['key_text'].strip().casefold():r for r in m.records('MF4017')}
+ production_by_identity={}
+ for row in production_rows:production_by_identity.setdefault(production.identity(row['key_text']),[]).append(row)
+ queue=list(routes.values());visited=set()
+ for origin in queue:
+  for action in origin.get('frameActions',[]):
+   if action.get('kind')!='browser':continue
+   ref=action['productionReference']
+   if ref.get('selected'):candidates=production_rows if origin['table']=='MF4317' else []
+   else:candidates=production_by_identity.get(production.reference_identity(ref),[])
+   for row in candidates:
+    target_id='PRODUCTION:'+row['key_text'].strip()
+    if target_id in visited:continue
+    visited.add(target_id)
+    target=production.description(row,user,features,browsers,production_groups,version=version)
+    if not target or target.get('reason') or target['browser'][:6] in archived:continue
+    route={**browser_route(target['browser']),**target,'kind':'browser'};routes[target['id']]=route;queue.append(route)
+ if not root:
+  value={'root':None,'pages':{},'routes':{},'screens':set(),'tables':set(),'version':version}
+ else:
+  allowed_screens={i['screen'] for i in routes.values() if i.get('screen')};allowed_tables={i['table'] for i in routes.values()}
+  for route in routes.values():allowed_screens.update(a['containerKey'] for a in route.get('frameActions',[]) if a.get('containerKey') and not a.get('reason'))
+  # Preserve explicitly connected tabs, not arbitrary same-table screens.
+  frames={r['key_text']:r for r in m.records('AZ1039')}
+  tabs=m.records('AZ1439');scrolls=[r for r in m.records('AZ1633') if float((r.get('numbers') or [0]*6)[5] or 0) and not float(r['numbers'][20] or 0)];changed=True
+  while changed:
+   changed=False
+   for key in list(allowed_screens):
+    frame=frames.get(key)
+    if frame and not float(frame['numbers'][38] or 0):
+     from .frame_variants import mobile_target
+     variant=mobile_target(frame,list(frames.values()))
+     if variant and allowed(user['group'],variant['strings'][39].strip()) and not float(variant['numbers'][92] or 0) and variant['key_text'] not in allowed_screens:allowed_screens.add(variant['key_text']);changed=True
+    header=key[:6]+frame['strings'][15].strip() if frame and frame['strings'][15].strip() else None
+    if header in screens and header not in allowed_screens:allowed_screens.add(header);changed=True
+   for r in tabs:
+    if r['key_text'][:12].strip() not in allowed_screens:continue
+    target=''.join(v.strip() for v in r['strings'][11:14])
+    if target[:6] not in archived and target in screens and target not in allowed_screens:allowed_screens.add(target);changed=True
+   for scroll in scrolls:
+    if scroll['key_text'][:12] not in allowed_screens:continue
+    st=scroll['strings'];browser=st[10].strip()+st[11].strip()+(st[12].strip() or 'MASTER');header=browsers.get(browser) or browsers.get(browser[:6]+'MASTER')
+    if browser[:6] in archived or not header or not allowed(user['group'],header['strings'][22].strip()) or float(header['numbers'][146] or 0):continue
+    allowed_tables.add(browser[:6])
+    for action in browser_route(header['key_text']).get('frameActions',[]):
+     target=action.get('containerKey')
+     if target and target in frames and allowed(user['group'],frames[target]['strings'][39].strip()) and not action.get('reason') and target not in allowed_screens:allowed_screens.add(target);changed=True
+  if user['studio']:allowed_screens=set(screens)|set(frames)|allowed_screens
+  else:
+   field_source=m.source('AZ1333')
+   if allowed_screens and field_source:
+    keys=sorted(allowed_screens);slots=','.join(['%s']*len(keys))
+    rows=m.query("SELECT TRIM(JSON_UNQUOTE(JSON_EXTRACT(strings,'$[40]'))) mod_id,TRIM(JSON_UNQUOTE(JSON_EXTRACT(strings,'$[41]'))) file_id,CONCAT(TRIM(JSON_UNQUOTE(JSON_EXTRACT(strings,'$[2]'))),TRIM(JSON_UNQUOTE(JSON_EXTRACT(strings,'$[3]'))),TRIM(JSON_UNQUOTE(JSON_EXTRACT(strings,'$[4]')))) field_key FROM "+m.record_sql(field_source['id'])+" WHERE source_id=%s AND LEFT(key_text,12) IN ("+slots+")",[field_source['id']]+keys)
+    fallback=[]
+    for field in rows:
+     if field['file_id'] not in ['','0000'] and re.fullmatch('[A-Z]{2}[0-9]{4}',field['mod_id']+field['file_id']):allowed_tables.add(field['mod_id']+field['file_id'])
+     else:fallback.append(field['field_key'])
+    for field in m.records('AZ1002',keys=list(set(fallback))):
+     st=field['strings'];target=st[17].strip()+st[18].strip()
+     if re.fullmatch('[A-Z]{2}[0-9]{4}',target) and st[18].strip()!='0000':allowed_tables.add(target)
+  allowed_screens={screen for screen in allowed_screens if screen[:6] not in archived};allowed_tables-=set(archived)
+  value={'root':root,'pages':result,'routes':routes,'screens':allowed_screens,'tables':allowed_tables,'version':version}
+ with LOCK:
+  if len(CACHE)>20:CACHE.clear()
+  CACHE[cachekey]=value
+ return value
+
+def graph(user):
+ with LOCK:return _graph(user)
+
+def public(user):
+ g=graph(user);return {'root':g['root'],'pages':g['pages'],'metadataVersion':g['version'],'launchable':len(g['routes'])}
+def require_screen(user,screen):
+ if screen not in graph(user)['screens']:raise PermissionError('This screen is not available to your user.')
+def require_table(user,table):
+ if not user['studio'] and table not in graph(user)['tables']:raise PermissionError('This table is not available to your user.')
+def require_studio(user):
+ if not user['studio']:raise PermissionError('Application studio access is required.')

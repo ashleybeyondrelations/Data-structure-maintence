@@ -1,0 +1,346 @@
+{
+  "foreignKeys": 824,
+  "compositeForeignKeys": 386,
+  "nonemptyLegacyReferences": 414193,
+  "verifiedConvertedReferences": 414100,
+  "blankReferences": 223286,
+  "zeroSentinelSelections": 219572,
+  "inactiveRelatedReadSources": 50945,
+  "unresolvedLegacyReferences": 93,
+  "danglingConvertedReferences": 0,
+  "semanticMismatches": 0,
+  "typeMismatches": [],
+  "mismatchExamples": [],
+  "examples": [
+    {
+      "sourceTable": "AZ1030",
+      "sourceColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_33_A097",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "AP3040",
+      "sourceColumns": [
+        "workOrder",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_826_A026",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "AP3340",
+      "sourceColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_899_A011",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "AR2415",
+      "sourceColumns": [
+        "workOrderId",
+        "woStop"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_1070_A031",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "HR7020",
+      "sourceColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_1153_A025",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "HR7425",
+      "sourceColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_1201_A004",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "IC5020",
+      "sourceColumns": [
+        "createdForWorkOrderId",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_1212_A020",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    },
+    {
+      "sourceTable": "IC5025",
+      "sourceColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "targetTable": "MF4051",
+      "targetColumns": [
+        "workOrderId",
+        "workOrderStopsId"
+      ],
+      "constraint": "c5n_fk_1217_A028",
+      "verifiedRows": 0,
+      "unresolvedRows": 0
+    }
+  ],
+  "retiredMetadataReferences": 14,
+  "declaredDefinitionExceptions": [
+    {
+      "field": "M64303A003",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M64303A017",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "AZ1010A095",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "AZ1010A099",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M54051A005",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M54350A005",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M54350A006",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M54702A002",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M54702A003",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "M54830A020",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4000A078",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4000A099",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4061A041",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4073A003",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4540A002",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4540A003",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4690A107",
+      "reason": "Reference does not declare the full target key"
+    },
+    {
+      "field": "MF4690A108",
+      "reason": "Reference does not declare the full target key"
+    }
+  ],
+  "knownMigrationIssues": 15,
+  "retiredLegacyPolicy": {
+    "excludedDefinitions": 1096,
+    "excludedSources": 1096,
+    "archivedRecords": 600455,
+    "noteReplacement": "inline notes text",
+    "traceReplacement": "AA9088 application trace"
+  },
+  "passed": true,
+  "elapsedSeconds": 85.77,
+  "coverage": {
+    "conditionalRelationships": [
+      {
+        "field": "AZ1333A069",
+        "activation": "Key Field is set; source module is set; source table is not 0000"
+      }
+    ],
+    "declaredRelationships": 842,
+    "enforcedRelationships": 824,
+    "retiredNoteTraceDefinitionsExcluded": 1096,
+    "retiredScreenRelationshipsExcluded": 6,
+    "legacyFullKeyMirrorsExcluded": 367,
+    "missingConstraints": [
+      {
+        "source": 329,
+        "field": "M64303A003",
+        "target": "AZ1001",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 329,
+        "field": "M64303A017",
+        "target": "AZ1001",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 333,
+        "field": "AZ1010A095",
+        "target": "AA9850",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 333,
+        "field": "AZ1010A099",
+        "target": "AR2002",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2059,
+        "field": "M54051A005",
+        "target": "MF4051",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2177,
+        "field": "M54350A005",
+        "target": "M54350",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2177,
+        "field": "M54350A006",
+        "target": "M54350",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2202,
+        "field": "M54702A002",
+        "target": "M54003",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2202,
+        "field": "M54702A003",
+        "target": "M54004",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2206,
+        "field": "M54830A020",
+        "target": "M54830",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2224,
+        "field": "MF4000A078",
+        "target": "AZ1001",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2224,
+        "field": "MF4000A099",
+        "target": "AZ1001",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2286,
+        "field": "MF4061A041",
+        "target": "MF4388",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2298,
+        "field": "MF4073A003",
+        "target": "MF4051",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2568,
+        "field": "MF4540A002",
+        "target": "MF4041",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2568,
+        "field": "MF4540A003",
+        "target": "MF4042",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2586,
+        "field": "MF4690A107",
+        "target": "MF4350",
+        "reason": "incomplete target key definition"
+      },
+      {
+        "source": 2586,
+        "field": "MF4690A108",
+        "target": "MF4051",
+        "reason": "incomplete target key definition"
+      }
+    ],
+    "unclassifiedMissingConstraints": 0
+  },
+  "fullyConverted": false
+}

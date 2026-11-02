@@ -1,0 +1,234 @@
+{
+  "databaseMutations": 0,
+  "preexistingMetadataCheckpoints": [
+    {
+      "sourceId": 12,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 3,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "after": {
+        "revision": 4,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1001"
+    },
+    {
+      "sourceId": 13,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 6,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "after": {
+        "revision": 22,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1002"
+    },
+    {
+      "sourceId": 14,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 1,
+        "sha": "eefcf9896234d6929dbec39d3e29f49fb9255850a9f096814f1a9fc33affda24",
+        "rows": 1437
+      },
+      "after": {
+        "revision": 11,
+        "sha": "eefcf9896234d6929dbec39d3e29f49fb9255850a9f096814f1a9fc33affda24",
+        "rows": 1437
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1003"
+    },
+    {
+      "sourceId": 23,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1763
+      },
+      "after": {
+        "revision": 41,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1018"
+    },
+    {
+      "sourceId": 36,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4148
+      },
+      "after": {
+        "revision": 89,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4171
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1033"
+    },
+    {
+      "sourceId": 41,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 5,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1427
+      },
+      "after": {
+        "revision": 67,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3273
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1039"
+    },
+    {
+      "sourceId": 201,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 1,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8506
+      },
+      "after": {
+        "revision": 13,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8506
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1303"
+    },
+    {
+      "sourceId": 208,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 3,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18891
+      },
+      "after": {
+        "revision": 55,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18906
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1318"
+    },
+    {
+      "sourceId": 212,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51862
+      },
+      "after": {
+        "revision": 94,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51864
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1333"
+    },
+    {
+      "sourceId": 215,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "cef9dd9cc717cd17528608aa0381f721fdafd4fbd2b92a4be17bb92b7e65c813",
+        "rows": 42422
+      },
+      "after": {
+        "revision": 59,
+        "sha": "cef9dd9cc717cd17528608aa0381f721fdafd4fbd2b92a4be17bb92b7e65c813",
+        "rows": 42494
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1339"
+    },
+    {
+      "sourceId": 229,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 1,
+        "sha": "1bd92b7d12d5d0439de8b0365ce8cd3fd904952382f7eab874aff8e38ff9ce0b",
+        "rows": 2800
+      },
+      "after": {
+        "revision": 55,
+        "sha": "1bd92b7d12d5d0439de8b0365ce8cd3fd904952382f7eab874aff8e38ff9ce0b",
+        "rows": 2800
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1439"
+    },
+    {
+      "sourceId": 302,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+        "rows": 16837
+      },
+      "after": {
+        "revision": 51,
+        "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+        "rows": 16837
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1633"
+    }
+  ],
+  "backup": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-field-recovery/20261101T122316Z/clearing-ledger-before-checkpoints.json"
+}

@@ -1,0 +1,60 @@
+Shared browser toolbar implementation
+=====================================
+
+Both menu systems now use the same browser selection state, toolbar renderer
+and authorized server-side launch dispatcher on the established preview port 8766.
+
+Persistent metadata
+-------------------
+No new tables, dictionary fields or persistent action definitions were introduced.
+Existing AZ1018 A027 selects the browser toolbar; an explicit BDK menu AZ1307
+A008 override (already imported in AZ1790 menu parameters) takes precedence.
+AZ1312 supplies labels, position, security group, feature, visibility, tool number,
+creation/copy/selection flags, and the existing direct container references.
+Native-table editor capabilities continue to come from their existing AZ1001
+nativeTableDefinition. Selection, anchors, request sequence and busy state are
+temporary browser memory and clear on logout, route change, search or paging.
+
+Behavior
+--------
+Shared toolbar above the records, row selection, checkboxes, current-page select
+all, Ctrl/Command toggle, Shift ranges, arrow keys, Space toggle and Enter default.
+Selection is retained by key on refresh/return for records still on the page.
+Exactly one result is implicitly selected, matching Java's sole-result behavior.
+Tool 99 overrides 01 for default activation and is omitted from the shared bar.
+Double-click, row default, context action, toolbar click and F1-F12/Alt shortcuts
+use the same server resolver. Standard browser/OS shortcuts can intercept keys
+before the application receives them.
+Features are evaluated rather than suppressing every feature-tagged action.
+Unavailable tools are retained with explanations; security-hidden tools are absent.
+Single-record actions disable with zero/multiple selections. Blank creation can
+run without selection. Existing frame/tab targeting and preview notices remain.
+Native metadata editing shows that saves are live, rather than a draft notice.
+
+Server checks
+-------------
+POST /api/toolbar/launch requires a session and CSRF token. The server resolves
+the current authorized menu route and action from metadata, checks selection
+cardinality and record existence, and checks screen permission. Client-supplied
+targets/flags are not used. Composite record identities remain opaque stable keys;
+their component mappings remain available in the existing lookup keyParts data.
+
+Explicit remaining adapters
+---------------------------
+Arbitrary Java/BDK business processing, browser-target actions, custom argument
+expressions, related-table key mapping, clone/copy initialization and view-only
+screen behavior are not implemented by this change. Their actions explain why
+they are unavailable. Multiple selection does not enable bulk writes or deletes.
+Legacy program-backed container launches remain previews of their target content.
+
+Verification
+------------
+129 regression tests passed, including new tests for BDK toolbar override,
+feature gating, 99 default precedence, clone-versus-new and forged/ambiguous/
+deleted-record selection rejection.
+Real browser checks passed for login/menu, shared toolbar, selection, enabled
+states, refresh/return, frame launch, double-click/Enter default activation,
+search reset, native blank creation and 390px layout without page overflow.
+JavaScript syntax checks passed for app.js and toolbar.js.
+Screenshots: browser-toolbar-preview.png, browser-toolbar-narrow-preview.png
+and legacy-browser-toolbar-preview.png.

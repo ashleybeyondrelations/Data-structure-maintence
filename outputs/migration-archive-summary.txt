@@ -1,0 +1,105 @@
+Migration archive and native-only database audit — November 1, 2026
+
+Completed
+Application database: bdk
+Archive database: bdk_migration_archive_20261101
+Moved 3,092 historical tables and 2,062 views, preserving 2,998,081 original
+rows. The archive also contains six supporting snapshots so its views are
+independently queryable. All moved-table row counts and extended checksums
+matched before/after relocation; all archived views were queried successfully.
+The move retained the original InnoDB data/index pages.
+
+Separate backup
+work/migration-archive/bdk_migration_archive_20261101.sql.gz
+279,341,112 bytes (approximately 267 MiB); private directory/file permissions.
+SHA-256: 9643897b6fe034878c5c61de4afbf8ecb103d6b4a05fbd998f28dfca85187447
+The complete compressed stream was read back and its gzip integrity verified.
+The application database account has no permission to read the archive.
+
+Current database
+991 base tables, zero views, zero historical migration/staging/backup tables.
+Every retained table now has a schema definition in the shared SQL metadata.
+This includes 969 business/UI tables and 22 protected support tables.
+Support adoption adds no user screens or CRUD permissions. SQL identifier
+metadata and its physical kernel columns now consistently allow 64 characters.
+The full comparison passed for 991 schemas / 33,876 field definitions.
+
+Removed operational dependencies
+6,177 lifecycle triggers no longer update the old C5 migration registry; native
+source counters and metadata cache invalidation remain. Direct screen links
+reference the native source catalog and their hashes were checked against the
+concrete native tables. Menu/toolbar view consumers now join current tables
+through metadata-derived names. Legacy storage fallbacks and projection
+regeneration have been removed. The mobile installer and workflow importer
+also use the native metadata paths. Retired bootstrap rebuilds fail closed.
+
+Data audit
+375,678 rows across all current business, metadata and support tables.
+No source/native count mismatches, duplicate complete logical keys, foreign-key
+orphans, or invalid enforced checks. Checked 833 foreign keys and five CHECKs.
+No live cross-database foreign-key dependency on the archive remains.
+Follow-up repair restored all 75 active incomplete keys: azScreenForm 27,
+azScreenField 47, mfProBrowserItems 1. Optional composite references no longer
+erase owning screen IDs, and the SQL writer rejects explicit blank identities.
+The existing D-07 browser item ID is text, consistent with the Java bean and
+browser launcher; its key and six incoming SQL fields now use VARCHAR(4), with
+matching standard dictionary metadata and retained foreign keys. No invented
+identities or renumbering were used. A verified private SQL backup preceded
+the repairs; see incomplete-key-repair.json for evidence and backup checksum.
+There are now zero active incomplete keys. The audit fails if they recur.
+The legacy note/log follow-up archived 33,172 of those historical incomplete-key
+rows, together with every other row in the same retired note/log mechanisms.
+Only two incomplete historical keys remain in AZ1301, the obsolete relationship
+registry; this was outside the authorized note/log scope. The prior 94 unresolved
+reference ledger entries remain unchanged in the original archive.
+
+Generator audit
+Executed normal generation and publishing with historical SQL access denied:
+forms/beans/cache, mobile reflow, native schema/adoption planning, menu build and
+publisher, column definitions, Parent/Child setup and protected support setup.
+Local menu overrides survived regeneration. Observed 6,973 SQL statements;
+966 record-source codecs compiled; 1,656 menu routes resolved. Static SQL
+reference scan covered 56 current runtime/generator/installer files and found
+zero archived-store references. Reserved-name security lists intentionally
+retain historical names. Original migration scripts remain historical source,
+not runtime dependencies. Remote sockets, DNS and subprocesses were denied
+for the ordinary local generation smoke test; no provider calls were found.
+
+Regression
+The 330-test sweep exposed five obsolete archive-era test assumptions. Those
+were corrected to exercise native storage. The final 70-test focused run passed,
+and all seven archive boundary/protected support tests passed. No open runtime
+failures remain from those checks.
+The key repair additionally passed 64 focused SQL, screen, browser, dictionary,
+Parent/Child HTTP and key-regression tests. The six affected schema plans match;
+normal generators were rerun successfully without recreating incomplete keys.
+
+Legacy notes/logs follow-up
+Archived all 1,093 retired per-table note/log tables: 547 note tables and 546
+trace tables, containing 598,630 rows. They now reside in the same archive
+database under retired_* names, preserving the existing archive objects.
+Every moved table matched its original row count and extended checksum.
+Eleven scoped metadata snapshots preserve their AZ table/field definitions,
+source rows and normalized SQL attributes; all column values were verified.
+The retained live tables matched their original checksums, excluding the SQL
+binding metadata intentionally unpublished and its metadata epoch counter.
+Current inline note fields and AA9088 application trace remain active.
+The old 62 note-tab links are omitted from compiled frames and the legacy
+Work Order Notes menu link is unavailable with an archive explanation.
+Descriptive historical dictionary definitions remain; SQL source bindings do not.
+Normal generators ran with both old and newly archived table access denied.
+All 65 focused archive, menu, frame, production and key regression tests passed.
+Backup: /home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/migration-archive/native-notes-logs-before-archive-20261101.sql.gz
+Bytes: 83,624,403; gzip verified; private file permissions.
+SHA-256: 45b6c24406d1be4b274556233171547d0f7dc5d756eed0f989d85e5f6097cc80
+The earlier archive dump and its original object manifest were not overwritten.
+
+Evidence
+migration-archive.json: object inventory, definitions, checksums, counts, backup.
+native-data-audit.json: current data checks and incomplete-key findings.
+native-generator-dependency-audit.json: executed paths and referenced tables.
+dictionary-schema-validation.json: complete schema comparison.
+runtime-support-schemas.json: protected support-table metadata IDs.
+native-sql-table-names.csv: complete current metadata-to-SQL naming map.
+incomplete-key-repair.json: recovered identities, schema changes and backup.
+note-log-archive.json: supplemental table mapping, metadata snapshots, checksums and backup.

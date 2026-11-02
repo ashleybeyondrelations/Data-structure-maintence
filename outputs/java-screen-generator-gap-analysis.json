@@ -1,0 +1,538 @@
+{
+  "baseline": "Current Java AZJFRM generator listings plus shared Java runtime and generated AA9001 frame",
+  "scope": "Canonical imported metadata, all declared containers and content linked to them; not a claim that every definition is used or valid in production",
+  "method": "Static source comparison plus read-only metadata inventory and eight existing frame-runtime tests; no side-by-side live Java UI or pixel comparison was performed",
+  "target": "Desktop Java-like layout and behavior first; mobile transformation deferred",
+  "gaps": [
+    {
+      "id": "G01",
+      "area": "Container/header/tab composition",
+      "status": "partial",
+      "priority": "P0",
+      "java": "AZ1039 owns the frame and header; AZ1439 owns tab content and attachment modes. Java retains each component as a distinct container.",
+      "current": "Explicit real containers, header and selected tab work, but the renderer concatenates their form rows and omits most tab/container flags. Frame draft saving first resolves the container ID through the content-screen definition API.",
+      "metadata": "AZ1039, AZ1439, AZ1033; present",
+      "impact": "288 containers have no same-named AZ1033 content screen; their draft-save path can fail before resolving the frame. Three declared tab content references are missing.",
+      "acceptance": "Compile and save by container identity; render persistent header and tab regions separately; never require a same-named content screen.",
+      "evidence": [
+        "AZJFRM2A.BBR:1230-2675",
+        "erp/frames.py:definition",
+        "web/frames.js:screenModel",
+        "server.py:/api/draft"
+      ]
+    },
+    {
+      "id": "G02",
+      "area": "Desktop frame sizing and chrome",
+      "status": "missing",
+      "priority": "P1",
+      "java": "Frame dimensions, tab-control bounds/margins, maximization, close policy, navigation, record controls and status region come from metadata.",
+      "current": "One generic web card/page with fixed application chrome; configured frame sizes and tab-control bounds are not interpreted.",
+      "metadata": "AZ1039 N020-N047 and other frame flags; present",
+      "impact": "1,264 of 1,427 declared frames have configured width and height.",
+      "acceptance": "Apply preferred/minimum desktop frame and content-region sizes with scrolling; preserve web navigation without copying OS-specific window-manager behavior.",
+      "evidence": [
+        "AZJFRM2A.BBR:1145-1470",
+        "AZJFRM2A.BBR:2800-3200",
+        "work/java-reference/view_BrFrame.java:reflectDefaultMaximizationPreference"
+      ]
+    },
+    {
+      "id": "G03",
+      "area": "Panel hierarchy and layout groups",
+      "status": "missing",
+      "priority": "P1",
+      "java": "GroupLayout organizes horizontal/vertical panes; fields live inside positioned panels with borders, margins and scroll behavior.",
+      "current": "AZ1633 objects are returned only as legacyContainers id/label/geometry. web/app.js does not instantiate them.",
+      "metadata": "AZ1633; present",
+      "impact": "8,965 connected object records include 2,605 vertical-pane flags and 2,658 horizontal-pane flags; flags can overlap.",
+      "acceptance": "Build a frame -> header/tabs -> panels -> objects layout tree, preserving pane membership and sizing rules.",
+      "evidence": [
+        "AZJFRM2A.BBR:BUILD_PANELS",
+        "AZJFRM2C.BBR:READ_PANEL_PLACEMENT",
+        "erp/metadata.py:definition",
+        "web/app.js:render"
+      ]
+    },
+    {
+      "id": "G04",
+      "area": "Independent label/input/description placement",
+      "status": "missing",
+      "priority": "P1",
+      "java": "Input, label and related description have independent coordinates, pinning, offsets, sizes and parent panels. Font metrics convert source geometry.",
+      "current": "Only input x/y drive sorting. Rows default to two equal columns and adjacent singleton rows are compacted. Labels are above fields and descriptions below.",
+      "metadata": "AZ1333 N001-N008, tweaks and pinning flags; present",
+      "impact": "25,050 connected fields have label X values; 4,596 have description coordinates. These positions are currently discarded.",
+      "acceptance": "Desktop compatibility layout preserves source row/column gaps and pinning. Disable automatic two-column packing in that profile; do not rewrite source coordinates.",
+      "evidence": [
+        "AZJFRM2C.BBR:8000-8370",
+        "erp/metadata.py:definition rows/compact",
+        "web/app.js:render"
+      ]
+    },
+    {
+      "id": "G05",
+      "area": "Fonts, sizing, masks and alignment",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Separate label/data/description font face, style, size, color and attributes; component widths and numeric alignment depend on type and font metrics.",
+      "current": "Generic CSS styles, field maximum length and password masking. mask/displayLength are retained but not rendered as Java format masks or source widths.",
+      "metadata": "AZ1333 A050-A063, A067 and numeric geometry; AZ1002 format data; present",
+      "impact": "10,917 connected fields have data font sizes; 11,251 have label font/color overrides.",
+      "acceptance": "Honor configured typography, preferred field width, numeric alignment and mask semantics; compare layout at a documented reference font/DPI.",
+      "evidence": [
+        "AZJAVA46.BBR:1000-3070",
+        "AZJFRM2C.BBR:STANDARD",
+        "web/app.js:render"
+      ]
+    },
+    {
+      "id": "G06",
+      "area": "Control-specific widgets",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Separate generators implement INPUTE, INPUTN, INPUTB, INPUTD, INPUTX, LISTBN, RADIOB, CHECKB, STATIC, ACTION and notes-oriented controls.",
+      "current": "DOM selection mostly uses Boolean type, maximum length and native choices. This is not a control-type dispatcher. Radio controls may become checkboxes; legacy list controls do not get their list semantics; dates remain legacy text/numbers.",
+      "metadata": "AZ1333 A030, AZ1002, AZ1069 and Java field overrides; present",
+      "impact": "Connected non-ignored controls: 702 radio, 676 list, 862 date, 165 date-time, 847 text-area, 1,383 static, 67 action controls.",
+      "acceptance": "Use a typed control registry; unsupported types produce explicit diagnostics instead of silently becoming generic editable text fields.",
+      "evidence": [
+        "AZJFRM1C.BBR:SCAN_SCREEN",
+        "AZJFRM04.BBR:INPUTB/RADIOB/LISTBN",
+        "AZJFRM4C.BBR:INPUTX",
+        "web/app.js:render"
+      ]
+    },
+    {
+      "id": "G07",
+      "area": "Relations and lookup behavior",
+      "status": "partial",
+      "priority": "P0",
+      "java": "Lookup/read behavior observes parent key components, descriptions, lookup filters, lookup-on-empty and key/bean context.",
+      "current": "The ... lookup, basic composite keys, related hydration and descriptions work. Aliases/multiple records of one table and Java lookup-specific behavior remain incomplete.",
+      "metadata": "AZ1002 A020-A023; AZ1333 related-read and lookup fields; present",
+      "impact": "9,297 connected fields declare related tables. A letters-only module regex drops 2,029 configured M1-M6 relationships despite valid dictionary IDs.",
+      "acceptance": "Accept dictionary-valid module IDs, including M1-M6; preserve composite key components; test parent changes, empty relations, aliases and filtered lookups.",
+      "evidence": [
+        "AZJFRM30.BBR:RELATED_READ",
+        "AZJFRM4B.BBR:lookup actions",
+        "erp/metadata.py:definition/lookup",
+        "erp/frames.py:run"
+      ]
+    },
+    {
+      "id": "G08",
+      "area": "Embedded child browsers and detail records",
+      "status": "missing",
+      "priority": "P1",
+      "java": "AZ1633 scroll objects embed lookup/browser components with parent filters, selection, refresh, double-click and child add/edit/insert/delete actions.",
+      "current": "Standalone browser tables exist, but content-frame scroll objects are not rendered or connected to frame record context.",
+      "metadata": "AZ1633 Scroll and target/index fields; AZ1439/AZ1339; present",
+      "impact": "439 connected objects are flagged Scroll. Site Options already contains an embedded scroll panel in generated Java.",
+      "acceptance": "Reuse the shared browser component inside panels with verified parent-key filtering and child toolbar/return refresh; never load unrestricted children.",
+      "evidence": [
+        "AZJFRM1C.BBR:SCROLL_OBJECT",
+        "AZJFRM30.BBR:1840-1950",
+        "AZJFRM4C.BBR:0720-0940",
+        "work/java-reference/editAA9001MASTER.java:394"
+      ]
+    },
+    {
+      "id": "G09",
+      "area": "Frame/tab buttons and standard commands",
+      "status": "partial",
+      "priority": "P1",
+      "java": "AZ1339 and standard controls generate navigation, record commands and custom actions with conditions and target context.",
+      "current": "Browser AZ1312 toolbars work. Some direct frame action targets are exposed by frames.definition, but there is no general frame-button renderer/dispatcher for AZ1339.",
+      "metadata": "AZ1339, AZ1063, AZ1042/AZ1342 and existing direct screen links; present",
+      "impact": "42,422 connected button/control records, including repeated standard controls; not 42,422 distinct business operations.",
+      "acceptance": "Render metadata-defined frame/tab button regions and route through one authorized action dispatcher; retain explicit unavailable-action explanations.",
+      "evidence": [
+        "AZJFRM2B.BBR",
+        "AZJFRM4B.BBR:SCAN_BUTTONS",
+        "erp/screen_links.py:container_actions",
+        "web/app.js:render"
+      ]
+    },
+    {
+      "id": "G10",
+      "area": "Visibility, enable/disable features and tab gates",
+      "status": "partial",
+      "priority": "P0",
+      "java": "Show, enable and disable features are separate; tab view/edit checks and record/key state affect controls. A048 is used for visibility despite its dictionary label.",
+      "current": "Small visibility expression subset is supported. Feature-tagged fields and tabs are hidden unconditionally; separate A054/A059 enabling and disabling behavior is not applied.",
+      "metadata": "AZ1333 A048/A054/A059/A064; AZ1439 A020; present",
+      "impact": "1,426 connected fields and 406 connected tabs carry show/enable feature tags.",
+      "acceptance": "Evaluate current feature state and exact Java precedence; enforce visible/editable state on the server before writes or actions.",
+      "evidence": [
+        "AZJFRM2C.BBR:1298-1378",
+        "AZJFRM2A.BBR:2575-2675",
+        "AZJFRM30.BBR:MANAGE_FOCUS/GET_ENABLED",
+        "erp/frames.py:run"
+      ]
+    },
+    {
+      "id": "G11",
+      "area": "Default assignment and dependency order",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Defaults run within repaint/active-panel semantics, honor overwrite/empty rules and can call Java helper behavior.",
+      "current": "Literal/session/bean expression subset, force/empty rules and bounded re-evaluation exist. General Java methods, dates and many expression forms have no adapter.",
+      "metadata": "AZ1333 A025/A045 and N057; present",
+      "impact": "2,480 connected fields contain Java defaults. Existing defaults should not be reported as wholly absent.",
+      "acceptance": "Port common expressions declaratively; preserve default timing and overwrite semantics; report unsupported calls and dependency cycles.",
+      "evidence": [
+        "AZJAVA46.BBR:JF_JAVA_DEFAULT",
+        "AZJFRM30.BBR:SET_DEFAULT",
+        "erp/expressions.py",
+        "erp/frames.py:run",
+        "test_frames.py"
+      ]
+    },
+    {
+      "id": "G12",
+      "area": "Focus events and repaint scheduling",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Focus gain/loss invokes before/after hooks, lookup-on-empty, numeric conversion, related reads, validation and configured repaint behavior.",
+      "current": "Client handles input/change and panel repaint, but does not dispatch Java focus hooks or preserve Java focus flow/order semantics.",
+      "metadata": "AZ1333 A043/A044/A065/A066; N038/N047/N070; present",
+      "impact": "95 focus-gained and 495 focus-lost hook assignments in connected non-ignored fields.",
+      "acceptance": "Define an explicit event pipeline and focus order; use supported adapters, preserve in-progress input during repaint and avoid recursive event storms.",
+      "evidence": [
+        "AZJFRM4C.BBR:0650-0655",
+        "AZJAVA46.BBR:0300-0310",
+        "AZJFRM30.BBR:MANAGE_FOCUS",
+        "web/app.js:generatedForm change/input"
+      ]
+    },
+    {
+      "id": "G13",
+      "area": "Input validation and business formatting",
+      "status": "partial",
+      "priority": "P0",
+      "java": "Typed controls, formatting, bean validation and screen actions collaborate before persistence, including related keys and business rules.",
+      "current": "Maximum text length and generic input types exist. Native metadata CRUD validates SQL types/nullability/constraints; ordinary ERP drafts do not implement the Java validation/business-rule path.",
+      "metadata": "AZ1002, AZ1333, bean rules and Java helpers; data plus code adapters needed",
+      "impact": "A valid-looking rendered form is not evidence its entered values meet Java ERP rules.",
+      "acceptance": "Add server-side typed/required/related-key and business validation, with field errors and identical rules across all save/action paths.",
+      "evidence": [
+        "AZJFRM4C.BBR:INPUTN/INPUTD",
+        "AZJFRM4B.BBR:SAVE_RECORD",
+        "erp/native.py:coerce/save",
+        "server.py:/api/draft"
+      ]
+    },
+    {
+      "id": "G14",
+      "area": "Frame/tab/field authorization",
+      "status": "partial",
+      "priority": "P0",
+      "java": "Java checks frame group/security, tab view/edit access, action rights and editable state derived from record keys.",
+      "current": "Session, menu/browser/table/screen access and studio policy exist. Full Java frame A039, tab View/Edit and field/action authorization semantics are not implemented; run accepts submitted nonsensitive fields regardless of all UI disabled states.",
+      "metadata": "AZ1039 A039; AZ1439 tab rights; permission data and Java security adapters",
+      "impact": "Required before real ERP writes; native SQL CRUD permissions do not establish general Java screen authorization parity.",
+      "acceptance": "Central server policy must authorize frame open, tab view/edit, field changes and commands; UI flags mirror server decisions.",
+      "evidence": [
+        "AZJFRM2A.BBR:1035/2575/2645",
+        "AZJFRM30.BBR:GET_ENABLED",
+        "erp/navigation.py:require_screen",
+        "erp/frames.py:run allowed/submitted"
+      ]
+    },
+    {
+      "id": "G15",
+      "area": "ERP persistence and create/copy/delete lifecycle",
+      "status": "partial",
+      "priority": "P0",
+      "java": "Java saves real beans, executes before/after save logic, trace, confirmations, close behavior and parent/child record operations.",
+      "current": "Ordinary ERP forms save personal drafts. Real CRUD currently exists for adopted native metadata tables such as AZ1790; clone/copy and view-only toolbar actions remain guarded.",
+      "metadata": "Existing table/key metadata, frame flags and hooks; transactional persistence/business adapters needed",
+      "impact": "Current ERP form interaction is a preview, not equivalent to Java editing. Draft container identity also needs G01 correction.",
+      "acceptance": "Implement authorized transactions, correct single/multipart C5 rules, create/copy distinction, child operations, conflict handling and before/after hooks.",
+      "evidence": [
+        "AZJFRM4B.BBR:ADD_RECORD/SAVE_RECORD/DELETE_RECORD",
+        "web/app.js:generatedForm submit",
+        "server.py:/api/draft",
+        "erp/native.py:save"
+      ]
+    },
+    {
+      "id": "G16",
+      "area": "Record navigation, dirty state and close policy",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Java provides next/previous/first/last, add/save/cancel/delete, dirty checks, confirmation and configurable close-on-save/cancel.",
+      "current": "Client instances track dirty state and cached values; generic Clear and Save test draft are present. No complete generated record navigation, undo/cancel or leave-with-unsaved-work policy.",
+      "metadata": "AZ1039 flags, AZ1339/AZ1063 commands; present",
+      "impact": "Changing tabs is supported, but a Java-like record session and command lifecycle is incomplete.",
+      "acceptance": "Test record traversal, unsaved navigation, cancellation, failed save, successful save/close and browser refresh as one session model.",
+      "evidence": [
+        "AZJFRM2A.BBR:ToolBar layout",
+        "AZJFRM4B.BBR:SAVE_RECORD/EXIT",
+        "web/frames.js:FrameInstance",
+        "web/app.js:clear/back actions"
+      ]
+    },
+    {
+      "id": "G17",
+      "area": "Attachments, inline notes, images and drawing objects",
+      "status": "missing",
+      "priority": "P2",
+      "java": "Attachment tabs and notes controls have special bindings; screen objects include images, lines, boxes and other non-field content.",
+      "current": "No attachment-tab implementation or AZ1633 graphics renderer. Large strings may become textareas, but this does not implement Java notes binding or attachment behavior.",
+      "metadata": "AZ1439 N001; AZ1333 N068; AZ1633 object flags; existing Java notes/application trace model",
+      "impact": "254 line flags and 15 box flags in connected objects; notes imported from workflo remain in raw payloads, not an inline notes editor.",
+      "acceptance": "Bind inline notes to application text storage and attachments to attachment services; preserve application-wide trace instead of restoring obsolete note/trace tables.",
+      "evidence": [
+        "AZJFRM2A.BBR:2600-2620",
+        "AZJAVA46.BBR:0165/0255/0375",
+        "AZJFRM2C.BBR:graphics",
+        "erp/frames.py:definition"
+      ]
+    },
+    {
+      "id": "G18",
+      "area": "Custom code, lifecycle hooks and action adapters",
+      "status": "missing",
+      "priority": "P1",
+      "java": "Generated screens call registered Java methods/actions at initialization, focus, save, delete and custom button stages.",
+      "current": "Arbitrary Java is not executed. Portable expression subset and a few launch adapters exist; general lifecycle actions and code overrides are not dispatched.",
+      "metadata": "AZ1033 lifecycle fields, AZ1339, AZ1433, AZ1533 and Java helper code; implementation adapters required",
+      "impact": "Some behavior is code, not recoverable from coordinates or field definitions alone.",
+      "acceptance": "Inventory utilized methods and implement named adapters with explicit capabilities; unsupported behavior must be visible and cannot imply successful processing.",
+      "evidence": [
+        "AZJFRM4B.BBR:2720/2890",
+        "AZJFRM4C.BBR:BEFORE_ROUTINE/AFTER_ROUTINE",
+        "AZJCALLS.BBR calls",
+        "erp/expressions.py:Unsupported"
+      ]
+    },
+    {
+      "id": "G19",
+      "area": "Shared query behavior for lookups/detail/production browsers",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Browser/index definitions, parent context and production query fragments determine record sets and ordering.",
+      "current": "Shared browser controls and production launches exist, but many SQL filters/joins/order clauses are guarded; generic lookup does not reproduce the Java index/filter engine.",
+      "metadata": "AZ1018/AZ1004/AZ1005/AZ1318, AZ1633 and MF4317; present but needs query adapters and any referenced missing tables",
+      "impact": "The imported dump has 1,245 production definitions with query expressions. Embedded child browsers need the same query service.",
+      "acceptance": "Compile metadata-bound, parameterized queries against canonical SQL names with converted keys; do not silently drop parent filters or execute arbitrary Java.",
+      "evidence": [
+        "work/java-reference/browserAll.java:setupIndex",
+        "work/java-reference/handcode_SCREEN_CODE.java:launchBrowser",
+        "erp/metadata.py:lookup",
+        "erp/production.py"
+      ]
+    },
+    {
+      "id": "G20",
+      "area": "Metadata authoring and regeneration",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Layout, controls, tabs and actions derive from the dictionary and related application metadata, then regenerate.",
+      "current": "Runtime definition caches and direct targets are metadata-driven. layout_overrides is an uncataloged helper sidecar and its generic row/column model cannot express Java panel geometry.",
+      "metadata": "Reuse AZ1039/AZ1439/AZ1033/AZ1333/AZ1633/AZ1339; catalog extensions when genuinely needed",
+      "impact": "Do not create bespoke screen components or another permanent layout/config table outside the metadata backend.",
+      "acceptance": "Persist edits in existing metadata or explicitly registered extensions; retain provenance, invalidate caches and regenerate without hand-maintained screen code.",
+      "evidence": [
+        "erp/metadata.py:definition",
+        "server.py:/api/layout",
+        "outputs/native-table-adoption-status.json",
+        "outputs/native-table-metadata-gap-analysis.txt"
+      ]
+    },
+    {
+      "id": "G21",
+      "area": "Diagnostics and trustworthy capability reporting",
+      "status": "partial",
+      "priority": "P0",
+      "java": "A generated Java component has a specific control implementation and associated behaviors; the generator may also contain historical special cases.",
+      "current": "Unsupported defaults/conditions/relations report warnings, but unsupported widget semantics, ignored layout and focus hooks can silently fall back or disappear.",
+      "metadata": "Existing dictionary/control metadata; capability reporting can be derived",
+      "impact": "Current screenshots and warning counts overstate behavioral parity if silent fallbacks are counted as supported.",
+      "acceptance": "Publish per-frame layout/control/event/query capabilities and unresolved dependencies; make critical unsupported behavior explicit.",
+      "evidence": [
+        "erp/frames.py:warn/run",
+        "erp/metadata.py:hooksPresent/legacyContainers",
+        "web/app.js:render/status"
+      ]
+    },
+    {
+      "id": "G22",
+      "area": "Transient forms and sensitive fields",
+      "status": "partial",
+      "priority": "P1",
+      "java": "Some forms are ephemeral input objects; password/secret fields and their operations need dedicated semantics.",
+      "current": "MF4999 is correctly treated as transient; sensitive fields are masked/excluded from draft saves. This is not a full credential-edit or transient action submission workflow.",
+      "metadata": "Existing transient policy and explicit control/action metadata",
+      "impact": "Do not create physical tables for transient UI objects or weaken secret-handling rules merely to mimic a Java text field.",
+      "acceptance": "Run transient forms through typed action payloads; implement credential changes through dedicated write-only operations with explicit permission checks.",
+      "evidence": [
+        "erp/migration_policy.py:TRANSIENT_OBJECTS",
+        "erp/metadata.py:sensitive",
+        "erp/frames.py:allowed",
+        "server.py:/api/draft"
+      ]
+    },
+    {
+      "id": "G23",
+      "area": "Extra button routines and composed record commands",
+      "status": "partial",
+      "priority": "P1",
+      "metadata": "AZ1339 A014/A020/A021, AZ1063, frame confirmation/close flags",
+      "current": "Metadata command bar and supported record operations are implemented; arbitrary extra Java routines remain explicit unavailable actions.",
+      "acceptance": "Port composed routines with correct context, validation, before/after execution, failure and close/refresh behavior; retain no record-navigation buttons.",
+      "implementationReport": "frame-record-command-implementation.txt"
+    }
+  ],
+  "inventory": "java-screen-gap-inventory.json",
+  "sourceEvidence": [
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM2B.BBR",
+      "sha256": "7bb041261d1df5e57aa309c66b072ad91c208f4bb8a42adb00e4250858d89513"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM40.BBR",
+      "sha256": "541c35f0ecfa0790d4ee53184a7cb78d00956e879d46334bd507b35f67375629"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM10.BBR",
+      "sha256": "a1180a84be9ae3d3e121bb77aaf08d16aee9ce89252c080a916937ea4013f5e2"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM20.BBR",
+      "sha256": "3d1f3264f83ee0333c93a556954c7752aa85bed447478d9fd2c6e96490564202"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM1A.BBR",
+      "sha256": "8ddd0d3d6aa7d05162051df8a6289f95c5edd5d56d19346b8cf7ed00be8109c3"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM4C.BBR",
+      "sha256": "4451be837901071a517e932eac235555796d8db4eb58855f21d24c31f247916c"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM2C.BBR",
+      "sha256": "c49926ef3cce3db09989e02547c7f160bee5232f1c568b82081e2bc0de7b6c7d"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM00.BBR",
+      "sha256": "b77e432c7586b3c3b8d4ecfe94f8d77a18b1877b06d15753699026756286ade9"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM30.BBR",
+      "sha256": "653d79906d46a6fb9ca11010581d89dfb752fdbbd1ab6a7637e068520368c050"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM01.BBR",
+      "sha256": "4aae7259e80b8e5cbbba61742653193e56ef960fd99c43b0b9b87acc89d6fc30"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM1B.BBR",
+      "sha256": "3b838829b1e3593019a76d7eefd4744a46ecdf2b37f071db00a11f2ddf188218"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM04.BBR",
+      "sha256": "242d339fc0f48ded87fc07f69efc813d7a0ae94b2b2efdd25bb12280ca3e7f4e"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM2A.BBR",
+      "sha256": "e57f58df5033832ecca0e743074dbbcf9c10888bc13c3318e4f154314b0c72df"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM1C.BBR",
+      "sha256": "23645ef0e4deb484078e4e6adba3727e729b535d12913bfa6f2c0d0a06259ef9"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJFRM4B.BBR",
+      "sha256": "5f7ba52799567aa44eb0000e8c4df23561b436bc7d128c721542fe186ad2bc19"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJAVA45.BBR",
+      "sha256": "caf78c25d26733454a459b22f42ad300675876d67036766be57a7236b385ba3a"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJAVA46.BBR",
+      "sha256": "d4f9ee748c7f285ad366ccf8f701d11eed28bcddffb982c012bc1f9861fa0038"
+    },
+    {
+      "path": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/current-generators/AZJAVA51.BBR",
+      "sha256": "73b588e8a8d3696f3589b40d4165a9223bc42adb8f1828331a38724f2a58d2ac"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/java-reference/editAA9001MASTER.java",
+      "sha256": "8aa4aedb8454461eb7ad81660794f8b06da91622a0ffe52ae40079393d70f341"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/java-reference/view_BrFrame.java",
+      "sha256": "b9755b135e14cf33d9b82a95b8fc1f3ba0d01f75306d9c0c7c7552922f4e5616"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/java-reference/browserAll.java",
+      "sha256": "721b932b0623f26c79b0586f58f0f9fab1276aab511dbc87a297c28ec698f2a2"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/java-reference/handcode_SCREEN_CODE.java",
+      "sha256": "24fd59b2307457c9e79bd2f8d76b64b4a238f87ee2c596f9b42706c51733c3ec"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/java-reference/EditPanels.java",
+      "sha256": "b349ee7667e1e5e73893860686bf6499cdb5e1b7c3ac724679f30b1b16a0ce1e"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/metadata.py",
+      "sha256": "f90353008d5f50978bce6d40991e6f814d2919e7199927846bbf4ef181d2a2d3"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/frames.py",
+      "sha256": "676f2d19d8ef474959fac01856576179839ab59f7ec71bb5e5463596cab00ffb"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/expressions.py",
+      "sha256": "62bcff17f178be379d6a463b59ffa3b3d8f752101159496dadacafa24f7207b4"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/native.py",
+      "sha256": "e960419a1b0e44347429500dc7fecc78756d6b1d037c9a37848a384d567967f2"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/screen_links.py",
+      "sha256": "f94d640cee5b7b426f6f78d3482830ef548a23c86b0b5ed0671b319e61d8266a"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/navigation.py",
+      "sha256": "fdd51d6530766db788eef7acb0a71fe98c80e45292318f8fc8ac1ddbd59b88c0"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/erp/production.py",
+      "sha256": "b3e1b5b09ac2dc0b7a408cf42ce4f123c328994dd917e5e1eacda5c2a403caad"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/server.py",
+      "sha256": "7ff497045d0cddf6db6dd340a6f95ead0d49de615c019ceb20c6948e5cb56158"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/web/app.js",
+      "sha256": "2b85660648796c71b0d20bbae73bb71711452be08d812fbf0a38c2341a5ef8f8"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/web/frames.js",
+      "sha256": "249aa5c1c7d80cdb742b7e3fc019385df3f4fc2182c454e88a9bced883baba82"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/web/style.css",
+      "sha256": "3a77cfb5a06ee300103acfc23ada37c45af253ca13d8b5be7066a0b652110b07"
+    }
+  ],
+  "metadataChanged": false,
+  "applicationCodeChanged": false,
+  "scopeUpdates": [
+    {
+      "request": "Include extra record/button routines; exclude first/previous/next/last navigation",
+      "implementationReport": "frame-record-command-implementation.txt",
+      "gap": "G23",
+      "status": "partial: standard commands implemented; extra Java business adapters remain"
+    }
+  ]
+}

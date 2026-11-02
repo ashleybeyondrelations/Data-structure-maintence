@@ -1,0 +1,58 @@
+{
+  "authorization": "User confirmed stale tab-focus data and asked to clear the records",
+  "removedClasses": [
+    "EDITMF4002PLATER",
+    "EDITMF4002REVIEW",
+    "EDITMF4002HEATER",
+    "EDITM14005MASTER TAB 2"
+  ],
+  "clearedToolbarTabFocus": [
+    {
+      "toolbar_key": "M14005BROWSE07",
+      "frame_id": "M14005MASTER",
+      "tab_id": "000003",
+      "legacy_class": "EDITM14005MASTER TAB 2",
+      "origin": "legacy_import"
+    },
+    {
+      "toolbar_key": "M14005MASTER07",
+      "frame_id": "M14005MASTER",
+      "tab_id": "000003",
+      "legacy_class": "EDITM14005MASTER TAB 2",
+      "origin": "legacy_import"
+    },
+    {
+      "toolbar_key": "M14005NDTMAS07",
+      "frame_id": "M14005MASTER",
+      "tab_id": "000003",
+      "legacy_class": "EDITM14005MASTER TAB 2",
+      "origin": "legacy_import"
+    },
+    {
+      "toolbar_key": "M14005PAINTS07",
+      "frame_id": "M14005MASTER",
+      "tab_id": "000003",
+      "legacy_class": "EDITM14005MASTER TAB 2",
+      "origin": "legacy_import"
+    }
+  ],
+  "framesAndTabsUnchanged": true,
+  "originalFilesUnchanged": true,
+  "sourceTransition": {
+    "table": "AZ1036",
+    "sourceId": 39,
+    "operation": "remove_stale_tab_focus_launchers",
+    "before": {
+      "revision": 2,
+      "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+      "rows": 2723
+    },
+    "after": {
+      "revision": 3,
+      "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+      "rows": 2719
+    },
+    "removedRecords": 4,
+    "removedIssueRows": 4
+  }
+}

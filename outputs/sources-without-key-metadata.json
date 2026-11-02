@@ -1,0 +1,4694 @@
+{
+  "summary": {
+    "tables": 125,
+    "records": 38937,
+    "inConfirmedWorkfloKeepList": 56,
+    "withCurrentTableDefinition": 0,
+    "withLegacyArraySchema": 69,
+    "withoutLegacyArraySchema": 56,
+    "decodedRecords": 28753,
+    "undecodedRecords": 10184,
+    "tablesWithAllRecordsDecoded": 60,
+    "tablesWithSomeRecordsDecoded": 2,
+    "tablesWithNoRecordsDecoded": 63,
+    "confirmedAbandonedTables": 1
+  },
+  "scope": "All nonempty imported source tables unassessed by the owning-C5 child audit; no deletion or type inference applied.",
+  "tables": [
+    {
+      "table": "AA9004",
+      "description": "Project Track",
+      "descriptionSource": "legacy PUB header",
+      "records": 17,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Project Track"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 627,
+          "path": "appdataJ/AA9004J",
+          "row_count": 17,
+          "source_id": 627,
+          "actualRecords": 17,
+          "decodedRecords": "17",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9004.PUB",
+            "string_upper": 8,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Project Track",
+          "sampleKeys": [
+            "CONFIGURATION       ",
+            "DATABASE            ",
+            "DEVELOPMENT         "
+          ]
+        }
+      ],
+      "decodedRecords": 17,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9008",
+      "description": "Master Project",
+      "descriptionSource": "legacy PUB header",
+      "records": 138,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Master Project"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 376,
+          "path": "appdata/AA9008",
+          "row_count": 138,
+          "source_id": 376,
+          "actualRecords": 138,
+          "decodedRecords": "0",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "000001",
+            "000002",
+            "000003"
+          ]
+        },
+        {
+          "id": 630,
+          "path": "appdataJ/AA9008J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9008.PUB",
+            "string_upper": 32,
+            "numeric_upper": 32
+          },
+          "legacyListingDescription": "Master Project",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 138
+    },
+    {
+      "table": "AA9009",
+      "description": "Project Type",
+      "descriptionSource": "legacy PUB header",
+      "records": 221,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Project Type"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1,
+          "path": "data/AA9009",
+          "row_count": 93,
+          "source_id": 1,
+          "actualRecords": 93,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AA COMPANY          ",
+            "AA CRON             ",
+            "AA DOCUMENTS        "
+          ]
+        },
+        {
+          "id": 377,
+          "path": "appdata/AA9009",
+          "row_count": 113,
+          "source_id": 377,
+          "actualRecords": 113,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AA ATTACHMENTS      ",
+            "AA COMPANY          ",
+            "AA CRON             "
+          ]
+        },
+        {
+          "id": 631,
+          "path": "appdataJ/AA9009J",
+          "row_count": 15,
+          "source_id": 631,
+          "actualRecords": 15,
+          "decodedRecords": "15",
+          "minKeyLength": 10,
+          "maxKeyLength": 10,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9009.PUB",
+            "string_upper": 8,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Project Type",
+          "sampleKeys": [
+            "CHANGE    ",
+            "CLEANUP   ",
+            "CONVERSION"
+          ]
+        }
+      ],
+      "decodedRecords": 15,
+      "undecodedRecords": 206
+    },
+    {
+      "table": "AA9010",
+      "description": "Project",
+      "descriptionSource": "legacy PUB header",
+      "records": 132,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Project",
+        "Edit RFQ"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2,
+          "path": "data/AA9010",
+          "row_count": 132,
+          "source_id": 2,
+          "actualRecords": 132,
+          "decodedRecords": "0",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "100 HIGH LEVEL SURVEY         ",
+            "100 SURVEY FACILITY           ",
+            "100 SURVEY HEAT TREAT         "
+          ]
+        },
+        {
+          "id": 632,
+          "path": "appdataJ/AA9010J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9010.PUB",
+            "string_upper": 36,
+            "numeric_upper": 36
+          },
+          "legacyListingDescription": "Project",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 132
+    },
+    {
+      "table": "AA9014",
+      "description": "Difficulty",
+      "descriptionSource": "legacy PUB header",
+      "records": 9,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Difficulty"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 379,
+          "path": "appdata/AA9014",
+          "row_count": 9,
+          "source_id": 379,
+          "actualRecords": 9,
+          "decodedRecords": "9",
+          "minKeyLength": 8,
+          "maxKeyLength": 8,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AA9014.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Difficulty",
+          "sampleKeys": [
+            "10      ",
+            "20      ",
+            "30      "
+          ]
+        }
+      ],
+      "decodedRecords": 9,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9040",
+      "description": "VS DataBase",
+      "descriptionSource": "legacy PUB header",
+      "records": 43,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 400,
+          "path": "appdata/AA9040",
+          "row_count": 43,
+          "source_id": 400,
+          "actualRecords": 43,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "Account Executive   ",
+            "Account Manager     ",
+            "Accounts Payable    "
+          ]
+        },
+        {
+          "id": 639,
+          "path": "appdataJ/AA9040J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9040.PUB",
+            "string_upper": 24,
+            "numeric_upper": 24
+          },
+          "legacyListingDescription": "VS DataBase",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 43
+    },
+    {
+      "table": "AA9048",
+      "description": "Web Page Type",
+      "descriptionSource": "legacy PUB header",
+      "records": 10,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Web Page Type"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 644,
+          "path": "appdataJ/AA9048J",
+          "row_count": 10,
+          "source_id": 644,
+          "actualRecords": 10,
+          "decodedRecords": "10",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9048.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Web Page Type",
+          "sampleKeys": [
+            "STEP LIST           ",
+            "STEP PASS FAIL      ",
+            "STEP READINGS       "
+          ]
+        }
+      ],
+      "decodedRecords": 10,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9058",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 118,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 406,
+          "path": "appdata/AA9058",
+          "row_count": 118,
+          "source_id": 406,
+          "actualRecords": 118,
+          "decodedRecords": "0",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            ".                             ",
+            "..                            ",
+            "ANIMATE                       "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 118
+    },
+    {
+      "table": "AA9060",
+      "description": "Service Center",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Service Center"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 650,
+          "path": "appdataJ/AA9060J",
+          "row_count": 1,
+          "source_id": 650,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9060.PUB",
+            "string_upper": 60,
+            "numeric_upper": 60
+          },
+          "legacyListingDescription": "Service Center",
+          "sampleKeys": [
+            "MASTER"
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9061",
+      "description": "Warehouse",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Warehouse"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 651,
+          "path": "appdataJ/AA9061J",
+          "row_count": 1,
+          "source_id": 651,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9061.PUB",
+            "string_upper": 60,
+            "numeric_upper": 60
+          },
+          "legacyListingDescription": "Warehouse",
+          "sampleKeys": [
+            "MASTERMASTER"
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9062",
+      "description": "Warehouse Location",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Warehouse Location"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 652,
+          "path": "appdataJ/AA9062J",
+          "row_count": 1,
+          "source_id": 652,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9062.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Warehouse Location",
+          "sampleKeys": [
+            "MASTERMASTERMASTER"
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9072",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 409,
+          "path": "appdata/AA9072",
+          "row_count": 2,
+          "source_id": 409,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "MASTER",
+            "MI 000"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "AA9073",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 3,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 410,
+          "path": "appdata/AA9073",
+          "row_count": 3,
+          "source_id": 410,
+          "actualRecords": 3,
+          "decodedRecords": "0",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ALB   ",
+            "MASTER",
+            "NM    "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3
+    },
+    {
+      "table": "AA9109",
+      "description": "Project Type Note",
+      "descriptionSource": "legacy PUB header",
+      "records": 5,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 424,
+          "path": "appdata/AA9109",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": []
+        },
+        {
+          "id": 682,
+          "path": "appdataJ/AA9109J",
+          "row_count": 5,
+          "source_id": 682,
+          "actualRecords": 5,
+          "decodedRecords": "5",
+          "minKeyLength": 16,
+          "maxKeyLength": 16,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9109.PUB",
+            "string_upper": 3,
+            "numeric_upper": 3
+          },
+          "legacyListingDescription": "Project Type Note",
+          "sampleKeys": [
+            "0000000001000000",
+            "0000000001000001",
+            "0000000001000002"
+          ]
+        }
+      ],
+      "decodedRecords": 5,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9140",
+      "description": "VS DataBase Note",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 448,
+          "path": "appdata/AA9140",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": []
+        },
+        {
+          "id": 449,
+          "path": "appdata/AA9140H",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": []
+        },
+        {
+          "id": 450,
+          "path": "appdata/AA9140S",
+          "row_count": 1,
+          "source_id": 450,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "010800000000"
+          ]
+        },
+        {
+          "id": 690,
+          "path": "appdataJ/AA9140J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9140.PUB",
+            "string_upper": 3,
+            "numeric_upper": 3
+          },
+          "legacyListingDescription": "VS DataBase Note",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "AA9158",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 456,
+          "path": "appdata/AA9158",
+          "row_count": 2,
+          "source_id": 456,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 36,
+          "maxKeyLength": 36,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "BACKUP.PL                     000000",
+            "BACKUP.PL                     000001"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "AA9204",
+      "description": "Project Track Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 17,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 730,
+          "path": "appdataJ/AA9204J",
+          "row_count": 17,
+          "source_id": 730,
+          "actualRecords": 17,
+          "decodedRecords": "17",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9204.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Project Track Log",
+          "sampleKeys": [
+            "CONFIGURATION       458247135423",
+            "DATABASE            458247131455",
+            "DEVELOPMENT         458247131503"
+          ]
+        }
+      ],
+      "decodedRecords": 17,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9208",
+      "description": "Master Project Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 331,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 473,
+          "path": "appdata/AA9208",
+          "row_count": 331,
+          "source_id": 473,
+          "actualRecords": 331,
+          "decodedRecords": "0",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "000001454922113010",
+            "000001454931161102",
+            "000001454938103824"
+          ]
+        },
+        {
+          "id": 733,
+          "path": "appdataJ/AA9208J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9208.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Master Project Log",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 331
+    },
+    {
+      "table": "AA9209",
+      "description": "Project Type Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 17,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 474,
+          "path": "appdata/AA9209",
+          "row_count": 2,
+          "source_id": 474,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AA RECTIFIER        454926155524",
+            "DELETE              454926153237"
+          ]
+        },
+        {
+          "id": 734,
+          "path": "appdataJ/AA9209J",
+          "row_count": 15,
+          "source_id": 734,
+          "actualRecords": 15,
+          "decodedRecords": "15",
+          "minKeyLength": 22,
+          "maxKeyLength": 22,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9209.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Project Type Log",
+          "sampleKeys": [
+            "CHANGE    458245160016",
+            "CHANGE    458247133840",
+            "CLEANUP   458245154842"
+          ]
+        }
+      ],
+      "decodedRecords": 15,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "AA9210",
+      "description": "Project Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 64,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 8,
+          "path": "data/AA9210",
+          "row_count": 64,
+          "source_id": 8,
+          "actualRecords": 64,
+          "decodedRecords": "0",
+          "minKeyLength": 42,
+          "maxKeyLength": 42,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "010 FIRST THINGS              458031214416",
+            "100 GET DATA                  458031201755",
+            "100 GET DATA                  458031211432"
+          ]
+        },
+        {
+          "id": 735,
+          "path": "appdataJ/AA9210J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9210.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Project Log",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 64
+    },
+    {
+      "table": "AA9214",
+      "description": "Difficulty Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 13,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 476,
+          "path": "appdata/AA9214",
+          "row_count": 13,
+          "source_id": 476,
+          "actualRecords": 13,
+          "decodedRecords": "13",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AA9214.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Difficulty Log",
+          "sampleKeys": [
+            "10      457490112430",
+            "20      457490112440",
+            "20      457490112442"
+          ]
+        }
+      ],
+      "decodedRecords": 13,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AA9240",
+      "description": "VS DataBase Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 498,
+          "path": "appdata/AA9240",
+          "row_count": 1,
+          "source_id": 498,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "Supervisor          453895101534"
+          ]
+        },
+        {
+          "id": 499,
+          "path": "appdata/AA9240H",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": []
+        },
+        {
+          "id": 500,
+          "path": "appdata/AA9240S",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": []
+        },
+        {
+          "id": 742,
+          "path": "appdataJ/AA9240J",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9240.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "VS DataBase Log",
+          "sampleKeys": []
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "AA9258",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 72,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 506,
+          "path": "appdata/AA9258",
+          "row_count": 72,
+          "source_id": 506,
+          "actualRecords": 72,
+          "decodedRecords": "0",
+          "minKeyLength": 42,
+          "maxKeyLength": 42,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ANIMATE                       455243124156",
+            "BACKUP                        455243124128",
+            "BBR_OUTPUT.PL                 455216083722"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 72
+    },
+    {
+      "table": "AA9273",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 510,
+          "path": "appdata/AA9273",
+          "row_count": 2,
+          "source_id": 510,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ALB   453677180637",
+            "NM    453677180623"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "AA9372",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 525,
+          "path": "appdata/AA9372",
+          "row_count": 1,
+          "source_id": 525,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "MASTERMASTER"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "AA9460",
+      "description": "Service Center Address",
+      "descriptionSource": "legacy PUB header",
+      "records": 6,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Service Center Address"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 795,
+          "path": "appdataJ/AA9460J",
+          "row_count": 6,
+          "source_id": 795,
+          "actualRecords": 6,
+          "decodedRecords": "6",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AA9460.PUB",
+            "string_upper": 42,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Service Center Address",
+          "sampleKeys": [
+            "MASTERBILLTO",
+            "MASTERMAILTO",
+            "MASTERQCDEPT"
+          ]
+        }
+      ],
+      "decodedRecords": 6,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AP3080",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 9,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 534,
+          "path": "appdata/AP3080",
+          "row_count": 9,
+          "source_id": 534,
+          "actualRecords": 9,
+          "decodedRecords": "0",
+          "minKeyLength": 1,
+          "maxKeyLength": 1,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 9
+    },
+    {
+      "table": "AP3084",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 535,
+          "path": "appdata/AP3084",
+          "row_count": 1,
+          "source_id": 535,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "MASTER"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "AP3284",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 541,
+          "path": "appdata/AP3284",
+          "row_count": 2,
+          "source_id": 541,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "MASTER454530170837",
+            "MASTER454658002132"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "AR2080",
+      "description": "Price Brackets",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Price Brackets"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 940,
+          "path": "appdataJ/AR2080J",
+          "row_count": 1,
+          "source_id": 940,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AR2080.PUB",
+            "string_upper": 12,
+            "numeric_upper": 24
+          },
+          "legacyListingDescription": "Price Brackets",
+          "sampleKeys": [
+            "5 LEVEL             "
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AR2380",
+      "description": "Bracket",
+      "descriptionSource": "legacy PUB header",
+      "records": 6,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Bracket"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1065,
+          "path": "appdataJ/AR2380J",
+          "row_count": 6,
+          "source_id": 1065,
+          "actualRecords": 6,
+          "decodedRecords": "6",
+          "minKeyLength": 26,
+          "maxKeyLength": 26,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/AR2380.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Bracket",
+          "sampleKeys": [
+            "5 LEVEL             000005",
+            "5 LEVEL             000010",
+            "5 LEVEL             000015"
+          ]
+        }
+      ],
+      "decodedRecords": 6,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1019",
+      "description": "Report",
+      "descriptionSource": "legacy PUB header",
+      "records": 338,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Report"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 24,
+          "path": "data/AZ1019",
+          "row_count": 338,
+          "source_id": 24,
+          "actualRecords": 338,
+          "decodedRecords": "338",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1019.PUB",
+            "string_upper": 72,
+            "numeric_upper": 72
+          },
+          "legacyListingDescription": "Report",
+          "sampleKeys": [
+            "AA9007MASTER",
+            "AA9019MASTER",
+            "AA9030MASTER"
+          ]
+        }
+      ],
+      "decodedRecords": 338,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1020",
+      "description": "Java Variable",
+      "descriptionSource": "legacy PUB header",
+      "records": 91,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Variable"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 25,
+          "path": "data/AZ1020",
+          "row_count": 91,
+          "source_id": 25,
+          "actualRecords": 91,
+          "decodedRecords": "91",
+          "minKeyLength": 60,
+          "maxKeyLength": 60,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1020.PUB",
+            "string_upper": 24,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Java Variable",
+          "sampleKeys": [
+            "beanActiveData                                              ",
+            "beanCurrentKey                                              ",
+            "beanENTIREindex                                             "
+          ]
+        }
+      ],
+      "decodedRecords": 91,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1041",
+      "description": "Report Style",
+      "descriptionSource": "legacy PUB header",
+      "records": 12,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Report Style"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 43,
+          "path": "data/AZ1041",
+          "row_count": 12,
+          "source_id": 43,
+          "actualRecords": 12,
+          "decodedRecords": "12",
+          "minKeyLength": 8,
+          "maxKeyLength": 8,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1041.PUB",
+            "string_upper": 72,
+            "numeric_upper": 72
+          },
+          "legacyListingDescription": "Report Style",
+          "sampleKeys": [
+            "BROWSER ",
+            "FLC     ",
+            "FPC     "
+          ]
+        }
+      ],
+      "decodedRecords": 12,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1061",
+      "description": "Control",
+      "descriptionSource": "legacy PUB header",
+      "records": 62,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Control"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 57,
+          "path": "data/AZ1061",
+          "row_count": 62,
+          "source_id": 57,
+          "actualRecords": 62,
+          "decodedRecords": "62",
+          "minKeyLength": 5,
+          "maxKeyLength": 5,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1061.PUB",
+            "string_upper": 12,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Control",
+          "sampleKeys": [
+            "01000",
+            "01275",
+            "01280"
+          ]
+        }
+      ],
+      "decodedRecords": 62,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1119",
+      "description": "Report Note",
+      "descriptionSource": "legacy PUB header",
+      "records": 7,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 86,
+          "path": "data/AZ1119",
+          "row_count": 7,
+          "source_id": 86,
+          "actualRecords": 7,
+          "decodedRecords": "7",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1119.PUB",
+            "string_upper": 3,
+            "numeric_upper": 3
+          },
+          "legacyListingDescription": "Report Note",
+          "sampleKeys": [
+            "AR2502MASTER000000",
+            "AZ1017MASTER000000",
+            "MF4011MASTER000000"
+          ]
+        }
+      ],
+      "decodedRecords": 7,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1161",
+      "description": "Control Note",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 120,
+          "path": "data/AZ1161",
+          "row_count": 1,
+          "source_id": 120,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 11,
+          "maxKeyLength": 11,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1161.PUB",
+            "string_upper": 3,
+            "numeric_upper": 3
+          },
+          "legacyListingDescription": "Control Note",
+          "sampleKeys": [
+            "20000000000"
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1211",
+      "description": "A P I Interface Map Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 81,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 144,
+          "path": "data/AZ1211",
+          "row_count": 81,
+          "source_id": 144,
+          "actualRecords": 81,
+          "decodedRecords": "81",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1211.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "A P I Interface Map Log",
+          "sampleKeys": [
+            "AR2011=AR2010     457221013240",
+            "AR2011=AR2010     457221013402",
+            "AR2012=AR2010     457221013329"
+          ]
+        }
+      ],
+      "decodedRecords": 81,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1219",
+      "description": "Report Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 124,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 149,
+          "path": "data/AZ1219",
+          "row_count": 124,
+          "source_id": 149,
+          "actualRecords": 124,
+          "decodedRecords": "124",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1219.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Report Log",
+          "sampleKeys": [
+            "AA9007MASTER457824230110",
+            "AA9019MASTER457013034205",
+            "AA9030MASTER458030163756"
+          ]
+        }
+      ],
+      "decodedRecords": 124,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1220",
+      "description": "Java Variable Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 184,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 150,
+          "path": "data/AZ1220",
+          "row_count": 184,
+          "source_id": 150,
+          "actualRecords": 184,
+          "decodedRecords": "184",
+          "minKeyLength": 72,
+          "maxKeyLength": 72,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1220.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Java Variable Log",
+          "sampleKeys": [
+            "backColorA                                                  457005125553",
+            "beanActiveData                                              457008172017",
+            "beanActiveData                                              457010122034"
+          ]
+        }
+      ],
+      "decodedRecords": 184,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1225",
+      "description": "Detail Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 154,
+          "path": "data/AZ1225",
+          "row_count": 1,
+          "source_id": 154,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1225.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Detail Log",
+          "sampleKeys": [
+            "M24630MASTER455492153731"
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1241",
+      "description": "Report Style Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 23,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 168,
+          "path": "data/AZ1241",
+          "row_count": 23,
+          "source_id": 168,
+          "actualRecords": 23,
+          "decodedRecords": "23",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1241.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Report Style Log",
+          "sampleKeys": [
+            "BROWSER 455200075424",
+            "FLC     454961112807",
+            "FPC     454124105100"
+          ]
+        }
+      ],
+      "decodedRecords": 23,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1300",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 198,
+          "path": "data/AZ1300",
+          "row_count": 2,
+          "source_id": 198,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AZA010",
+            "IN0100"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "AZ1319",
+      "description": "Report Column",
+      "descriptionSource": "legacy PUB header",
+      "records": 935,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Report Column"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 209,
+          "path": "data/AZ1319",
+          "row_count": 935,
+          "source_id": 209,
+          "actualRecords": 935,
+          "decodedRecords": "935",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1319.PUB",
+            "string_upper": 24,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Report Column",
+          "sampleKeys": [
+            "AA9007MASTER001000",
+            "AA9007MASTER001100",
+            "AA9019MASTER001000"
+          ]
+        }
+      ],
+      "decodedRecords": 935,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1419",
+      "description": "Report Code",
+      "descriptionSource": "legacy PUB header",
+      "records": 29,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Report Code"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 225,
+          "path": "data/AZ1419",
+          "row_count": 29,
+          "source_id": 225,
+          "actualRecords": 29,
+          "decodedRecords": "29",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1419.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Report Code",
+          "sampleKeys": [
+            "AZ1002MASTER003246",
+            "AZ1002MASTER004230",
+            "AZ1002MASTER004300"
+          ]
+        }
+      ],
+      "decodedRecords": 29,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1438",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 33,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 228,
+          "path": "data/AZ1438",
+          "row_count": 33,
+          "source_id": 228,
+          "actualRecords": 33,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AZ1326002110",
+            "AZ1326002115",
+            "AZ1326002120"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 33
+    },
+    {
+      "table": "AZ1519",
+      "description": "Report Header",
+      "descriptionSource": "legacy PUB header",
+      "records": 1073,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Report Header"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 294,
+          "path": "data/AZ1519",
+          "row_count": 1073,
+          "source_id": 294,
+          "actualRecords": 1073,
+          "decodedRecords": "1073",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1519.PUB",
+            "string_upper": 18,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Report Header",
+          "sampleKeys": [
+            "AA9007MASTER001000",
+            "AA9007MASTER001100",
+            "AA9007MASTER001200"
+          ]
+        }
+      ],
+      "decodedRecords": 1073,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1702",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 16,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 304,
+          "path": "data/AZ1702",
+          "row_count": 16,
+          "source_id": 304,
+          "actualRecords": 16,
+          "decodedRecords": "0",
+          "minKeyLength": 26,
+          "maxKeyLength": 26,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "MF4010A009EDIT        1000",
+            "MF4010A009EDIT        1100",
+            "MF4010A009EDIT        1200"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 16
+    },
+    {
+      "table": "AZ1719",
+      "description": "Report Pick Screen",
+      "descriptionSource": "legacy PUB header",
+      "records": 42,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Report Pick Screen"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 307,
+          "path": "data/AZ1719",
+          "row_count": 42,
+          "source_id": 307,
+          "actualRecords": 42,
+          "decodedRecords": "42",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1719.PUB",
+            "string_upper": 18,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Report Pick Screen",
+          "sampleKeys": [
+            "AR2010MASTER001000",
+            "AR2015MASTER001000",
+            "AR2015MASTER001100"
+          ]
+        }
+      ],
+      "decodedRecords": 42,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1733",
+      "description": "Screen Button",
+      "descriptionSource": "legacy PUB header",
+      "records": 5218,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Screen Button"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 308,
+          "path": "data/AZ1733",
+          "row_count": 5218,
+          "source_id": 308,
+          "actualRecords": 5218,
+          "decodedRecords": "5218",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/file/AZ1733.PUB",
+            "string_upper": 24,
+            "numeric_upper": 24
+          },
+          "legacyListingDescription": "Screen Button",
+          "sampleKeys": [
+            "AA9011ATTACH001000",
+            "AA9011ATTACH001100",
+            "AA9011ATTACH001200"
+          ]
+        }
+      ],
+      "decodedRecords": 5218,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "AZ1919",
+      "description": "Edit Report Article",
+      "descriptionSource": "archived Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Report Article"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 316,
+          "path": "data/AZ1919",
+          "row_count": 1,
+          "source_id": 316,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AR2010MASTER000010"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "BB2001",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 551,
+          "path": "appdata/BB2001",
+          "row_count": 1,
+          "source_id": 551,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 16,
+          "maxKeyLength": 16,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AZ1001          "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "BB2002",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 552,
+          "path": "appdata/BB2002",
+          "row_count": 1,
+          "source_id": 552,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AZ1001          A000            "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "BB2201",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 557,
+          "path": "appdata/BB2201",
+          "row_count": 1,
+          "source_id": 557,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 28,
+          "maxKeyLength": 28,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AZ1001          455397142053"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "BB2202",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 558,
+          "path": "appdata/BB2202",
+          "row_count": 1,
+          "source_id": 558,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 44,
+          "maxKeyLength": 44,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AZ1001          A000            455397142119"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "IN5083",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 3,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 580,
+          "path": "appdata/IN5083",
+          "row_count": 3,
+          "source_id": 580,
+          "actualRecords": 3,
+          "decodedRecords": "0",
+          "minKeyLength": 1,
+          "maxKeyLength": 1,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "C",
+            "N",
+            "S"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3
+    },
+    {
+      "table": "IN5088",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 8,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 581,
+          "path": "appdata/IN5088",
+          "row_count": 8,
+          "source_id": 581,
+          "actualRecords": 8,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ADJUSTMENT  ",
+            "AP TRANS    ",
+            "AR TRANS    "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 8
+    },
+    {
+      "table": "IN5091",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 8,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 582,
+          "path": "appdata/IN5091",
+          "row_count": 8,
+          "source_id": 582,
+          "actualRecords": 8,
+          "decodedRecords": "0",
+          "minKeyLength": 1,
+          "maxKeyLength": 1,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 8
+    },
+    {
+      "table": "IN5095",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 5,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 583,
+          "path": "appdata/IN5095",
+          "row_count": 5,
+          "source_id": 583,
+          "actualRecords": 5,
+          "decodedRecords": "0",
+          "minKeyLength": 1,
+          "maxKeyLength": 1,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 5
+    },
+    {
+      "table": "IN5295",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 591,
+          "path": "appdata/IN5295",
+          "row_count": 1,
+          "source_id": 591,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 13,
+          "maxKeyLength": 13,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "B453423203209"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M14012",
+      "description": "Gauge Corrections",
+      "descriptionSource": "legacy PUB header",
+      "records": 4554,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Gauge Corrections"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1283,
+          "path": "appdataJ/M14012J",
+          "row_count": 4554,
+          "source_id": 1283,
+          "actualRecords": 4554,
+          "decodedRecords": "4554",
+          "minKeyLength": 36,
+          "maxKeyLength": 36,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M14012.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Gauge Corrections",
+          "sampleKeys": [
+            "BSS 7351                      000170",
+            "BSS 7351                      000180",
+            "BSS 7351                      000190"
+          ]
+        }
+      ],
+      "decodedRecords": 4554,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M14013",
+      "description": "Curve Corrections",
+      "descriptionSource": "legacy PUB header",
+      "records": 1517,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Curve Corrections"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1284,
+          "path": "appdataJ/M14013J",
+          "row_count": 1517,
+          "source_id": 1284,
+          "actualRecords": 1517,
+          "decodedRecords": "1517",
+          "minKeyLength": 36,
+          "maxKeyLength": 36,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M14013.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Curve Corrections",
+          "sampleKeys": [
+            "BSS 7351                      000010",
+            "BSS 7351                      000020",
+            "BSS 7351                      000030"
+          ]
+        }
+      ],
+      "decodedRecords": 1517,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M14016",
+      "description": "Edit Shim",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Shim"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1287,
+          "path": "appdataJ/M14016J",
+          "row_count": 1,
+          "source_id": 1287,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "R1                  "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M14035",
+      "description": "SSI OpCodes",
+      "descriptionSource": "Java Class descriptions",
+      "records": 79,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "SSI OpCodes"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1302,
+          "path": "appdataJ/M14035J",
+          "row_count": 79,
+          "source_id": 1302,
+          "actualRecords": 79,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ABD_MODEL           ",
+            "AB_SOAK             ",
+            "AD_SOAK             "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 79
+    },
+    {
+      "table": "M14039",
+      "description": "Edit Recipe Type",
+      "descriptionSource": "Java Class descriptions",
+      "records": 18,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Recipe Type"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1303,
+          "path": "appdataJ/M14039J",
+          "row_count": 18,
+          "source_id": 1303,
+          "actualRecords": 18,
+          "decodedRecords": "0",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "1ST BAY HC900                 ",
+            "9005 BAY 5                    ",
+            "9005 TEMPER                   "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 18
+    },
+    {
+      "table": "M14040",
+      "description": "Recipe",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Recipe"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1304,
+          "path": "appdataJ/M14040J",
+          "row_count": 1,
+          "source_id": 1304,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "CARBURIZE           "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M14099",
+      "description": "Edit PreTreatment",
+      "descriptionSource": "Java Class descriptions",
+      "records": 15,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit PreTreatment"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1319,
+          "path": "appdataJ/M14099J",
+          "row_count": 15,
+          "source_id": 1319,
+          "actualRecords": 15,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "180 AL OXIDE BLAST  ",
+            "ANODIZE             ",
+            "ANODIZE/CHEM FILM   "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 15
+    },
+    {
+      "table": "M14335",
+      "description": "OPCODE Option",
+      "descriptionSource": "Java Class descriptions",
+      "records": 7,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "OPCODE Option"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1420,
+          "path": "appdataJ/M14335J",
+          "row_count": 7,
+          "source_id": 1420,
+          "actualRecords": 7,
+          "decodedRecords": "0",
+          "minKeyLength": 26,
+          "maxKeyLength": 26,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ABD_MODEL           000001",
+            "ALARM               000001",
+            "ALARM               000002"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 7
+    },
+    {
+      "table": "M14340",
+      "description": "Recipe Steps",
+      "descriptionSource": "Java Class descriptions",
+      "records": 18,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Recipe Steps"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1421,
+          "path": "appdataJ/M14340J",
+          "row_count": 18,
+          "source_id": 1421,
+          "actualRecords": 18,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "CARBURIZE           0010",
+            "CARBURIZE           0020",
+            "CARBURIZE           0030"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 18
+    },
+    {
+      "table": "M24006",
+      "description": "Com Command",
+      "descriptionSource": "Java Class descriptions",
+      "records": 24,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Com Command"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1437,
+          "path": "appdataJ/M24006J",
+          "row_count": 24,
+          "source_id": 1437,
+          "actualRecords": 24,
+          "decodedRecords": "0",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "CMD_LIGHT                     ",
+            "CMD_PH_ALM_HI                 ",
+            "CMD_PH_ALM_LO                 "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 24
+    },
+    {
+      "table": "M24011",
+      "description": "Edit Rectifier",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Rectifier"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1442,
+          "path": "appdataJ/M24011J",
+          "row_count": 1,
+          "source_id": 1442,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "R-100               "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M24025",
+      "description": "Edit Instrumentation Type",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Instrumentation Type"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1456,
+          "path": "appdataJ/M24025J",
+          "row_count": 1,
+          "source_id": 1456,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ONE                 "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M24031",
+      "description": "Edit Asset Events",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Asset Events"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1459,
+          "path": "appdataJ/M24031J",
+          "row_count": 1,
+          "source_id": 1459,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 8,
+          "maxKeyLength": 8,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "00000001"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M24054",
+      "description": "Edit Scrubber",
+      "descriptionSource": "Java Class descriptions",
+      "records": 3,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Scrubber"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1479,
+          "path": "appdataJ/M24054J",
+          "row_count": 3,
+          "source_id": 1479,
+          "actualRecords": 3,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AIR                 ",
+            "FAN                 ",
+            "NONE                "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3
+    },
+    {
+      "table": "M24071",
+      "description": "Tooling Location",
+      "descriptionSource": "legacy PUB header",
+      "records": 9,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Tooling Location"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1487,
+          "path": "appdataJ/M24071J",
+          "row_count": 9,
+          "source_id": 1487,
+          "actualRecords": 9,
+          "decodedRecords": "9",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24071.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Tooling Location",
+          "sampleKeys": [
+            "1     ",
+            "2     ",
+            "3     "
+          ]
+        }
+      ],
+      "decodedRecords": 9,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24072",
+      "description": "Tooling Rider",
+      "descriptionSource": "legacy PUB header",
+      "records": 6,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Tooling Rider"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1488,
+          "path": "appdataJ/M24072J",
+          "row_count": 6,
+          "source_id": 1488,
+          "actualRecords": 6,
+          "decodedRecords": "6",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24072.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Tooling Rider",
+          "sampleKeys": [
+            "CUSTOMER SUPPLIED   ",
+            "PIN 18CR 30MM       ",
+            "PIN 8620 5/8 DIA    "
+          ]
+        }
+      ],
+      "decodedRecords": 6,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24073",
+      "description": "Tooling Feature",
+      "descriptionSource": "legacy PUB header",
+      "records": 24,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Tooling Feature"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1489,
+          "path": "appdataJ/M24073J",
+          "row_count": 24,
+          "source_id": 1489,
+          "actualRecords": 24,
+          "decodedRecords": "24",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24073.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Tooling Feature",
+          "sampleKeys": [
+            "1 1/4 NICKEL NET    ",
+            "1 1/8 NICKEL NET    ",
+            "18 X 28 NET         "
+          ]
+        }
+      ],
+      "decodedRecords": 24,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24074",
+      "description": "Inspection Location",
+      "descriptionSource": "legacy PUB header",
+      "records": 19,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Inspection Location"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1490,
+          "path": "appdataJ/M24074J",
+          "row_count": 19,
+          "source_id": 1490,
+          "actualRecords": 19,
+          "decodedRecords": "19",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24074.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Inspection Location",
+          "sampleKeys": [
+            "BEST PRACTICE AREA  ",
+            "CARBON GRADIENT     ",
+            "CUSTOMER SUPPLIED   "
+          ]
+        }
+      ],
+      "decodedRecords": 19,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24131",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 27,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1520,
+          "path": "appdataJ/M24131J",
+          "row_count": 27,
+          "source_id": 1520,
+          "actualRecords": 27,
+          "decodedRecords": "0",
+          "minKeyLength": 26,
+          "maxKeyLength": 26,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "392I LOT            000000",
+            "8625I LOT           000000",
+            "DIMENSIONAL A       000000"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 27
+    },
+    {
+      "table": "M24206",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 25,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1559,
+          "path": "appdataJ/M24206J",
+          "row_count": 25,
+          "source_id": 1559,
+          "actualRecords": 25,
+          "decodedRecords": "0",
+          "minKeyLength": 42,
+          "maxKeyLength": 42,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "CMD_LIGHT                     457990002256",
+            "CMD_PH_ALM_HI                 457990002121",
+            "CMD_PH_ALM_LO                 457990002148"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 25
+    },
+    {
+      "table": "M24211",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1564,
+          "path": "appdataJ/M24211J",
+          "row_count": 1,
+          "source_id": 1564,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "R-100               457541190953"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M24225",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1578,
+          "path": "appdataJ/M24225J",
+          "row_count": 1,
+          "source_id": 1578,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ONE                 457796154055"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "M24254",
+      "description": "(description unavailable)",
+      "descriptionSource": "unavailable",
+      "records": 3,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1601,
+          "path": "appdataJ/M24254J",
+          "row_count": 3,
+          "source_id": 1601,
+          "actualRecords": 3,
+          "decodedRecords": "0",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AIR                 457541191439",
+            "FAN                 457541191454",
+            "NONE                457541191448"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3
+    },
+    {
+      "table": "M24271",
+      "description": "Tooling Location Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 10,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1609,
+          "path": "appdataJ/M24271J",
+          "row_count": 10,
+          "source_id": 1609,
+          "actualRecords": 10,
+          "decodedRecords": "10",
+          "minKeyLength": 18,
+          "maxKeyLength": 18,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24271.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Tooling Location Log",
+          "sampleKeys": [
+            "1     457888185032",
+            "2     457888185044",
+            "3     457888185050"
+          ]
+        }
+      ],
+      "decodedRecords": 10,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24272",
+      "description": "Tooling Rider Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 9,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1610,
+          "path": "appdataJ/M24272J",
+          "row_count": 9,
+          "source_id": 1610,
+          "actualRecords": 9,
+          "decodedRecords": "9",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24272.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Tooling Rider Log",
+          "sampleKeys": [
+            "CUSTOMER SUPPLIED   457888185342",
+            "PIN 18CR 30MM       457888185303",
+            "PIN 18CR 30MM       457888185313"
+          ]
+        }
+      ],
+      "decodedRecords": 9,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24273",
+      "description": "Tooling Feature Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 69,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1611,
+          "path": "appdataJ/M24273J",
+          "row_count": 69,
+          "source_id": 1611,
+          "actualRecords": 69,
+          "decodedRecords": "69",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24273.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Tooling Feature Log",
+          "sampleKeys": [
+            "1 1/4 NICKEL NET    457888185511",
+            "1 1/4 NICKEL NET    457888185604",
+            "1 1/8 NICKEL NET    457888185521"
+          ]
+        }
+      ],
+      "decodedRecords": 69,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M24274",
+      "description": "Inspection Location Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 42,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1612,
+          "path": "appdataJ/M24274J",
+          "row_count": 42,
+          "source_id": 1612,
+          "actualRecords": 42,
+          "decodedRecords": "42",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M24274.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Inspection Location Log",
+          "sampleKeys": [
+            "18CR PIN 30MM DIA   457888130015",
+            "8620 PIN 2.0 DIA    457888125948",
+            "8620 PIN 30MM DIA   457888125959"
+          ]
+        }
+      ],
+      "decodedRecords": 42,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34013",
+      "description": "Quenchant",
+      "descriptionSource": "legacy PUB header",
+      "records": 44,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Quenchant"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1655,
+          "path": "appdataJ/M34013J",
+          "row_count": 44,
+          "source_id": 1655,
+          "actualRecords": 44,
+          "decodedRecords": "44",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34013.PUB",
+            "string_upper": 15,
+            "numeric_upper": 30
+          },
+          "legacyListingDescription": "Quenchant",
+          "sampleKeys": [
+            "AIR                 ",
+            "AIR 1               ",
+            "AL 08-12            "
+          ]
+        }
+      ],
+      "decodedRecords": 44,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34015",
+      "description": "Structure Codes",
+      "descriptionSource": "legacy PUB header",
+      "records": 8,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Structure Codes"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1657,
+          "path": "appdataJ/M34015J",
+          "row_count": 8,
+          "source_id": 1657,
+          "actualRecords": 8,
+          "decodedRecords": "8",
+          "minKeyLength": 2,
+          "maxKeyLength": 2,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34015.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Structure Codes",
+          "sampleKeys": [
+            "D0",
+            "D1",
+            "D2"
+          ]
+        }
+      ],
+      "decodedRecords": 8,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34018",
+      "description": "Time to Temp",
+      "descriptionSource": "legacy PUB header",
+      "records": 102,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Time to Temp"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1660,
+          "path": "appdataJ/M34018J",
+          "row_count": 102,
+          "source_id": 1660,
+          "actualRecords": 102,
+          "decodedRecords": "102",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34018.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Time to Temp",
+          "sampleKeys": [
+            "AMS 2759                      ",
+            "AMS 2759 TEMPER               ",
+            "AMS 2759.2                    "
+          ]
+        }
+      ],
+      "decodedRecords": 102,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34030",
+      "description": "Nitride Class",
+      "descriptionSource": "legacy PUB header",
+      "records": 9,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Nitride Class"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1672,
+          "path": "appdataJ/M34030J",
+          "row_count": 9,
+          "source_id": 1672,
+          "actualRecords": 9,
+          "decodedRecords": "9",
+          "minKeyLength": 8,
+          "maxKeyLength": 8,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34030.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Nitride Class",
+          "sampleKeys": [
+            "0       ",
+            "1       ",
+            "2       "
+          ]
+        }
+      ],
+      "decodedRecords": 9,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34063",
+      "description": "Edit Slot Size",
+      "descriptionSource": "Java Class descriptions",
+      "records": 5,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Slot Size"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1700,
+          "path": "appdataJ/M34063J",
+          "row_count": 5,
+          "source_id": 1700,
+          "actualRecords": 5,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "10          ",
+            "13          ",
+            "20          "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 5
+    },
+    {
+      "table": "M34065",
+      "description": "Edit Head Style",
+      "descriptionSource": "Java Class descriptions",
+      "records": 47,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Head Style"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1702,
+          "path": "appdataJ/M34065J",
+          "row_count": 47,
+          "source_id": 1702,
+          "actualRecords": 47,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "ACORN       ",
+            "ADJSTSCW    ",
+            "B00003      "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 47
+    },
+    {
+      "table": "M34067",
+      "description": "Nitriding Potential",
+      "descriptionSource": "legacy PUB header",
+      "records": 17,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Nitriding Potential"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1704,
+          "path": "appdataJ/M34067J",
+          "row_count": 17,
+          "source_id": 1704,
+          "actualRecords": 17,
+          "decodedRecords": "17",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34067.PUB",
+            "string_upper": 12,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Nitriding Potential",
+          "sampleKeys": [
+            "ASK                 ",
+            "KN  0.2  -  0.7     ",
+            "KN  0.25 -  0.7     "
+          ]
+        }
+      ],
+      "decodedRecords": 17,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34068",
+      "description": "Sort Defects",
+      "descriptionSource": "legacy PUB header",
+      "records": 172,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Sort Defects"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1705,
+          "path": "appdataJ/M34068J",
+          "row_count": 172,
+          "source_id": 1705,
+          "actualRecords": 172,
+          "decodedRecords": "172",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34068.PUB",
+            "string_upper": 24,
+            "numeric_upper": 24
+          },
+          "legacyListingDescription": "Sort Defects",
+          "sampleKeys": [
+            "BAD PARTS           ",
+            "BAD PARTS HS        ",
+            "BAD PLATING         "
+          ]
+        }
+      ],
+      "decodedRecords": 172,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34071",
+      "description": "Edit Cup Size",
+      "descriptionSource": "Java Class descriptions",
+      "records": 5,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Cup Size"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1708,
+          "path": "appdataJ/M34071J",
+          "row_count": 5,
+          "source_id": 1708,
+          "actualRecords": 5,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "A           ",
+            "B           ",
+            "C           "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 5
+    },
+    {
+      "table": "M34073",
+      "description": "Harden Temperature",
+      "descriptionSource": "legacy PUB header",
+      "records": 11,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Harden Temperature"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1710,
+          "path": "appdataJ/M34073J",
+          "row_count": 11,
+          "source_id": 1710,
+          "actualRecords": 11,
+          "decodedRecords": "11",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34073.PUB",
+            "string_upper": 12,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Harden Temperature",
+          "sampleKeys": [
+            "1575/1575/1575/1575 ",
+            "1600/1600/1600      ",
+            "1600/1600/1600/1600 "
+          ]
+        }
+      ],
+      "decodedRecords": 11,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34074",
+      "description": "High Heat Belt Speed",
+      "descriptionSource": "legacy PUB header",
+      "records": 25,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "High Heat Belt Speed"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1711,
+          "path": "appdataJ/M34074J",
+          "row_count": 25,
+          "source_id": 1711,
+          "actualRecords": 25,
+          "decodedRecords": "25",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34074.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "High Heat Belt Speed",
+          "sampleKeys": [
+            "06.0 IPM            ",
+            "06.5 IPM            ",
+            "07.0 IPM            "
+          ]
+        }
+      ],
+      "decodedRecords": 25,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34075",
+      "description": "Draw Temperature",
+      "descriptionSource": "legacy PUB header",
+      "records": 71,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Draw Temperature"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1712,
+          "path": "appdataJ/M34075J",
+          "row_count": 71,
+          "source_id": 1712,
+          "actualRecords": 71,
+          "decodedRecords": "71",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34075.PUB",
+            "string_upper": 12,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Draw Temperature",
+          "sampleKeys": [
+            "0350                ",
+            "0350 F              ",
+            "0375                "
+          ]
+        }
+      ],
+      "decodedRecords": 71,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34076",
+      "description": "Draw Belt Speed",
+      "descriptionSource": "legacy PUB header",
+      "records": 20,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Draw Belt Speed"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1713,
+          "path": "appdataJ/M34076J",
+          "row_count": 20,
+          "source_id": 1713,
+          "actualRecords": 20,
+          "decodedRecords": "20",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34076.PUB",
+            "string_upper": 12,
+            "numeric_upper": 12
+          },
+          "legacyListingDescription": "Draw Belt Speed",
+          "sampleKeys": [
+            "04.0 IPM            ",
+            "04.5 IPM            ",
+            "05.0 IPM            "
+          ]
+        }
+      ],
+      "decodedRecords": 20,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34077",
+      "description": "Atmosphere",
+      "descriptionSource": "legacy PUB header",
+      "records": 46,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Atmosphere"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1714,
+          "path": "appdataJ/M34077J",
+          "row_count": 46,
+          "source_id": 1714,
+          "actualRecords": 46,
+          "decodedRecords": "46",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34077.PUB",
+            "string_upper": 12,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Atmosphere",
+          "sampleKeys": [
+            "0.00                ",
+            "0.08                ",
+            "0.10                "
+          ]
+        }
+      ],
+      "decodedRecords": 46,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34078",
+      "description": "Ammonia",
+      "descriptionSource": "legacy PUB header",
+      "records": 10,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Ammonia"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1715,
+          "path": "appdataJ/M34078J",
+          "row_count": 10,
+          "source_id": 1715,
+          "actualRecords": 10,
+          "decodedRecords": "10",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34078.PUB",
+            "string_upper": 12,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Ammonia",
+          "sampleKeys": [
+            "00-35-35            ",
+            "10-50-40            ",
+            "10.0                "
+          ]
+        }
+      ],
+      "decodedRecords": 10,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34079",
+      "description": "Edit Thread Style",
+      "descriptionSource": "Java Class descriptions",
+      "records": 34,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Thread Style"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1716,
+          "path": "appdataJ/M34079J",
+          "row_count": 34,
+          "source_id": 1716,
+          "actualRecords": 34,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "0.45        ",
+            "0.5         ",
+            "0.6         "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 34
+    },
+    {
+      "table": "M34130",
+      "description": "Nitride Class Note",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1755,
+          "path": "appdataJ/M34130J",
+          "row_count": 1,
+          "source_id": 1755,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 26,
+          "maxKeyLength": 26,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34130.PUB",
+            "string_upper": 3,
+            "numeric_upper": 3
+          },
+          "legacyListingDescription": "Nitride Class Note",
+          "sampleKeys": [
+            "BEY010              000000"
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34277",
+      "description": "Atmosphere Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1880,
+          "path": "appdataJ/M34277J",
+          "row_count": 2,
+          "source_id": 1880,
+          "actualRecords": 2,
+          "decodedRecords": "2",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34277.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Atmosphere Log",
+          "sampleKeys": [
+            "0.00                457530190022",
+            "1.30                457530190049"
+          ]
+        }
+      ],
+      "decodedRecords": 2,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M34312",
+      "description": "Edit Cool Step",
+      "descriptionSource": "archived Java Class descriptions",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Edit Cool Step"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1898,
+          "path": "appdataJ/M34312J",
+          "row_count": 2,
+          "source_id": 1898,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "TEST                0010",
+            "TEST                0020"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    },
+    {
+      "table": "M34365",
+      "description": "Edit Machine Code Select",
+      "descriptionSource": "Java Class descriptions",
+      "records": 60,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Edit Machine Code Select"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1902,
+          "path": "appdataJ/M34365J",
+          "row_count": 60,
+          "source_id": 1902,
+          "actualRecords": 60,
+          "decodedRecords": "0",
+          "minKeyLength": 16,
+          "maxKeyLength": 16,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "NUT*        0010",
+            "NUT*        0020",
+            "NUT*        0030"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 60
+    },
+    {
+      "table": "M34418",
+      "description": "Section",
+      "descriptionSource": "legacy PUB header",
+      "records": 10342,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Section"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1906,
+          "path": "appdataJ/M34418J",
+          "row_count": 10342,
+          "source_id": 1906,
+          "actualRecords": 10342,
+          "decodedRecords": "10342",
+          "minKeyLength": 34,
+          "maxKeyLength": 34,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34418.PUB",
+            "string_upper": 18,
+            "numeric_upper": 30
+          },
+          "legacyListingDescription": "Section",
+          "sampleKeys": [
+            "AMS 2759 TEMPER               0100",
+            "AMS 2759/1                    0100",
+            "AMS 2759/1                    0110"
+          ]
+        }
+      ],
+      "decodedRecords": 10342,
+      "undecodedRecords": 0,
+      "disposition": "confirmed_abandoned",
+      "dispositionConfirmedBy": "user",
+      "activeMetadataReconstructionCandidate": false
+    },
+    {
+      "table": "M34518",
+      "description": "Quench Delay",
+      "descriptionSource": "legacy PUB header",
+      "records": 64,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Quench Delay"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 1907,
+          "path": "appdataJ/M34518J",
+          "row_count": 64,
+          "source_id": 1907,
+          "actualRecords": 64,
+          "decodedRecords": "64",
+          "minKeyLength": 34,
+          "maxKeyLength": 34,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M34518.PUB",
+            "string_upper": 18,
+            "numeric_upper": 30
+          },
+          "legacyListingDescription": "Quench Delay",
+          "sampleKeys": [
+            "AMS 2770                      0100",
+            "AMS 2770                      0110",
+            "AMS 2770                      0120"
+          ]
+        }
+      ],
+      "decodedRecords": 64,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M54006",
+      "description": "Paint Mix Action",
+      "descriptionSource": "legacy PUB header",
+      "records": 16,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Paint Mix Action"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2025,
+          "path": "appdataJ/M54006J",
+          "row_count": 16,
+          "source_id": 2025,
+          "actualRecords": 16,
+          "decodedRecords": "16",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M54006.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Paint Mix Action",
+          "sampleKeys": [
+            "ADD THE WORK ORDER  ",
+            "ADD THINNER         ",
+            "AIR DRY             "
+          ]
+        }
+      ],
+      "decodedRecords": 16,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M54012",
+      "description": "Cart",
+      "descriptionSource": "legacy PUB header",
+      "records": 33,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Cart"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2031,
+          "path": "appdataJ/M54012J",
+          "row_count": 33,
+          "source_id": 2031,
+          "actualRecords": 33,
+          "decodedRecords": "33",
+          "minKeyLength": 8,
+          "maxKeyLength": 8,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M54012.PUB",
+            "string_upper": 8,
+            "numeric_upper": 8
+          },
+          "legacyListingDescription": "Cart",
+          "sampleKeys": [
+            "A 100   ",
+            "A 101   ",
+            "A 102   "
+          ]
+        }
+      ],
+      "decodedRecords": 33,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M54015",
+      "description": "Paint Recipe",
+      "descriptionSource": "legacy PUB header",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Paint Recipe"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2034,
+          "path": "appdataJ/M54015J",
+          "row_count": 1,
+          "source_id": 2034,
+          "actualRecords": 1,
+          "decodedRecords": "1",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M54015.PUB",
+            "string_upper": 18,
+            "numeric_upper": 18
+          },
+          "legacyListingDescription": "Paint Recipe",
+          "sampleKeys": [
+            "PRIMER              "
+          ]
+        }
+      ],
+      "decodedRecords": 1,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M54020",
+      "description": "Flame Spray Parameters",
+      "descriptionSource": "archived Java Class descriptions",
+      "records": 6,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [
+        "Flame Spray Parameters"
+      ],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2036,
+          "path": "appdataJ/M54020J",
+          "row_count": 6,
+          "source_id": 2036,
+          "actualRecords": 6,
+          "decodedRecords": "0",
+          "minKeyLength": 30,
+          "maxKeyLength": 30,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "AMPS LIMIT                    ",
+            "LOAD WEIGHT LIMIT             ",
+            "NO ACID                       "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 6
+    },
+    {
+      "table": "M54106",
+      "description": "Paint Mix Action Note",
+      "descriptionSource": "legacy PUB header",
+      "records": 67,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2073,
+          "path": "appdataJ/M54106J",
+          "row_count": 67,
+          "source_id": 2073,
+          "actualRecords": 67,
+          "decodedRecords": "67",
+          "minKeyLength": 26,
+          "maxKeyLength": 26,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M54106.PUB",
+            "string_upper": 3,
+            "numeric_upper": 3
+          },
+          "legacyListingDescription": "Paint Mix Action Note",
+          "sampleKeys": [
+            "ADD THE WORK ORDER  000001",
+            "ADD THE WORK ORDER  000002",
+            "ADD THE WORK ORDER  000003"
+          ]
+        }
+      ],
+      "decodedRecords": 67,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M54206",
+      "description": "Paint Mix Action Log",
+      "descriptionSource": "legacy PUB header",
+      "records": 21,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": false,
+      "currentClassDescriptions": [],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2121,
+          "path": "appdataJ/M54206J",
+          "row_count": 21,
+          "source_id": 2121,
+          "actualRecords": 21,
+          "decodedRecords": "21",
+          "minKeyLength": 32,
+          "maxKeyLength": 32,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/M54206.PUB",
+            "string_upper": 6,
+            "numeric_upper": 6
+          },
+          "legacyListingDescription": "Paint Mix Action Log",
+          "sampleKeys": [
+            "ADD THINNER         458712194754",
+            "AIR DRY             458712194829",
+            "AIR DRY             458712194858"
+          ]
+        }
+      ],
+      "decodedRecords": 21,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "M54315",
+      "description": "Paint Recipe Actions",
+      "descriptionSource": "Java Class descriptions",
+      "records": 13,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Paint Recipe Actions"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2171,
+          "path": "appdataJ/M54315J",
+          "row_count": 13,
+          "source_id": 2171,
+          "actualRecords": 13,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "PRIMER              0010",
+            "PRIMER              0020",
+            "PRIMER              0030"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 13
+    },
+    {
+      "table": "MF4007",
+      "description": "Hardness Acceptance",
+      "descriptionSource": "Java Class descriptions",
+      "records": 3616,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Hardness Acceptance"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2231,
+          "path": "appdataJ/MF4007J",
+          "row_count": 3616,
+          "source_id": 2231,
+          "actualRecords": 3616,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "1100              000100",
+            "1100              000110",
+            "1100              000120"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3616
+    },
+    {
+      "table": "MF4024",
+      "description": "Material Temper",
+      "descriptionSource": "Java Class descriptions",
+      "records": 3394,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Material Temper"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2248,
+          "path": "appdataJ/MF4024J",
+          "row_count": 3394,
+          "source_id": 2248,
+          "actualRecords": 3394,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "2014              000100",
+            "2014              000110",
+            "2014              000120"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3394
+    },
+    {
+      "table": "MF4026",
+      "description": "Controller Type",
+      "descriptionSource": "Java Class descriptions",
+      "records": 3,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Controller Type"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2250,
+          "path": "appdataJ/MF4026J",
+          "row_count": 3,
+          "source_id": 2250,
+          "actualRecords": 3,
+          "decodedRecords": "0",
+          "minKeyLength": 20,
+          "maxKeyLength": 20,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "9205                ",
+            "DXM100              ",
+            "WORX PLATING BOX    "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 3
+    },
+    {
+      "table": "MF4064",
+      "description": "Quality Level",
+      "descriptionSource": "Java Class descriptions",
+      "records": 5,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Quality Level"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2289,
+          "path": "appdataJ/MF4064J",
+          "row_count": 5,
+          "source_id": 2289,
+          "actualRecords": 5,
+          "decodedRecords": "0",
+          "minKeyLength": 12,
+          "maxKeyLength": 12,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "CS1         ",
+            "CS2         ",
+            "HOLD        "
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 5
+    },
+    {
+      "table": "MF4097",
+      "description": "Comment Code",
+      "descriptionSource": "Java Class descriptions",
+      "records": 63,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Comment Code"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 599,
+          "path": "appdata/MF4097",
+          "row_count": 0,
+          "actualRecords": 0,
+          "decodedRecords": 0,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": []
+        },
+        {
+          "id": 2320,
+          "path": "appdataJ/MF4097J",
+          "row_count": 63,
+          "source_id": 2320,
+          "actualRecords": 63,
+          "decodedRecords": "0",
+          "minKeyLength": 6,
+          "maxKeyLength": 6,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "100000",
+            "101010",
+            "101020"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 63
+    },
+    {
+      "table": "MF4414",
+      "description": "Quenchants",
+      "descriptionSource": "legacy PUB header",
+      "records": 3074,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Quenchants"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2548,
+          "path": "appdataJ/MF4414J",
+          "row_count": 3074,
+          "source_id": 2548,
+          "actualRecords": 3074,
+          "decodedRecords": "3074",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": {
+            "listing": "/home/devuser/Documents/ChatGPT/devops-stack/legacy-analysis/schema-listings/fileJ/MF4414.PUB",
+            "string_upper": 24,
+            "numeric_upper": 24
+          },
+          "legacyListingDescription": "Quenchants",
+          "sampleKeys": [
+            "10-2-3            000010",
+            "10-2-3            000020",
+            "1005              000010"
+          ]
+        }
+      ],
+      "decodedRecords": 3074,
+      "undecodedRecords": 0
+    },
+    {
+      "table": "MF4514",
+      "description": "Temper",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1491,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Temper"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2566,
+          "path": "appdataJ/MF4514J",
+          "row_count": 1491,
+          "source_id": 2566,
+          "actualRecords": 1491,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "1015              000100",
+            "1015              000110",
+            "1015              000120"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1491
+    },
+    {
+      "table": "MF4614",
+      "description": "Carburize",
+      "descriptionSource": "Java Class descriptions",
+      "records": 1,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Carburize"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2580,
+          "path": "appdataJ/MF4614J",
+          "row_count": 1,
+          "source_id": 2580,
+          "actualRecords": 1,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "1018                0010"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 1
+    },
+    {
+      "table": "MF4814",
+      "description": "Nitriding Potential",
+      "descriptionSource": "Java Class descriptions",
+      "records": 2,
+      "currentTableDefinition": false,
+      "currentFieldDefinitions": 0,
+      "inConfirmedWorkfloKeepList": true,
+      "currentClassDescriptions": [
+        "Nitriding Potential"
+      ],
+      "archivedClassDescriptions": [],
+      "whyUnassessed": "Current field dictionary is absent; legacy array sizes do not identify key component types, positions, or parent relations.",
+      "sources": [
+        {
+          "id": 2599,
+          "path": "appdataJ/MF4814J",
+          "row_count": 2,
+          "source_id": 2599,
+          "actualRecords": 2,
+          "decodedRecords": "0",
+          "minKeyLength": 24,
+          "maxKeyLength": 24,
+          "legacySchema": null,
+          "legacyListingDescription": "",
+          "sampleKeys": [
+            "1005              000100",
+            "9310              000100"
+          ]
+        }
+      ],
+      "decodedRecords": 0,
+      "undecodedRecords": 2
+    }
+  ],
+  "baselineBeforeInterpretation": true,
+  "supersededBy": "interpreted-metadata-generation.json"
+}

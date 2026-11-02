@@ -1,0 +1,489 @@
+0010 REM '01.22.2016 - AZJBRO03.BBR - actions
+0015 REM 0 SDP
+0030 REM 
+0035 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0040 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0045 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0050 REM 
+0055 REM                           All Rights Reserved
+0060 REM            April 1, 2004      Version 4.00.00
+0095 REM 
+0100 BEGINNING: REM 0100,5 
+0105 ENTER 
+0110 PRECISION 8
+0115 REM 
+0120 LET CT$[1]="setup window/actions"
+0125 LET CT$[2]="AZBROO03.BBR"
+0130 REM 
+0135 REM 
+0140 LET LINE$="//AZBRO03 actions"
+0145 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0150 REM 
+0155 REM  filter actions
+0160 GOSUB ACTIONS
+0165 REM 
+0170 LET RDW$="O",CALL$="AZ1312.PUB"; CALL CALL$
+0175 LET R_KEY$=AZ1018$[0](1,6)+AZ1018$[27],RDW$="X",CALL$="AZ1012.PUB"; CALL CALL$
+0180 GOSUB SCAN_ITEM
+0185 REM 
+0190 SCAN_TOOLBAR: 
+0195 REM     LET RDW$="L",CALL$="AZ1X18.PUB"; CALL CALL$
+0200 REM     READ (AZ1X18,KEY=AZ1039$[0],DOM=NEXT_TOOLBAR)
+0205 REM     NEXT_TOOLBAR: READ (AZ1X18,END=EOTOOLBARS)AZ1X18$[ALL],AZ1X18[ALL]
+0210 REM     IF AZ1X18$[0](1,12)<>AZ1018$[0] THEN GOTO EOTOOLBARS
+0215 REM 
+0220 REM     LET R_KEY$=AZ1018$[0](1,6)+AZ1018$[27],RDW$="X",CALL$="AZ1012.PUB"; CALL CALL$
+0225 REM     GOSUB SCAN_ITEM
+0230 REM 
+0235 REM     GOTO NEXT_TOOLBAR
+0240 EOTOOLBARS: 
+0245 REM 
+0250 REM 
+0255 REM 
+0260 GOTO CLEAN_UP
+0265 REM 
+0270 REM 
+0275 REM 
+0300 SCAN_ITEM: REM 300,5
+0305 REM 
+0310 LET PANEL_ID$="toolBar"
+0315 LET BX=0,BY=0,BUTTON_WIDTH=80,BUTTON_HEIGHT=70,BUTTONS_PER_LINE=12,K=1
+0320 REM 
+0325 LET TOOL_CHAN=UNT,O_CHAN=TOOL_CHAN,O_FILE$="AZ1312MASTER",O_CHECK$="AZ1312"
+0330 LET CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+0335 REM 
+0340 LET BROWSER_EDIT_CALL$=""
+0345 READ (AZ1312,KEY=AZ1012$[0],DOM=NEXT_ITEM)
+0350 NEXT_ITEM: READ (AZ1312,END=EOITEMS)AZ1312$[ALL],AZ1312[ALL]
+0355 IF AZ1312$[0](1,12)<>AZ1012$[0] THEN GOTO EOITEMS
+0360 REM 
+0365 LET METHOD_ID$=AZ1312$[0]+"_ButtonActionPerformed"
+0370 LET ALT_DOWN=FALSE,CTRL_DOWN=FALSE,SHIFT_DOWN=FALSE
+0375 LET JAVA_CLASS_ID$=AZ1312$[9]
+0380 LET JAVA_ACTION_LIST_ID$=AZ1312$[14]+AZ1312$[15]+AZ1312$[16]
+0385 IF CVS(AZ1312$[16],3)="" THEN LET JAVA_ACTION_LIST_ID$=""
+0390 LET JAVA_PASS_PARAMETERS$=CVS(AZ1312$[17],3)
+0395 LET JAVA_IS_CREATE_SCREEN=AZ1312[8]
+0400 REM 
+0405 IF CVS(JAVA_CLASS_ID$,3)>"" OR LEN(CVS(JAVA_ACTION_LIST_ID$,3))>6 THEN GOSUB TOOL_CALL
+0410 IF (AZ1312$[0](13)="01" AND (CVS(AZ1312$[9],3)<>"" OR CVS(AZ1312$[16],3)<>"")) OR (AZ1312$[0](13)="99" AND (CVS(AZ1312$[9],3)<>"" OR CVS(AZ1312$[16],3)<>"")) THEN LET BROWSER_EDIT_CALL$=METHOD_ID$+"Action"
+0415 REM 
+0420 REM 
+0425 REM 
+0430 EOTOOL_BUTTON: 
+0435 GOTO NEXT_ITEM
+0440 EOITEMS: 
+0445 REM 
+0450 REM  Alt-click to open edit screen
+0455 REM 
+0460 LET LINE$="private void dataTableMouseClicked(java.awt.event.MouseEvent evt) {"
+0465 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0470 REM 
+0475 REM 
+0480 LET LINE$="readSelected();"
+0485 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0490 REM 
+0495 LET LINE$="if (evt.isAltDown() || evt.getClickCount()>1) "+BROWSER_EDIT_CALL$+"();"
+0500 IF CVS(BROWSER_EDIT_CALL$,3)>"" THEN LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0505 LET LINE$="}"
+0510 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0515 REM 
+0520 LET LINE$="public void readSelected() {"
+0525 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0530 REM 
+0535 LET LINE$="try{"
+0540 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0545 REM 
+0550 LET LINE$="Global.currentEditorBean=new beanAll("+$22$+J_BDK_TABLE$(1,2)+$22$+","+$22$+J_BDK_TABLE$(3)+$22$+");"
+0555 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0560 REM 
+0565 LET LINE$="Global.currentEditorBean.readData(new varArray(new Object[]{"
+0570 FOR I=0 TO J_KEY_SEGMENTS-1
+0575 LET LINE$=LINE$+"dataTable.getValueAt(dataTable.getSelectedRow(),"+STR(I)+").toString()"
+0580 IF I<J_KEY_SEGMENTS-1 THEN LET LINE$=LINE$+","
+0585 NEXT I
+0590 LET LINE$=LINE$+"}));"
+0595 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0600 REM 
+0605 REM 
+0610 LET LINE$=J_BDK_TABLE$+".readData("
+0615 FOR K=0 TO J_KEY_SEGMENTS-1
+0620 LET LINE$=LINE$+"dataTable.getValueAt(dataTable.getSelectedRow(),"+STR(K)+").toString(),"
+0625 NEXT K
+0630 LET LINE$=LINE$+"false);"
+0635 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0640 LET LINE$="Global.beans."+J_BDK_TABLE$+"="+J_BDK_TABLE$+";"
+0645 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0650 REM 
+0655 LET LINE$="Global.currentSelectedKeys=getSelectedKeys();"
+0660 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0665 REM 
+0670 LET LINE$="Global.currentBrowser="+$22$+J_BDK_TABLE$+$22$+";}catch (Exception e){}}"
+0675 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+0680 REM 
+0685 REM 
+0690 REM 
+0695 RETURN 
+0700 REM 
+0705 LET LINE$=LINE$+"filterTable.setOpaque(false);"
+1000 REM 1000,5
+1005 TOOL_CALL: 
+1010 REM 
+1015 LET LINE$="private void "+METHOD_ID$+"() {"
+1020 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1025 REM 
+1030 LET LINE$="if ("
+1035 IF ALT_DOWN THEN LET LINE$=LINE$+"evt.isAltDown() && "
+1040 IF CTRL_DOWN THEN LET LINE$=LINE$+"evt.isControlDown() && "
+1045 IF SHIFT_DOWN THEN LET LINE$=LINE$+"evt.isShiftDown() && "
+1050 LET LINE$=LINE$+"true){"
+1055 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1060 REM 
+1065 LET LINE$="readSelected();"
+1070 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1075 REM 
+1080 REM  If this is the first tool, we only want to call the editor if they have made a selection 
+1085 LET LINE$="if(!"+AZ1312$[0](1,6)+".activeData){"
+1090 LET LINE$=LINE$+"javax.swing.JOptionPane.showInternalMessageDialog(Global.mainFrame,"+$22$+"You must make a selection to perform this action. "+$22$+","+$22$+"Unable to proceed"+$22$+",javax.swing.JOptionPane.INFORMATION_MESSAGE);"
+1095 LET LINE$=LINE$+"return;}"
+1100 REM 
+1105 IF !(AZ1312$[0](13,2)="02") THEN LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1110 REM 
+1115 LET LINE$=METHOD_ID$+"Action();"
+1120 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1125 REM 
+1130 LET LINE$="}}"
+1135 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1140 REM 
+1145 LET LINE$="private void "+METHOD_ID$+"Action() {"
+1150 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1155 REM 
+1160 LET LINE$="button.readData("+$22$+AZ1312$[0](1,2)+$22$+","+$22$+AZ1312$[0](3,4)+$22$+","+$22$+AZ1312$[0](7,6)+$22$+","+$22$+AZ1312$[0](13,2)+$22$+");"
+1165 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1170 REM 
+1175 LET LINE$="if (Global.userGroup.compareTo(button.A004)<0){"
+1180 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1185 REM 
+1190 LET LINE$="javax.swing.JOptionPane.showInternalMessageDialog(Global.mainFrame, "+$22$+"This action requires a security Group level of "+$22$+"+button.A004,"+$22$+"Higher Security required"+$22$+",javax.swing.JOptionPane.INFORMATION_MESSAGE);return;}"
+1195 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1200 REM 
+1205 LET LINE$="new rise.handcode.WRITE_TRACE().main(Global.currentEditorBean,button.A002);"
+1210 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+1215 REM 
+1220 REM 
+1225 REM   Launch java actions, required to set JAVA_ACTION_LIST_ID$ for multi actions
+1230 REM                                     or JAVA_CLASS_ID$ for a single action
+1235 LET CALL$="progAZ/AZJCALLS.BBR::LAUNCH_SCREEN"; CALL CALL$
+1240 REM 
+1245 REM 
+1250 LET BDK_DOM_OK=TRUE,R_KEY$=AZ1312$[7]+AZ1312$[8]+AZ1312$[11],RDW$="X",CALL$="AZ1015.PUB"; CALL CALL$
+1255 IF !(BDK_DOM) THEN GOSUB PRINT_FORM_CODE
+1260 REM 
+3000 REM 3000,5
+3005 LET LINE$="refresh();}"
+3010 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+3015 REM 
+3020 RETURN 
+3025 REM 
+5000 ACTIONS: REM 5000,5
+5005 REM 
+5010 REM 
+5015 REM  Filtertable key released
+5020 REM 
+5025 LET LINE$="private void filterTableKeyReleased(java.awt.event.KeyEvent evt) {"
+5030 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5035 LET LINE$="int selectedColumn=filterTable.getSelectedColumn();"
+5040 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5045 LET LINE$="try{"
+5050 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5055 LET LINE$="JTextField txt = (JTextField) filterTable.getComponent(1);"
+5060 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5065 LET LINE$="filterTable.setValueAt(txt.getText(), 0, selectedColumn);}"
+5070 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5075 LET LINE$="catch (Exception e){}"
+5080 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5085 LET LINE$="for (int k=0;k<FilterNames.length;k++){"
+5090 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5095 LET LINE$="try{"
+5100 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5105 LET LINE$=LINE$+"FilterValues[k]=filterTable.getValueAt(0,k).toString();}"
+5110 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5115 LET LINE$="catch (Exception e){}}"
+5120 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5125 LET LINE$="refresh();"
+5130 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5135 LET LINE$="}"
+5140 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5141 REM 
+5142 LET LINE$="private void close(){this.removeAll();Global.mainFrame.remove(this);Global.mainFrame.validate();}"
+5143 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5145 REM 
+5150 REM   Refresh
+5155 REM 
+5160 LET LINE$="public void refresh(){"
+5165 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5170 REM 
+5175 LET JAVA_CLASS_ID$=AZ1018$[52]
+5180 LET JAVA_PASS_PARAMETERS$=CVS(AZ1018$[53],3)
+5185 LET JAVA_ACTION_LIST_ID$=""
+5190 LET CALL$="progAZ/AZJCALLS.BBR::LAUNCH_SCREEN"; CALL CALL$
+5195 REM 
+5200 LET LINE$=J_BDK_TABLE$+".padData();"
+5205 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5210 REM 
+5215 LET LINE$=J_BDK_TABLE$+".reindex();"
+5220 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5225 REM 
+5230 REM 
+5235 REM 
+5240 REM 
+5245 REM 
+5250 LET LINE$="String sql="+$22$+"SELECT  "+$22$+";"
+5255 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5260 REM 
+5265 LET LINE$="for (int k=0;k<FilterNames.length;k++)sql+=FilterDisplay[k]+"+$22$+" AS "+$22$+"+"+"FilterAs[k]+"+$22$+","+$22$+";"
+5270 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5275 REM 
+5280 LET LINE$="sql=sql.substring(0,sql.length()-1);"
+5285 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5290 REM 
+5295 LET LINE$="sql+="+$22$+" FROM "+J_TABLE$+" "+$22$+"+"+J_BDK_TABLE$+".getIndex(selectedIndex).join+"" ""+joins;"
+5300 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5305 REM 
+5310 LET LINE$="for (int k=0;k<FilterNames.length;k++)sql+=FilterJoins[k];"
+5315 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5320 REM 
+5325 LET LINE$="sql+="+$22$+" WHERE "+$22$+"+conditions+"+$22$+" "+$22$+"+"+J_BDK_TABLE$+".getIndex(selectedIndex).where;"
+5330 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5335 REM 
+5340 LET LINE$="for (int k=0;k<FilterNames.length;k++)if (!FilterValues[k].isEmpty()){sql+="+$22$+" AND "+$22$+"+FilterNames[k]+"+$22$+" like '"+$22$+"+FilterValues[k]+"+$22$+"%'"+$22$+";}"
+5345 REM 
+5350 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5355 REM 
+5360 LET LINE$="if (!order.isEmpty()) sql+="" ""+order;"
+5365 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5370 REM 
+5375 LET LINE$="else sql+="+J_BDK_TABLE$+".getIndex(selectedIndex).order;"
+5380 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5385 REM 
+5390 REM 
+5395 REM 
+5400 REM 
+5405 REM 
+5410 REM 
+5415 LET LINE$="java.util.List<? extends RowSorter.SortKey> RS=dataTable.getRowSorter().getSortKeys();"
+5420 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5425 REM 
+5430 LET LINE$="int [] selIndex=dataTable.getSelectedRows();"
+5435 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5440 REM 
+5445 LET LINE$="varArray<String []> selKeys=getSelectedKeys();"
+5450 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5455 REM 
+5460 LET LINE$="browserData="+J_BDK_TABLE$+".readTable(sql,FilterAs);"
+5465 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5470 REM 
+5475 LET LINE$="dataTable.setModel(new javax.swing.table.DefaultTableModel("
+5480 LET LINE$=LINE$+"browserData,FilterHeadings)"
+5485 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5490 LET LINE$="{public boolean isCellEditable(int rowIndex, int mColIndex) {return false;}});"
+5495 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5500 REM 
+5505 LET LINE$="dataTable.getRowSorter().setSortKeys(RS);"
+5510 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5515 LET LINE$="try {for(int i=0;i<selIndex.length;i++){"
+5520 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5525 LET LINE$="boolean match=true;"
+5530 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5535 REM 
+5540 LET LINE$="for (int j=0;j<selKeys.get(i).length;j++)"
+5545 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5550 LET LINE$="if (!dataTable.getValueAt(selIndex[i],j).equals(selKeys.get(i)[j]))"
+5555 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5560 LET LINE$="match=false;if (match)"
+5565 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5570 LET LINE$="dataTable.getSelectionModel().addSelectionInterval(selIndex[i],selIndex[i]);}}catch (Exception e){}"
+5575 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5580 REM 
+5585 REM 
+5590 REM 
+5595 REM 
+5600 LET LINE$="for (int k=0;k<FilterNames.length;k++){"
+5605 LET LINE$=LINE$+"dataTable.getColumnModel().getColumn(k).setMinWidth(0);"
+5610 LET LINE$=LINE$+"dataTable.getColumnModel().getColumn(k).setPreferredWidth(FilterWidths[k]*10);"
+5615 LET LINE$=LINE$+"filterTable.getColumnModel().getColumn(k).setMinWidth(FilterWidths[k]*10);"
+5620 LET LINE$=LINE$+"filterTable.getColumnModel().getColumn(k).setPreferredWidth(FilterWidths[k]*10);"
+5625 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5630 REM 
+5635 LET LINE$="DefaultCellEditor ce=new DefaultCellEditor(new JTextField());ce.setClickCountToStart(4);dataTable.getColumnModel().getColumn(k).setCellEditor(ce);"
+5640 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5645 REM 
+5650 REM 
+5655 REM 
+5660 LET LINE$="filterTable.setValueAt(FilterValues[k], 0, k);"
+5665 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5670 LET LINE$="if (FilterWidths[k]==0){dataTable.getColumnModel().getColumn(k).setMaxWidth(0);"
+5675 LET LINE$=LINE$+"filterTable.getColumnModel().getColumn(k).setMaxWidth(0);}}"
+5680 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5685 REM 
+5690 LET LINE$="}"
+5695 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5700 REM 
+5705 REM    Change Index
+5710 LET LINE$="public void changeIndexActionPerformed(java.awt.event.ActionEvent evt){"
+5715 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5720 REM 
+5725 LET LINE$="lookupAll indexLookup=new lookupAll("+$22$+"AZ"+$22$+","+$22$+"1004"+$22$+","+$22$+"MASTER"+$22$+","
+5730 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5735 REM 
+5740 LET LINE$="Global.getSqlName("+$22$+"AZ1004"+$22$+","+$22$+"C000"+$22$+")+"+$22$+"='"+AZ1018$[0](1,2)+"' AND "+$22$+"+"
+5745 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5750 REM 
+5755 LET LINE$="Global.getSqlName("+$22$+"AZ1004"+$22$+","+$22$+"C001"+$22$+")+"+$22$+"='"+AZ1018$[0](3,4)+"' AND "+$22$+");"
+5760 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5765 REM 
+5770 LET LINE$="indexLookup.refresh();"
+5775 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5780 REM 
+5785 LET LINE$="indexLookup.setTitle("+$22$+"Select the index"+$22$+");"
+5790 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5795 REM 
+5800 LET LINE$="indexLookup.setModal(true);indexLookup.setVisible(true);"
+5805 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5810 REM 
+5815 LET LINE$="selectedIndex=indexLookup.selectedKey.get(2).toString();"
+5820 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5825 REM 
+5830 LET LINE$="indexLookup.dispose();"
+5835 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5840 REM 
+5845 LET LINE$="refresh();}"
+5850 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5855 REM 
+5860 REM  call hide reveal in beanAll
+5865 LET LINE$="private void hideRevealCall(boolean revealed){"
+5870 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5875 REM 
+5880 LET LINE$="beanAll tmpBean=new beanAll("+$22$+J_BDK_TABLE$(1,2)+$22$+","+$22$+J_BDK_TABLE$(3,4)+$22$+");"
+5885 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5890 REM 
+5895 LET LINE$="tmpBean.hideReveal(revealed,getSelectedKeys());"
+5900 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5905 REM 
+5910 LET LINE$="refresh();}"
+5915 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5920 REM 
+5925 REM 
+5930 REM 
+5935 LET LINE$="private varArray<String[]> getSelectedKeys(){"
+5940 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5945 REM 
+5950 LET LINE$="int [] dataSelection=dataTable.getSelectedRows();"
+5955 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5960 REM 
+5965 LET LINE$="varArray<String []> keyList=new varArray();"
+5970 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5975 REM 
+5980 LET LINE$="for (int k=0;k<dataSelection.length;k++){"
+5985 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+5990 REM 
+5995 LET LINE$="String [] key=new String ["+STR(J_KEY_SEGMENTS)+"];"
+6000 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6005 REM 
+6010 FOR K=0 TO J_KEY_SEGMENTS-1
+6015 LET LINE$="key["+STR(K)+"]=dataTable.getValueAt(dataSelection[k],"+STR(K)+").toString();"
+6020 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6025 NEXT K
+6030 REM 
+6035 LET LINE$="keyList.add(key);}"
+6040 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6045 REM 
+6050 LET LINE$="return keyList;}"
+6055 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6060 REM 
+6065 REM 
+6070 REM 
+6075 REM 
+6080 REM  call the find links bean and display the links
+6085 LET LINE$="private void finderCall(){"
+6090 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6095 REM 
+6100 LET LINE$="varArray key=new varArray();"
+6105 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6110 FOR K=0 TO J_KEY_SEGMENTS-1
+6115 LET LINE$="key.add(dataTable.getValueAt(dataTable.getSelectedRow(),"+STR(K)+").toString());"
+6120 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6125 NEXT K
+6130 REM 
+6135 LET LINE$="new rise.handcode.findLinks().displayLinks("+$22$+J_BDK_TABLE$(1,2)+$22$+","+$22$+J_BDK_TABLE$(3,4)+$22$+",key);"
+6140 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6145 LET LINE$="}"
+6150 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6155 REM 
+6160 REM 
+6165 REM  launch the notes for the first record
+6170 LET LINE$="private void editNotesCall(){"
+6175 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6180 REM 
+6181 LET LINE$="notesEditor notesObject=new notesEditor("+$22$+J_BDK_TABLE$+$22$+","+$22$+" 1=1 "
+6185 FOR K=0 TO J_KEY_SEGMENTS-1
+6190 LET LINE$=LINE$+" and "+J_KEY_SQL_DATA$[K]+"='"+$22$+"+"+"dataTable.getValueAt(dataTable.getSelectedRow(),"+STR(K)+")+"+$22$+"' "
+6200 NEXT K
+6201 LET LINE$=LINE$+$22$+");"
+6202 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6205 REM 
+6210 LET LINE$="Global.mainFrame.add(notesObject, javax.swing.JLayeredPane.DEFAULT_LAYER);"
+6215 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6216 REM 
+6217 LET LINE$="notesObject.requestFocusInWindow();notesObject.setLocation(this.getLocation());notesObject.setVisible(true);"
+6218 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6219 REM 
+6220 LET LINE$="}"
+6225 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6230 REM 
+6235 REM 
+6240 RETURN 
+6245 REM 
+6250 PRINT_FORM_CODE: 
+6255 REM 
+6260 LET LINE$="java.awt.print.PrinterJob printJob = java.awt.print.PrinterJob.getPrinterJob();"
+6265 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6270 REM 
+6275 LET LINE$="varArray<String []> selectedKeys=getSelectedKeys();"
+6280 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6285 REM 
+6290 LET LINE$="String [][][] keyString =new String [1][5][selectedKeys.size()];"
+6295 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6300 REM 
+6305 LET LINE$="for (int k=0;k<selectedKeys.size();k++)"
+6310 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6315 REM 
+6320 LET LINE$="for (int j=0;j<selectedKeys.get(k).length;j++)"
+6325 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6330 REM 
+6335 LET LINE$="keyString[0][j][k]=selectedKeys.get(k)[j];"
+6340 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6345 REM 
+6350 LET LINE$="printJob.setPrintable(new printAll( new String[]{"+$22$+AZ1312$[7]+$22$+"},new String[]{"+$22$+AZ1312$[8]+$22$+"},new String[]{"+$22$+CVS(AZ1312$[11],3)+$22$+"},keyString  ) );"
+6355 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6360 REM 
+6365 LET LINE$="if (printJob.printDialog()) {try {   printJob.print();} catch (java.awt.print.PrinterException e) {System.out.println(e);}}"
+6370 LET CT$[0]="JBRO03."+STR(TCB(4)); GOSUB WRITE_LINE
+6375 RETURN 
+6380 REM 
+6385 REM 
+6390 REM 
+6395 REM 
+6400 REM 
+9000 WRITE_LINE: REM 9000
+9010 LET LINE$=STR(CODE_LINE:"000000")+TAB$[TAB]+LINE$
+9020 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+9030 LET CODE_LINE=CODE_LINE+2
+9040 RETURN 
+9050 REM 
+9900 CLEAN_UP: REM 9900,5
+9905 REM 
+9910 DIM AZ1303$[12],AZ1303[30]
+9915 REM 
+9920 EXIT 
+9935 REM 

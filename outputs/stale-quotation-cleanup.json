@@ -1,0 +1,25 @@
+{
+  "authorization": "User requested deletion of quotation 00001066, stating quotation data is stale for this dataset",
+  "removedKey": "00001066",
+  "table": "MF4060",
+  "removedLedgerFlags": 1,
+  "dependentRecords": 0,
+  "recoveryCopyRetained": true,
+  "originalLegacyFilesUnchanged": true,
+  "sourceTransition": {
+    "table": "MF4060",
+    "sourceId": 2285,
+    "operation": "remove_single_stale_quotation",
+    "before": {
+      "revision": 1,
+      "sha": "4309806917d6d88e63da45ccfd89cf4180ffb644a98a52729f6b5d3b57e7a9af",
+      "rows": 1
+    },
+    "after": {
+      "revision": 2,
+      "sha": "4309806917d6d88e63da45ccfd89cf4180ffb644a98a52729f6b5d3b57e7a9af",
+      "rows": 0
+    },
+    "removedRecords": 1
+  }
+}

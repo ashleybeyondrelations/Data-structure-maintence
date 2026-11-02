@@ -1,0 +1,124 @@
+{
+  "table": "AZ9019",
+  "sqlName": "temporary_control_bindings",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 7,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 28,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2082
+      },
+      "after": {
+        "revision": 29,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2083
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48345,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50150
+      },
+      "after": {
+        "revision": 48352,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50157
+      },
+      "addedRecords": 7
+    }
+  ],
+  "screen": "AZ9019MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "temporary_control_bindings",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_bin",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "temporary_control_bindings_ibfk_1",
+        "fields": [
+          "C000"
+        ],
+        "targetTable": "AZ1333",
+        "targetFields": [
+          "@__legacy_hash"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "control_id",
+        "unique": true,
+        "fields": [
+          {
+            "field": "A001",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9019MASTER",
+    "hooks": {
+      "metadataEpoch": true
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "control_hash"
+    },
+    {
+      "code": "A001",
+      "name": "control_id"
+    },
+    {
+      "code": "A002",
+      "name": "object_slot"
+    },
+    {
+      "code": "A003",
+      "name": "property_name"
+    },
+    {
+      "code": "A004",
+      "name": "value_type"
+    },
+    {
+      "code": "N001",
+      "name": "is_sensitive"
+    },
+    {
+      "code": "A005",
+      "name": "default_json"
+    }
+  ]
+}

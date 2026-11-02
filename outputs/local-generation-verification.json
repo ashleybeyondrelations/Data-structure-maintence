@@ -1,0 +1,152 @@
+{
+  "verified": true,
+  "scope": "Current web runtime, generation entry points, local menu importer, metadata adapters and browser scripts. No writes performed.",
+  "checks": [
+    {
+      "path": "screen definition / designer",
+      "fields": 33
+    },
+    {
+      "path": "compiled frame and cache",
+      "screens": 1
+    },
+    {
+      "path": "SQL bean descriptor",
+      "fields": 322
+    },
+    {
+      "path": "mobile layout conversion",
+      "deterministic": true,
+      "fields": 33
+    },
+    {
+      "path": "BDK / Java menu generation",
+      "deterministic": true,
+      "nodes": 2148
+    },
+    {
+      "path": "menu designer library",
+      "loaded": true
+    },
+    {
+      "path": "browser / lookup columns",
+      "columns": 6
+    },
+    {
+      "path": "SQL schema generation / adoption planning",
+      "matches": true,
+      "columns": 7
+    },
+    {
+      "path": "sample-based field inference",
+      "localRules": true
+    }
+  ],
+  "guards": {
+    "nonLoopbackSockets": "denied",
+    "remoteDns": "denied",
+    "subprocesses": "denied"
+  },
+  "deniedAttempts": [],
+  "observedConnections": [
+    [
+      "127.0.0.1",
+      3307
+    ]
+  ],
+  "sourceFilesScanned": 80,
+  "providerReferences": [],
+  "runtimeDependencies": [
+    "PyMySQL==1.2.3",
+    "cryptography==50.0.2"
+  ],
+  "sourceHashes": {
+    "outputs/prototype/erp/native_schema.py": "434200b5cd5d7ca45c601b2a5770437ff07a62cd1d7240bacb1f687e9013c1f7",
+    "outputs/prototype/erp/frame_commands.py": "ac42568fad08d08432b30ee968ac928a254a5f6e8402f3826faf5dea2f1d674e",
+    "outputs/prototype/erp/browser_query.py": "2bfab1b5830a9f8e10b7b46501c68cfbe40919fc6e3856d7dd8a5142668068b1",
+    "outputs/prototype/erp/panel_layout.py": "84b98e3461ccc880f0731dc484dd967f74f1c252c9ec5f78d97d35652d66d956",
+    "outputs/prototype/erp/browser_columns.py": "420e9c3d24a99a7dc911f75d18c7a4d0f4dd5e21a0963ad51b4bcdf86ae65659",
+    "outputs/prototype/erp/dictionary_registration.py": "80cbbcb7c8f18dc229e589002c7900f29ec6f5f0d128ddf7b03adfc8e496d986",
+    "outputs/prototype/erp/screen_links.py": "082dcd291f9e440cc1e12a2ff56cd3d8e5330c99565270b5d597accb9a584eb5",
+    "outputs/prototype/erp/dictionary_schema.py": "65d8c7c0458969ec19deac988301c5d167d614d3ebce78e1056554bbcffe4e8b",
+    "outputs/prototype/erp/screen_designer.py": "6d3f3fbcfa39e0c49aeded510fe690884353f1ec74f0ec24098c4fa878894643",
+    "outputs/prototype/erp/workflow.py": "26ed95e252c2a2aed5d141dd44c46cbf90e0b760aec6f4b71a0d27e877d772fa",
+    "outputs/prototype/erp/toolbar.py": "eb285f88ae81b74609d120ec94aabfcabd61604873db5be919d863ed722d6c78",
+    "outputs/prototype/erp/lifecycle.py": "18669454ccbe2bc4085d3aff82a5577f8f5c0158ce8b24ef43bddd6082ee4bdd",
+    "outputs/prototype/erp/sql_storage.py": "8d8b8676bc024a8a6258a5b291ac44ee43b9c5bbb57fb2ac0e2b8a070a8b4e19",
+    "outputs/prototype/erp/native.py": "df4115ffabd78d680eb275a581a840236bc37703e7444e83d4bb38f7e5428d58",
+    "outputs/prototype/erp/metadata.py": "10bd7fd1c9068ebab3ee00a2ec3a14fc4cb9e7bd8d8f9b662b3729acc5a7afc6",
+    "outputs/prototype/erp/auth.py": "f51f8437687c5902187f2481486b1415e246deafbe7396823050543b357ba3ef",
+    "outputs/prototype/erp/menu_designer.py": "d8a6ef881444c0b49bc643f6b7b0c6987dfaca8417ccd581d0a7659bf7286aea",
+    "outputs/prototype/erp/navigation.py": "8da1a03c12d007e85b09b6f662ec534b2547daadeabf39ffe154105045e82f27",
+    "outputs/prototype/erp/studio_actions.py": "3891e8f1d95c62f66ba08f86b21b0728e795a611aeaf76f69bd0c7d66c4345ed",
+    "outputs/prototype/erp/layout.py": "1eefb2d0f10045f94e6508eb61f5dad19c3dc1e54733def29a0e116a9aa4a9b4",
+    "outputs/prototype/erp/migration_policy.py": "6f438cc2cca5a16195aed75fcfcab2f279d6c8faff9748eaf4c1e2a40be90570",
+    "outputs/prototype/erp/interpretation.py": "6f0b638c79717309e431f7b9e983e3c1911e4da04b80a9d4e815c37e4b9191c9",
+    "outputs/prototype/erp/frame_variants.py": "21aab8ef7ea853209734db9937866a52e656f85bd20dd79d11cc04417b398d74",
+    "outputs/prototype/erp/security.py": "4406565374bfb057792c0c7de73bd2e5c69bc6eb57569129ccbed9a9254c6ec2",
+    "outputs/prototype/erp/beans.py": "b5fe7b98b9456ece0bb7b921ace89218b2490844499c7981f2e72fd09f30341d",
+    "outputs/prototype/erp/login_actions.py": "5b6f6733d285b54af6f56ffe9ba9216fbc4df75b61fdc3e3e352cdd82b813ba8",
+    "outputs/prototype/erp/controls.py": "252f3b9fa822b062174bff215f76e8f9fba337d57e02d40fe6bf6588f89db07d",
+    "outputs/prototype/erp/defaults.py": "ed5fc49801d4f927a739e583a3c47310b7882b89c183173247d0939ed123c5f8",
+    "outputs/prototype/erp/c5_schema.py": "8f105ba54f798292e7218a82b93e6e67669969d73ee9cdbad6d4ae8497520d99",
+    "outputs/prototype/erp/record_preview.py": "ff6284bc39e9d560b183aeb8ae419f6d88280d85c63065b4e738c9d7ae184c26",
+    "outputs/prototype/erp/temporary_objects.py": "298f8559259371a289fa0317e18a1d0fb3984a3f747abea3daf3b65649cd2f9a",
+    "outputs/prototype/erp/relational_links.py": "d20ab245bafe2f00c87877defd13193b52abf0b3b16d980958c3a853b39a7d07",
+    "outputs/prototype/erp/expressions.py": "b100d52b85c86c9878239ad18553431a72c7b0fa71304c4a3de9da65f11eafe9",
+    "outputs/prototype/erp/db.py": "3095fb5f05b311d337512cdc3aee85128dfc4eaee9cb6f12f56a0ce9f6fe1809",
+    "outputs/prototype/erp/row_writer.py": "6eaf03f3d96cd5ec2cfa9fefc683824c4063df3b7728b15b1ef99798adf23ef9",
+    "outputs/prototype/erp/keys.py": "671457174b73d1a9213bd132c744af357b45c7429bc0e028e9f4056b75f7e07f",
+    "outputs/prototype/erp/production.py": "4118f1a9dc13e76bd42e16ad8761ef4dc6c421437c2feed06b0c93dd17d30880",
+    "outputs/prototype/erp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/prototype/erp/menu_generator.py": "9e657f7edd638ea723d1d845a3f764490a78387236c18a37b57d083b9291077e",
+    "outputs/prototype/erp/query_adapters.py": "f8f561d325fd35dfd24b7b1816251b87d9ab334d63f8cf92c53df7dfa9b7bef8",
+    "outputs/prototype/erp/frames.py": "e86523e0849383f6d9217842c369e75d9cee2bedcba068e1d9e355956cb3c5e5",
+    "outputs/prototype/erp/column_appearance.py": "132c22bd18e0105a8a3092a7aab6068a402c038f6787e7cc15d4e5d6f632c84a",
+    "outputs/prototype/erp/menu_permissions.py": "acd02f46a0d9114667437d17a64ab09b8d8605a4293066d9ee143817cf0c4341",
+    "outputs/prototype/erp/app_surfaces.py": "fa322de1bd5cd73b26c7007449333f9cad420b7ceceae1160633a2de5efdf037",
+    "outputs/prototype/erp/embedded.py": "49d16c86d6eab3abcd07c52428207a8d08373351caaf2a9b7a61087e695fad93",
+    "outputs/prototype/server.py": "6b71744287a11689cb064725d868c3137ba32fa0d12a18bd3383b28e95d6a5f1",
+    "outputs/prototype/generate_java_probe.py": "6d456284f1d0367ba8440f1d97ca175df93906824743f2256b85afe88c2b5638",
+    "outputs/prototype/generate_menus.py": "c508bd8956311e4357c8c4e5f79edfdf3f00428608e320f99207e8b5c54d4af5",
+    "outputs/prototype/install_table_designer.py": "516c79cef5f1bc268fd229bf33e0176fb33d97e71ce4c119c74cc5e07be5372e",
+    "outputs/prototype/install_menu_designer.py": "b651abb125a0ed01b852fc56cdb53196761a75a1899e4712ed86fea33aadd156",
+    "outputs/prototype/install_app_surfaces.py": "47c62b99bdfadcc754f02f3f02e3da4663550230adc347780edfc17fff93c72c",
+    "outputs/prototype/install_frame_variants.py": "353d4af948daa38eae671098b1af6c0cd60c8ed0bc85e56f1533628b4f5f279a",
+    "outputs/prototype/install_dictionary_hooks.py": "768675f4f79c5215dd0996aa62fbb18681ebd6d1745e0d72a6b241dd73df3f20",
+    "outputs/prototype/install_interface_children.py": "e51234758e5a44ae6021c9d51028d18476a6ee05a69270a32d87f0525700317d",
+    "outputs/prototype/install_studio_actions.py": "3940a968a3c213390ef6a391a7b86d372c5d69a2b0a180036fe7a09f40866233",
+    "outputs/prototype/install_login_action.py": "240f9c19718a8d957e676b25f67b6339aaa49a19028d81c2f537daba029f037c",
+    "outputs/prototype/install_screen_designer.py": "57a4cc28fe99728daefa9cd600a848cf495983b425d09697f0720412dcee431b",
+    "outputs/prototype/install_temporary_objects.py": "6ae606347c8f19be6545ff6bf4e3f114ab03b570d5a1baac7f80e34c3c28a647",
+    "outputs/prototype/install_interface_tests.py": "5d3cf5f1423ff6629f58d36e1d16968067f109cba6586e8bc7f48824366ff41f",
+    "outputs/prototype/install_temporary_login.py": "19924ce0fcaa7fca96c60ca4d98b5c9315c524c207e17fe58e678d6208ac965b",
+    "outputs/prototype/register_native.py": "687c76eb183b1f1b5d34b569b9a33f0a53475a84781caa165e4f90b4efd13439",
+    "outputs/prototype/import_workflow_menus.py": "f85aaa166347d69ae95d818f5303cffcfde7653c6314d2dd944c2df81e6e13ba",
+    "outputs/prototype/web/screen_designer_children.js": "9e1185366f411b8bc9a89b70ced3df0c0cb325cc8f3ebb13d07fc4187759646d",
+    "outputs/prototype/web/frame_variants.js": "61caceb57d27eeddeabf81a4a1e29b25345de054735f3b3f85daf392884efd89",
+    "outputs/prototype/web/controls.js": "8befb3a9121e0eb87311262bd048b5c6a3ba8ea20b3c1e3633c4c33326f512a5",
+    "outputs/prototype/web/studio_actions.js": "c69114a7b03fc28d1a56147a849a5619ce807175c72a4f13f49a0c6c0738fbf3",
+    "outputs/prototype/web/screen_designer_tools.js": "9af6bdb061068a526ec4eb06995e48b69eccf5a95eb68bfb5dc8cc5a53fed070",
+    "outputs/prototype/web/java_layout.js": "893b460d82847159f990800af506b3804b3914c3f4bc5510253a5634739fa254",
+    "outputs/prototype/web/app.js": "0b0be7e9fec706a964ace32b639b8991a7b430da19a20e1229bb838f2a8d1733",
+    "outputs/prototype/web/browser_query.js": "47a9b0b21581eefcfbfe50e94492398f025ae9ce7a4b27f8dfcbf03905154e16",
+    "outputs/prototype/web/layout_metrics.js": "232f3ae80b30120aec0e0035bf538802d890bcbda517191790702af712965275",
+    "outputs/prototype/web/frames.js": "562b20843e5814e7931602f311ad886da7fd744e775d523ef00e812345fde0e1",
+    "outputs/prototype/web/menu_designer.js": "48d19b46c5ed8d2305da813a77a907b1d4552b03b6c7c8b5dc3dd31dab2cf9ed",
+    "outputs/prototype/web/table_designer.js": "a5efd8b7e6b03fc9bec3af8e93e448449e1ae7a9425b6079bc665faf6a8fe220",
+    "outputs/prototype/web/app_surfaces.js": "c422edc4162ea12c35f4b3b5fd43a4bd07b7c2c348ed7106614897ba05ee376e",
+    "outputs/prototype/web/screen_designer.js": "65f1833d91d8ef4e2570b68d5d72153597cea7b41654ebbb009a311a1e7030aa",
+    "outputs/prototype/web/frame_commands.js": "9682e11ac77deddf85b1bebbb9556abf9c485d3d2601b511fa2a63187882da62",
+    "outputs/prototype/web/table_presentation.js": "58f9de1bcd93aa312e3c801d66e3850ad2b118443b2bb57751dc8554a9bde1a5",
+    "outputs/prototype/web/embedded.js": "c74fb23904351e60160cecfa7273429eccef24d6a0c829a312a80647826d6013",
+    "outputs/prototype/web/toolbar.js": "935a89716f76def81a35eeaef6b11a586be7751f0cf560cf33d0f0f4f1ad4935"
+  },
+  "networkDistinctions": [
+    "Browser fetch calls target the same-origin application API.",
+    "The database connector is fixed to 127.0.0.1.",
+    "An optional Cloudflare tunnel provides external access to the local server; it is not a generation dependency.",
+    "Initial pip dependency installation or Docker image acquisition may require network access; generation itself does not."
+  ],
+  "limits": "Representative generation paths were executed under in-process guards, not every possible workflow or a kernel-level offline environment. Original legacy generator listings were inspected separately; they are not executed by the web runtime."
+}

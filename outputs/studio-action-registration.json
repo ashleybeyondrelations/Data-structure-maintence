@@ -1,0 +1,128 @@
+{
+  "registeredClasses": [
+    "WEB:BROWSER:LAYOUT",
+    "WEB:LOOKUP:LAYOUT",
+    "WEB:MENU:EDIT",
+    "WEB:SCREEN:EDIT",
+    "WEB:SCREEN:NEW",
+    "WEB:SCREEN:PANEL"
+  ],
+  "registeredClassesThisRun": [],
+  "toolbarLinks": [
+    {
+      "browser": "AZ1039VISUAL",
+      "tool": "AZ1039VISUAL80",
+      "class": "WEB:SCREEN:EDIT"
+    },
+    {
+      "browser": "AZ1039VISUAL",
+      "tool": "AZ1039VISUAL81",
+      "class": "WEB:SCREEN:NEW"
+    },
+    {
+      "browser": "AZ1039VISUAL",
+      "tool": "AZ1039VISUAL82",
+      "class": "WEB:SCREEN:PANEL"
+    },
+    {
+      "browser": "AZ1018MASTER",
+      "tool": "AZ1018MASTER80",
+      "class": "WEB:BROWSER:LAYOUT"
+    },
+    {
+      "browser": "AZ1003MASTER",
+      "tool": "AZ1003MASTER80",
+      "class": "WEB:LOOKUP:LAYOUT"
+    },
+    {
+      "browser": "AZ1303MASTER",
+      "tool": "AZ1303MASTER80",
+      "class": "WEB:LOOKUP:LAYOUT"
+    },
+    {
+      "browser": "AZ1790MASTER",
+      "tool": "AZ1790MASTER80",
+      "class": "WEB:MENU:EDIT"
+    }
+  ],
+  "classModule": "web.studio_actions",
+  "reviewMenu": "APP:CLASSADMIN",
+  "sourceTransitions": [
+    {
+      "table": "AZ1012",
+      "sourceId": 20,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "5604e9cab17a90e4741807ecd3625a3bef6434676c248dab95eb48c0a4d21bc5",
+        "rows": 1258
+      },
+      "after": {
+        "revision": 2,
+        "sha": "5604e9cab17a90e4741807ecd3625a3bef6434676c248dab95eb48c0a4d21bc5",
+        "rows": 1260
+      },
+      "addedRecords": 2
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 41,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "after": {
+        "revision": 42,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "addedRecords": 0
+    },
+    {
+      "table": "AZ1036",
+      "sourceId": 39,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 1101
+      },
+      "after": {
+        "revision": 5,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 1107
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1312",
+      "sourceId": 206,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 3,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6456
+      },
+      "after": {
+        "revision": 4,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6463
+      },
+      "addedRecords": 7
+    }
+  ],
+  "cacheTrackedCatalogs": [
+    "AZ1036",
+    "AZ1312",
+    "AZ1012"
+  ],
+  "newTables": [],
+  "newFields": [],
+  "unimplementedWorkflowSteps": [
+    "Create native SQL table and field definitions through an interactive toolbar action",
+    "Create a new browser or lookup definition without an existing same-table template"
+  ],
+  "UIEndToEndTestCompleted": false
+}

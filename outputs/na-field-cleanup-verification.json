@@ -1,0 +1,82 @@
+{
+  "removedDictionaryFields": 7488,
+  "removedSQLViewColumns": 5019,
+  "changedSQLViews": 346,
+  "droppedPhysicalColumns": 0,
+  "remainingNAFields": 10934,
+  "dictionaryFieldsNow": 60936,
+  "businessSourceManifestsUnchanged": true,
+  "survivingSQLExpressionsUnchanged": true,
+  "changedViewRowCountsPreserved": true,
+  "allRemovedDefinitionsAbsent": true,
+  "recoveryCopiesVerified": true,
+  "removedByKind": {
+    "N": 3900,
+    "A": 3143,
+    "X": 445
+  },
+  "tablesWithRemovedFields": 584,
+  "auditCoverage": {
+    "basicFiles": 11250,
+    "rewriteFiles": 97,
+    "javaFiles": 31,
+    "recordRows": 1014671,
+    "AZMetadataRows": 981477,
+    "allCompleteSourcesConsidered": 2605,
+    "fullJavaFiles": 2424
+  },
+  "retentionReasonCounts": {
+    "contextual_field_reference": 1978,
+    "dynamic_slot_reference": 2511,
+    "explicit_field_reference": 703,
+    "full_Java_source_reference": 8816,
+    "literal_slot_reference": 1772,
+    "stored_nondefault_value": 36,
+    "unresolved_table_for_field_code": 427,
+    "rewrite_numeric_access_candidate": 296,
+    "has_explicit_SQL_name": 27
+  },
+  "validation": {
+    "fullRegressionSuite": {
+      "passed": true,
+      "tests": 258
+    },
+    "targetedCleanupTests": {
+      "passed": true,
+      "tests": 7
+    },
+    "keyAndForeignKeyIntegrity": {
+      "passed": true,
+      "sources": 442,
+      "rows": 272887,
+      "singleKeyTables": 75,
+      "childTables": 367,
+      "childNumbersChecked": 169370,
+      "quarantinedChildKeys": 0,
+      "foreignKeys": 824,
+      "compositeForeignKeys": 386,
+      "publishedViews": 441,
+      "singleKeyAllocationVerified": true,
+      "allocationProbeRolledBack": true,
+      "failures": []
+    },
+    "browserColumnReferences": {
+      "checked": 18906,
+      "invalid": 0
+    },
+    "liveUI": {
+      "passed": true,
+      "pageNavigation": true,
+      "screenBrowser": true,
+      "form": {
+        "screen": "AA9001MASTER",
+        "fields": 16,
+        "missing": []
+      },
+      "lookupRows": 1,
+      "pageErrors": []
+    }
+  },
+  "auditLedgerReconciliation": "outputs/na-cleanup-ledger-reconciliation.json",
+  "registryCountCorrection": "One archived registration points to the active aaNotificationOptions view; distinct view/column counts are reported."
+}

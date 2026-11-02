@@ -1,0 +1,33 @@
+Screen-class retirement and typed frame links
+
+Java container: AZ1039. Tab definitions: AZ1439. BDK content frames/fields: AZ1033/AZ1333.
+A standalone BDK content frame gets a synthetic Java container when no AZ1039 container exists.
+
+{
+  "removedScreenClassRecords": 1618,
+  "remainingCustomAndBrowserClassRecords": 1101,
+  "convertedToolbarReferences": 2945,
+  "otherDirectContainerLinks": 382,
+  "updatedConsumerRecords": 3327,
+  "containerContentDistinctionPreserved": true,
+  "zeroTabMeansDefault": true,
+  "originalLegacyFilesUnchanged": true,
+  "recoveryCopiesRetained": true,
+  "archivedClassLogRowsPreserved": 22,
+  "explicitImplementationAliases": 136,
+  "derivedSelfImplementations": 1128,
+  "removedActiveFlags": 77,
+  "removedIgnoredFlags": 1,
+  "removedLedgerRows": 78
+}
+
+Converted 2,945 toolbar references and 382 other metadata actions to direct container targets.
+Cleared obsolete class pointers from 3,327 consumer records; remaining custom Java and browser-launch classes retained.
+Default implementations derive from module/table/container. 136 non-default implementation aliases remain as container IDs, without redirecting the container content.
+Zero tab IDs mean no focus override and are stored as NULL integer references.
+The original Java client source and original legacy files were not modified. Converted prototype data uses direct targets; unported Java-specific event execution still needs its adapter.
+Original records and earlier native-target states are retained as recovery/audit snapshots.
+
+The remaining 15 row-level flags are menus explicitly deferred by the user. The 18 incomplete-key definition warnings and interpreted metadata reviews remain separate.
+
+Validation complete: 96 regression tests passed; database key verification and semantic reference audit passed. Authenticated Chromium Edit launch succeeded with no class lookup or missing-default-tab warning. Preview stays on port 8766.

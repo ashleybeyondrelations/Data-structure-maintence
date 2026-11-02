@@ -1,0 +1,105 @@
+Shared Java-style save lifecycle — November 1, 2026
+
+Scope implemented
+The generic imported-record writer now runs a request-scoped lifecycle around
+the cached metadata beans: authorize and validate -> named before-save hooks ->
+format and stamp -> SQL write -> application trace -> named after-save hooks ->
+commit. A later failure rolls back every record, backing-key change, counter and
+trace in that transaction. No per-screen or per-table source files are generated.
+Native adopted-table CRUD remains on its existing writer.
+
+Source review and inventory
+AZ1033 A079/A080 and A027/A028 declare 419 hook assignments across 50 distinct
+phase/routine pairs in this snapshot. The registry currently recognizes 59
+assignments. These are declared metadata counts, not active-user usage counts or
+a claim that 59 entire screens are fully ported. A frame with an unsupported
+companion hook still blocks the complete save before it starts.
+Inventory: outputs/save-lifecycle-inventory.json
+
+Java references reviewed
+- handcode_SCREEN_CODE.java: SCREEN_CODE BEFORE_SAVE and ON_SAVE overloads.
+- FormatsStrings.java: formatPhoneUS, including its exact extension behavior.
+- AZJFRM4B: Save confirmation, formatting, write, trace and after-save order.
+- Global.java: application trace and grouped/object security checks.
+- SavesRecordChanges.java: separate optional change-review service.
+Additional source extracts are in work/java-lifecycle-reference.
+
+Named adapters
+- SCREEN_CODE ON_SAVE for AR2010, AR2011, AR2012 and AP3010 composes the combined
+  city/state/postcode field only when it is blank, preserving entered text.
+- SCREEN_CODE BEFORE_SAVE preserves separately edited body/certification/routing
+  text for AA9006, MF4010, MF4070, M24020, M24016, M54003 and M54004.
+- The M54003 overload also checks the technique type's forced-production-line
+  requirement and returns a field-specific validation error when the line is absent.
+- Phone fields declared P3 use the Java formatter. Case and typed validation
+  continue to use the dictionary and shared controls.
+- Declared LA/revisedBy and JA/revisedDate fields are stamped by the server.
+  TA revision time is explicitly labelled DONT USE in AZ1028; it is retained
+  without inventing a numeric time convention.
+
+Audit and storage
+AA9088 application trace is written through its existing dictionary and C5 SQL
+allocator, using the same transaction. It records actor, complete key components,
+Saved action, execution source and the request's timestamp. isDisableTrace is
+honored. The Java MF4040 price snapshots are populated when that table is saved.
+The execution source is web:<container>, free-form server provenance rather than
+a new AZ1036 class registration. Authentication remains authoritative for actor
+stamps, including local web accounts; existing field widths still apply.
+
+New J2 timestamp writes have an explicit ISO datetime codec retaining microseconds
+in the current imported-array storage. Existing unrecognized legacy timestamp
+encodings remain guarded. Original imported raw bytes are never rewritten.
+
+Tab permissions
+The shared policy reads the existing AA9086 rules, optional HR7315 memberships,
+and MF4000 grouped-security setting. It applies minimum/exact group semantics to
+TabView/TabEdit when the frame enforces component security. Checks do not create
+permission records. Hidden-tab values are omitted from runtime results; read-only
+tabs disable their fields and child-edit actions, and forged mutations remain
+blocked server-side. These policy sources participate in metadata cache invalidation.
+
+Browser lookup correction found during verification
+Imported lookups now expose complete dictionary key-component bindings, just as
+native lookups do. Selection updates current controls on the owning instance,
+including after a repaint, instead of writing to a detached old input. Composite
+selection preserves parent context and rejects incomplete keys, protected-parent
+changes and stale frame contexts. Lookup dialogs wait for selection application.
+This fixes the State selector losing Illinois when Country was US.
+
+Validation and evidence
+- The 294-test full regression suite passed before the browser-found lookup fix.
+- Final targeted lifecycle, controls, preview and policy checks cover the latest
+  changes; work/save-lifecycle-*.log and work/lifecycle-*-final.log hold the results.
+- Real SQL BillTo tests verify composed address, phone formatting, actor/date
+  stamps, application trace, reopen, invalid-field rejection, and rollback after
+  injected post-save or audit failures. Parent, child and trace fixtures are removed.
+- HTTP tests verify fieldErrors, canonical SQL readback, updates, stale-version
+  rejection and blocking of unsupported companion hooks.
+- The browser uses AR2011ADMINS with a disposable Customer parent and BillTo.
+  Browser evidence and final cleanup are recorded alongside this report.
+
+Limits retained deliberately
+Pricing, work-order processing, external exchange, automatic default-address
+creation and other unported domain routines remain blocked. In particular,
+AR2010MASTER composes ARUTILITIES CREATE_DEFAULT_ADDRESSES with its address hook;
+it is not enabled merely because SCREEN_CODE ON_SAVE is supported.
+Optional AA9098 change-review confirmation is a separate service; no table in the
+current snapshot enables it, and enabling the flag blocks Save pending its adapter.
+Generic child creation/deletion toolbar workflows, printing and attachment
+services are separate work. No original BDK files or Java ERP sources were modified.
+
+Main code
+outputs/prototype/erp/lifecycle.py
+outputs/prototype/erp/security.py
+outputs/prototype/erp/beans.py
+outputs/prototype/erp/frames.py
+outputs/prototype/erp/metadata.py
+outputs/prototype/erp/embedded.py
+outputs/prototype/server.py
+outputs/prototype/web/controls.js
+outputs/prototype/web/frames.js
+outputs/prototype/web/frame_commands.js
+
+FINAL VALIDATION
+13 lifecycle, 11 preview and 12 control tests passed after the lookup fix. HTTP lifecycle checks and shared JavaScript composite-lookup checks passed.
+Live browser: AR2011ADMINS saved and reopened WBLIFE01/BROWSE with US/IL, Chicago, IL 60601, phone 312-555-0123 42, server actor DJG010 and revision date 2461346. Two trace records confirmed create/update. Screenshot: outputs/save-lifecycle-browser.jpg. Disposable parent, BillTo and traces removed at completion.

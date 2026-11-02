@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "Menu position/history preserved when toggling either direction.",
+    "Browser route, search, selection and DOM preserved.",
+    "Unsaved record, tab, route, field DOM and record versions survive mode changes.",
+    "Current container opens in the designer and returns to the same unsaved record.",
+    "Studio remains enabled through normal menu and browser navigation.",
+    "Mobile screen links to its actual mobile container; editor tools and toggle work at phone width.",
+    "Users without Studio permission cannot enable the mode or open the designer."
+  ],
+  "businessOrDesignSaveRequests": [],
+  "javascriptErrors": []
+}

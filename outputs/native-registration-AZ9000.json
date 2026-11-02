@@ -1,0 +1,115 @@
+{
+  "table": "AZ9000",
+  "sqlName": "direct_screen_links",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 7,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 22,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2076
+      },
+      "after": {
+        "revision": 23,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2077
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48289,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50105
+      },
+      "after": {
+        "revision": 48296,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50112
+      },
+      "addedRecords": 7
+    }
+  ],
+  "screen": "AZ9000MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "direct_screen_links",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000",
+      "C001",
+      "C002"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "direct_screen_source_fk",
+        "fields": [
+          "C000"
+        ],
+        "targetTable": "AZ9005",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "RESTRICT",
+        "onDelete": "RESTRICT"
+      }
+    ],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9000MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "source_id"
+    },
+    {
+      "code": "C001",
+      "name": "key_hash"
+    },
+    {
+      "code": "C002",
+      "name": "field_id"
+    },
+    {
+      "code": "A001",
+      "name": "module_id"
+    },
+    {
+      "code": "A002",
+      "name": "table_id"
+    },
+    {
+      "code": "A003",
+      "name": "container_id"
+    },
+    {
+      "code": "N001",
+      "name": "tab_id"
+    }
+  ]
+}

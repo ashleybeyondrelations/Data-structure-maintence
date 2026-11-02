@@ -1,0 +1,217 @@
+Java frame generator → editor exposure review — November 2, 2026
+
+Findings
+The metadata is substantially richer than the current visual inspector. Several
+settings already render but cannot be authored; others also need compiler or
+runtime parity work. This review does not add controls or change saved screens.
+
+Scanned 23 generator listings; indexed 216 directly referenced input slots.
+Live non-default declaration counts are in java-frame-generator-inputs.csv.
+Counts include inactive/admin/template definitions and do not establish usage.
+Evidence cites BASIC statement numbers, not filesystem line numbers.
+Direct-reference inventory is supplemented by manual code review. Dynamic
+indices/aliases and shared Java services are not exhaustively enumerated.
+Not every catalog field is demonstrably emitted by these Java templates.
+For example, the web supports three part-hide flags whose direct Java use
+was not found, and a read border catalog is not proof of field-border output.
+
+Shared-data editing contract
+Every supported Java generation input needs an editing path in this app: the
+shared designer where useful, or an advanced metadata / Java layout view.
+Java and web output need not match one for one. Both must use compatible native
+metadata, preserve each other's settings, and identify property consumers.
+Target-specific layout overrides need explicit storage and precedence; editing
+one target must not silently overwrite the other. Classify each inventoried
+input as shared-designer, advanced-metadata, Java-layout, derived, or retired
+with rationale. Coverage is not complete until every input has a disposition.
+
+Already exposed
+Field position/type/width/rows/state/defaults and temporary bindings; panel
+geometry/kind/nesting/titles/borders; tab caption/order/content; child lookup
+source/columns/geometry/visibility and child-container navigation.
+
+Priority convention
+P0: establish the editing/round-trip contract first. P1: authoring and runtime
+parity work next. P2: specialized Java-dependent capabilities.
+
+Recommended first slice
+One field, three visual parts: Input / Label / Description. Add selection and
+position controls for each, explicit pin/free mode, and per-part typography,
+visibility and style inheritance. Preserve raw Java-compatible metadata.
+The Java N061 flag currently governs both label and description; do not pretend
+it provides two independent pin states. Also stop silently unpinning on drag.
+
+F01 | P0 | Input / label / description positioning and pinning
+Metadata: AZ1333N001, AZ1333N002, AZ1333N004, AZ1333N005, AZ1333N007, AZ1333N008, AZ1333N061
+Editor: Input and label coordinates editable; description coordinates read/saved but absent from inspector. No pin/unpin control or component-only drag. Drag calls sdPinField, which sets unpinned=true.
+Runtime/emission: Separate coordinates render, but all three pieces share one field box and owner panel. Pinned label/description use approximate fixed offsets.
+Next: Expose three selectable visual parts and explicit pinned versus free positioning. Preserve the raw N061 flag and offsets; dragging must not silently change pin state. Java currently uses ONE flag for both label and description, so independent pin states require an explicit compatibility design.
+Evidence: AZJAVA46.BBR:4030-4060; AZJFRM2C.BBR:8000-8370; web/screen_designer.js:sdPinField / sdInspector; web/screen_designer_tools.js:sdMoveField; web/layout_metrics.js:screenFieldGeometry
+
+F02 | P0 | Separate typography for input, label and description
+Metadata: AZ1333N017, AZ1333N027, AZ1333N037, AZ1333A050, AZ1333A051, AZ1333A055, AZ1333A056, AZ1333A060, AZ1333A061
+Editor: Resolved styles are read for preview; raw style references and sizes are not editable or written by designer save.
+Runtime/emission: Font family/style/size render partially. screenFont clamps sizes to 8-32 and uses a restricted family fallback. The exploratory Java emitter uses only data-font settings and plain style, not full per-part styles.
+Next: Add per-part font family, size, weight/style with Inherit/reset. Store catalog keys/raw overrides, not resolved CSS. Support fonts beyond 32 with explicit resource/fallback handling.
+Evidence: AZJAVA46.BBR:1010-1195 / 2010-2180 / 3010-3180; erp/layout.py:styles; web/layout_metrics.js:screenFont; generate_java_probe.py:screen_source
+
+F03 | P0 | Inherited attributes and colors
+Metadata: AZ1333A053, AZ1333A058, AZ1333A063, AZ1333A052, AZ1333A057, AZ1333A062
+Editor: No attribute preset or foreground/background editor. Catalog border references need actual emission verification.
+Runtime/emission: Foreground resolves partially; background is not carried through the shared style path. Explicit size 13 is confused with default 13 during attribute inheritance. The scanned field-style routine reads a border catalog; corresponding field-border emission was not established.
+Next: Expose attribute preset plus individual overrides and effective-value provenance. Correct inheritance before enabling editing; preserve explicit 13 versus inherited size.
+Evidence: AZJAVA46.BBR:1015-1195 / 2015-2180 / 3015-3180; erp/layout.py:styles; web/layout_metrics.js:screenFont
+
+F04 | P0 | Independent part visibility
+Metadata: AZ1333N015, AZ1333N025, AZ1333N035, AZ1333N055
+Editor: Label/data/description visibility is read; no inspector switches and no save mapping for these three flags. Whole-field removal is separate.
+Runtime/emission: Shared web geometry/rendering supports these hide flags. Direct Java consumption of these three flags was not found in this scan; Java also gates components through coordinates and feature conditions.
+Next: Add separate Label visible, Input visible, Description visible switches and round-trip save mappings, and verify/map them explicitly in the Java target before claiming shared parity.
+Evidence: erp/screen_designer.py:content / set_field; web/layout_metrics.js:screenFieldGeometry; web/java_layout.js:renderJavaLayout
+
+F05 | P1 | Component lengths, dimensions and typography-aware metrics
+Metadata: AZ1333N003, AZ1333N006, AZ1333N009, AZ1333N028, AZ1333N029
+Editor: Input character width and rows editable; label/description lengths and columns not exposed.
+Runtime/emission: Browser uses 8x19 grid, fixed label width heuristics and font clamps. Java uses font metrics/preferred widget widths.
+Next: Expose lengths and columns by part, clarify grid units versus pixels, and use font-aware sizing consistently in editor and runtime.
+Evidence: AZJAVA46.BBR:4040-4055; AZJFRM2C.BBR:1672-1680 / 2395-2400 / 8295-8370; erp/layout.py:field; web/layout_metrics.js:screenFieldGeometry
+
+F06 | P1 | Component panel membership and nested margins
+Metadata: AZ1333A013, AZ1333A014, AZ1633N000, AZ1633N001, AZ1633N002, AZ1633N003
+Editor: One field-to-panel selection; panel kind/title/border/geometry/nesting exposed.
+Runtime/emission: Java calculates input/label/description pane ownership separately. Web groups the pieces under the input owner and approximates nested/pinned offsets.
+Next: Keep one logical field but allow its visual parts to live in different panels where Java supports it; review margin and GroupLayout sizing behavior.
+Evidence: AZJFRM2C.BBR:READ_PANEL_PLACEMENT; AZJFRM2A.BBR:BUILD_PANELS; web/java_layout.js:renderJavaLayout
+
+F07 | P1 | Lookup overrides and description behavior
+Metadata: AZ1333A040, AZ1333A041, AZ1333A042, AZ1333N038, AZ1333N067
+Editor: Lookup metadata is visible to preview but overrides, browser selection, lookup-on-empty and disable-lookup lack field inspector controls. Child-browser editing is now exposed separately.
+Runtime/emission: Verified lookup selection/preview supported; specialized lookup-on-empty behavior is not fully reproduced.
+Next: Add a Related data section with inherited versus explicit lookup, target browser, description placement and availability; keep relationship validation server-side.
+Evidence: erp/metadata.py:definition; erp/screen_designer.py:content; web/controls.js:createTypedInput; AZJAVA46.BBR:0300; AZJFRM30.BBR:7560 / 8800
+
+F08 | P1 | Masks, numeric formatting and date/control details
+Metadata: AZ1333A007, AZ1333A067, AZ1333N039, AZ1333N066, AZ1333N068, AZ1333N069
+Editor: Control kind, width, rows and temporary sensitivity exposed. General mask, password flag, precision and specialized notes/date overrides not exposed.
+Runtime/emission: Shared controls support a subset of formatting and date handling; explicit override precedence needs parity review.
+Next: Add control-specific settings with dictionary inheritance; keep secret handling distinct from visual masking.
+Evidence: erp/controls.py:definition; AZJFRM1C.BBR:4025 / 6020; AZJFRM30.BBR:3310-3330; erp/screen_designer.py:set_field
+
+F09 | P1 | Keyboard focus order and initial focus
+Metadata: AZ1333N047
+Editor: No focus-order/initial-focus control.
+Runtime/emission: Focus notifications exist; DOM order is layout/model driven and does not apply the Java focus-flow ordering.
+Next: Expose focus order with a visual walk-through, then implement matching keyboard navigation and validation.
+Evidence: AZJAVA46.BBR:4060; web/controls.js:createTypedInput; web/frames.js:notifyFocus
+
+F10 | P1 | Conditional visibility and enable/disable features
+Metadata: AZ1333A048, AZ1333A054, AZ1333A059, AZ1333A064
+Editor: No field condition/feature editor; Enabled alone is available.
+Runtime/emission: Field/tab feature tags remain hidden with unsupported-feature warnings in the normal frame runtime. Enable/disable feature precedence is incomplete.
+Next: Expose rules with Supported/Needs adapter status. Implement declared feature precedence on the server before offering it as working behavior.
+Evidence: AZJFRM2C.BBR:1298-1382; AZJFRM30.BBR:8710-8945; erp/frames.py:run
+
+F11 | P1 | Defaults, related reads and dependency behavior
+Metadata: AZ1333A005, AZ1333A025, AZ1333A045, AZ1333A068, AZ1333A069, AZ1333N057
+Editor: Literal/expression/force defaults editable; related-read/key-context overrides absent.
+Runtime/emission: Shared default evaluator supports a bounded subset; general Java calls and some conversions require adapters.
+Next: Add dependency and related-context inspection with supported-expression feedback; preserve original Java metadata without executing it.
+Evidence: AZJFRM30.BBR:RELATED_READ / SET_DEFAULT; erp/frames.py:run; erp/expressions.py; erp/migration_policy.py:related_read_binding
+
+F12 | P2 | Java focus hooks and custom routines
+Metadata: AZ1333A043, AZ1333A044, AZ1339A020, AZ1339A021
+Editor: Hooks/registered class references are not generally inspectable/editable in the designer; some are retained in raw metadata.
+Runtime/emission: Java remains responsible for these routines; web dispatch is explicitly adapter based.
+Next: Expose references and diagnostics as Java-only / web-supported capabilities; do not provide arbitrary Java execution or imply visual editing ports the routine.
+Evidence: AZJFRMC0.BBR; erp/frame_commands.py:definition; web/frames.js:notifyFocus
+
+F13 | P0 | Cross-table fields and ordered read chains
+Metadata: AZ1333A005, AZ1333A068, AZ1333A069, AZ1002A020, AZ1002A021, AZ1002A022, AZ1002A023
+Editor: The palette can choose a different table, but does not guide As field / As key traversal or author the related-read source/key metadata. content/save omit the relatedRead contract.
+Runtime/emission: Existing frame execution resolves some explicit related-read/lookup chains using already-loaded beans and complete key components. It only loads links present in field metadata; an undisplayed intermediate bean is not automatically read. One bean per table also limits multiple independent paths to the same table.
+Next: Reuse browser-query Schema relations and As key discovery, but emit an ordered bean-read dependency plan rather than assume SQL filter joins provide screen beans. Start at the editor table and already-read records; retain intermediate read dependencies even if no field from that table is visible. Save the Java-compatible source module/table/key field and verify complete composite keys, ordering, missing keys, cycles and ambiguous table instances.
+Evidence: AZJFRM30.BBR:8100-8160; erp/migration_policy.py:related_read_binding; erp/frames.py:run links/load loop; erp/browser_query.py:Schema.relations / resolve; web/browser_query.js:showQueryKeyChoice
+
+F14 | P2 | Advanced alternate/global key sources
+Metadata: AZ1333A005, AZ1333A068, AZ1333A069
+Editor: No advanced module/table/field key-source inspector.
+Runtime/emission: Java can refer to another bean through its explicit source override. The web runtime uses beans already established by its context and has limited explicitly supplied settings support; arbitrary global bean discovery is not supported.
+Next: Expose explicit source module, table and key field for compatibility and uncommon existing read contexts. Preserve these references without inventing a general web global-object loader; identify an unavailable source in this web context. Reuse only server-established context values, never caller-asserted global authority.
+Evidence: AZJFRM30.BBR:8115-8118; erp/migration_policy.py:related_read_state; erp/frames.py:Global.settings / related-read loop
+
+T01 | P1 | Tab typography, features and context/attachment modes
+Metadata: AZ1439N007, AZ1439N004, AZ1439N001, AZ1439A020
+Editor: Caption/order/attachment/removal plus child-list tools are available. Tab font, feature, parent-read and attachment-mode settings are not exposed.
+Runtime/emission: Tab font size is read; feature tabs are hidden; skip-parent-read child pivots require an adapter. Attachment modes are specialized.
+Next: Add tab Appearance, Content/context and Access sections with current support status; preserve fields not edited.
+Evidence: erp/screen_designer.py:document / set_tab; erp/frames.py:_definition; erp/embedded.py:find; AZJFRM2A.BBR:2520-2745
+
+T02 | P1 | Tab view/edit permissions
+Metadata: AZ1439
+Editor: No direct tab-permission editing flow in the container designer.
+Runtime/emission: Server tab security checks exist separately from the editor.
+Next: Link tab permissions to the existing security metadata editor rather than duplicating access rules in a design JSON blob.
+Evidence: erp/security.py:tabs; AZJFRM2A.BBR:2575 / 2645
+
+C01 | P1 | Frame behavior, navigation and tab-control geometry
+Metadata: AZ1039N003, AZ1039N008, AZ1039N013, AZ1039N025, AZ1039N040, AZ1039N041, AZ1039N042, AZ1039N043
+Editor: Title, width/height, desktop/mobile alternate and header exposed; most frame flags and tab-control bounds/margins absent.
+Runtime/emission: Some command policy flags work. OS-specific window behavior and full Java tab-region layout are not all applicable to a browser.
+Next: Add supported frame behavior and tab-region settings; classify Java-window-only options separately from portable web settings.
+Evidence: erp/screen_designer.py:document / set_container; erp/frames.py:_definition; AZJFRM2A.BBR:1180-1470 / 2800-3200
+
+B01 | P1 | Button visibility, features, icons, tooltips and shortcuts
+Metadata: AZ1339N010, AZ1339N011, AZ1339A001, AZ1339A005, AZ1339A026
+Editor: Caption, standard action, placement and removal exposed; most presentation/availability/reference settings absent. MENU_I objects are supported at runtime but omitted from designer document controls.
+Runtime/emission: Shared command service supports a subset and blocks unknown routines; navigation commands are deliberately omitted.
+Next: Add presentation and availability sections and show registered actions/unsupported reasons. Expose menu items and navigation only with appropriate runtime support.
+Evidence: erp/screen_designer.py:document / set_button; erp/frame_commands.py:definition; AZJFRM2B.BBR:3010-3205
+
+O01 | P2 | Specialized screen objects
+Metadata: AZ1633N005, AZ1633N008, AZ1633N017
+Editor: Panels and child browsers are editable. Other AZ1633 object kinds are not generally represented.
+Runtime/emission: Image/attachment/window/special components need object-specific support and Java handcode integration.
+Next: Inventory active specialized objects and expose inspectable placeholders before enabling creation/editing.
+Evidence: erp/screen_designer.py:content; erp/embedded.py:definitions; work/na-generator-listings/AZJFRM2A.BBR
+
+X01 | P0 | Raw metadata versus resolved preview values
+Metadata: AZ1333, AZ1048, AZ1070, AZ1071
+Editor: Designer carries resolved placement/UI plus selected raw fields; raw font references and source provenance are not a complete editable contract.
+Runtime/emission: Resolved browser defaults and fallbacks differ from Java constants and catalog inheritance.
+Next: Round-trip raw references, explicit/unset state, effective value and source separately. Use the same compiler for editor/runtime/Java target; add parity tests before broad inspector exposure.
+Evidence: erp/screen_designer.py:content / save; erp/layout.py:styles; generate_java_probe.py:screen_source
+
+X02 | P1 | Legacy Java-expression style slots were retired
+Metadata: AZ1070A003, AZ1070A005, AZ1071A003
+Editor: No need to restore Java-source expressions as user-editable styling.
+Runtime/emission: Current catalog records retain declarative family/style data while the former Java-expression slots are blank. The old listing expects some of those slots.
+Next: Map safe declarative styles to Java constants/font families in the compatibility emitter; treat blank retired source-expression slots as a migration compatibility item, not an absent UI control.
+Evidence: AZJAVA46.BBR:1100-1125 / 2090-2120; AZ1070 / AZ1071 current SQL metadata records
+
+X03 | P0 | Editable shared metadata with distinct Java and web layouts
+Metadata: 
+Editor: Java-consumed settings missing from the visual inspector must remain discoverable and editable within this app.
+Runtime/emission: The Java and web emitters may interpret shared definitions differently; identical widgets, geometry or emitted structures are not a requirement.
+Next: Classify every inventoried generator input as shared-designer editable, advanced metadata editable, Java-layout editable, derived, or intentionally retired, with rationale. Expand the shared UI where useful; provide a dedicated Java layout/properties view for Java-specific settings. Both views must edit the same native metadata identity, preserve unedited values and inheritance, and declare which emitter consumes each property. Where layouts need different values, use explicit target-specific overrides with documented precedence rather than overwrite shared values. Validate save/reload and both emitters; unsupported web behavior must not prevent editing or erase valid Java metadata.
+Evidence: java-frame-generator-inputs.csv; User requirement: shared editable underlying data, independently designed emitters
+
+Recommended delivery order
+0. Assign an editing/disposition path to every inventoried Java input; decide
+   shared inspector versus advanced/Java layout views before changing storage.
+1. Raw/effective style provenance, component selection, pinning and hide flags.
+2. Independent typography/colors and consistent font-aware geometry.
+3. Cross-table As field / As key authoring and ordered read chains, then
+   lookup overrides, formatting and keyboard order. Preserve explicit alternate
+   module/table/field key sources; a general web global loader is deferred.
+4. Tab/frame/button properties with explicit runtime support indicators.
+5. Java-only hooks and specialized objects as inspectable compatibility items.
+
+Acceptance checks for each slice
+Verify every input has an editing path or an explicit derived/retired rationale.
+Editing either layout must preserve values used only by the other emitter.
+Save → reload must preserve raw metadata and inheritance, including zero/unset
+versus explicit values. Move/resize while pinned/free, change font/field width,
+hide each part, nest panels and compare web/runtime/Java-emission structure.
+Exercise touch/desktop, Undo, stale-save detection and unchanged-field preservation.
+Use Bill To and a small disposable screen with intentional style/pinning cases;
+a source comparison is not pixel parity with a running Java ERP client.

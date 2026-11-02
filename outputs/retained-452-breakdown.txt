@@ -1,0 +1,492 @@
+Retained 452-field breakdown
+============================
+
+These were conservatively retained for metadata bindings or stored contents. Those are dependencies to resolve, not proof that the fields require persistent storage.
+
+Exclusive categories (sum to 452):
+stored data only: 25
+index/filter only: 24
+screen bindings: 370
+browser/lookup/template only: 33
+
+Fields with any stored nondefault content: 30; nonzero content: 25; only zero-like text: 5.
+Published SQL columns: 251; metadata without a published SQL column: 201.
+All 452 have blank AZ1002A003 SQL-name metadata. Published columns use legacy_<field code> aliases.
+
+References overlap:
+screen: 370 fields; 573 metadata references
+browser: 80 fields; 148 metadata references
+lookup: 14 fields; 28 metadata references
+template: 2 fields; 2 metadata references
+index: 12 fields; 16 metadata references
+filter: 17 fields; 207 metadata references
+
+Field details
+-------------
+
+SCREEN BINDINGS
+AA9024A005 | Unit Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9024A006 | Alternate Units | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9045A009 | Purpose | stored rows=129; nonzero-content rows=129; zero-like-text rows=0 | screen=5 | no published SQL column
+AA9050A035 | Service Center | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=4 | no published SQL column
+AA9068A002 | Include For | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+AA9068A003 | Exclude For | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+AA9068A006 | Inspection Parameter Grouping | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, browser=1 | no published SQL column
+AA9068A007 | TechType | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+AA9068A008 | TechType | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+AA9068A009 | Parameter Group | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9068A012 | Module | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9068A013 | Table | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9068A014 | Field | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9068A015 | Index | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9068A016 | Control | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9068N025 | Auto Create Spools | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+AA9068N026 | Copy to Final | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+AA9068N027 | Auto Create Inventory Item | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+AA9069A002 | Zone | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9069A005 | ServiceCenter | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1, lookup=1 | no published SQL column
+AA9069A006 | Warehouse | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1, lookup=1 | no published SQL column
+AA9069A007 | Location | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+AA9069N008 | Ok | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1, browser=1 | no published SQL column
+AA9098A005 | Key3 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | aaChangeReviewLog.legacy_A005
+AA9098A006 | key4 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | aaChangeReviewLog.legacy_A006
+AA9098A007 | key5 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | aaChangeReviewLog.legacy_A007
+AA9487A003 | Table | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | aaOccasionEvents.legacy_A003
+AA9487N001 | Create Record | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | aaOccasionEvents.legacy_N001
+AA9487N002 | Show | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | aaOccasionEvents.legacy_N002
+AA9487N003 | Edit | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | aaOccasionEvents.legacy_N003
+AP3001N001 | Printed | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apVoucherBatch.legacy_N001
+AP3001N002 | Invoices Saved | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apVoucherBatch.legacy_N002
+AP3001N005 | Printed | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apVoucherBatch.legacy_N005
+AP3001N010 | Printed | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apVoucherBatch.legacy_N010
+AP3001N011 | Saved | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | apVoucherBatch.legacy_N011
+AP3001N012 | Posted | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | apVoucherBatch.legacy_N012
+AP3002N001 | Printed | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apInvoiceBatch.legacy_N001
+AP3002N002 | Invoices Saved | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apInvoiceBatch.legacy_N002
+AP3002N005 | Printed | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apInvoiceBatch.legacy_N005
+AP3002N010 | Printed | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | apInvoiceBatch.legacy_N010
+AP3002N011 | Saved | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | apInvoiceBatch.legacy_N011
+AP3002N012 | Posted | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | apInvoiceBatch.legacy_N012
+AP3091A002 | Forms Description | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091A003 | Email Notification group | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N008 | Payment Hold | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N009 | Credit Hold | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N010 | Hold @ Release from Entry | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N011 | Hold @ Shipping | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N014 | Notify on Release from hold | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N015 | Create Routing Stop | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N016 | Create After Receiving | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N017 | Create Before Final | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N018 | Notify at Release from entry | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3091N019 | Notify on Hold | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | no published SQL column
+AP3420N003 | Total Value | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, lookup=1 | apApInvoicePayment.legacy_N003
+AR2018A007 | Customer PO | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, browser=1 | arShipTicket.legacy_A007
+AR2018N004 | Limit | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arShipTicket.legacy_N004
+AR2035A003 | Status | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_A003
+AR2035A004 | ShipZone | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_A004
+AR2035A005 | Packer | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_A005
+AR2035A006 | Driver | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | arHohmanOpportunity.legacy_A006
+AR2035A008 | BillTo | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | arHohmanOpportunity.legacy_A008
+AR2035N001 | Packing Slips | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | arHohmanOpportunity.legacy_N001
+AR2035N002 | Quantity | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_N002
+AR2035N003 | Weight | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_N003
+AR2035N010 | Start Date Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_N010
+AR2035N011 | StopDateTime | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arHohmanOpportunity.legacy_N011
+AR2041A003 | Status | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_A003
+AR2041A004 | ShipZone | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_A004
+AR2041A005 | Packer | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_A005
+AR2041A006 | Driver | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | arAsn.legacy_A006
+AR2041A008 | BillTo | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | arAsn.legacy_A008
+AR2041N001 | Packing Slips | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | arAsn.legacy_N001
+AR2041N002 | Quantity | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_N002
+AR2041N003 | Weight | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_N003
+AR2041N010 | Start Date Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_N010
+AR2041N011 | StopDateTime | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsn.legacy_N011
+AR2097N001 | Shipping Days | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+AR2310A004 | Feature | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | arQualityClauses.legacy_A004
+AR2341A003 | BillTo | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | arAsnOrders.legacy_A003
+AR2341A004 | ShipTo | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsnOrders.legacy_A004
+AR2341A005 | PackingSlip | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsnOrders.legacy_A005
+AR2341N000 | Work Orders | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsnOrders.legacy_N000
+AR2341N001 | Quantity | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | arAsnOrders.legacy_N001
+AR2341N002 | Weight | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=2 | arAsnOrders.legacy_N002
+AR2415A018 | Index value A018 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, index=3 | arPackingSlipCharge.legacy_A018
+GL8025N004 | Transaction Date | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | glCostJournal.legacy_N004
+GL8025N006 | Posted | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | glCostJournal.legacy_N006
+GL8050N000 | Beginning | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+GL8050N020 | Budget Balance Beginning | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+GL8050N040 | Last Year Balance Beginning | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=14 | no published SQL column
+HR7005A008 | Exclude Commands | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7030N006 | Work Order | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+HR7035N001 | Cost Rate | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | hrClientDeviceAuthenticatio.legacy_N001
+HR7035N002 | Billing Rate | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | hrClientDeviceAuthenticatio.legacy_N002
+HR7035N003 | Add to Technique | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | hrClientDeviceAuthenticatio.legacy_N003
+HR7035N004 | Add to Operator Rate | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | hrClientDeviceAuthenticatio.legacy_N004
+HR7035N006 | Work Order | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | hrClientDeviceAuthenticatio.legacy_N006
+HR7050N001 | Jan | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N002 | Feb | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N003 | Mar | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N004 | Apr | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N005 | May | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N006 | Jun | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N007 | Jul | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N008 | Aug | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N009 | Sep | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N010 | Oct | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N011 | Nov | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N012 | Dec | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N013 | Jan | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N014 | Feb | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N015 | Mar | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N016 | Apr | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N017 | May | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N018 | Jun | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N019 | Jul | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N020 | Aug | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N021 | Sep | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N022 | Oct | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N023 | Nov | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N024 | Dec | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N025 | Jan | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N026 | Feb | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N027 | Mar | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N028 | Apr | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N029 | May | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N030 | Jun | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N031 | Jul | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N032 | Aug | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N033 | Sep | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N034 | Oct | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N035 | Nov | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N036 | Dec | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N037 | Jan | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N038 | Feb | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N039 | Mar | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N040 | Apr | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N041 | May | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N042 | Jun | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N043 | Jul | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N044 | Aug | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N045 | Sep | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N046 | Oct | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N047 | Nov | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N048 | Dec | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N050 | This Year | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N051 | Last Year | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N060 | This Year | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+HR7050N061 | Last Year | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+IC5015N002 | Create One Supply for Each | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+IC5021A002 | IO Option Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | no published SQL column
+IC5021A003 | Override Value | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M14069N001 | Square Feet Per Hour | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M14091N000 | Fed Standard Color | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14091N001 | Anodize | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14091N002 | Coatings | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14091N003 | Match For Load | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14094N000 | Fed Standard Color | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14094N001 | Anodize | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14094N002 | Coatings | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14094N003 | Match For Load | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M14401N001 | Applies | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m1PrimeStandards.legacy_N001
+M14401N002 | Every Order | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m1PrimeStandards.legacy_N002
+M14401N003 | Order Check | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m1PrimeStandards.legacy_N003
+M14410A002 | Fixture | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1, lookup=1 | m1EquipementGroupFixtures.legacy_A002
+M14805N001 | Seq | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m1Deviations.legacy_N001
+M14805N002 | Due Date | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m1Deviations.legacy_N002
+M14805N003 | Last Date | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m1Deviations.legacy_N003
+M24005N047 | Ok | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=6 | m2Asset.legacy_N047
+M24013A004 | Structure Code | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2TestResultsEntry.legacy_A004
+M24014A046 | Site ID | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2TestOrder.legacy_A046
+M24016A013 | U.O.T. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_A013
+M24016A014 | U.O.T. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_A014
+M24016A020 | Product Code | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m2ProcessType.legacy_A020
+M24016N005 | Equivalent | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m2ProcessType.legacy_N005
+M24016N010 | Temperature Default Min | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=4 | m2ProcessType.legacy_N010
+M24016N011 | Temperature Default Max | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=4 | m2ProcessType.legacy_N011
+M24016N012 | Time Default Min | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_N012
+M24016N013 | Time Default Max | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_N013
+M24016N014 | ASF Default Min | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_N014
+M24016N015 | ASF Default Max | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_N015
+M24016N016 | Volts Default Min | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_N016
+M24016N017 | Volts Default Max | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | m2ProcessType.legacy_N017
+M24020A054 | Atmosphere | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2Process.legacy_A054
+M24020N156 | Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m2Process.legacy_N156
+M24030A004 | Technique | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=2 | m2Calibrations.legacy_A004
+M24030A009 | Coupon | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m2Calibrations.legacy_A009
+M24030A010 | Work Order | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m2Calibrations.legacy_A010
+M24030A012 | Process Line | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m2Calibrations.legacy_A012
+M24030A015 | ID | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | m2Calibrations.legacy_A015
+M24030A016 | ID | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | m2Calibrations.legacy_A016
+M24030A028 | By | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | m2Calibrations.legacy_A028
+M24030A029 | By | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | m2Calibrations.legacy_A029
+M24030A030 | By | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | m2Calibrations.legacy_A030
+M24030A031 | By | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2Calibrations.legacy_A031
+M24030N030 | Customers Notified | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2Calibrations.legacy_N030
+M24030N032 | When | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2Calibrations.legacy_N032
+M24416A042 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2ProcessTypeRules.legacy_A042
+M24605A003 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | m2AssetCapability.legacy_A003
+M24605A006 | Shaft Number | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | m2AssetCapability.legacy_A006
+M24605N001 | Alarm | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m2AssetCapability.legacy_N001
+M34003A014 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m3LegacyPlanRevSteps.legacy_A014
+M34005A014 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m3LegacyStep.legacy_A014
+M34017A002 | Instruction | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34017A003 | Special Instruction 2 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34017A005 | Unit of Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34017A006 | Cool Cycle | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34017N001 | Start Temperature | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34017N002 | Maximum Increase | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34017N003 | Ending Temperature | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34017N004 | Maximum Delay | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34019A004 | Delay Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34019A005 | Unit of Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34019A006 | Cool Cycle | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34019N001 | Start Temperature | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34019N002 | Maximum Increase | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34019N003 | Ending Temperature | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34019N004 | Maximum Delay | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34032A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34032A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34033A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34033A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34034A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34034A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34035A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34035A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34045A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34045A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34050A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34050A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34051A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34051A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34052A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34052A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34054A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34054A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34055A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34055A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34064A004 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34064A005 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34072A003 | Unit | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N000 | Zone 1 Temp | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N001 | Zone 2 Temp | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N002 | Zone 3 Temp | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N003 | Zone 4 Temp | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N004 | Zone 5 Temp | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N005 | Zone 6 Temp | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N008 | High Tolerance | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34072N009 | Low Tolerance | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+M34090N001 | Argon | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34090N002 | Hydrogen | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34090N003 | Helium | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34090N004 | Nitrogen | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34090N005 | Carbon | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M34090N006 | Ammonia | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M54003A002 | Routing | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m5EngineStop.legacy_A002
+M54003A049 | Sampling Plan | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m5EngineStop.legacy_A049
+M54003A064 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m5EngineStop.legacy_A064
+M54004A053 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, lookup=1 | m5EngineStep.legacy_A053
+M54004A055 | Alt Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m5EngineStep.legacy_A055
+M54004N051 | Secret | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m5EngineStep.legacy_N051
+M54029A003 | Driver Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M54093A005 | Start Address | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m5WorxControllerConfigSett.legacy_A005
+M54093A006 | Set Controller from Box Controller | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1, browser=1 | m5WorxControllerConfigSett.legacy_A006
+M54093A007 | Driver EndPoint | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1, browser=1 | m5WorxControllerConfigSett.legacy_A007
+M54093A009 | Asset (FYI) Only | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m5WorxControllerConfigSett.legacy_A009
+M54370A008 | Status | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+M54402A012 | Atmosphere | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m5EngineOption.legacy_A012
+M54531N000 | Command Reference Offset | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m5IoRegisterDefaultSetting.legacy_N000
+M64303A006 | Data Attribute | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A006
+M64303A011 | XML | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A011
+M64303A015 | Feature | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A015
+M64303A019 | Param | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A019
+M64303A020 | On Lost Focus | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A020
+M64303A021 | Param | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A021
+M64303A022 | KEY | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A022
+M64303A023 | - | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A023
+M64303A024 | Display Logic | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A024
+M64303A026 | Format Tags | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A026
+M64303A029 | Back Color | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A029
+M64303A030 | Fore Color | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_A030
+M64303N004 | Data Len | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | m6WebViewColumns.legacy_N004
+M64303N008 | Date 1 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N008
+M64303N009 | Date 2 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N009
+M64303N010 | Date 3 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N010
+M64303N011 | Date 4 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N011
+M64303N012 | Date 5 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N012
+M64303N013 | Date 6 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N013
+M64303N014 | Date 7 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N014
+M64303N016 | Date 8 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N016
+M64303N017 | Suppress Zeros | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N017
+M64303N020 | Date 9 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N020
+M64303N021 | No Date Format | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | m6WebViewColumns.legacy_N021
+MF4002N162 | Surface Hardness | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfProcessMaster.legacy_N162
+MF4002N165 | to | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfProcessMaster.legacy_N165
+MF4002N166 | Case Depth | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfProcessMaster.legacy_N166
+MF4002N167 | to | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfProcessMaster.legacy_N167
+MF4002N168 | Effective Case | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfProcessMaster.legacy_N168
+MF4002N169 | to | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfProcessMaster.legacy_N169
+MF4014A015 | Neutral Atmosphere | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | mfMaterial.legacy_A015
+MF4027A002 | Material | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027A003 | Material Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027A004 | Material Class | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027N002 | Lot Test | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027N003 | Periodic Test | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027N005 | Width | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027N006 | Length | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4027N007 | Height | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4029N025 | Tools Per Load | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+MF4029N026 | Time Per Load | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+MF4029N027 | Labor Time Default | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+MF4029N028 | Create Theory Values | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+MF4029N029 | Copy Theory to Values | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | no published SQL column
+MF4034A040 | Thread Style | stored rows=29; nonzero-content rows=29; zero-like-text rows=0 | screen=3 | no published SQL column
+MF4034A041 | Head Style | stored rows=30; nonzero-content rows=30; zero-like-text rows=0 | screen=3 | no published SQL column
+MF4034A042 | Drive Style | stored rows=29; nonzero-content rows=29; zero-like-text rows=0 | screen=3 | no published SQL column
+MF4034A073 | Models | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4040A073 | Part Labels | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfPartPlan.legacy_A073
+MF4040A100 | Peen Scale | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfPartPlan.legacy_A100
+MF4040N225 | Upper | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfPartPlan.legacy_N225
+MF4040N226 | Lower | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfPartPlan.legacy_N226
+MF4042A053 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | mfPartPlanSteps.legacy_A053
+MF4050A103 | Wire Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfWorkOrder.legacy_A103
+MF4050A211 | Reason | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfWorkOrder.legacy_A211
+MF4050A213 | Results | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfWorkOrder.legacy_A213
+MF4050A221 | Process Line | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfWorkOrder.legacy_A221
+MF4050N024 | Receiving | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfWorkOrder.legacy_N024
+MF4050N205 | Help | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=4 | mfWorkOrder.legacy_N205
+MF4051A064 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfWorkOrderStops.legacy_A064
+MF4051A071 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfWorkOrderStops.legacy_A071
+MF4051N188 | Qty Per Tool | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | mfWorkOrderStops.legacy_N188
+MF4051N189 | ToolsPerLoad | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | mfWorkOrderStops.legacy_N189
+MF4051N190 | QtyPerLoad | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=3 | mfWorkOrderStops.legacy_N190
+MF4051N192 | Loads | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, browser=1 | mfWorkOrderStops.legacy_N192
+MF4052N051 | Secret | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfWorkOrderSteps.legacy_N051
+MF4056A005 | Lot | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfPartParameter.legacy_A005
+MF4061N040 | LBS Per Foot | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=4, browser=5, lookup=5 | mfQuoteItem.legacy_N040
+MF4073A006 | Test Method | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | mfProcessMasterCoupons.legacy_A006
+MF4086A002 | Sales Group | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | no published SQL column
+MF4087A007 | Coupon | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfWorkOrderQualityClause.legacy_A007
+MF4087N001 | Qty | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfWorkOrderQualityClause.legacy_N001
+MF4310A002 | Line | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfLoadCost.legacy_A002
+MF4310A003 | Process Type | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfLoadCost.legacy_A003
+MF4310A004 | Process Group | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=4 | mfLoadCost.legacy_A004
+MF4320A005 | Case Profile | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfPaintCoverage.legacy_A005
+MF4361A013 | Recipe | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfQuoteItemEntry.legacy_A013
+MF4370A008 | Label1 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | mfCertificationText.legacy_A008
+MF4370A009 | Label2 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | mfCertificationText.legacy_A009
+MF4370A010 | Foreign DB | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfCertificationText.legacy_A010
+MF4370A011 | Foreign Table | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfCertificationText.legacy_A011
+MF4370A012 | Put Label 1 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfCertificationText.legacy_A012
+MF4370A013 | Put Label 2 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfCertificationText.legacy_A013
+MF4370A014 | VS column group | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | mfCertificationText.legacy_A014
+MF4390A002 | Our Contact | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | mfNotificationMessage.legacy_A002
+MF4390A004 | Customer Contact | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | mfNotificationMessage.legacy_A004
+MF4390N006 | Send Email | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2, browser=1 | mfNotificationMessage.legacy_N006
+MF4392A016 | Head Style | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfStyle.legacy_A016
+MF4416N002 | Qty Thru | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfInspectionValues.legacy_N002
+MF4416N003 | Sample Size | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfInspectionValues.legacy_N003
+MF4440A009 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, lookup=1 | mfPartPlanOptions.legacy_A009
+MF4450A009 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3 | mfWoOptions.legacy_A009
+MF4461A009 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfQuoteItemOption.legacy_A009
+MF4500A004 | Part | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfFeatures.legacy_A004
+MF4500A007 | W.O. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfFeatures.legacy_A007
+MF4561A018 | Specification | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, browser=1 | mfQuoteItemStop.legacy_A018
+MF4561A019 | Revision | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=3, browser=1 | mfQuoteItemStop.legacy_A019
+MF4561A021 | Long | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=2 | mfQuoteItemStop.legacy_A021
+MF4561A022 | ProcessLine | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfQuoteItemStop.legacy_A022
+MF4790A053 | Quenchant | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | screen=1 | mfNotificationSteps.legacy_A053
+
+BROWSER/LOOKUP/TEMPLATE ONLY
+AA9090A011 | Table Desc | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | aaAttachmentProperties.legacy_A011
+AR2006A013 | Index value A013 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1, index=1 | no published SQL column
+AR2020A003 | S | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=4, template=1 | arInvoice.legacy_A003
+AR2035A014 | Company Phone | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | template=1 | arHohmanOpportunity.legacy_A014
+HR7320N016 | W.O. Total | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1, filter=1 | hrInspectorStamps.legacy_N016
+HR7320N017 | Routing Total | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1, filter=1 | hrInspectorStamps.legacy_N017
+M14005N152 | Date | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | m1Specification.legacy_N152
+M14005N171 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1, filter=45 | m1Specification.legacy_N171
+M24016A007 | U.O.T. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_A007
+M24016A012 | VS Standard Process | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_A012
+M24016A015 | U.O.T. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_A015
+M24016A016 | U.O.T. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_A016
+M24016A017 | U.O.T. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_A017
+M24016N024 | Alert Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_N024
+M24016N025 | Warn Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_N025
+M24016N026 | Alarm Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_N026
+M24016N027 | Audible Alarm | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_N027
+M24016N051 | Default Target Time | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | m2ProcessType.legacy_N051
+M54302A035 | Unit | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=1 | m5EngineEntry.legacy_A035
+M54302N050 | Labor | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=1 | m5EngineEntry.legacy_N050
+MF4002N249 | Revised Date | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=2 | mfProcessMaster.legacy_N249
+MF4010N166 | Previous Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | mfTechnique.legacy_N166
+MF4010N173 | Clone Standards | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | mfTechnique.legacy_N173
+MF4051A055 | Part ID | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | mfWorkOrderStops.legacy_A055
+MF4093A021 | L.W.C. | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | no published SQL column
+MF4302N038 | Coating Sides | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=1 | mfProcessMasterEntry.legacy_N038
+MF4320A004 | Inspection Location ID | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | mfPaintCoverage.legacy_A004
+MF4320A006 | TechType | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | mfPaintCoverage.legacy_A006
+MF4340A035 | Unit | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=4 | mfPartPlanEntry.legacy_A035
+MF4340N050 | Labor | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=4 | mfPartPlanEntry.legacy_N050
+MF4350A036 | Unit | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=3 | mfWorkOrderEntry.legacy_A036
+MF4350N050 | Labor | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | lookup=3 | mfWorkOrderEntry.legacy_N050
+MF4600A002 | md | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | browser=1 | mfRequiredFieldsRules.legacy_A002
+
+INDEX/FILTER ONLY
+AA9002A016 | Index value A016 | stored rows=19; nonzero-content rows=19; zero-like-text rows=0 | index=1 | aaAIPrompts.legacy_A016
+AA9068N014 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | no published SQL column
+AR2006A018 | Index value A018 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | no published SQL column
+AR2010N096 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=5 | arCustomer.legacy_N096
+AR2020A010 | Index value A010 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | arInvoice.legacy_A010
+AR2020A014 | Index value A014 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | arInvoice.legacy_A014
+AR2020A019 | Index value A019 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=3 | arInvoice.legacy_A019
+AR2055A016 | Index value A016 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | arCustomerWorxProjects.legacy_A016
+AR2055A034 | Index value A034 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | arCustomerWorxProjects.legacy_A034
+AR2092A010 | Index value A010 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | no published SQL column
+AR2315A011 | Index value A011 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | arPackingSlipItem.legacy_A011
+AR2555A010 | Index value A010 | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | index=1 | arCustomerAssetItems.legacy_A010
+AR2555N008 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | arCustomerAssetItems.legacy_N008
+HR7020N076 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=3 | hrPerson.legacy_N076
+M14005N169 | Is Review Required | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | m1Specification.legacy_N169
+M24020N296 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=39 | m2Process.legacy_N296
+M24022N012 | Is Hide Me | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | m2ProcessGroup.legacy_N012
+M24022N013 | Is Reveal Me | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | m2ProcessGroup.legacy_N013
+M24022N036 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=35 | m2ProcessGroup.legacy_N036
+MF4012N004 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | no published SQL column
+MF4040N296 | Is Old Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=1 | mfPartPlan.legacy_N296
+MF4077N004 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=2 | no published SQL column
+MF4093N090 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=4 | no published SQL column
+MF4317N016 | Is Hidden | stored rows=0; nonzero-content rows=0; zero-like-text rows=0 | filter=65 | mfProBrowserItems.legacy_N016
+
+STORED DATA ONLY
+AA9002A008 | Legacy stored value A008 | stored rows=19; nonzero-content rows=19; zero-like-text rows=0 | no scanned UI/query bindings | aaAIPrompts.legacy_A008
+AA9002A009 | Legacy stored value A009 | stored rows=19; nonzero-content rows=0; zero-like-text rows=19 | no scanned UI/query bindings | aaAIPrompts.legacy_A009
+AA9002A013 | Legacy stored value A013 | stored rows=19; nonzero-content rows=0; zero-like-text rows=19 | no scanned UI/query bindings | aaAIPrompts.legacy_A013
+AA9002A014 | Legacy stored value A014 | stored rows=19; nonzero-content rows=0; zero-like-text rows=19 | no scanned UI/query bindings | aaAIPrompts.legacy_A014
+AA9002A015 | Legacy stored value A015 | stored rows=19; nonzero-content rows=0; zero-like-text rows=19 | no scanned UI/query bindings | aaAIPrompts.legacy_A015
+AA9002A017 | Legacy stored value A017 | stored rows=19; nonzero-content rows=19; zero-like-text rows=0 | no scanned UI/query bindings | aaAIPrompts.legacy_A017
+AA9045A020 | Legacy stored value A020 | stored rows=129; nonzero-content rows=0; zero-like-text rows=129 | no scanned UI/query bindings | no published SQL column
+AA9045A021 | Legacy stored value A021 | stored rows=129; nonzero-content rows=129; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+AA9070A007 | Legacy stored value A007 | stored rows=1; nonzero-content rows=1; zero-like-text rows=0 | no scanned UI/query bindings | aaNotificationOptions.legacy_A007
+MF4010N241 | Legacy stored value N241 | stored rows=1692; nonzero-content rows=1692; zero-like-text rows=0 | no scanned UI/query bindings | mfTechnique.legacy_N241
+MF4010N242 | Legacy stored value N242 | stored rows=1692; nonzero-content rows=1692; zero-like-text rows=0 | no scanned UI/query bindings | mfTechnique.legacy_N242
+MF4012N008 | Legacy stored value N008 | stored rows=34; nonzero-content rows=34; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4029N048 | Legacy stored value N048 | stored rows=48; nonzero-content rows=48; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N005 | Legacy stored value N005 | stored rows=2; nonzero-content rows=2; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N007 | Legacy stored value N007 | stored rows=115; nonzero-content rows=115; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N021 | Legacy stored value N021 | stored rows=90; nonzero-content rows=90; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N022 | Legacy stored value N022 | stored rows=92; nonzero-content rows=92; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N023 | Legacy stored value N023 | stored rows=92; nonzero-content rows=92; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N024 | Legacy stored value N024 | stored rows=121; nonzero-content rows=121; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N041 | Legacy stored value N041 | stored rows=80; nonzero-content rows=80; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N042 | Legacy stored value N042 | stored rows=80; nonzero-content rows=80; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N043 | Legacy stored value N043 | stored rows=91; nonzero-content rows=91; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N047 | Legacy stored value N047 | stored rows=233; nonzero-content rows=233; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4070N049 | Legacy stored value N049 | stored rows=233; nonzero-content rows=233; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+MF4077A006 | Legacy stored value A006 | stored rows=28; nonzero-content rows=28; zero-like-text rows=0 | no scanned UI/query bindings | no published SQL column
+
+Limits:
+Metadata references do not establish current runtime use or prove persistence is necessary.
+Stored-content checks are aggregate counts only; no business values are included.
+Exclusive categories prioritize screen, then display/template, then index/filter, then data. Reference counts overlap.
+
+Follow-up: all remaining 452 fields have now been retired. See outputs/final-452-retirement-summary.txt.

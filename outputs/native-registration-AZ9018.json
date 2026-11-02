@@ -1,0 +1,120 @@
+{
+  "table": "AZ9018",
+  "sqlName": "web_sessions",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 6,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 27,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2081
+      },
+      "after": {
+        "revision": 28,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2082
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48328,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50144
+      },
+      "after": {
+        "revision": 48334,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50150
+      },
+      "addedRecords": 6
+    }
+  ],
+  "screen": "AZ9018MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "web_sessions",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "web_sessions_ibfk_1",
+        "fields": [
+          "A001"
+        ],
+        "targetTable": "AZ9017",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "username",
+        "unique": false,
+        "fields": [
+          {
+            "field": "A001",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9018MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "token_hash"
+    },
+    {
+      "code": "A001",
+      "name": "username"
+    },
+    {
+      "code": "A002",
+      "name": "csrf_token"
+    },
+    {
+      "code": "N001",
+      "name": "created_at"
+    },
+    {
+      "code": "N002",
+      "name": "expires_at"
+    },
+    {
+      "code": "N003",
+      "name": "last_seen"
+    }
+  ]
+}

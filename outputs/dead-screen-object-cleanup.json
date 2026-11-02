@@ -1,0 +1,26 @@
+{
+  "authorization": "User confirmed Stop Lots embedded screen object is dead",
+  "removedKey": "MF4050COOT04001200",
+  "description": "Stop Lots",
+  "missingTable": "MF4351",
+  "removedLedgerFlags": 1,
+  "dependentRecords": 0,
+  "recoveryCopyRetained": true,
+  "originalLegacyFilesUnchanged": true,
+  "sourceTransition": {
+    "table": "AZ1633",
+    "sourceId": 302,
+    "operation": "remove_dead_stop_lots_screen_object",
+    "before": {
+      "revision": 1,
+      "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+      "rows": 16838
+    },
+    "after": {
+      "revision": 2,
+      "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+      "rows": 16837
+    },
+    "removedRecords": 1
+  }
+}

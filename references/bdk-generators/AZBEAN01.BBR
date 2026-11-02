@@ -1,0 +1,76 @@
+0010 REM '06.26.2020 - AZBEAN01.BBR - AZBean common vars
+0015 REM 0 JKW
+0030 REM 
+0035 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0040 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0045 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0050 REM 
+0055 REM                           All Rights Reserved
+0060 REM            April 1, 2004      Version 4.00.00
+1000 REM  1000,5
+1005 ENTER 
+1010 REM 
+1015 LET LINE$=""
+1020 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1025 PRECISION 8
+1030 REM 
+1035 LET LINE$="// AZBEAN01 Declare Common Bean Vars "
+1040 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1045 REM 
+1050 LET LINE$="// objects for database linking "
+1055 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1060 REM 
+1065 REM   LET LINE$="public ResultSet rsData = null; "
+1070 REM   LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1075 REM 
+1080 LET LINE$="public int numResults = 0; "
+1085 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1090 REM 
+1095 LET LINE$="public String notes = "+$22$+$22$+"; "
+1100 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1105 REM 
+1110 REM  LET LINE$="private ResultSet results = null; "
+1115 REM  LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1120 REM 
+1125 REM  LET LINE$="private Statement statement = Global.getStatement(); "
+1130 REM  LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1135 REM 
+1145 LET LINE$="public varArray<varArray<String>> selectedKeys = new varArray<>(); "
+1150 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1155 LET LINE$="public int currentKey = 0; "
+1160 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1165 REM 
+1170 LET LINE$="// Date Format for reading and writing sql dates "
+1175 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1180 REM 
+1185 LET LINE$="public boolean activeData = false; "
+1190 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1195 REM 
+1200 LET LINE$="private SimpleDateFormat "
+1205 LET LINE$=LINE$+"gVarDateFormat = new SimpleDateFormat( "+$22$+"MM/dd/yyyy"+$22$+" ); "
+1210 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1215 REM 
+1220 LET LINE$="private java.util.Date utilDate = new java.util.Date(); "
+1225 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1230 REM 
+1235 LET LINE$="public static final String bdkModuleId = "+$22$+J_BDK_TABLE$(1,2)+$22$+", "
+1240 LET LINE$=LINE$+"bdkTableId = "+$22$+J_BDK_TABLE$(3,4)+$22$+"; "
+1245 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1250 REM 
+1255 LET LINE$="public static final String fullSqlTableName = "+$22$+"ap"+CVS(FF$[3],3)+$22$+"; "
+1260 LET CT$[0]=" AZBEAN01."+STR(TCB(4)); GOSUB WRITE_LINE
+1265 REM 
+1270 GOTO CLEAN_UP
+1275 REM 
+7900 WRITE_LINE: REM 7900 
+7910 LET LINE$=STR(CODE_LINE:"000000")+TAB$[TAB]+LINE$
+7920 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+7930 LET CODE_LINE=CODE_LINE+2
+7940 RETURN 
+7950 REM 
+7960 REM 
+9900 CLEAN_UP: REM 9900,5
+9905 REM 
+9910 REM 
+9915 EXIT 
+9920 REM 

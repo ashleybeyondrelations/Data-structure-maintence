@@ -1,0 +1,12 @@
+{
+  "rule": "AZJFRM30 related read requires Key Field; blank source module or table 0000 uses the owning screen",
+  "inactiveRows": 50318,
+  "defaultSourceRows": 605,
+  "explicitSourceRows": 915,
+  "normalizedPairs": 21525,
+  "issuesExcluded": 655,
+  "sources": [
+    212
+  ],
+  "remainingIssues": 1088
+}

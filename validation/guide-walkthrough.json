@@ -1,0 +1,16 @@
+{
+  "method": "Direct application browser controls, save/reload, independent read-only SQL verification",
+  "maintenanceContainer": "AZ1002GUIDE1",
+  "dictionaryField": "AZ1791A099",
+  "sqlTable": "interface_test_parents",
+  "sqlColumn": "guide_note",
+  "sqlType": "varchar(80)",
+  "schemaChangesApplied": 1,
+  "schemaMatches": true,
+  "boundControl": "AZ1791MASTER005200",
+  "sampleCode": "GUIDE-20261102",
+  "sampleKey": "148",
+  "savedAndReloadedValue": "Saved from the user guide UI walkthrough",
+  "retainedGuideExample": true,
+  "disposableAccountsCleaned": true
+}

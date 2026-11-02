@@ -1,0 +1,2099 @@
+{
+  "authorization": "User confirmed both tables are unused in current BDK and authorized clearing records",
+  "originalFilesUnchanged": true,
+  "tables": [
+    {
+      "table": "M24005",
+      "sourceId": 1436,
+      "before": {
+        "revision": 1,
+        "sha": "66619f97b6b1f5644bd1d46f350632fa6b5149a69b4df3f9828bb6dfaea5b410",
+        "rows": 622
+      },
+      "after": {
+        "revision": 2,
+        "sha": "66619f97b6b1f5644bd1d46f350632fa6b5149a69b4df3f9828bb6dfaea5b410",
+        "rows": 0
+      },
+      "removedRecords": 622,
+      "removedIssueRows": 173
+    },
+    {
+      "table": "M24022",
+      "sourceId": 1453,
+      "before": {
+        "revision": 1,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rows": 0
+      },
+      "after": {
+        "revision": 2,
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rows": 0
+      },
+      "removedRecords": 0,
+      "removedIssueRows": 0
+    },
+    {
+      "table": "MF4470",
+      "sourceId": 2558,
+      "before": {
+        "revision": 1,
+        "sha": "2470cda895b8079b34f79510126594cc44f004ebe9576daa3a43b50c5fd93ad4",
+        "rows": 176
+      },
+      "after": {
+        "revision": 2,
+        "sha": "2470cda895b8079b34f79510126594cc44f004ebe9576daa3a43b50c5fd93ad4",
+        "rows": 0
+      },
+      "removedRecords": 176,
+      "removedIssueRows": 222
+    },
+    {
+      "table": "M24016",
+      "sourceId": 1447,
+      "before": {
+        "revision": 1,
+        "sha": "ce616b0adef021e1ba4b60538298cc4b31d5677c04b40066cda5a0e11bc4d19a",
+        "rows": 732
+      },
+      "after": {
+        "revision": 2,
+        "sha": "ce616b0adef021e1ba4b60538298cc4b31d5677c04b40066cda5a0e11bc4d19a",
+        "rows": 0
+      },
+      "removedRecords": 732,
+      "removedIssueRows": 109
+    },
+    {
+      "table": "MF4609",
+      "sourceId": 2578,
+      "before": {
+        "revision": 1,
+        "sha": "be0ed3116139f8672b7723ab66a3eb7aaebfcc06c56763624cf6fd8913fa88a1",
+        "rows": 192
+      },
+      "after": {
+        "revision": 2,
+        "sha": "be0ed3116139f8672b7723ab66a3eb7aaebfcc06c56763624cf6fd8913fa88a1",
+        "rows": 0
+      },
+      "removedRecords": 192,
+      "removedIssueRows": 96
+    },
+    {
+      "table": "AZ1036",
+      "sourceId": 39,
+      "operation": "partial_registry_cleanup",
+      "before": {
+        "revision": 1,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 2845
+      },
+      "after": {
+        "revision": 2,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 2723
+      },
+      "removedRecords": 122,
+      "removedIssueRows": 122
+    },
+    {
+      "table": "AZ1009",
+      "sourceId": 18,
+      "operation": "partial_registry_cleanup",
+      "before": {
+        "revision": 1,
+        "sha": "d5022d12665d6d95a62d884c4ad6c1922c170f137eacbfac2dea5ba8986c4fdd",
+        "rows": 14591
+      },
+      "after": {
+        "revision": 2,
+        "sha": "d5022d12665d6d95a62d884c4ad6c1922c170f137eacbfac2dea5ba8986c4fdd",
+        "rows": 14471
+      },
+      "removedRecords": 120,
+      "removedIssueRows": 120
+    },
+    {
+      "table": "AZ1036",
+      "sourceId": 39,
+      "operation": "remove_stale_tab_focus_launchers",
+      "before": {
+        "revision": 2,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 2723
+      },
+      "after": {
+        "revision": 3,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 2719
+      },
+      "removedRecords": 4,
+      "removedIssueRows": 4
+    },
+    {
+      "table": "AZ1312",
+      "sourceId": 206,
+      "operation": "rekey_blank_clone_toolbar_tool_to_3",
+      "before": {
+        "revision": 1,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6456
+      },
+      "after": {
+        "revision": 2,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6456
+      },
+      "oldKey": "AP3089MASTER  ",
+      "newKey": "AP3089MASTER03",
+      "changedRecords": 1
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "insert_interpreted_metadata",
+      "before": {
+        "revision": 1,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 1937
+      },
+      "after": {
+        "revision": 2,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2060
+      },
+      "addedRecords": 123
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "insert_interpreted_metadata",
+      "before": {
+        "revision": 1,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 64767
+      },
+      "after": {
+        "revision": 2,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "addedRecords": 3633
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "remove_browser_columns_with_missing_schema_references",
+      "before": {
+        "revision": 1,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18889
+      },
+      "after": {
+        "revision": 2,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18885
+      },
+      "removedRecords": 4
+    },
+    {
+      "table": "AZ1633",
+      "sourceId": 302,
+      "operation": "remove_dead_stop_lots_screen_object",
+      "before": {
+        "revision": 1,
+        "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+        "rows": 16838
+      },
+      "after": {
+        "revision": 2,
+        "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+        "rows": 16837
+      },
+      "removedRecords": 1
+    },
+    {
+      "table": "AZ1005",
+      "sourceId": 332,
+      "operation": "remove_bad_zero_length_filter_key",
+      "before": {
+        "revision": 1,
+        "sha": "b9d0ebedde9a6133b6b95539ce9a50eb42964ba7a1bf0609de057de86f2c842a",
+        "rows": 946
+      },
+      "after": {
+        "revision": 2,
+        "sha": "b9d0ebedde9a6133b6b95539ce9a50eb42964ba7a1bf0609de057de86f2c842a",
+        "rows": 945
+      },
+      "removedRecords": 1
+    },
+    {
+      "table": "MF4060",
+      "sourceId": 2285,
+      "operation": "remove_single_stale_quotation",
+      "before": {
+        "revision": 1,
+        "sha": "4309806917d6d88e63da45ccfd89cf4180ffb644a98a52729f6b5d3b57e7a9af",
+        "rows": 1
+      },
+      "after": {
+        "revision": 2,
+        "sha": "4309806917d6d88e63da45ccfd89cf4180ffb644a98a52729f6b5d3b57e7a9af",
+        "rows": 0
+      },
+      "removedRecords": 1
+    },
+    {
+      "table": "MF4066",
+      "sourceId": 2291,
+      "operation": "remove_single_stale_order_charge",
+      "before": {
+        "revision": 1,
+        "sha": "3bfe4339e027aac6e48d8e73e49e8587a8c29a1294c9a4e7aa025529e8f6c336",
+        "rows": 1
+      },
+      "after": {
+        "revision": 2,
+        "sha": "3bfe4339e027aac6e48d8e73e49e8587a8c29a1294c9a4e7aa025529e8f6c336",
+        "rows": 0
+      },
+      "removedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 2,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "after": {
+        "revision": 3,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "changedRecords": 1,
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1036",
+      "sourceId": 39,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 3,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 2719
+      },
+      "after": {
+        "revision": 4,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 1101
+      },
+      "changedRecords": 0,
+      "removedRecords": 1618
+    },
+    {
+      "table": "AZ1312",
+      "sourceId": 206,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 2,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6456
+      },
+      "after": {
+        "revision": 3,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6456
+      },
+      "changedRecords": 2945,
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1339",
+      "sourceId": 215,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 1,
+        "sha": "cef9dd9cc717cd17528608aa0381f721fdafd4fbd2b92a4be17bb92b7e65c813",
+        "rows": 42422
+      },
+      "after": {
+        "revision": 2,
+        "sha": "cef9dd9cc717cd17528608aa0381f721fdafd4fbd2b92a4be17bb92b7e65c813",
+        "rows": 42422
+      },
+      "changedRecords": 338,
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1342",
+      "sourceId": 216,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 1,
+        "sha": "6f82feefda6d72e7d44dc92323316a7860978cde3d5110a14fda967cbe2ffba9",
+        "rows": 8
+      },
+      "after": {
+        "revision": 2,
+        "sha": "6f82feefda6d72e7d44dc92323316a7860978cde3d5110a14fda967cbe2ffba9",
+        "rows": 8
+      },
+      "changedRecords": 6,
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1918",
+      "sourceId": 315,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 1,
+        "sha": "dd95d4ab9ca01b05b48229d60d1ab9681fb16ce352803854e0d0083ba4ccb5de",
+        "rows": 40
+      },
+      "after": {
+        "revision": 2,
+        "sha": "dd95d4ab9ca01b05b48229d60d1ab9681fb16ce352803854e0d0083ba4ccb5de",
+        "rows": 40
+      },
+      "changedRecords": 35,
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1037",
+      "sourceId": 337,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 1,
+        "sha": "9f5d4ea6d07ac3697067e270d1c569366fcbbaa1707546bcdda34e9ae2e54a57",
+        "rows": 51
+      },
+      "after": {
+        "revision": 2,
+        "sha": "9f5d4ea6d07ac3697067e270d1c569366fcbbaa1707546bcdda34e9ae2e54a57",
+        "rows": 51
+      },
+      "changedRecords": 2,
+      "removedRecords": 0
+    },
+    {
+      "table": "AA9487",
+      "sourceId": 799,
+      "operation": "retire_screen_class_registry_dependencies",
+      "before": {
+        "revision": 1,
+        "sha": "e711d5ec0354e19dcc958e86042be7ab85f14465b80d0a5f6ff9656bfabf302f",
+        "rows": 1
+      },
+      "after": {
+        "revision": 2,
+        "sha": "e711d5ec0354e19dcc958e86042be7ab85f14465b80d0a5f6ff9656bfabf302f",
+        "rows": 1
+      },
+      "changedRecords": 1,
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "native_container_implementation_references",
+      "before": {
+        "revision": 1,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1264
+      },
+      "after": {
+        "revision": 2,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1264
+      }
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "native_container_implementation_references",
+      "before": {
+        "revision": 3,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "after": {
+        "revision": 4,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      }
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "toolbar_only_container_wrappers",
+      "before": {
+        "revision": 2,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1264
+      },
+      "after": {
+        "revision": 3,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1265
+      }
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "confirmed_bdk_toolbar_containers",
+      "before": {
+        "revision": 3,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1265
+      },
+      "after": {
+        "revision": 4,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1426
+      }
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 2,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2060
+      },
+      "after": {
+        "revision": 3,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68400
+      },
+      "after": {
+        "revision": 5,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "addedRecords": 24
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1762
+      },
+      "after": {
+        "revision": 2,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1763
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1033",
+      "sourceId": 36,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4147
+      },
+      "after": {
+        "revision": 2,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4148
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1426
+      },
+      "after": {
+        "revision": 5,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1427
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 2,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18885
+      },
+      "after": {
+        "revision": 3,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18891
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51838
+      },
+      "after": {
+        "revision": 2,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51862
+      },
+      "addedRecords": 24
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 5,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "after": {
+        "revision": 6,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "addedRecords": 0
+    },
+    {
+      "table": "MF4017",
+      "sourceId": 2241,
+      "operation": "import_workflo_production_metadata",
+      "before": {
+        "revision": 1,
+        "sha": "6e793baa149279302ba645820e85233a26cb0b2f55f8dd3246d4c558d515287b",
+        "rows": 24
+      },
+      "after": {
+        "revision": 2,
+        "sha": "6e793baa149279302ba645820e85233a26cb0b2f55f8dd3246d4c558d515287b",
+        "rows": 111
+      },
+      "dumpSha256": "088a779929a40fbb6dc0b552be52d84e1708d7aff47541cb1cf24eaa23d4310e"
+    },
+    {
+      "table": "MF4317",
+      "sourceId": 2527,
+      "operation": "import_workflo_production_metadata",
+      "before": {
+        "revision": 1,
+        "sha": "05f772d614ec904ab55794ed6f0c3cad3f45ae047b9a02b3fe8fa21beabd9a54",
+        "rows": 7
+      },
+      "after": {
+        "revision": 2,
+        "sha": "05f772d614ec904ab55794ed6f0c3cad3f45ae047b9a02b3fe8fa21beabd9a54",
+        "rows": 1532
+      },
+      "dumpSha256": "088a779929a40fbb6dc0b552be52d84e1708d7aff47541cb1cf24eaa23d4310e"
+    },
+    {
+      "sourceId": 12,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 3,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "after": {
+        "revision": 4,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1001"
+    },
+    {
+      "sourceId": 13,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 6,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "after": {
+        "revision": 22,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1002"
+    },
+    {
+      "sourceId": 14,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 1,
+        "sha": "eefcf9896234d6929dbec39d3e29f49fb9255850a9f096814f1a9fc33affda24",
+        "rows": 1437
+      },
+      "after": {
+        "revision": 11,
+        "sha": "eefcf9896234d6929dbec39d3e29f49fb9255850a9f096814f1a9fc33affda24",
+        "rows": 1437
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1003"
+    },
+    {
+      "sourceId": 23,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1763
+      },
+      "after": {
+        "revision": 41,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1018"
+    },
+    {
+      "sourceId": 36,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4148
+      },
+      "after": {
+        "revision": 89,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4171
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1033"
+    },
+    {
+      "sourceId": 41,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 5,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1427
+      },
+      "after": {
+        "revision": 67,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3273
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1039"
+    },
+    {
+      "sourceId": 201,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 1,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8506
+      },
+      "after": {
+        "revision": 13,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8506
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1303"
+    },
+    {
+      "sourceId": 208,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 3,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18891
+      },
+      "after": {
+        "revision": 55,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18906
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1318"
+    },
+    {
+      "sourceId": 212,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51862
+      },
+      "after": {
+        "revision": 94,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51864
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1333"
+    },
+    {
+      "sourceId": 215,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "cef9dd9cc717cd17528608aa0381f721fdafd4fbd2b92a4be17bb92b7e65c813",
+        "rows": 42422
+      },
+      "after": {
+        "revision": 59,
+        "sha": "cef9dd9cc717cd17528608aa0381f721fdafd4fbd2b92a4be17bb92b7e65c813",
+        "rows": 42494
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1339"
+    },
+    {
+      "sourceId": 229,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 1,
+        "sha": "1bd92b7d12d5d0439de8b0365ce8cd3fd904952382f7eab874aff8e38ff9ce0b",
+        "rows": 2800
+      },
+      "after": {
+        "revision": 55,
+        "sha": "1bd92b7d12d5d0439de8b0365ce8cd3fd904952382f7eab874aff8e38ff9ce0b",
+        "rows": 2800
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1439"
+    },
+    {
+      "sourceId": 302,
+      "operation": "preexisting_metadata_revision_checkpoint",
+      "before": {
+        "revision": 2,
+        "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+        "rows": 16837
+      },
+      "after": {
+        "revision": 51,
+        "sha": "2e5e725720678f2cc0a1d137232306db3281db34de79452154c7d1b634619174",
+        "rows": 16837
+      },
+      "metadataOnly": true,
+      "databaseMutationThisStep": false,
+      "reason": "Metadata editor/installer changes already present when this N/A audit began; the older source-clearing ledger had not recorded these revisions. This checkpoint does not claim to re-audit those historical edits.",
+      "evidence": "outputs/na-field-cleanup-plan.json:sourceSnapshot",
+      "table": "AZ1633"
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "remove_verified_unused_unnamed_na_fields",
+      "before": {
+        "revision": 22,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 68424
+      },
+      "after": {
+        "revision": 23,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 61181
+      },
+      "removedRecords": 7243
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "remove_verified_unused_na_fields",
+      "before": {
+        "revision": 23,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 61181
+      },
+      "after": {
+        "revision": 24,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 60936
+      },
+      "removedRecords": 245
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 94,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51864
+      },
+      "after": {
+        "revision": 95,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51759
+      },
+      "removedRecords": 105
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 55,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18906
+      },
+      "after": {
+        "revision": 56,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18669
+      },
+      "removedRecords": 237
+    },
+    {
+      "table": "AZ1303",
+      "sourceId": 201,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 13,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8506
+      },
+      "after": {
+        "revision": 14,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8503
+      },
+      "removedRecords": 3
+    },
+    {
+      "table": "AZ1304",
+      "sourceId": 364,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 1,
+        "sha": "1dcb042c54c45a205bbb3cc1f5e4dc43c4576b016eeb42156a0732752ecf5a48",
+        "rows": 557
+      },
+      "after": {
+        "revision": 2,
+        "sha": "1dcb042c54c45a205bbb3cc1f5e4dc43c4576b016eeb42156a0732752ecf5a48",
+        "rows": 555
+      },
+      "removedRecords": 2
+    },
+    {
+      "table": "AZ1504",
+      "sourceId": 371,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 1,
+        "sha": "61747151454bbdf8ea70d5040c587b970403d7f0973a08486da8ff0dccc0a04e",
+        "rows": 4640
+      },
+      "after": {
+        "revision": 2,
+        "sha": "61747151454bbdf8ea70d5040c587b970403d7f0973a08486da8ff0dccc0a04e",
+        "rows": 4630
+      },
+      "removedRecords": 10
+    },
+    {
+      "table": "AZ1004",
+      "sourceId": 331,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 1,
+        "sha": "aae5628eb494b090e10c8de410d20dbd853110c56071706dd8796d977b0d4b0b",
+        "rows": 6233
+      },
+      "after": {
+        "revision": 2,
+        "sha": "aae5628eb494b090e10c8de410d20dbd853110c56071706dd8796d977b0d4b0b",
+        "rows": 6233
+      },
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "remove_verified_unused_na_fields",
+      "before": {
+        "revision": 24,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 60936
+      },
+      "after": {
+        "revision": 25,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50454
+      },
+      "removedRecords": 10482
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 95,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51759
+      },
+      "after": {
+        "revision": 96,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51186
+      },
+      "removedRecords": 573
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 56,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18669
+      },
+      "after": {
+        "revision": 57,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18522
+      },
+      "removedRecords": 147
+    },
+    {
+      "table": "AZ1303",
+      "sourceId": 201,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 14,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8503
+      },
+      "after": {
+        "revision": 15,
+        "sha": "511afaa7996cc670d7e3dfa0e31d1dac5640c09bf067ad015357ea375851379a",
+        "rows": 8475
+      },
+      "removedRecords": 28
+    },
+    {
+      "table": "AZ1304",
+      "sourceId": 364,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 2,
+        "sha": "1dcb042c54c45a205bbb3cc1f5e4dc43c4576b016eeb42156a0732752ecf5a48",
+        "rows": 555
+      },
+      "after": {
+        "revision": 3,
+        "sha": "1dcb042c54c45a205bbb3cc1f5e4dc43c4576b016eeb42156a0732752ecf5a48",
+        "rows": 553
+      },
+      "removedRecords": 2
+    },
+    {
+      "table": "AZ1504",
+      "sourceId": 371,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 2,
+        "sha": "61747151454bbdf8ea70d5040c587b970403d7f0973a08486da8ff0dccc0a04e",
+        "rows": 4630
+      },
+      "after": {
+        "revision": 3,
+        "sha": "61747151454bbdf8ea70d5040c587b970403d7f0973a08486da8ff0dccc0a04e",
+        "rows": 4624
+      },
+      "removedRecords": 6
+    },
+    {
+      "table": "AZ1004",
+      "sourceId": 331,
+      "operation": "retire_na_generator_bindings",
+      "before": {
+        "revision": 2,
+        "sha": "aae5628eb494b090e10c8de410d20dbd853110c56071706dd8796d977b0d4b0b",
+        "rows": 6233
+      },
+      "after": {
+        "revision": 3,
+        "sha": "aae5628eb494b090e10c8de410d20dbd853110c56071706dd8796d977b0d4b0b",
+        "rows": 6233
+      },
+      "removedRecords": 0
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "remove_verified_unused_na_fields",
+      "before": {
+        "revision": 25,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50454
+      },
+      "after": {
+        "revision": 26,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50002
+      },
+      "removedRecords": 452
+    },
+    {
+      "table": "AZ1012",
+      "sourceId": 20,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 1,
+        "sha": "5604e9cab17a90e4741807ecd3625a3bef6434676c248dab95eb48c0a4d21bc5",
+        "rows": 1258
+      },
+      "after": {
+        "revision": 2,
+        "sha": "5604e9cab17a90e4741807ecd3625a3bef6434676c248dab95eb48c0a4d21bc5",
+        "rows": 1260
+      },
+      "addedRecords": 2
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 41,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "after": {
+        "revision": 42,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "addedRecords": 0
+    },
+    {
+      "table": "AZ1036",
+      "sourceId": 39,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 1101
+      },
+      "after": {
+        "revision": 5,
+        "sha": "52febf668dff1b0d2aabfd38c64a40961100d893af0158bf174a1ab1689e9ff4",
+        "rows": 1107
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1312",
+      "sourceId": 206,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 3,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6456
+      },
+      "after": {
+        "revision": 4,
+        "sha": "05473c4508e742948126a987fbed712d3a7efe511439633122e63349d4df77de",
+        "rows": 6463
+      },
+      "addedRecords": 7
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "after": {
+        "revision": 5,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2062
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 26,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50002
+      },
+      "after": {
+        "revision": 27,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50007
+      },
+      "addedRecords": 5
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 42,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "after": {
+        "revision": 43,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1765
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1033",
+      "sourceId": 36,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 102,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4172
+      },
+      "after": {
+        "revision": 103,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4173
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 76,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3274
+      },
+      "after": {
+        "revision": 77,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3275
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 57,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18522
+      },
+      "after": {
+        "revision": 58,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18526
+      },
+      "addedRecords": 4
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 107,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51219
+      },
+      "after": {
+        "revision": 108,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51224
+      },
+      "addedRecords": 5
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 5,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2062
+      },
+      "after": {
+        "revision": 6,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2063
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 27,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50007
+      },
+      "after": {
+        "revision": 28,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50014
+      },
+      "addedRecords": 7
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 43,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1765
+      },
+      "after": {
+        "revision": 44,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1766
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1033",
+      "sourceId": 36,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 103,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4173
+      },
+      "after": {
+        "revision": 104,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4174
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 77,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3275
+      },
+      "after": {
+        "revision": 78,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3276
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 58,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18526
+      },
+      "after": {
+        "revision": 59,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18532
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 108,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51224
+      },
+      "after": {
+        "revision": 109,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51231
+      },
+      "addedRecords": 7
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 9,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2063
+      },
+      "after": {
+        "revision": 10,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2064
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48196,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50014
+      },
+      "after": {
+        "revision": 48200,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50018
+      },
+      "addedRecords": 4
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 10,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2064
+      },
+      "after": {
+        "revision": 11,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2065
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48200,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50018
+      },
+      "after": {
+        "revision": 48202,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50020
+      },
+      "addedRecords": 2
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 11,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2065
+      },
+      "after": {
+        "revision": 12,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2066
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48202,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50020
+      },
+      "after": {
+        "revision": 48210,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50028
+      },
+      "addedRecords": 8
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 12,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2066
+      },
+      "after": {
+        "revision": 13,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2067
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48210,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50028
+      },
+      "after": {
+        "revision": 48216,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50034
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 13,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2067
+      },
+      "after": {
+        "revision": 14,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2068
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48216,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50034
+      },
+      "after": {
+        "revision": 48226,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50044
+      },
+      "addedRecords": 10
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 14,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2068
+      },
+      "after": {
+        "revision": 15,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2069
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48226,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50044
+      },
+      "after": {
+        "revision": 48229,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50047
+      },
+      "addedRecords": 3
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 15,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2069
+      },
+      "after": {
+        "revision": 16,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2070
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48229,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50047
+      },
+      "after": {
+        "revision": 48248,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50066
+      },
+      "addedRecords": 19
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 16,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2070
+      },
+      "after": {
+        "revision": 17,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2071
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48248,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50066
+      },
+      "after": {
+        "revision": 48254,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50072
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 17,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2071
+      },
+      "after": {
+        "revision": 18,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2072
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48254,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50072
+      },
+      "after": {
+        "revision": 48262,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50080
+      },
+      "addedRecords": 8
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 18,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2072
+      },
+      "after": {
+        "revision": 19,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2073
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48262,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50080
+      },
+      "after": {
+        "revision": 48266,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50084
+      },
+      "addedRecords": 4
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 19,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2073
+      },
+      "after": {
+        "revision": 20,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2074
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48266,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50084
+      },
+      "after": {
+        "revision": 48270,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50088
+      },
+      "addedRecords": 4
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 20,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2074
+      },
+      "after": {
+        "revision": 21,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2075
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48270,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50088
+      },
+      "after": {
+        "revision": 48272,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50090
+      },
+      "addedRecords": 2
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 21,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2075
+      },
+      "after": {
+        "revision": 22,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2076
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48272,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50090
+      },
+      "after": {
+        "revision": 48287,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50105
+      },
+      "addedRecords": 15
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 22,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2076
+      },
+      "after": {
+        "revision": 23,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2077
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48289,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50105
+      },
+      "after": {
+        "revision": 48296,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50112
+      },
+      "addedRecords": 7
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 23,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2077
+      },
+      "after": {
+        "revision": 24,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2078
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48296,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50112
+      },
+      "after": {
+        "revision": 48307,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50123
+      },
+      "addedRecords": 11
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 24,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2078
+      },
+      "after": {
+        "revision": 25,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2079
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48307,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50123
+      },
+      "after": {
+        "revision": 48315,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50131
+      },
+      "addedRecords": 8
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 25,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2079
+      },
+      "after": {
+        "revision": 26,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2080
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48315,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50131
+      },
+      "after": {
+        "revision": 48320,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50136
+      },
+      "addedRecords": 5
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 26,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2080
+      },
+      "after": {
+        "revision": 27,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2081
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48320,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50136
+      },
+      "after": {
+        "revision": 48328,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50144
+      },
+      "addedRecords": 8
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 27,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2081
+      },
+      "after": {
+        "revision": 28,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2082
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48328,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50144
+      },
+      "after": {
+        "revision": 48334,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50150
+      },
+      "addedRecords": 6
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 28,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2082
+      },
+      "after": {
+        "revision": 29,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2083
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48345,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50150
+      },
+      "after": {
+        "revision": 48352,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50157
+      },
+      "addedRecords": 7
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 29,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2083
+      },
+      "after": {
+        "revision": 30,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2084
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48352,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50157
+      },
+      "after": {
+        "revision": 48360,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50165
+      },
+      "addedRecords": 8
+    },
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 30,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2084
+      },
+      "after": {
+        "revision": 31,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2085
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48360,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50165
+      },
+      "after": {
+        "revision": 48365,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50170
+      },
+      "addedRecords": 5
+    }
+  ]
+}

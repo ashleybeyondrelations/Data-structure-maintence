@@ -1,0 +1,63 @@
+{
+  "completedAtUtc": "2026-10-31T19:49:55.279182+00:00",
+  "registeredNativeTables": [
+    {
+      "metadataTable": "AZ1790",
+      "sqlName": "app_menu_nodes",
+      "title": "Menu definitions",
+      "columns": 24,
+      "primaryKey": [
+        "C000"
+      ],
+      "foreignKeys": 4,
+      "checks": 3,
+      "editor": "AZ1790MASTER",
+      "explicitlyDefined": true,
+      "interpretedFromData": false,
+      "hasImportedSource": false
+    }
+  ],
+  "dictionaryExtensions": {
+    "AZ1001A008": "nativeTableDefinition",
+    "AZ1002A058": "nativeColumnDefinition"
+  },
+  "schemaMatches": true,
+  "nativeTableCreationFromDictionaryVerified": true,
+  "nativeCRUD": "Live SQL rows; no legacy_records business-row copy",
+  "permissions": "Studio-authorized application data; protected platform access denied",
+  "menuPath": "Applications > Menu administration",
+  "sourceRegeneratorUsesDictionarySchema": true,
+  "validation": {
+    "regressionTestsPassed": 124,
+    "nativeBrowserCRUDAndLookups": "passed",
+    "procedureRepeatability": "passed; no source revision/count changes on repeat",
+    "schemaRecreation": "passed using an isolated verification table",
+    "sourceAndKeyVerification": "passed",
+    "unresolvedLegacyReferences": 15,
+    "danglingConvertedReferences": 0,
+    "semanticMismatches": 0,
+    "disposableRowsRemaining": 0
+  },
+  "remainingUnregisteredRuntimeTables": [
+    "direct_screen_links",
+    "layout_overrides",
+    "metadata_interpretations",
+    "toolbar_frame_targets",
+    "prototype_drafts",
+    "toolbar_target_provenance",
+    "c5_migration_sources",
+    "interpreted_record_arrays",
+    "legacy_records",
+    "metadata_epoch",
+    "sources",
+    "web_accounts",
+    "web_sessions"
+  ],
+  "remainingSystemProjections": [
+    "app_menu_links",
+    "toolbar_container_links"
+  ],
+  "legacyFormWrites": "Personal test drafts; not converted to native production CRUD",
+  "previewPort": 8766,
+  "procedure": "native-table-incorporation-procedure.txt"
+}

@@ -1,0 +1,35 @@
+Unified menu generator
+
+The app now reads one metadata table, app_menu_nodes. Both imported systems use the same runtime generator and renderer:
+- BDK AZ1007 page records become pages; AZ1307 records become menu choices.
+- Java menu designer panels and tabs become nested groups. Their actual button membership, captions, and order are retained. Unnamed panels remain distinct groups without invented titles.
+- Menu choices link to another menu, a browser, or a container frame. Resolved browser/container destinations use native composite foreign keys. Requested but missing targets remain diagnostic references and are unavailable.
+
+Applications is the shared root. BDK menus and Workflow retain their own hierarchies beneath it. Other Java menus are reachable from Workflow and its category page. Fifteen main-window Java menu classes are included, including the classic and cloud menus.
+
+Menu data fields
+node_id: stable identity
+parent_id: owning page or panel group
+node_kind: page, group, menu, browser, frame, unavailable
+title, sort_order: presentation
+target_menu_id: related menu page
+browser_module/browser_table/browser_id: native browser key
+container_module/container_table/container_id: native container key
+requested_target: unresolved target retained for review
+required_group, feature_id, permission_flag: visibility/access gates
+parameters: launch mode and preserved source parameters
+disabled_reason: known blocker; never executes unsupported logic
+source_system/source_key/source_panel/source_sha: provenance
+local_override: retain app-authored changes during source regeneration
+active: retain retired source nodes without displaying them
+
+Changing menu data invalidates the cache immediately through database triggers. The runtime does not parse or execute Java or PRO/5 programs. Frame links open existing metadata-defined containers; no synthetic screen wrappers are created.
+
+To import updated BDK metadata and the captured Java sources again, run from this workspace:
+work/venv/bin/python outputs/prototype/generate_menus.py
+
+The captured Java sources and designer files are in work/java-menus. Set local_override=true on app-authored menu records that should survive source regeneration. Hand-authored nodes with other source identities are also retained. Runtime menu changes are made in app_menu_nodes; source changes require regeneration.
+
+Custom business actions, unsupported filters, missing menu/browser targets, and actions needing record-creation setup stay unavailable. Imported source values are retained for review; arbitrary code and SQL conditions are not executed.
+
+See unified-menu-generation.json for generated counts and unresolved links; bdk-launch-resolution.json records the separately resolved legacy toolbar launches and remaining 26 ambiguous actions. Original legacy files were not modified. Preview remains on port 8766.

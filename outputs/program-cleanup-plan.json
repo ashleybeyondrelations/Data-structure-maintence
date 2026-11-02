@@ -1,0 +1,625 @@
+{
+  "scope": "Only the 120 Program records from the missing-table review confirmed obsolete by the user",
+  "remove": [
+    {
+      "table": "9012",
+      "programCount": 2,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "AAJOBS91.BBR",
+          "description": "AA9112 Notes - Job"
+        },
+        {
+          "program": "AAJOBS93.BBR",
+          "description": "AA9312 Notes - HowTo"
+        }
+      ]
+    },
+    {
+      "table": "AZ1096",
+      "programCount": 1,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "AZPRFLDS.PUB",
+          "description": "Print Field Use Report"
+        }
+      ]
+    },
+    {
+      "table": "AZ1225",
+      "programCount": 2,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "AZ1225.EXP",
+          "description": "Export"
+        },
+        {
+          "program": "AZ1225.IMP",
+          "description": "Import"
+        }
+      ]
+    },
+    {
+      "table": "AZ1514",
+      "programCount": 1,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "AZRTN215.PUB",
+          "description": "Clear Backup Directory"
+        }
+      ]
+    },
+    {
+      "table": "AZ9020",
+      "programCount": 1,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "AZRTN046.PUB",
+          "description": "Unit of Measure Conversion"
+        }
+      ]
+    },
+    {
+      "table": "PM9004",
+      "programCount": 9,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9004W1.TAB",
+          "description": "Project Track"
+        },
+        {
+          "program": "PMAE9004",
+          "description": "EDIT Project Track"
+        },
+        {
+          "program": "PMEE9004",
+          "description": "Edit Project Track"
+        },
+        {
+          "program": "PMEE9004.EXT",
+          "description": "Edit Project Track"
+        },
+        {
+          "program": "PMEE9004.PRT",
+          "description": "Edit Project Track"
+        },
+        {
+          "program": "PMEE9004.SCN",
+          "description": "Edit Project Track"
+        },
+        {
+          "program": "PMEE9004.TBV",
+          "description": "Edit Project Track"
+        },
+        {
+          "program": "PMMG9004",
+          "description": "Merge Project Track"
+        },
+        {
+          "program": "PMRN9008",
+          "description": "Rename Transaction Status"
+        }
+      ]
+    },
+    {
+      "table": "PM9008",
+      "programCount": 8,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9008W1.TAB",
+          "description": "Master Project"
+        },
+        {
+          "program": "PMAE9008",
+          "description": "EDIT Master Project"
+        },
+        {
+          "program": "PMEE9008",
+          "description": "Edit Master Project"
+        },
+        {
+          "program": "PMEE9008.EXT",
+          "description": "Edit Master Project"
+        },
+        {
+          "program": "PMEE9008.PRT",
+          "description": "Edit Master Project"
+        },
+        {
+          "program": "PMEE9008.SCN",
+          "description": "Edit Master Project"
+        },
+        {
+          "program": "PMEE9008.TBV",
+          "description": "Edit Master Project"
+        },
+        {
+          "program": "PMMG9008",
+          "description": "Merge Master Project"
+        }
+      ]
+    },
+    {
+      "table": "PM9009",
+      "programCount": 9,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9009W1.TAB",
+          "description": "Project Type"
+        },
+        {
+          "program": "PMAE9009",
+          "description": "EDIT Project Type"
+        },
+        {
+          "program": "PMEE9009",
+          "description": "Edit Project Type"
+        },
+        {
+          "program": "PMEE9009.EXT",
+          "description": "Edit Project Type"
+        },
+        {
+          "program": "PMEE9009.PRT",
+          "description": "Edit Project Type"
+        },
+        {
+          "program": "PMEE9009.SCN",
+          "description": "Edit Project Type"
+        },
+        {
+          "program": "PMEE9009.TBV",
+          "description": "Edit Project Type"
+        },
+        {
+          "program": "PMMG9009",
+          "description": "Merge Project Type"
+        },
+        {
+          "program": "PMRN9010",
+          "description": "Rename Project"
+        }
+      ]
+    },
+    {
+      "table": "PM9010",
+      "programCount": 8,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9010W1.TAB",
+          "description": "Project"
+        },
+        {
+          "program": "PMAE9010",
+          "description": "EDIT Project"
+        },
+        {
+          "program": "PMEE9010",
+          "description": "Edit Project"
+        },
+        {
+          "program": "PMEE9010.EXT",
+          "description": "Edit Project"
+        },
+        {
+          "program": "PMEE9010.PRT",
+          "description": "Edit Project"
+        },
+        {
+          "program": "PMEE9010.SCN",
+          "description": "Edit Project"
+        },
+        {
+          "program": "PMEE9010.TBV",
+          "description": "Edit Project"
+        },
+        {
+          "program": "PMM19012",
+          "description": "Project Details"
+        }
+      ]
+    },
+    {
+      "table": "PM9012",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9012W1.TAB",
+          "description": "Project Details"
+        },
+        {
+          "program": "PMAE9012",
+          "description": "EDIT Project Details"
+        },
+        {
+          "program": "PMEE9012",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9012.EXT",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9012.PRT",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9012.SCN",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9012.TBV",
+          "description": "Edit Project Details"
+        }
+      ]
+    },
+    {
+      "table": "PM9032",
+      "programCount": 8,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9032W1.TAB",
+          "description": "Security Controls"
+        },
+        {
+          "program": "PMAE9032",
+          "description": "EDIT Security Controls"
+        },
+        {
+          "program": "PMEE9032",
+          "description": "Edit Security Controls"
+        },
+        {
+          "program": "PMEE9032.EXT",
+          "description": "Edit Security Controls"
+        },
+        {
+          "program": "PMEE9032.PRT",
+          "description": "Edit Security Controls"
+        },
+        {
+          "program": "PMEE9032.SCN",
+          "description": "Edit Security Controls"
+        },
+        {
+          "program": "PMEE9032.TBV",
+          "description": "Edit Security Controls"
+        },
+        {
+          "program": "PMMG9032",
+          "description": "Merge Security Controls"
+        }
+      ]
+    },
+    {
+      "table": "PM9045",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9045W1.TAB",
+          "description": "Project Documentation"
+        },
+        {
+          "program": "PMAE9045",
+          "description": "EDIT Project Documentation"
+        },
+        {
+          "program": "PMEE9045",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9045.EXT",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9045.PRT",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9045.SCN",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9045.TBV",
+          "description": "Edit Documentation"
+        }
+      ]
+    },
+    {
+      "table": "PM9050",
+      "programCount": 8,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9050W1.TAB",
+          "description": "Training Program"
+        },
+        {
+          "program": "PMAE9050",
+          "description": "EDIT Training Program"
+        },
+        {
+          "program": "PMEE9050",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9050.EXT",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9050.PRT",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9050.SCN",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMEE9050.TBV",
+          "description": "Edit Documentation"
+        },
+        {
+          "program": "PMRN9009",
+          "description": "Rename Transaction Status"
+        }
+      ]
+    },
+    {
+      "table": "PM9093",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9093W1.TAB",
+          "description": "Tailoring Criteria"
+        },
+        {
+          "program": "PMAE9093",
+          "description": "EDIT Tailoring Criteria"
+        },
+        {
+          "program": "PMEE9093",
+          "description": "Edit Tailoring Criteria"
+        },
+        {
+          "program": "PMEE9093.EXT",
+          "description": "Edit Tailoring Criteria"
+        },
+        {
+          "program": "PMEE9093.PRT",
+          "description": "Edit Tailoring Criteria"
+        },
+        {
+          "program": "PMEE9093.SCN",
+          "description": "Edit Tailoring Criteria"
+        },
+        {
+          "program": "PMEE9093.TBV",
+          "description": "Edit Tailoring Criteria"
+        }
+      ]
+    },
+    {
+      "table": "PM9094",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9094W1.TAB",
+          "description": "Capability"
+        },
+        {
+          "program": "PMAE9094",
+          "description": "EDIT Capability"
+        },
+        {
+          "program": "PMEE9094",
+          "description": "Edit Capability"
+        },
+        {
+          "program": "PMEE9094.EXT",
+          "description": "Edit Capability"
+        },
+        {
+          "program": "PMEE9094.PRT",
+          "description": "Edit Capability"
+        },
+        {
+          "program": "PMEE9094.SCN",
+          "description": "Edit Capability"
+        },
+        {
+          "program": "PMEE9094.TBV",
+          "description": "Edit Capability"
+        }
+      ]
+    },
+    {
+      "table": "PM9095",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9095W1.TAB",
+          "description": "Governing Body"
+        },
+        {
+          "program": "PMAE9095",
+          "description": "EDIT Governing Body"
+        },
+        {
+          "program": "PMEE9095",
+          "description": "Edit Governing Body"
+        },
+        {
+          "program": "PMEE9095.EXT",
+          "description": "Edit Governing Body"
+        },
+        {
+          "program": "PMEE9095.PRT",
+          "description": "Edit Governing Body"
+        },
+        {
+          "program": "PMEE9095.SCN",
+          "description": "Edit Governing Body"
+        },
+        {
+          "program": "PMEE9095.TBV",
+          "description": "Edit Governing Body"
+        }
+      ]
+    },
+    {
+      "table": "PM9096",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9096W1.TAB",
+          "description": "Domain"
+        },
+        {
+          "program": "PMAE9096",
+          "description": "EDIT Domain"
+        },
+        {
+          "program": "PMEE9096",
+          "description": "Edit Domain"
+        },
+        {
+          "program": "PMEE9096.EXT",
+          "description": "Edit Domain"
+        },
+        {
+          "program": "PMEE9096.PRT",
+          "description": "Edit Domain"
+        },
+        {
+          "program": "PMEE9096.SCN",
+          "description": "Edit Domain"
+        },
+        {
+          "program": "PMEE9096.TBV",
+          "description": "Edit Domain"
+        }
+      ]
+    },
+    {
+      "table": "PM9310",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9310W1.TAB",
+          "description": "Applied Controls"
+        },
+        {
+          "program": "PMAE9310",
+          "description": "EDIT Applied Controls"
+        },
+        {
+          "program": "PMEE9310",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9310.EXT",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9310.PRT",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9310.SCN",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9310.TBV",
+          "description": "Edit Project Details"
+        }
+      ]
+    },
+    {
+      "table": "PM9350",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PMAE9350",
+          "description": "EDIT Training Materials"
+        },
+        {
+          "program": "PMEE9350",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9350.EXT",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9350.PRT",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9350.SCN",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMEE9350.TBV",
+          "description": "Edit Project Details"
+        },
+        {
+          "program": "PMRN9004",
+          "description": "Rename Transaction Status"
+        }
+      ]
+    },
+    {
+      "table": "PM9999",
+      "programCount": 7,
+      "status": "Pending review",
+      "programs": [
+        {
+          "program": "PM9999W1.TAB",
+          "description": "EndofFiles"
+        },
+        {
+          "program": "PMAE9999",
+          "description": "EDIT EndofFiles"
+        },
+        {
+          "program": "PMEE9999",
+          "description": "Edit EndofFiles"
+        },
+        {
+          "program": "PMEE9999.EXT",
+          "description": "Edit EndofFiles"
+        },
+        {
+          "program": "PMEE9999.PRT",
+          "description": "Edit EndofFiles"
+        },
+        {
+          "program": "PMEE9999.SCN",
+          "description": "Edit EndofFiles"
+        },
+        {
+          "program": "PMEE9999.TBV",
+          "description": "Edit EndofFiles"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+BDK menu comparison
+===================
+
+Scope: isolated original PRO/5 BDK session, source menu records, and web UI.
+Native navigation used PET010, JDX / CUBE / MASTER. No original source files were changed.
+
+Results
+-------
+Source BDK page records: 48
+Imported BDK page records: 48
+Reachable pages clicked in the app: 32
+Page metadata differences: 0
+All 32 reachable app pages were opened through actual menu selections; their titles and own-entry counts matched the BDK source.
+
+Original BDK navigation observed interactively
+---------------------------------------------
+System: 1 -> BDK Application Manager; 6 -> Presentation Layouts.
+Presentation Layouts: 4 -> GUI Frames; return, 3 -> Screen Forms; return, 1 -> Browsers.
+AA shortcut -> All Applications; HR shortcut -> Human Resource; 1 -> Inquiries.
+The BDK displays the previous menu on the left and selected menu on the right.
+The app displays the selected page with breadcrumbs and a parent button.
+
+Page | Original visible entries | App entries
+!!05 System | 15 | 15
+AA05 All Applications | 14 | 14
+HR05 Human Resource | 4 | 4
+HR10 Inquiries | 7 | 7
+AZ05 BDK Application Manager | 14 | 14
+AZ40 Presentation Layouts | 10 | 10
+AZ41 Browsers | 8 | 8
+AZ45 Screen Forms | 17 | 17
+AZ46 GUI Frames | 16 | 16
+
+
+All BDK pages
+-------------
+Page | Description | Entries | Reachable from current root
+!!05 | System | 15 | yes
+AA05 | All Applications | 14 | yes
+AA06 | Projects | 6 | yes
+AA10 | Company | 10 | yes
+AA20 | Management | 2 | yes
+AA30 | Application File Maintenance | 8 | yes
+AA31 | General | 4 | yes
+AA33 | Time | 6 | yes
+AA40 | Application File Listings | 0 | no
+AA50 | Issues | 0 | yes
+AA80 | EMAIL & PDF Security | 6 | yes
+AZ01 | Temporary | 2 | yes
+AZ05 | BDK Application Manager | 14 | yes
+AZ10 | System Menus & ToolBars | 15 | yes
+AZ15 | Modules and Attributes | 10 | yes
+AZ20 | Tables, Indices, Filters | 15 | yes
+AZ21 | Indices, Filters, Relations | 9 | no
+AZ25 | Fields, DataTypes, Rules | 14 | yes
+AZ30 | Java Development | 15 | yes
+AZ31 | Java SQL Data Work | 7 | yes
+AZ32 | RISE ERP | 8 | no
+AZ36 | Program Generators | 6 | no
+AZ39 | Programs and Routines | 5 | no
+AZ40 | Presentation Layouts | 10 | yes
+AZ41 | Browsers | 8 | yes
+AZ42 | Lookups | 5 | yes
+AZ43 | Details | 0 | no
+AZ44 | Reports | 1 | no
+AZ45 | Screen Forms | 17 | yes
+AZ46 | GUI Frames | 16 | yes
+AZ48 | Print Forms | 2 | no
+AZ51 | Browsers (II) | 3 | no
+AZ52 | Lookups (II) | 2 | no
+AZ53 | Details (II) | 0 | no
+AZ54 | Reports (II) | 0 | no
+AZ55 | Screen Forms (II) | 8 | no
+AZ60 | Utilities | 10 | yes
+AZ65 | Devices | 11 | yes
+AZ75 | Conversion Menu | 0 | no
+AZ85 | GUI - BBj | 16 | yes
+HR05 | Human Resource | 4 | yes
+HR10 | Inquiries | 7 | yes
+HR20 | Daily Work | 0 | yes
+HR30 | File Maintenance | 7 | yes
+HR40 | File Listings & Reports | 0 | yes
+JA05 | Java Development | 16 | yes
+JA20 | Schema | 16 | no
+JA50 | Java Development | 14 | no
+
+
+Existing source gaps
+--------------------
+Sixteen source page records are not reachable through the current permitted menu graph. They remain imported; this check does not invent missing links.
+There are 18 menu-link occurrences whose destination page is absent (including incomplete destination values). These remain flagged, as previously requested.
+
+
+What has not been reproduced
+----------------------------
+The current automated browser did not show all BDK pages flattened onto one page. A title/URL from the affected user view is needed to compare that exact location.
+Global menu search intentionally returns matches across pages and can show a combined list; normal menu navigation shows only the selected page.
+
+Evidence: bdk-menu-tree-comparison.json, bdk-browser-page-verification.json,
+bdk-live-comparison-AZ40.png, bdk-live-comparison-AZ41.png,
+bdk-live-comparison-AZ45.png, bdk-live-comparison-AZ46.png.

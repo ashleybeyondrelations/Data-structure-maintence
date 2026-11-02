@@ -1,0 +1,570 @@
+0010 REM AZJFRM2A.BBR - 04.28.2026 - Screen Object Declaration
+0020 REM SDP
+0030 REM 
+0040 REM  CopyRight (C) 2004       Beyond Relations, LLC
+0050 REM  CopyRight (C) 2001-2003  Business Basic Resources, Inc.
+0060 REM  CopyRight (C) 1998-2001  Scott D. Peterson
+0070 REM 
+0080 REM                           All Rights Reserved
+0090 REM            April 1, 2004      Version 4.00.00
+0100 REM 
+0110 ENTER ; PRECISION 8
+0120 LET JDK_TRACE$=FILL(1)+"Called "+PGM(-2)+" Screen Object Declaration "; CALL "JDK_TRACE.BBX"
+0130 REM 
+0140 LET RDW$="O"; CALL "AZ1633.PUB"
+0150 REM 
+0160 LET LINE$=" "
+0170 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0180 REM 
+0190 LET LINE$="// AZJFRM2A Screen Object Declaration "
+0200 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+0210 REM 
+1000 WINDOW_SETUP: REM 1000,5  Window with panels
+1005 LET JDK_TRACE$=FILL(10)+"Window Setup"; CALL "JDK_TRACE.BBX"
+1010 REM 
+1015 LET LINE$=$09$+"javaEditFrame.readData( "+$22$+AZ1039$[0](1,2)+$22$+", "+$22$+AZ1039$[0](3,4)+$22$+", "+$22$+AZ1039$[0](7)+$22$+" ); "
+1020 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1025 REM 
+1030 REM   LET LINE$="if (Global.userGroup.compareTo(javaEditFrame.A039)<0){"
+1035 LET LINE$=$09$+"if ( ! Global.checkSecurity(""AZ"",""1039"",new varArray<>( javaEditFrame.C000, javaEditFrame.C001, javaEditFrame.C002 ), javaEditFrame.A039, true ) ) { "
+1040 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1045 REM 
+1050 REM 
+1055 LET LINE$=$09$+$09$+"close(); "
+1060 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1065 REM 
+1070 LET LINE$=$09$+$09$+"return; } "
+1075 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1080 REM 
+1085 LET JDK_TRACE$=FILL(20)+"Add Beans from Bean List"; CALL "JDK_TRACE.BBX"
+1090 FOR K=0 TO JFRAME_BEAN_LIST-1
+1095 LET LINE$=$09$+CVS(JFRAME_BEAN_LIST$[K],3)+" = new bean"+CVS(JFRAME_BEAN_LIST$[K],3)+"(); "
+1100 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1105 NEXT K
+1110 REM 
+1115 LET LINE$=$09$+"AZ1030.C000 = "+$22$+"MASTER"+$22$+"; "
+1120 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1125 REM 
+1130 LET LINE$=$09$+"if ( screenInitialized ) return; else screenInitialized = true; "
+1135 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1140 REM 
+1145 REM set window defaults
+1150 LET LINE$=$09$+"setClosable( ! javaEditFrame.getIsDisableCloseButton() ); setIconifiable( true ); "
+1155 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1160 REM 
+1165 LET LINE$=$09$+"setTitle( "+$22$+CVS(AZ1039$[1],3)+$22$+" ); "
+1170 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1175 REM 
+1180 LET LINE$=$09$+"if ( javaEditFrame.N022 == 0 || javaEditFrame.N023 == 0 ) "
+1185 LET LINE$=LINE$+"setPreferredSize( DimensionCache.find.with( "+STR(AZ1039[22])+", "+STR(AZ1039[23])+" ) ); "
+1190 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1195 REM 
+1200 LET LINE$=$09$+"else setPreferredSize( DimensionCache.find.with( javaEditFrame.N022, javaEditFrame.N023 ) ); "
+1205 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1210 REM 
+1215 REM LET LINE$="if ( javaEditFrame.N020 == 0 || javaEditFrame.N021 == 0 ) setLocation(new Dimension( "+STR(AZ1039[20])+","+STR(AZ1039[21])+" ) ); "
+1220 REM LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1225 REM 
+1230 SCAN_TABS_FOR_INIT: REM date 08.22.2024 sdp and np
+1235 REM 
+1240 LET LINE$=$09$+"initLayout(); "
+1245 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1250 REM 
+1255 LET LINE$=$09$+"initChrome(); "
+1260 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1265 REM 
+1270 LET LINE$=$09$+"initHeader(); "
+1275 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1280 REM 
+1285 READ (1439,KEY=AZ1039$[0],DOM=1295)
+1290 READ_TAB_RECORD_FOR_INIT: 
+1295 READ (1439,END=EO1439)AZ1439$[ALL]
+1300 REM 
+1305 IF AZ1439$[0](1,12)<>AZ1039$[0] THEN GOTO EO1439
+1310 REM                                        
+1315 LET LINE$=$09$+"init"+CVS(AZ1439$[15],3)+"();"
+1320 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1325 REM 
+1330 GOTO READ_TAB_RECORD_FOR_INIT
+1335 REM 
+1340 EO1439: 
+1345 REM 
+1350 LET LINE$=$09$+"wrapUpInit(); "
+1355 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1360 REM 
+1365 LET LINE$=$09$+"}"
+1370 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1375 REM 
+1380 LET LINE$=$09$+"private void initLayout() {"
+1385 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1390 REM 
+1395 LET LINE$=$09$+"DataHeader.setName( "+$22$+"DataHeader"+$22$+" ); "
+1400 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1405 LET PANEL$="DataHeader",BDK_SCREEN$=AZ1039$[0](1,6)+AZ1039$[15]
+1410 REM 
+1415 LET JDK_TRACE$=FILL(20)+"Build Panels"; CALL "JDK_TRACE.BBX"
+1420 REM 
+1425 GOSUB BUILD_PANELS
+1430 REM 
+1435 REM   Tabbed Pane
+1440 LET LINE$=$09$+"TabbedPane.setName( "+$22$+"TabbedPane"+$22$+" ); "
+1445 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1450 REM 
+1455 LET O_CHAN=1439,O_FILE$="AZ1439",O_CHECK$="AZ1439",CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+1460 REM 
+1465 LET LINE$=$09$+"DataHeaderScroll.setViewportView( DataHeader ); "
+1470 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+1475 REM 
+2500 TABBED_PANES: REM 2500,5
+2505 REM 
+2510 LET JDK_TRACE$=FILL(20)+"Build Panes for Tabs"; CALL "JDK_TRACE.BBX"
+2515 LET TABS=0
+2520 READ (1439,KEY=AZ1039$[0],DOM=NEXT_TAB)
+2525 NEXT_TAB: READ (1439,END=EOTABS)AZ1439$[ALL],AZ1439[ALL]
+2530 IF AZ1439$[0](1,12)<>AZ1039$[0] THEN GOTO EOTABS
+2535 REM 
+2540 REM IF TABS>0 THEN LET LINE$="}"; GOSUB WRITE_LINE
+2545 REM LET LINE$="private void init"+CVS(AZ1439$[15],3)+"(){"; GOSUB WRITE_LINE
+2550 REM 
+2555 LET TABS=TABS+1
+2560 LET PANEL$=CVS(AZ1439$[15],3),BDK_SCREEN$=AZ1439$[11]+AZ1439$[12]+AZ1439$[13]
+2565 IF !(AZ1439[1]) THEN GOSUB BUILD_PANELS
+2570 REM 
+2575 LET LINE$=$09$+"if( Global.checkSecurity( ""AZ"", ""1439"", new varArray<>( "+$22$+AZ1439$[0](1,2)+$22$+", "+$22$+AZ1439$[0](3,4)+$22$+", "+$22$+AZ1439$[0](7,6)+$22$+", "+$22$+AZ1439$[0](13)+$22$+", "+$22$+"TabView"+$22$+" ), false, javaEditFrame) ) "
+2580 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2585 REM 
+2590 LET LINE$=$09$+$09$+CVS(AZ1439$[15],3)+"Scroll.setViewportView( "+CVS(AZ1439$[15],3)+" ); "
+2595 IF !(AZ1439[1]) THEN LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE FI
+2600 REM 
+2605 IF !(AZ1439[1]) THEN GOTO EOATTACHMENTSC
+2610 REM 
+2615 IF (AZ1439$[11]+AZ1439$[12]<>"MF4050") THEN LET LINE$=$09$+CVS(AZ1439$[15],3)+"Scroll.setViewportView( "+CVS(AZ1439$[15],3)+"Attachments ); "
+2620 IF (AZ1439$[11]+AZ1439$[12]="MF4050") THEN LET LINE$=$09$+CVS(AZ1439$[15],3)+"Scroll.setViewportView( "+CVS(AZ1439$[15],3)+"Attachments.getContentPanel() ); "
+2625 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2630 REM 
+2635 EOATTACHMENTSC: 
+2640 REM 
+2645 LET LINE$=$09$+CVS(AZ1439$[15],3)+"Editable = Global.checkSecurity( ""AZ"", ""1439"", new varArray<>( "+$22$+AZ1439$[0](1,2)+$22$+", "+$22$+AZ1439$[0](3,4)+$22$+", "+$22$+AZ1439$[0](7,6)+$22$+", "+$22$+AZ1439$[0](13)+$22$+", "+$22$+"TabEdit"+$22$+" ), false, javaEditFrame ); "
+2650 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2655 REM 
+2660 LET FEATURE$=CVS(AZ1439$[20],3)
+2665 LET X$="TabbedPane.addTab( "+$22$+CVS(AZ1439$[2],3)+$22$+", "+CVS(AZ1439$[15],3)+"Scroll ); "
+2670 IF FEATURE$<>"" THEN LET LINE$=$09$+"if ( SCREEN_CODE.showComponentWhen( "+$22$+FEATURE$+$22$+" ) ) { "+X$+" } " ELSE LET LINE$=$09$+X$
+2675 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2680 REM 
+2685 LET LINE$=$09$+"panelContainer.setPanel( "+CVS(AZ1439$[15],3)+"Scroll, """+AZ1439$[11]+AZ1439$[12]+AZ1439$[13]+""" ); "
+2690 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2695 REM 
+2700 REM ' 200409 wf-12 IF (AZ1439[1]) THEN GOTO NEXT_TAB
+2705 REM 
+2710 REM  Setup on initial and before op check events
+2715 IF !(AZ1439[1]) THEN LET LINE$="" ELSE LET LINE$="Scroll"
+2720 LET LINE$=$09$+CVS(AZ1439$[15],3)+LINE$+".addAncestorListener( new AncestorListener() { "
+2725 LET LINE$=LINE$+"public void ancestorMoved( AncestorEvent evt ) {} "
+2730 LET LINE$=LINE$+"public void ancestorAdded( AncestorEvent evt ) { "
+2735 LET LINE$=LINE$+CVS(AZ1439$[15],3)+"AncestorAdded( evt ); } "
+2740 LET LINE$=LINE$+"public void ancestorRemoved( AncestorEvent evt ) { "
+2745 LET LINE$=LINE$+CVS(AZ1439$[15],3)+"AncestorRemoved( evt ); } } ); "
+2750 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2755 REM 
+2760 GOTO NEXT_TAB
+2765 EOTABS: 
+2770 REM 
+2775 LET LINE$=$09$+"TabbedPane.setVisible( false ); "
+2780 IF TABS=0 THEN LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2785 REM 
+2790 REM Toolbar
+2795 LET JDK_TRACE$=FILL(20)+"ToolBar"; CALL "JDK_TRACE.BBX"
+2800 LET LINE$=$09$+"ToolBar.setName( "+$22$+"ToolBar"+$22$+" ); "
+2805 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2810 LET LINE$=$09$+"GroupLayout ToolBarLayout = new GroupLayout( ToolBar ); "
+2815 LET LINE$=LINE$+"ToolBar.setLayout( ToolBarLayout ); "
+2820 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2825 REM 
+2830 LET LINE$=$09$+"ToolBar.setBorder( BorderFactory.createBevelBorder( BevelBorder.RAISED ) ); "
+2835 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2840 REM 
+2845 LET LINE$=$09$+"ToolBarLayout.setHorizontalGroup( "
+2850 LET LINE$=LINE$+"ToolBarLayout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+2855 LET LINE$=LINE$+".addGroup( ToolBarLayout.createSequentialGroup()"
+2860 LET LINE$=LINE$+".addComponent( NavigationPanel, 0, "
+2865 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE )"
+2870 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED )"
+2875 LET LINE$=LINE$+".addComponent( RecordControlPanel, 0, "
+2880 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE )"
+2885 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED )"
+2890 LET LINE$=LINE$+".addComponent( CustomButtonPanel, 0, "
+2895 LET LINE$=LINE$+"200, Short.MAX_VALUE ) ) ); "
+2900 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2905 REM 
+2910 LET LINE$=$09$+"ToolBarLayout.setVerticalGroup( "
+2915 LET LINE$=LINE$+"ToolBarLayout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+2920 LET LINE$=LINE$+".addComponent( NavigationPanel, 0, "
+2925 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE )"
+2930 LET LINE$=LINE$+".addComponent( RecordControlPanel, 0, "
+2935 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE )"
+2940 LET LINE$=LINE$+".addComponent( CustomButtonPanel, 0, "
+2945 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE ) ); "
+2950 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2955 REM 
+2960 REM StatusBar
+2965 LET JDK_TRACE$=FILL(20)+"Status Bar"; CALL "JDK_TRACE.BBX"
+2970 LET LINE$=$09$+"StatusBar.setBorder( BorderFactory.createEtchedBorder() ); "
+2975 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2980 REM 
+2985 LET LINE$=$09$+"StatusBar.setName( "+$22$+"StatusBar"+$22$+" ); "
+2990 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+2995 REM 
+3000 LET LINE$=$09$+"Status1.setText( """+CVS(AZ1039$[6](5),3)+"( "+AZ1039$[0](7)+" )"+""" ); "
+3005 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3010 REM 
+3015 LET LINE$=$09$+"Status2.setText( "+$22$+"v-"+DATE(0)+$22$+" ); "
+3020 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3025 REM 
+3030 LET LINE$=$09$+"GroupLayout StatusBarLayout = new GroupLayout( StatusBar ); "
+3035 LET LINE$=LINE$+"StatusBar.setLayout( StatusBarLayout ); "
+3040 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3045 LET LINE$=$09$+"StatusBarLayout.setHorizontalGroup( "
+3050 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3055 LET LINE$=$09$+"StatusBarLayout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+3060 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3065 REM 
+3070 LET LINE$=$09$+$09$+".addGroup( StatusBarLayout.createSequentialGroup() "
+3075 LET LINE$=LINE$+".addComponent( Status1, GroupLayout.PREFERRED_SIZE, "
+3080 LET LINE$=LINE$+"200, GroupLayout.PREFERRED_SIZE ) "
+3085 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED ) "
+3090 LET LINE$=LINE$+".addComponent( StatusSeparator1, GroupLayout.PREFERRED_SIZE, "
+3095 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE ) "
+3100 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3105 REM 
+3110 LET LINE$=$09$+$09$+".addComponent( Status2, GroupLayout.PREFERRED_SIZE, "
+3115 LET LINE$=LINE$+"200, GroupLayout.PREFERRED_SIZE ) "
+3120 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED ) "
+3125 LET LINE$=LINE$+".addComponent( StatusSeparator2, GroupLayout.PREFERRED_SIZE, "
+3130 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE ) "
+3135 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3140 REM 
+3145 LET LINE$=$09$+$09$+".addComponent( Status3, GroupLayout.PREFERRED_SIZE, "
+3150 LET LINE$=LINE$+"200, GroupLayout.PREFERRED_SIZE )"
+3155 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.UNRELATED, Math.max( 0, "
+3157 LET LINE$=LINE$+"javaEditFrame.getFrameWidth() -90 ), Short.MAX_VALUE )"
+3160 LET LINE$=LINE$+".addComponent( StatusSeparator3, GroupLayout.PREFERRED_SIZE, "
+3165 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE ) "
+3170 LET LINE$=LINE$+".addComponent( Status4, GroupLayout.PREFERRED_SIZE, "
+3175 LET LINE$=LINE$+"150, Short.MAX_VALUE ) ) ); "
+3180 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3185 REM 
+3190 LET LINE$=$09$+"StatusBarLayout.setVerticalGroup( "
+3195 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3200 LET LINE$=$09$+$09$+"StatusBarLayout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+3205 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3210 REM 
+3215 LET LINE$=$09$+$09$+".addGroup( StatusBarLayout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+3220 LET LINE$=LINE$+".addComponent( Status1, GroupLayout.DEFAULT_SIZE, "
+3225 LET LINE$=LINE$+"23, Short.MAX_VALUE ) "
+3230 LET LINE$=LINE$+".addComponent( StatusSeparator1, GroupLayout.DEFAULT_SIZE, "
+3235 LET LINE$=LINE$+"23, Short.MAX_VALUE ) "
+3240 LET LINE$=LINE$+".addComponent( Status2, GroupLayout.DEFAULT_SIZE, "
+3245 LET LINE$=LINE$+"23, Short.MAX_VALUE ) "
+3250 LET LINE$=LINE$+".addComponent( StatusSeparator2, GroupLayout.DEFAULT_SIZE, "
+3255 LET LINE$=LINE$+"23, Short.MAX_VALUE ) "
+3260 LET LINE$=LINE$+".addComponent( Status3, GroupLayout.DEFAULT_SIZE, "
+3265 LET LINE$=LINE$+"23, Short.MAX_VALUE ) "
+3270 LET LINE$=LINE$+".addComponent( StatusSeparator3, GroupLayout.DEFAULT_SIZE, "
+3275 LET LINE$=LINE$+"23, Short.MAX_VALUE ) "
+3280 LET LINE$=LINE$+".addComponent( Status4, GroupLayout.DEFAULT_SIZE, "
+3285 LET LINE$=LINE$+"23, Short.MAX_VALUE ) ) ); "
+3290 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3295 REM 
+3300 REM   CustomButtonPanel
+3305 LET JDK_TRACE$=FILL(20)+"Custom Button Panel"; CALL "JDK_TRACE.BBX"
+3310 LET LINE$=$09$+"CustomButtonPanel.setBorder( new SoftBevelBorder( BevelBorder.LOWERED ) ); "
+3315 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3320 REM 
+3325 LET LINE$=$09$+"CustomButtonPanel.setName( "+$22$+"CustomButtonPanel"+$22$+" ); "
+3330 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3335 REM 
+3340 LET LINE$=$09$+"CustomButtonPanel.setLayout( new AbsoluteLayout() ); "
+3345 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3350 REM 
+3355 REM   NavigationPanel
+3360 LET JDK_TRACE$=FILL(20)+"Navigation Panel"; CALL "JDK_TRACE.BBX"
+3365 LET LINE$=$09$+"NavigationPanel.setBorder( new SoftBevelBorder( BevelBorder.LOWERED));"
+3370 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3375 REM 
+3380 LET LINE$=$09$+"NavigationPanel.setName( "+$22$+"NavigationPanel"+$22$+" ); "
+3385 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3390 REM 
+3395 LET LINE$=$09$+"NavigationPanel.setLayout( new AbsoluteLayout() ); "
+3400 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3405 REM 
+3410 REM   RecordControlPanel
+3415 LET JDK_TRACE$=FILL(20)+"Record Control Panel"; CALL "JDK_TRACE.BBX"
+3420 LET LINE$=$09$+"RecordControlPanel.setBorder( new SoftBevelBorder( BevelBorder.LOWERED ) ); "
+3425 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3430 REM 
+3435 LET LINE$=$09$+"RecordControlPanel.setName( "+$22$+"RecordControlPanel"+$22$+" ); "
+3440 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3445 LET LINE$=$09$+"RecordControlPanel.setLayout( new AbsoluteLayout() ); "
+3450 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3455 REM 
+3460 REM Menubar
+3465 LET JDK_TRACE$=FILL(20)+"MenuBar"; CALL "JDK_TRACE.BBX"
+3470 LET LINE$=$09$+"setJMenuBar( MenuBar ); "
+3475 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3480 REM 
+3485 REM Screen Layout
+3490 LET JDK_TRACE$=FILL(20)+"Screen Layout"; CALL "JDK_TRACE.BBX"
+3495 LET LINE$=$09$+"setMaximizable( true ); setResizable( true ); "
+3500 LET LINE$=LINE$+"setAutoscrolls( true ); "
+3505 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3510 REM 
+3515 LET LINE$=$09$+"try { setMaximum( true ); } catch ( Exception e ) { } "
+3520 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3525 REM 
+3530 LET LINE$=$09$+"GroupLayout layout = new GroupLayout( getContentPane() ); "
+3535 LET LINE$=LINE$+"getContentPane().setLayout( layout ); "
+3540 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3545 REM 
+3550 LET LINE$=$09$+"layout.setHorizontalGroup( "
+3555 LET LINE$=LINE$+"layout.createParallelGroup( GroupLayout.Alignment.LEADING )"
+3560 LET LINE$=LINE$+".addComponent( DataHeaderScroll, 0, "
+3565 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE )"
+3570 LET LINE$=LINE$+".addComponent( StatusBar, 0, "
+3575 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE )"
+3580 LET LINE$=LINE$+".addGroup( layout.createSequentialGroup().addContainerGap()"
+3585 LET LINE$=LINE$+".addComponent( ToolBar, 0, "
+3590 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE ).addContainerGap())"
+3595 LET LINE$=LINE$+".addComponent( TabbedPane, 0, "
+3600 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE ) ); "
+3605 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3610 REM 
+3615 LET LINE$=$09$+"layout.setVerticalGroup( "
+3620 LET LINE$=LINE$+"layout.createParallelGroup( GroupLayout.Alignment.LEADING )"
+3625 LET LINE$=LINE$+".addGroup( layout.createSequentialGroup()"
+3630 LET LINE$=LINE$+".addComponent( DataHeaderScroll, "
+3635 IF TABS=0 THEN LET LINE$=LINE$+"70"
+3640 IF TABS<>0 THEN LET LINE$=LINE$+"GroupLayout.PREFERRED_SIZE"
+3645 LET LINE$=LINE$+", GroupLayout.DEFAULT_SIZE, "
+3650 IF TABS<>0 THEN LET LINE$=LINE$+"GroupLayout.PREFERRED_SIZE"
+3655 IF TABS=0 THEN LET LINE$=LINE$+"Short.MAX_VALUE"
+3660 LET LINE$=LINE$+" ).addPreferredGap( LayoutStyle.ComponentPlacement.RELATED ) "
+3665 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3670 REM 
+3675 LET LINE$=$09$+$09$+".addComponent( TabbedPane, 80, 547, Short.MAX_VALUE )"
+3680 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED ) "
+3685 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3690 REM 
+3695 LET LINE$=$09$+$09$+".addComponent( ToolBar, GroupLayout.PREFERRED_SIZE, "
+3700 LET LINE$=LINE$+"GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE )"
+3705 LET LINE$=LINE$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED )"
+3710 LET LINE$=LINE$+".addComponent( StatusBar, GroupLayout.PREFERRED_SIZE, "
+3715 LET LINE$=LINE$+"24, GroupLayout.PREFERRED_SIZE ) ) ); "
+3720 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3725 REM 
+3730 LET LINE$=$09$+"} "
+3735 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3740 REM 
+3745 LET LINE$=$09$+"private void initChrome() { "
+3750 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3755 REM 
+3760 LET LINE$=$09$+"addInternalFrameListener( new InternalFrameListener() { "
+3765 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3770 REM 
+3775 LET LINE$=$09$+$09$+"public void internalFrameActivated( InternalFrameEvent evt ) { repaint_screen( true ); } "
+3780 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3785 LET LINE$=$09$+$09$+"public void internalFrameClosed( InternalFrameEvent evt ) { close(); } "
+3790 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3795 LET LINE$=$09$+$09$+"public void internalFrameClosing( InternalFrameEvent evt ) { closeAction(); } "
+3800 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3805 LET LINE$=$09$+$09$+"public void internalFrameDeactivated( InternalFrameEvent evt ) {} "
+3810 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3815 LET LINE$=$09$+$09$+"public void internalFrameDeiconified( InternalFrameEvent evt ) {} "
+3820 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3825 LET LINE$=$09$+$09$+"public void internalFrameIconified( InternalFrameEvent evt ) {} "
+3830 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3835 LET LINE$=$09$+$09$+"public void internalFrameOpened( InternalFrameEvent evt ) {} } ); "
+3840 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+3845 REM 
+3850 GOTO CLEAN_UP; REM <<<<<<<<<<<<<<<<<<<<<<<<<<  Program End
+3855 REM 
+3860 REM 
+8100 BUILD_PANELS: REM 8100,5 
+8105 LET JDK_TRACE$=FILL(20)+"Build Panel "+PANEL$; CALL "JDK_TRACE.BBX"
+8110 LET LINE$=$09$+"GroupLayout "+PANEL$+"Layout = new GroupLayout( "+PANEL$+" ); "
+8115 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8120 LET LINE$=$09$+PANEL$+".setLayout( "+PANEL$+"Layout ); "
+8125 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8130 REM 
+8135 LET LINE$=$09$+PANEL$+"Layout.setVerticalGroup( "
+8140 LET LINE$=LINE$+PANEL$+"Layout.createParallelGroup( GroupLayout.Alignment.LEADING )"
+8145 LET LINE$=LINE$+".addGroup( GroupLayout.Alignment.TRAILING, "+PANEL$+"Layout.createSequentialGroup() "
+8150 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8155 REM 
+8160 LET HPANE_CHAN=17,O_CHAN=HPANE_CHAN,O_FILE$="AZ1633MASTER"
+8165 LET CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+8170 LET VPANE_CHAN=16,O_CHAN=VPANE_CHAN,O_FILE$="AZ1633MASTER"
+8175 LET CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+8180 REM 
+8185 READ (VPANE_CHAN,KEY=BDK_SCREEN$,DOM=NEXT_VPANE)
+8190 NEXT_VPANE: READ (VPANE_CHAN,END=EOVPANES)
+8195 REM 
+8200 LET KEY$=KEYP(VPANE_CHAN)
+8205 LET RDW$="X",R_KEY$=KEY$(1,18),CALL$="AZ1633.PUB"; CALL CALL$
+8210 REM 
+8215 IF !(AZ1633[15]) THEN GOTO NEXT_VPANE
+8220 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOVPANES
+8225 REM 
+8230 LET VPANEY=AZ1633[2]
+8235 LET LINE$=$09$+$09$+".addGroup( "+PANEL$+"Layout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+8240 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8245 REM 
+8250 READ (HPANE_CHAN,KEY=BDK_SCREEN$,DOM=NEXT_HPANE)
+8255 NEXT_HPANE: READ (HPANE_CHAN,END=EOHPANES)
+8260 REM 
+8265 LET KEY$=KEYP(HPANE_CHAN)
+8270 LET RDW$="X",R_KEY$=KEY$(1,18),CALL$="AZ1633.PUB"; CALL CALL$
+8275 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOHPANES
+8280 IF !(AZ1633[16]) THEN GOTO NEXT_HPANE
+8285 IF AZ1633[2]<>VPANEY THEN GOTO NEXT_HPANE
+8290 REM 
+8295 LET LINE$=$09$+$09$+".addComponent( "+PANEL$+"hpane"+AZ1633$[0](13)+", GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE ) "
+8300 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8305 GOTO NEXT_HPANE
+8310 EOHPANES: 
+8315 LET LINE$=$09$+$09$+") "
+8320 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8325 GOTO NEXT_VPANE
+8330 EOVPANES: 
+8335 LET LINE$=$09$+$09$+".addComponent( "+PANEL$+"Misc, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE ) "
+8340 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8345 REM 
+8350 READ (HPANE_CHAN,KEY=BDK_SCREEN$,DOM=NEXT_VPANE_SCROLL)
+8355 NEXT_VPANE_SCROLL: READ (HPANE_CHAN,END=EOVPANE_SCROLL)
+8360 LET KEY$=KEYP(HPANE_CHAN)
+8365 LET RDW$="X",R_KEY$=KEY$(1,18),CALL$="AZ1633.PUB"; CALL CALL$
+8370 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOVPANE_SCROLL
+8375 REM 
+8380 IF !(AZ1633[5]) THEN GOTO NEXT_VPANE_SCROLL
+8385 REM 
+8390 LET LINE$=$09$+$09$+".addComponent( "+PANEL$+"HpaneScroll"+AZ1633$[0](13)
+8395 LET LINE$=LINE$+", GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE ) "
+8400 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8405 GOTO NEXT_VPANE_SCROLL
+8410 REM 
+8415 EOVPANE_SCROLL: 
+8420 REM 
+8425 LET DEFAULT_SIZE$="GroupLayout.DEFAULT_SIZE"
+8430 REM 
+8435 LET LINE$=$09$+$09$+") ); "
+8440 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8445 REM 
+8450 LET LINE$=$09$+PANEL$+"Layout.setHorizontalGroup( "
+8455 LET LINE$=LINE$+PANEL$+"Layout.createParallelGroup( GroupLayout.Alignment.LEADING ) "
+8460 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8465 REM 
+8470 LET O_CHAN=HPANE_CHAN,O_FILE$="AZ1633MASTER"
+8475 LET CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+8480 LET O_CHAN=VPANE_CHAN,O_FILE$="AZ1633MASTER"
+8485 LET CALL$="progAZ/AZFILE94.BBR"; CALL CALL$
+8490 REM 
+8495 READ (VPANE_CHAN,KEY=BDK_SCREEN$,DOM=NEXT_VPANE2)
+8500 NEXT_VPANE2: READ (VPANE_CHAN,END=EOVPANES2)
+8505 LET KEY$=KEYP(VPANE_CHAN)
+8510 LET RDW$="X",R_KEY$=KEY$(1,18),CALL$="AZ1633.PUB"; CALL CALL$
+8515 REM 
+8520 IF !(AZ1633[15]) THEN GOTO NEXT_VPANE2
+8525 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOVPANES2
+8530 REM 
+8535 LET VPANEY=AZ1633[2]
+8540 LET LINE$=$09$+$09$+".addGroup( "+PANEL$+"Layout.createSequentialGroup() "
+8545 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8550 REM 
+8555 READ (HPANE_CHAN,KEY=BDK_SCREEN$,DOM=NEXT_HPANE2)
+8560 NEXT_HPANE2: READ (HPANE_CHAN,END=EOHPANES2)
+8565 REM 
+8570 LET KEY$=KEYP(HPANE_CHAN)
+8575 LET RDW$="X",R_KEY$=KEY$(1,18),CALL$="AZ1633.PUB"; CALL CALL$
+8580 REM 
+8585 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOHPANES2
+8590 IF !(AZ1633[16]) THEN GOTO NEXT_HPANE2
+8595 IF AZ1633[2]<>VPANEY THEN GOTO NEXT_HPANE2
+8600 LET LINE$=$09$+$09$+".addComponent( "+PANEL$+"hpane"+AZ1633$[0](13)+", 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE ) "
+8605 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8610 LET LINE$=$09$+$09$+".addPreferredGap( LayoutStyle.ComponentPlacement.RELATED ) "
+8615 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8620 GOTO NEXT_HPANE2
+8625 EOHPANES2: 
+8630 LET LINE$=$09$+$09$+") "
+8635 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8640 GOTO NEXT_VPANE2
+8645 EOVPANES2: 
+8650 LET LINE$=$09$+$09$+".addComponent( "+PANEL$+"Misc, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE ) "
+8655 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8660 REM 
+8665 LET DEFAULT_SIZE$="GroupLayout.DEFAULT_SIZE"
+8670 REM 
+8675 READ (HPANE_CHAN,KEY=BDK_SCREEN$,DOM=NEXT_HPANE_SCROLL)
+8680 NEXT_HPANE_SCROLL: READ (HPANE_CHAN,END=EOHPANE_SCROLL)
+8685 LET KEY$=KEYP(HPANE_CHAN)
+8690 LET RDW$="X",R_KEY$=KEY$(1,18),CALL$="AZ1633.PUB"; CALL CALL$
+8695 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOHPANE_SCROLL
+8700 REM 
+8705 IF !(AZ1633[5]) THEN GOTO NEXT_HPANE_SCROLL
+8710 REM 
+8715 LET LINE$=$09$+$09$+".addComponent( "+PANEL$+"HpaneScroll"+AZ1633$[0](13)
+8720 LET LINE$=LINE$+", 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE ) "
+8725 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8730 GOTO NEXT_HPANE_SCROLL
+8735 REM 
+8740 EOHPANE_SCROLL: 
+8745 REM 
+8750 LET LINE$=$09$+$09$+"); "
+8755 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8760 REM 
+8765 READ (AZ1633,KEY=BDK_SCREEN$,DOM=NEXT_VPANE3)
+8770 NEXT_VPANE3: READ (AZ1633,END=EOVPANES3)AZ1633$[ALL],AZ1633[ALL]
+8775 REM 
+8780 IF !(AZ1633[16]) THEN GOTO NEXT_VPANE3
+8785 IF AZ1633$[0](1,12)<>BDK_SCREEN$ THEN GOTO EOVPANES3
+8790 REM 
+8795 LET LINE$=$09$+PANEL$+"hpane"+AZ1633$[0](13)+".setLayout( new AbsoluteLayout() ); "
+8800 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8805 REM 
+8810 SETBORDER_EDGE: DIM N$[3],N[3]; REM                            Scott 01.02.2015
+8815 LET LINE$=$09$+"// Set Border "; LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8820 IF CVS(AZ1633$[8],3)="" THEN GOTO EOSETBORDER_EDGE
+8825 LET R_KEY$=AZ1633$[8],RDW$="X",CALL$="AZ1072.PUB"; CALL CALL$
+8830 LET LINE$=$09$+PANEL$+"hpane"+AZ1633$[0](13)+"."
+8835 LET X=UNT; OPEN (X)"AZ7172"
+8840 READ (X,KEY=AZ1072$[0],DOM=NEXT_CODE_LINE)
+8845 NEXT_CODE_LINE: READ (X,END=EOCODE)N$[ALL],N[ALL]
+8850 IF N$[0](1,20)<>AZ1072$[0] THEN GOTO EOCODE
+8855 LET LINE$=LINE$+CVS(N$[1],3)
+8860 LET CS$=STR(AZ1072[1])+","+STR(AZ1072[2])+","+STR(AZ1072[3])
+8865 IF Y THEN LET LINE$=LINE$(1,Y)+CS$+LINE$(Y+5)
+8870 LET Y=POS("1,1,1"=LINE$); REM  Where "Color (1,1,1)"  replace with "Color (150,0,0)"
+8875 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8880 GOTO NEXT_CODE_LINE
+8885 EOCODE: 
+8890 EOSETBORDER_EDGE: 
+8895 GOTO NEXT_VPANE3
+8900 EOVPANES3: 
+8905 REM 
+8910 LET LINE$=$09$+PANEL$+"Misc.setLayout( new AbsoluteLayout() ); "
+8915 LET CT$[0]=STR(TCB(4)); GOSUB WRITE_LINE
+8920 RETURN 
+8925 REM 
+8930 REM 
+9900 CLEAN_UP: REM 9900,5
+9905 REM 
+9910 EXIT 
+9915 REM 
+10000 WRITE_LINE: REM 10000,5
+10005 LET CT$[0]=" AZJFRM2A."+CT$[0]
+10010 LET LINE$=STR(CODE_LINE:"000000")+BDK_TAB$[TAB]+LINE$
+10015 LET CALL$="progAZ/AZBBJGEN.BBR::WRITE"; CALL CALL$
+10020 LET CODE_LINE=CODE_LINE+2
+10025 RETURN 
+10030 REM 
+10035 REM 

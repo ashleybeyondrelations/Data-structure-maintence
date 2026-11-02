@@ -1,0 +1,40 @@
+Branching menu pages
+====================
+
+Java panel and tab destinations are now persisted as pages in AZ1790 /
+app_menu_nodes, with explicit menu links from their parent pages. BDK continues
+using its existing page records through the same renderer. No new tables or
+dictionary fields were needed.
+
+Workflow opens eight choices: Other Java menus, Sales and customer service,
+Order processing and shipping, Accounting and operations, Quick entry,
+Application menus, Customer service, and Setup and reference data.
+These lead to the existing actions and any nested panel pages.
+
+The importer now reads NetBeans JTabbedPaneConstraints captions, combines
+panel heading labels, and skips layout-only wrappers when choosing page parents.
+Workflow's untitled colored panels receive readable titles during import.
+These titles and parent links become ordinary editable menu metadata. Existing
+local_override records continue to survive source regeneration.
+
+Navigation supports breadcrumbs, a Parent menu button, browser back/forward,
+refresh on a child page and return from a launched task to its category page.
+Search intentionally still finds tasks across the permitted menu tree.
+
+Verification: 11 menu tests passed, including hierarchy, permission gating,
+local override retention and live regeneration. A real browser check passed
+category navigation, child tasks, breadcrumbs, refresh, parent/back navigation,
+task launch/return and BDK navigation.
+
+Previews: branching-workflow-menu.png and branching-workflow-category.png.
+
+BDK navigation follow-up
+------------------------
+Verified System (!!05), BDK Application Manager (AZ05), and System Menus &
+ToolBars (AZ10) as three independent views, with no child/sibling entry leakage.
+Back and breadcrumbs now retain the actual selection path in browser history,
+rather than using legacy parent defaults that can point to a different menu.
+The trail survives refresh and browser back/forward and is cleared on logout.
+No persistent data or schema was added. Real BDK and Workflow browser checks
+passed. Screenshots: bdk-system-menu-page.png, bdk-application-manager-page.png,
+and bdk-menus-and-toolbars-page.png.

@@ -1,0 +1,185 @@
+{
+  "table": "AZ1791",
+  "sqlName": "interface_test_parents",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 5,
+  "dictionaryExtensions": [
+    "AZ1001A008",
+    "AZ1002A058"
+  ],
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 4,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2061
+      },
+      "after": {
+        "revision": 5,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2062
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 26,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50002
+      },
+      "after": {
+        "revision": 27,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50007
+      },
+      "addedRecords": 5
+    },
+    {
+      "table": "AZ1018",
+      "sourceId": 23,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 42,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1764
+      },
+      "after": {
+        "revision": 43,
+        "sha": "233d1d0923a834beb4112e0b4f6f0a62a9cedddbfafa814f670dc22c34f5cb8b",
+        "rows": 1765
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1033",
+      "sourceId": 36,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 102,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4172
+      },
+      "after": {
+        "revision": 103,
+        "sha": "90cf3342d207c4e9c20c114afb48a10903a93c40a299616841eb2899e90df125",
+        "rows": 4173
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 76,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3274
+      },
+      "after": {
+        "revision": 77,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 3275
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1318",
+      "sourceId": 208,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 57,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18522
+      },
+      "after": {
+        "revision": 58,
+        "sha": "a9ef3388dddfdac33ba0eb0c497b7bb78d7a8bcc6f02c7719e4885399c8b10a1",
+        "rows": 18526
+      },
+      "addedRecords": 4
+    },
+    {
+      "table": "AZ1333",
+      "sourceId": 212,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 107,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51219
+      },
+      "after": {
+        "revision": 108,
+        "sha": "9f96d1bf0ce8e1dd1357f3b8c067e47678dfcb8947f9b87357ed51c86545cca5",
+        "rows": 51224
+      },
+      "addedRecords": 5
+    }
+  ],
+  "screen": "AZ1791MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "interface_test_parents",
+    "role": "application",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_0900_ai_ci",
+    "primaryKey": [
+      "C000"
+    ],
+    "descriptionField": "A002",
+    "foreignKeys": [],
+    "indexes": [
+      {
+        "name": "sample_code",
+        "unique": true,
+        "fields": [
+          {
+            "field": "A001",
+            "prefix": null
+          }
+        ]
+      }
+    ],
+    "checks": [],
+    "access": {
+      "read": "studio",
+      "write": "studio"
+    },
+    "allowCreate": true,
+    "allowDelete": true,
+    "editor": "AZ1791MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "parent_id"
+    },
+    {
+      "code": "A001",
+      "name": "sample_code"
+    },
+    {
+      "code": "A002",
+      "name": "name"
+    },
+    {
+      "code": "A003",
+      "name": "description"
+    },
+    {
+      "code": "N001",
+      "name": "active"
+    }
+  ]
+}

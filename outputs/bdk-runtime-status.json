@@ -1,0 +1,101 @@
+{
+  "launcher_source": "/home/devuser/leg",
+  "entry_program": "AZBEGIN",
+  "runtime": "PRO/5 pro5s",
+  "data_scope": "isolated workspace copy",
+  "result": "Logged in and navigated System (!!-05) to BDK Application Manager (AZ-05)",
+  "visible_labels": [
+    "Company",
+    "File System",
+    "Location",
+    "Service Center",
+    "Warehouse",
+    "Language"
+  ],
+  "company": "JDX",
+  "file_system": "CUBE",
+  "remaining_fidelity_gap": "Original linux-l termcap and config.bbx not supplied; using ansico fallback",
+  "test_limits": {
+    "FCBS": 512,
+    "CIBS": 1024,
+    "STBLEN": 32768
+  },
+  "copy_only_program_change": "AZFILE92.BBR remaps /u/jdkL paths to workspace copy",
+  "terminal": "Original supplied linux-l termcap, 100 columns \u00d7 35 rows",
+  "runtime_session": 19615,
+  "login_observation": "Current AZSESSON.BBR explicitly skips the password prompt for PET010; no password was entered.",
+  "location": "MASTER",
+  "navigation_verified": {
+    "root": "!!-05",
+    "selection": "1",
+    "destination": "AZ-05",
+    "children": [
+      "AZ-10 Menus and ToolBars",
+      "AZ-15 Modules, Messages, Labels",
+      "AZ-20 Tables, Indices, Filters",
+      "AZ-25 Fields, DataTypes, Rules",
+      "AZ-40 Presentation Layouts"
+    ]
+  },
+  "frames_browser": {
+    "menu_path": [
+      "System",
+      "BDK Application Manager",
+      "Presentation Layouts",
+      "Java Swing Frames",
+      "Java Frames"
+    ],
+    "choices": [
+      1,
+      6,
+      4,
+      1
+    ],
+    "browser": "AZ-1039-MASTER",
+    "first_frame": "AA9001MASTER",
+    "frame_editor": "AZEE1039",
+    "verified": "Frame list and Site frame editor opened; actual rendered screen preview action not yet confirmed"
+  },
+  "termcap_source": "/home/devuser/termcap",
+  "verified_browser_help": {
+    "?": "Browser Command Reference",
+    "D": "Toggle Footer/ToolBar",
+    "V": "View Tool Box",
+    "~": "Debug escape in this browser"
+  },
+  "tab_result": "Redraws list; does not reveal additional toolbar options",
+  "screen_preview": {
+    "verified": true,
+    "menu_path": [
+      "System",
+      "BDK Application Manager",
+      "Presentation Layouts",
+      "All Screen Forms",
+      "Screen Forms"
+    ],
+    "choices": [
+      1,
+      6,
+      3,
+      1
+    ],
+    "browser": "AZ-1033-MASTER",
+    "toolbox_key": "V",
+    "preview_key": "F9",
+    "linux_l_sequence": "ESC [ 20 ~",
+    "screen": "AA9001ADMINS",
+    "title": "EDIT Site",
+    "observed_fields": [
+      "Site",
+      "Phone",
+      "Fax",
+      "2 Digit Code",
+      "Is This Default",
+      "Allow Order Entry",
+      "Settings",
+      "Allow Invoicing",
+      "Invoice Sequence"
+    ],
+    "mode": "Legacy metadata preview with placeholder masks; no business record editing"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "pageNavigation": true,
+  "screenBrowser": true,
+  "form": {
+    "screen": "AA9001MASTER",
+    "fields": 16,
+    "missing": []
+  },
+  "lookupRows": 1,
+  "pageErrors": []
+}

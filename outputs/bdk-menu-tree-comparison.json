@@ -1,0 +1,927 @@
+{
+  "sourcePages": 48,
+  "importedPages": 48,
+  "reachablePagesForTestUser": 32,
+  "sourceMenuRecords": 478,
+  "pagesWithDifferences": 0,
+  "missingDestinations": [
+    {
+      "from": "!!05",
+      "entry": "!!0510",
+      "title": "Process Planning",
+      "target": "PP05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0515",
+      "title": "RISE - Metal Finishing",
+      "target": "MF05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0520",
+      "title": "Inventory Control",
+      "target": "IC05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0525",
+      "title": "Lab",
+      "target": "M105"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0535",
+      "title": "Accounts Payable",
+      "target": "AP05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0540",
+      "title": "Accounts Receivable",
+      "target": "AR05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0545",
+      "title": "General Ledger",
+      "target": "GL05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0565",
+      "title": "Foreign Files",
+      "target": "PP00"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0580",
+      "title": "Setup SQL Cube",
+      "target": "SQ05"
+    },
+    {
+      "from": "!!05",
+      "entry": "!!0590",
+      "title": "Perfect Work Instructions",
+      "target": "PP01"
+    },
+    {
+      "from": "AA30",
+      "entry": "AA3030",
+      "title": "Money and Tax",
+      "target": "AA32"
+    },
+    {
+      "from": "AA30",
+      "entry": "AA3040",
+      "title": "Problems",
+      "target": "AA35"
+    },
+    {
+      "from": "AA30",
+      "entry": "AA3045",
+      "title": "Unit of Measure",
+      "target": "AA36"
+    },
+    {
+      "from": "AZ05",
+      "entry": "AZ0570",
+      "title": "Foreign Files",
+      "target": "PP00"
+    },
+    {
+      "from": "AZ05",
+      "entry": "AZ0595",
+      "title": "Perfect Work Instructions",
+      "target": "AZ90"
+    },
+    {
+      "from": "AZ30",
+      "entry": "AZ3005",
+      "title": "Generators",
+      "target": "00"
+    },
+    {
+      "from": "AZ30",
+      "entry": "AZ3040",
+      "title": "Editors",
+      "target": "00"
+    },
+    {
+      "from": "AZ65",
+      "entry": "AZ6560",
+      "title": "Security",
+      "target": "00"
+    }
+  ],
+  "pages": [
+    {
+      "id": "!!05",
+      "title": "System",
+      "sourceVisibleEntries": 15,
+      "appEntries": 15,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "!!0505",
+          "label": "BDK Application Manager",
+          "target": "AZ05"
+        },
+        {
+          "entry": "!!0510",
+          "label": "Process Planning",
+          "target": "PP05"
+        },
+        {
+          "entry": "!!0515",
+          "label": "RISE - Metal Finishing",
+          "target": "MF05"
+        },
+        {
+          "entry": "!!0520",
+          "label": "Inventory Control",
+          "target": "IC05"
+        },
+        {
+          "entry": "!!0525",
+          "label": "Lab",
+          "target": "M105"
+        },
+        {
+          "entry": "!!0535",
+          "label": "Accounts Payable",
+          "target": "AP05"
+        },
+        {
+          "entry": "!!0540",
+          "label": "Accounts Receivable",
+          "target": "AR05"
+        },
+        {
+          "entry": "!!0545",
+          "label": "General Ledger",
+          "target": "GL05"
+        },
+        {
+          "entry": "!!0550",
+          "label": "Human Resource",
+          "target": "HR05"
+        },
+        {
+          "entry": "!!0560",
+          "label": "All Applications",
+          "target": "AA05"
+        },
+        {
+          "entry": "!!0565",
+          "label": "Foreign Files",
+          "target": "PP00"
+        },
+        {
+          "entry": "!!0575",
+          "label": "Java Development",
+          "target": "JA05"
+        },
+        {
+          "entry": "!!0580",
+          "label": "Setup SQL Cube",
+          "target": "SQ05"
+        },
+        {
+          "entry": "!!0590",
+          "label": "Perfect Work Instructions",
+          "target": "PP01"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA05",
+      "title": "All Applications",
+      "sourceVisibleEntries": 14,
+      "appEntries": 14,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "AA0505",
+          "label": "Management",
+          "target": "AA20"
+        },
+        {
+          "entry": "AA0515",
+          "label": "Company & Service Center",
+          "target": "AA10"
+        },
+        {
+          "entry": "AA0520",
+          "label": "Security and Email",
+          "target": "AA80"
+        },
+        {
+          "entry": "AA0525",
+          "label": "File Maintenance",
+          "target": "AA30"
+        },
+        {
+          "entry": "AA0530",
+          "label": "Issues",
+          "target": "AA50"
+        },
+        {
+          "entry": "AA0580",
+          "label": "Projects",
+          "target": "AA06"
+        },
+        {
+          "entry": "AA0590",
+          "label": "Perfect Work Instructions",
+          "target": "AA20"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA06",
+      "title": "Projects",
+      "sourceVisibleEntries": 6,
+      "appEntries": 6,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA10",
+      "title": "Company",
+      "sourceVisibleEntries": 10,
+      "appEntries": 10,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA20",
+      "title": "Management",
+      "sourceVisibleEntries": 2,
+      "appEntries": 2,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA30",
+      "title": "Application File Maintenance",
+      "sourceVisibleEntries": 8,
+      "appEntries": 8,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "AA3025",
+          "label": "General",
+          "target": "AA31"
+        },
+        {
+          "entry": "AA3030",
+          "label": "Money and Tax",
+          "target": "AA32"
+        },
+        {
+          "entry": "AA3035",
+          "label": "Time",
+          "target": "AA33"
+        },
+        {
+          "entry": "AA3040",
+          "label": "Problems",
+          "target": "AA35"
+        },
+        {
+          "entry": "AA3045",
+          "label": "Unit of Measure",
+          "target": "AA36"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA31",
+      "title": "General",
+      "sourceVisibleEntries": 4,
+      "appEntries": 4,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA33",
+      "title": "Time",
+      "sourceVisibleEntries": 6,
+      "appEntries": 6,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA40",
+      "title": "Application File Listings",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA50",
+      "title": "Issues",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AA80",
+      "title": "EMAIL & PDF Security",
+      "sourceVisibleEntries": 6,
+      "appEntries": 6,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ01",
+      "title": "Temporary",
+      "sourceVisibleEntries": 2,
+      "appEntries": 2,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ05",
+      "title": "BDK Application Manager",
+      "sourceVisibleEntries": 14,
+      "appEntries": 14,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "AZ0505",
+          "label": "Menus and ToolBars",
+          "target": "AZ10"
+        },
+        {
+          "entry": "AZ0515",
+          "label": "Modules, Messages, Labels",
+          "target": "AZ15"
+        },
+        {
+          "entry": "AZ0520",
+          "label": "Tables, Indices, Filters",
+          "target": "AZ20"
+        },
+        {
+          "entry": "AZ0525",
+          "label": "Fields, DataTypes, Rules",
+          "target": "AZ25"
+        },
+        {
+          "entry": "AZ0530",
+          "label": "Presentation Layouts",
+          "target": "AZ40"
+        },
+        {
+          "entry": "AZ0540",
+          "label": "Devices",
+          "target": "AZ65"
+        },
+        {
+          "entry": "AZ0545",
+          "label": "Helps and Utilities",
+          "target": "AZ60"
+        },
+        {
+          "entry": "AZ0555",
+          "label": "Java SQL Data Work",
+          "target": "AZ31"
+        },
+        {
+          "entry": "AZ0560",
+          "label": "Java Development",
+          "target": "AZ30"
+        },
+        {
+          "entry": "AZ0570",
+          "label": "Foreign Files",
+          "target": "PP00"
+        },
+        {
+          "entry": "AZ0575",
+          "label": "Temporary",
+          "target": "AZ01"
+        },
+        {
+          "entry": "AZ0595",
+          "label": "Perfect Work Instructions",
+          "target": "AZ90"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ10",
+      "title": "System Menus & ToolBars",
+      "sourceVisibleEntries": 15,
+      "appEntries": 15,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ15",
+      "title": "Modules and Attributes",
+      "sourceVisibleEntries": 10,
+      "appEntries": 10,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ20",
+      "title": "Tables, Indices, Filters",
+      "sourceVisibleEntries": 15,
+      "appEntries": 15,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ21",
+      "title": "Indices, Filters, Relations",
+      "sourceVisibleEntries": 9,
+      "appEntries": 9,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ25",
+      "title": "Fields, DataTypes, Rules",
+      "sourceVisibleEntries": 14,
+      "appEntries": 14,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ30",
+      "title": "Java Development",
+      "sourceVisibleEntries": 15,
+      "appEntries": 15,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "AZ3005",
+          "label": "Generators",
+          "target": "00"
+        },
+        {
+          "entry": "AZ3040",
+          "label": "Editors",
+          "target": "00"
+        },
+        {
+          "entry": "AZ3090",
+          "label": "Java Support Tables",
+          "target": "AZ85"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ31",
+      "title": "Java SQL Data Work",
+      "sourceVisibleEntries": 7,
+      "appEntries": 7,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ32",
+      "title": "RISE ERP",
+      "sourceVisibleEntries": 8,
+      "appEntries": 8,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ36",
+      "title": "Program Generators",
+      "sourceVisibleEntries": 6,
+      "appEntries": 6,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ39",
+      "title": "Programs and Routines",
+      "sourceVisibleEntries": 5,
+      "appEntries": 5,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ40",
+      "title": "Presentation Layouts",
+      "sourceVisibleEntries": 10,
+      "appEntries": 10,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "AZ4005",
+          "label": "All Browsers",
+          "target": "AZ41"
+        },
+        {
+          "entry": "AZ4010",
+          "label": "All Lookups",
+          "target": "AZ42"
+        },
+        {
+          "entry": "AZ4015",
+          "label": "All Screen Forms",
+          "target": "AZ45"
+        },
+        {
+          "entry": "AZ4020",
+          "label": "Java Swing Frames",
+          "target": "AZ46"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ41",
+      "title": "Browsers",
+      "sourceVisibleEntries": 8,
+      "appEntries": 8,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ42",
+      "title": "Lookups",
+      "sourceVisibleEntries": 5,
+      "appEntries": 5,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ43",
+      "title": "Details",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ44",
+      "title": "Reports",
+      "sourceVisibleEntries": 1,
+      "appEntries": 1,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ45",
+      "title": "Screen Forms",
+      "sourceVisibleEntries": 17,
+      "appEntries": 17,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ46",
+      "title": "GUI Frames",
+      "sourceVisibleEntries": 16,
+      "appEntries": 16,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ48",
+      "title": "Print Forms",
+      "sourceVisibleEntries": 2,
+      "appEntries": 2,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ51",
+      "title": "Browsers (II)",
+      "sourceVisibleEntries": 3,
+      "appEntries": 3,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ52",
+      "title": "Lookups (II)",
+      "sourceVisibleEntries": 2,
+      "appEntries": 2,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ53",
+      "title": "Details (II)",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ54",
+      "title": "Reports (II)",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ55",
+      "title": "Screen Forms (II)",
+      "sourceVisibleEntries": 8,
+      "appEntries": 8,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ60",
+      "title": "Utilities",
+      "sourceVisibleEntries": 10,
+      "appEntries": 10,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ65",
+      "title": "Devices",
+      "sourceVisibleEntries": 11,
+      "appEntries": 11,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "AZ6560",
+          "label": "Security",
+          "target": "00"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ75",
+      "title": "Conversion Menu",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "AZ85",
+      "title": "GUI - BBj",
+      "sourceVisibleEntries": 16,
+      "appEntries": 16,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "HR05",
+      "title": "Human Resource",
+      "sourceVisibleEntries": 4,
+      "appEntries": 4,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "HR0505",
+          "label": "Inquiries",
+          "target": "HR10"
+        },
+        {
+          "entry": "HR0510",
+          "label": "Daily Work",
+          "target": "HR20"
+        },
+        {
+          "entry": "HR0515",
+          "label": "File Maintenance",
+          "target": "HR30"
+        },
+        {
+          "entry": "HR0520",
+          "label": "File Listings",
+          "target": "HR40"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "HR10",
+      "title": "Inquiries",
+      "sourceVisibleEntries": 7,
+      "appEntries": 7,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "HR20",
+      "title": "Daily Work",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "HR30",
+      "title": "File Maintenance",
+      "sourceVisibleEntries": 7,
+      "appEntries": 7,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "HR40",
+      "title": "File Listings & Reports",
+      "sourceVisibleEntries": 0,
+      "appEntries": 0,
+      "reachableForTestUser": true,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "JA05",
+      "title": "Java Development",
+      "sourceVisibleEntries": 16,
+      "appEntries": 16,
+      "reachableForTestUser": true,
+      "branches": [
+        {
+          "entry": "JA0595",
+          "label": "Data Work",
+          "target": "AZ31"
+        },
+        {
+          "entry": "JA0599",
+          "label": "Java Support Tables",
+          "target": "AZ85"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "JA20",
+      "title": "Schema",
+      "sourceVisibleEntries": 16,
+      "appEntries": 16,
+      "reachableForTestUser": false,
+      "branches": [],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    },
+    {
+      "id": "JA50",
+      "title": "Java Development",
+      "sourceVisibleEntries": 14,
+      "appEntries": 14,
+      "reachableForTestUser": false,
+      "branches": [
+        {
+          "entry": "JA5090",
+          "label": "Java Support Tables",
+          "target": "AZ85"
+        },
+        {
+          "entry": "JA5095",
+          "label": "Data Work",
+          "target": "AZ31"
+        }
+      ],
+      "missing": [],
+      "extra": [],
+      "mismatches": []
+    }
+  ]
+}

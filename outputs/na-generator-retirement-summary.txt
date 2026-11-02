@@ -1,0 +1,25 @@
+N/A generator-placeholder retirement
+====================================
+
+Removed 10,482 additional placeholder definitions and 6,071 columns from 435 SQL views.
+AZ1039A002 and its legacy_A002 SQL view column are gone.
+Remaining N/A dictionary descriptions: 0.
+
+Preserved 452 fields with working form/browser/filter/index bindings or stored data, using corrected descriptions. SQL names were left unchanged.
+Removed 357 obsolete generated bindings and cleared retired-field references from 50 index definitions.
+Business record data was not changed; original import arrays keep their positions. Historical generator references no longer reserve SQL fields. Future generator implementations must use local variables where appropriate.
+
+Validation:
+260 regression tests passed.
+All surviving SQL projection expressions and view row counts were preserved.
+Key/foreign-key verification passed.
+Browser-column audit: 18669 checked, zero invalid references.
+Live page navigation, browser, edit form and lookup checks passed.
+
+Recovery copy outside the database:
+/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-field-recovery/20261101T125752Z/recovery.json.gz
+
+Details: outputs/na-generator-retirement.json
+Verification: outputs/na-generator-retirement-verification.json
+
+Follow-up: all remaining 452 fields have now been retired. See outputs/final-452-retirement-summary.txt.

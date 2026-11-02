@@ -1,0 +1,21 @@
+Parent/Child tabs and designer touch movement — November 1, 2026
+
+Browser-only native content frames now receive layout definitions even when
+there are no input fields or panel objects. The shared renderer also handles
+embedded browsers in a region without a layout definition. Previously, mixed
+header/tab rendering skipped the child browser in that case.
+
+Draggable authoring fields, buttons, panels and panel grips now declare
+ touch-action: none, so the browser does not claim their gestures for panning.
+The surrounding viewport remains scrollable, and preview mode restores normal
+touch behavior. Dragging ignores secondary pointers and clears pointer capture
+and ghosts on completion/cancellation. No metadata or schema migration was needed.
+
+Validation
+- Parent sample Children tab displays its two SQL children with parent scoping.
+- A forced no-layout region also renders the child browser.
+- Chromium touch emulation moves a field without changing page/editor scroll.
+- Undo and desktop mouse dragging work; touch cancellation is checked separately.
+- No designer/business saves performed by the browser check.
+- 26 backend/layout/designer regression tests passed.
+Evidence: outputs/parent-touch-validation.json and work/parent-touch-validation.log.

@@ -1,0 +1,36 @@
+Parent Children lookup tab — November 1, 2026
+
+Parent AZ1791MASTER now includes Children content AZ1791CHILDS via AZ1439.
+AZ1633 object AZ1791CHILDS001000 uses lookup AZ1792CHILDS and editor
+AZ1792MASTER. Columns/index/header are existing AZ1303/AZ1004/AZ1003 metadata.
+install_interface_children.py registers missing definitions idempotently and is
+called by install_interface_tests.py. No dedicated form or grid is introduced.
+
+The shared embedded browser supports native SQL field bindings, index predicates,
+column presentation, search, pagination and scoped selection. Parent identity is
+read from the database, checked against submitted values, and bound through the
+complete declared foreign key. Cross-parent selection is rejected. Unsaved
+parents cannot browse children. Selecting Edit opens the existing child editor;
+Back returns to the parent. Creating children remains available through the
+Child test browser; no new Add-on-tab capability is claimed.
+
+Java reference: work/java-reference/lookupAll.java uses Global.getSqlName(),
+AZ1003 lookup definitions and BeanIndex; AZ1303 supplies columns. The extracted
+work/java-reference/editMF4050MASTER.java repaintTabStops method, lines 7699–7707,
+sets the child parent key, reindexes, adds workOrderId to conditions, refreshes
+and enables Edit for a selection. The web version binds SQL parameters instead
+of concatenating values into SQL.
+
+Validation: eight existing embedded tests and four live SQL tests passed.
+Live tests create disposable native parent/child fixtures and clean them up;
+they check parent scope/columns, cross-parent rejection, search/page scope,
+unsaved-parent rejection and forged-key rejection. Python compilation passed.
+Browser verification opened Sample Alpha with exactly its two children, selected
+child 1, opened its existing editor and returned to the parent.
+
+Storage update — November 1, 2026
+Physical conversion is complete: 2,059 converted tables plus three pre-existing
+native registrations are base tables. Named SQL columns are operational;
+original import records remain archival. Compatibility serialization remains for older key/slot encodings. All tables
+now use the shared dictionary compiler, relational SQL attributes and SQL writer.
+See dictionary-schema-unification.txt for current behavior and remaining work.

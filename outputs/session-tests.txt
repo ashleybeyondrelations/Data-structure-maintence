@@ -1,0 +1,10 @@
+test_anonymous_and_bad_password (__main__.SessionTests.test_anonymous_and_bad_password) ... ok
+test_cookie_logout_and_expiry (__main__.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_draft_ownership (__main__.SessionTests.test_draft_ownership) ... ok
+test_group_restrictions_are_enforced_on_server (__main__.SessionTests.test_group_restrictions_are_enforced_on_server) ... ok
+test_menu_route_and_csrf (__main__.SessionTests.test_menu_route_and_csrf) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.238s
+
+OK

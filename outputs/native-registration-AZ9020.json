@@ -1,0 +1,106 @@
+{
+  "table": "AZ9020",
+  "sqlName": "temporary_object_values",
+  "explicitlyDefined": true,
+  "interpretedFromData": false,
+  "columns": 5,
+  "dictionaryExtensions": [],
+  "schemaAuthority": "standard dictionary plus relational SQL attributes",
+  "sourceTransitions": [
+    {
+      "table": "AZ1001",
+      "sourceId": 12,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 30,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2084
+      },
+      "after": {
+        "revision": 31,
+        "sha": "d19977a0f7885b06d592e029a6729e77882469a29b65d65b1d2616d5eda56a7e",
+        "rows": 2085
+      },
+      "addedRecords": 1
+    },
+    {
+      "table": "AZ1002",
+      "sourceId": 13,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 48360,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50165
+      },
+      "after": {
+        "revision": 48365,
+        "sha": "50f9a3eae3e163b20f9211968a40742a6a5f8a55edbf78e4f693832ae0ac704a",
+        "rows": 50170
+      },
+      "addedRecords": 5
+    }
+  ],
+  "screen": "AZ9020MASTER",
+  "spec": {
+    "version": 1,
+    "storage": "native",
+    "adoptedSqlName": "temporary_object_values",
+    "role": "platform",
+    "engine": "InnoDB",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_bin",
+    "primaryKey": [
+      "C000",
+      "C001"
+    ],
+    "descriptionField": "C000",
+    "foreignKeys": [
+      {
+        "name": "temporary_object_values_ibfk_1",
+        "fields": [
+          "C000"
+        ],
+        "targetTable": "AZ9021",
+        "targetFields": [
+          "C000"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE"
+      }
+    ],
+    "indexes": [],
+    "checks": [],
+    "access": {
+      "read": "protected",
+      "write": "protected"
+    },
+    "allowCreate": false,
+    "allowDelete": false,
+    "editor": "AZ9020MASTER",
+    "hooks": {
+      "metadataEpoch": false
+    }
+  },
+  "fields": [
+    {
+      "code": "C000",
+      "name": "object_id"
+    },
+    {
+      "code": "C001",
+      "name": "property_name"
+    },
+    {
+      "code": "A001",
+      "name": "value_type"
+    },
+    {
+      "code": "A002",
+      "name": "value_json"
+    },
+    {
+      "code": "N001",
+      "name": "is_sensitive"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "metadata_source": "AZ1001 string[3] (SQL Name)",
+  "preserve_case": true,
+  "table_definitions_audited": 1937,
+  "missing_names": 0,
+  "invalid_names": 0,
+  "duplicate_names": 0,
+  "site_view": "aaSite",
+  "site_columns": 99,
+  "objects": [
+    {
+      "TABLE_NAME": "aaSite",
+      "TABLE_TYPE": "VIEW"
+    },
+    {
+      "TABLE_NAME": "erp_aa9001",
+      "TABLE_TYPE": "VIEW"
+    }
+  ],
+  "compatibility_alias_targets_aaSite": true,
+  "checks_passed": 10
+}

@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "total": 2945,
+    "resolved": 2795,
+    "unresolved": 150
+  },
+  "createdWrappers": [
+    {
+      "container": "AR2040FORM01",
+      "content": "AR2040FORM01",
+      "title": "Print Bill of Lading"
+    }
+  ],
+  "scope": "Only BDK content explicitly requested by toolbar actions; existing containers reused. Other launch paths and tab-only content unchanged.",
+  "relation": "toolbar_frame_targets(container_module,container_table,container_id) -> AZ1039 native business key; unresolved requests remain nullable and unavailable.",
+  "unbuiltTargets": [
+    "AP3040RESALE",
+    "AP3040WIRE20",
+    "AP3040WIRREQ",
+    "AR2010QBOOKS",
+    "AR2040CANCEL",
+    "IC5020WIRE01",
+    "IC5025FINALI",
+    "IC5025RAWINS",
+    "IC5030CREATE",
+    "IC5030PRINT1",
+    "IC5031PRINT1",
+    "M14005MAKE01",
+    "M24005IOTIOT",
+    "M24014PRINT1",
+    "M24014PRINT2",
+    "M24014PRINT3",
+    "MF4002WIRE01",
+    "MF4040FINISH",
+    "MF4040HEATER",
+    "MF4040WORX01",
+    "MF4050CONREV",
+    "MF4050CREAT2",
+    "MF4050DELVRY",
+    "MF4050MANREV",
+    "MF4050MAST01",
+    "MF4050NEWPAR",
+    "MF4050PACKLT",
+    "MF4050RUNTIM",
+    "MF4050SECURE",
+    "MF4050WIRE00",
+    "MF4050WIRE10",
+    "MF4050WIRE15",
+    "MF4050WIRE33",
+    "MF4050WIRE41",
+    "MF4050WIRE47",
+    "MF4050WIRESS",
+    "MF4051PACK_C",
+    "MF4051PACK_D",
+    "MF4051PRINT1",
+    "MF4051RUN010",
+    "MF4051RUN020",
+    "MF4051RUN030",
+    "MF4051SHOPWO",
+    "MF4051SORT_J",
+    "MF4051SORT_K",
+    "MF4051SPOOL0",
+    "MF4051SPOOL1",
+    "MF4051SPOOL2",
+    "MF4051SPOOL4",
+    "MF4051SPOOL9",
+    "MF4051SPOOLP",
+    "MF4051SPOOLV",
+    "MF4051STOPRI"
+  ],
+  "sourceTransitions": [
+    {
+      "table": "AZ1039",
+      "sourceId": 41,
+      "operation": "toolbar_only_container_wrappers",
+      "before": {
+        "revision": 2,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1264
+      },
+      "after": {
+        "revision": 3,
+        "sha": "d02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844",
+        "rows": 1265
+      }
+    }
+  ],
+  "launchPolicy": "Toolbar runtime reads container_key through the native composite foreign key; no typed target payload or Java-class lookup is required. frame_id retains the requested identifier for unresolved-target diagnostics.",
+  "validation": {
+    "regressionTests": 100,
+    "result": "passed",
+    "sourceAndKeyVerification": "passed; 15 deferred menu flags unchanged",
+    "semanticReferenceAudit": "passed",
+    "browserEditLaunch": "passed on port 8766"
+  }
+}

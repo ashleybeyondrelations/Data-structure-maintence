@@ -1,0 +1,5 @@
+/* Shared control states; authored field geometry and editor selection stay local. */
+:root{--control-disabled-bg:#edf0f1;--control-disabled-ink:#737b80;--control-disabled-border:#d6dadd;--control-invalid:#be3244;--selection-bg:#e0eee7;--selection-outline:#527e70}
+button:disabled{background-color:var(--control-disabled-bg);color:var(--control-disabled-ink);border-color:var(--control-disabled-border)}
+input:disabled,select:disabled,textarea:disabled,.layout-frame .java-field :is(input,select,textarea):disabled{background-color:var(--control-disabled-bg);color:var(--control-disabled-ink);cursor:not-allowed}
+:is(input,select,textarea)[aria-invalid=true],.layout-frame .java-field :is(input,select,textarea)[aria-invalid=true]{border-color:var(--control-invalid);outline:1px solid var(--control-invalid)}

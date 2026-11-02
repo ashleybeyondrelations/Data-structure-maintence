@@ -1,0 +1,91 @@
+CURRENT STORAGE UPDATE: named imported views have been replaced with physical
+SQL tables. The following describes the earlier writer stage. See
+sql-structure-audit.txt for current behavior and remaining convergence work.
+
+Metadata SQL beans and live form Save — November 1, 2026
+
+Implemented
+Generic imported-record Save now uses /api/records/save and erp/beans.py instead
+of the personal-draft endpoint. AZ1790 and other explicitly adopted native SQL
+tables keep the native writer. Existing draft APIs remain for explicit draft
+consumers; the ordinary form Save no longer calls them.
+
+The bean compiler reads AZ1001/AZ1002, field types and the current storage/key
+mapping. It caches one descriptor per table and metadata version. Native table
+descriptors now also survive individual HTTP requests and invalidate by metadata
+version. No per-table source files are emitted.
+
+For imported tables the named SQL views combine current record arrays with C5
+key/reference backing columns. Save updates those stores in one transaction so
+both the form reader and canonical SQL views see the result. Existing raw import
+bytes, undeclared fields and untouched slots are preserved. This does not rewrite
+the original BDK files or replace all projections with fully typed base tables.
+Schema alterations still use the schema planning/apply tools.
+
+New opens an unsaved form. A single owning C5 key is allocated by MySQL only on
+Save, shown afterwards and immutable on existing records. Multipart numeric child
+components are supplied within their parent key, never allocated globally.
+References resolve through their complete dictionary keys; converted self-links
+use the SQL identity associated with the original key. Missing references fail.
+
+The endpoint rechecks command/table/frame access, metadata tokens, visible/enabled
+control state and typed values. Existing keys cannot be renamed. Optimistic record
+versions are compared under SQL row locks. Verified loaded related beans can save
+in the same transaction; no related record is invented implicitly. Failure rolls
+the transaction back. Metadata writes require Studio access.
+
+Caching
+frames.definition now checks the compiled-container cache before assembling its
+header, tabs and controls. Content definitions and menu graphs retain their
+metadata caches. The browser caches frame definitions and checks metadata/access
+versions before reuse. Unchanged versions do not reload the definition. Clean
+instances refresh after a change; a dirty instance stops and asks the user to
+reopen/review the screen. Shared descriptors contain no mutable record state.
+The cache badge now reports definition reuse.
+
+Layout override writes advance the metadata epoch. Production browser and feature
+configuration (MF4317/MF4017/MF4500), despite living in business namespaces, now
+participate in version detection. Plain business-record edits do not invalidate
+the whole metadata cache.
+
+Limits
+Configured Java save hooks and composite button routines still need named
+adapters; these saves fail explicitly instead of running only part of the action.
+Arbitrary Java focus/business logic is not executed. Sensitive fields retain their
+dedicated-editor requirement. Unknown controls, missing schemas, unresolved
+relations and unsupported numeric timestamp encodings are rejected. Imported
+record Delete, arbitrary lifecycle services and full Java security/business-rule
+parity are separate work. This implements SQL persistence, not every Java side
+effect such as printing, application trace or attachments.
+
+Validation
+- The 278-test full regression run passed during implementation.
+- Final targeted suites cover SQL beans, native storage, generated keys, frame
+  state/defaults, commands, runtime metadata changes and unified menus. Logs are
+  in work/sql-bean-tests.log and work/sql-writer-*-final.log.
+- Disposable SQL tests verify insert/update, stale-version protection, transaction
+  rollback, original raw-byte/untouched-slot preservation, generated IDs,
+  multipart keys, converted self-references, disabled-field rejection, save-hook
+  rejection, and table/container cache invalidation.
+- HTTP checks verify New does not insert, Save inserts, canonical aaSite values
+  and reopened forms agree, updates persist, and stale metadata/record versions
+  and missing CSRF are rejected. Test accounts/records are removed afterwards.
+- The in-chat browser created Site WTEST1, saved description/address, followed
+  close-on-save, and reopened the persisted values with a disabled existing key.
+  Advancing metadata revision during an unsaved edit blocked Save and retained
+  the original saved database value. WTEST1 was removed after verification.
+- The standalone browser-cache check verifies reuse across unchanged versions and
+  reload after metadata/access changes (work/metadata-definition-cache.log).
+
+Evidence
+outputs/sql-writer-browser-reopen.jpg
+outputs/sql-writer-metadata-conflict.jpg
+
+Main implementation files
+outputs/prototype/erp/beans.py
+outputs/prototype/erp/native.py
+outputs/prototype/erp/frames.py
+outputs/prototype/erp/metadata.py
+outputs/prototype/server.py
+outputs/prototype/web/app.js
+outputs/prototype/web/frames.js

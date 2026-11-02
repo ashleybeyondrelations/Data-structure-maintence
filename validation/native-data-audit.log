@@ -1,0 +1,20 @@
+Checked native row counts/keys: 300
+Checked native row counts/keys: 600
+Checked native row counts/keys: 900
+{
+  "passed": true,
+  "mappedNativeTables": 991,
+  "nativeRows": 375788,
+  "liveBaseTables": 991,
+  "liveViews": 0,
+  "historicalStoresRemaining": 0,
+  "foreignKeysChecked": 836,
+  "checkConstraintsChecked": 5,
+  "runtimeArchiveAccessDenied": true,
+  "logicalKeyFindings": 1,
+  "activeIncompleteKeyRows": 0,
+  "preservedNullLogicalKeyRows": 2,
+  "previouslyRecordedReferenceIssues": 94,
+  "failures": 0,
+  "seconds": 29.7
+}

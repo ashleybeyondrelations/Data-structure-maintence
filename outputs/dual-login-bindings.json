@@ -1,0 +1,23 @@
+{
+  "sourceUnchanged": true,
+  "frames": [
+    "HR7020LOGTMP",
+    "HR7020LOGMOB"
+  ],
+  "fields": {
+    "password": "AZ1030A002",
+    "rememberMe": "AZ1030N001"
+  },
+  "changed": [
+    {
+      "frame": "HR7020LOGTMP",
+      "fields": 2
+    },
+    {
+      "frame": "HR7020LOGMOB",
+      "fields": 2
+    }
+  ],
+  "webStorage": "session temporary objects",
+  "javaIdentity": "AZ1030 dictionary references"
+}

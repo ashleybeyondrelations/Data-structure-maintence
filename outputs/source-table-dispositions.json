@@ -1,0 +1,25 @@
+{
+  "M34418": {
+    "description": "Section",
+    "status": "abandoned",
+    "confirmedBy": "user",
+    "records": 10342,
+    "dataPreserved": true,
+    "meaning": "Existing workflo data does not imply current use; exclude from active metadata reconstruction candidates unless reactivated.",
+    "recordsCleared": false
+  },
+  "MF4060": {
+    "description": "Quotation",
+    "status": "stale_dataset",
+    "confirmedBy": "user",
+    "clearingScope": "Only record 00001066 authorized and removed; other records retained",
+    "recoveryCopyRetained": true
+  },
+  "MF4066": {
+    "description": "Order Charges",
+    "status": "stale_dataset",
+    "confirmedBy": "user",
+    "clearingScope": "Reviewed invalid record 00000001 removed; other records retained",
+    "recoveryCopyRetained": true
+  }
+}

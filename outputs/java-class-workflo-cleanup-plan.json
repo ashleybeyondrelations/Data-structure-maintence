@@ -1,0 +1,1534 @@
+{
+  "scope": "Missing-table Java Class review only; existing valid table definitions untouched",
+  "keepTableIds": [
+    "AA9004",
+    "AA9008",
+    "AA9009",
+    "AA9010",
+    "AA9012",
+    "AA9014",
+    "AA9032",
+    "AA9034",
+    "AA9048",
+    "AA9075",
+    "AA9093",
+    "AA9094",
+    "AA9097",
+    "AA9308",
+    "AA9310",
+    "AA9332",
+    "AA9408",
+    "AA9410",
+    "AA9508",
+    "AA9608",
+    "AA9910",
+    "AA9932",
+    "AP3031",
+    "AR2080",
+    "AR2313",
+    "AR2330",
+    "AR2380",
+    "AZ1020",
+    "AZ1025",
+    "AZ1041",
+    "AZ1046",
+    "AZ1091",
+    "AZ1092",
+    "AZ1093",
+    "AZ1325",
+    "IC5024",
+    "M14011",
+    "M14012",
+    "M14013",
+    "M14016",
+    "M14017",
+    "M14022",
+    "M14034",
+    "M14035",
+    "M14039",
+    "M14040",
+    "M14048",
+    "M14058",
+    "M14093",
+    "M14099",
+    "M14335",
+    "M14340",
+    "M14640",
+    "M24004",
+    "M24006",
+    "M24011",
+    "M24025",
+    "M24031",
+    "M24033",
+    "M24035",
+    "M24054",
+    "M24071",
+    "M24072",
+    "M24073",
+    "M24074",
+    "M24075",
+    "M24080",
+    "M24375",
+    "M24380",
+    "M24480",
+    "M24580",
+    "M34008",
+    "M34009",
+    "M34010",
+    "M34012",
+    "M34013",
+    "M34015",
+    "M34018",
+    "M34030",
+    "M34040",
+    "M34059",
+    "M34063",
+    "M34065",
+    "M34067",
+    "M34070",
+    "M34071",
+    "M34073",
+    "M34074",
+    "M34075",
+    "M34076",
+    "M34077",
+    "M34078",
+    "M34079",
+    "M34305",
+    "M34308",
+    "M34309",
+    "M34310",
+    "M34340",
+    "M34365",
+    "M34408",
+    "M34409",
+    "M34418",
+    "M34518",
+    "M34618",
+    "M44010",
+    "M54041",
+    "M54042",
+    "M54315",
+    "M54621",
+    "MF4007",
+    "MF4024",
+    "MF4026",
+    "MF4045",
+    "MF4046",
+    "MF4047",
+    "MF4057",
+    "MF4064",
+    "MF4097",
+    "MF4334",
+    "MF4345",
+    "MF4397",
+    "MF4414",
+    "MF4428",
+    "MF4445",
+    "MF4514",
+    "MF4614",
+    "MF4714",
+    "MF4810",
+    "MF4814"
+  ],
+  "additionalTransientObjects": [
+    "MF4999"
+  ],
+  "remove": [
+    {
+      "table": "AA9060",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9060MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9061",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9061MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9062",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9062MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9066",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9066MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9067",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9067MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9309",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9309MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9380",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9380MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9381",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9381MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9460",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9460MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9480",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9480MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9481",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9481MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9555",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9555MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AA9560",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAA9560MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AP3050",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAP3050MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AP3088",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAP3088MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AR2075",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAR2075MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AR2083",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAR2083MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AR2413",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAR2413MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AR2502",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAR2502MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1011",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1011MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1019",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1019MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1049",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1049MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1061",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1061MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1315",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1315MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1319",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1319MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1415",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1415MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1419",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1419MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1425",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1425MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1515",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1515MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1519",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1519MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1615",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1615MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1618",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1618MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1619",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1619MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1719",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1719MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1733",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1733MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1833",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1833MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1915",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1915MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1919",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1919MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "AZ1933",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITAZ1933MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "HR7000",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITHR7000MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "HR7012",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITHR7012MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "HR7014",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITHR7014MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "IC5050",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITIC5050MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M14049",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM14049MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M14369",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM14369MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24055",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24055MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24056",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24056MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24057",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24057MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24058",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24058MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24059",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24059MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24060",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24060MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24097",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24097MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24413",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24413MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M24613",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM24613MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34044",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34044MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34046",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34046MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34047",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34047MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34048",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34048MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34068",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34068MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34303",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34303MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34312",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34312MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34341",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34341MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34402",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34402MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M34403",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM34403MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M44000",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM44000MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M44001",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM44001MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M44002",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM44002MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M44050",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM44050MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M44051",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM44051MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54005",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54005MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54006",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54006MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54007",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54007MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54012",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54012MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54013",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54013MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54015",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54015MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54020",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54020MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54021",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54021MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54023",
+      "status": "Confirmed deleted",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54023MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54059",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54059MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54061",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54061MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54062",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54062MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54063",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54063MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54065",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54065MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54089",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54089MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54090",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54090MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54091",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54091MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54305",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54305MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54310",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54310MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54313",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54313MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54320",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54320MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54321",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54321MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54322",
+      "status": "Needs review",
+      "classCount": 2,
+      "entries": [
+        {
+          "javaClass": "EDITM54322MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITM54322TAB001",
+          "frame": "TAB001",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54323",
+      "status": "Needs review",
+      "classCount": 2,
+      "entries": [
+        {
+          "javaClass": "EDITM54323MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITM54323TAB001",
+          "frame": "TAB001",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54325",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54325MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54365",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54365MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54421",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54421MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54465",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITM54465MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "M54521",
+      "status": "Needs review",
+      "classCount": 4,
+      "entries": [
+        {
+          "javaClass": "EDITM54521MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITM54521OPER01",
+          "frame": "OPER01",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITM54521PORTRA",
+          "frame": "PORTRA",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITM54521PROCES",
+          "frame": "PROCES",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4022",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4022MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4036",
+      "status": "Needs review",
+      "classCount": 5,
+      "entries": [
+        {
+          "javaClass": "EDITMF4036CREATE",
+          "frame": "CREATE",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITMF4036MAKE01",
+          "frame": "MAKE01",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITMF4036MAKE02",
+          "frame": "MAKE01",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITMF4036MAKE03",
+          "frame": "MAKE01",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITMF4036MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4078",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4078MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4079",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4079MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4098",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4098MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4301",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4301MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4315",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4315MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4351",
+      "status": "Needs review",
+      "classCount": 2,
+      "entries": [
+        {
+          "javaClass": "EDITMF4351CREATE",
+          "frame": "CREATE",
+          "browser": ""
+        },
+        {
+          "javaClass": "EDITMF4351MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4355",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4355MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4359",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4359MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4409",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4409MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4592",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4592MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4603",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4603MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    },
+    {
+      "table": "MF4803",
+      "status": "Needs review",
+      "classCount": 1,
+      "entries": [
+        {
+          "javaClass": "EDITMF4803MASTER",
+          "frame": "MASTER",
+          "browser": ""
+        }
+      ]
+    }
+  ],
+  "retainedEntryExplanation": "User confirms these Java Class records supplied toolbar edit-screen launch targets, but the referenced edit screens were never built."
+}

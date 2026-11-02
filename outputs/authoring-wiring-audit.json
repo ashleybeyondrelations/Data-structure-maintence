@@ -1,0 +1,103 @@
+{
+  "stage": "wiring audit and fixes; requested UI end-to-end workflow pending",
+  "registeredClasses": [
+    "WEB:BROWSER:LAYOUT",
+    "WEB:LOOKUP:LAYOUT",
+    "WEB:MENU:EDIT",
+    "WEB:SCREEN:EDIT",
+    "WEB:SCREEN:NEW",
+    "WEB:SCREEN:PANEL"
+  ],
+  "toolbarLinks": [
+    {
+      "browser": "AZ1039VISUAL",
+      "tool": "AZ1039VISUAL80",
+      "class": "WEB:SCREEN:EDIT"
+    },
+    {
+      "browser": "AZ1039VISUAL",
+      "tool": "AZ1039VISUAL81",
+      "class": "WEB:SCREEN:NEW"
+    },
+    {
+      "browser": "AZ1039VISUAL",
+      "tool": "AZ1039VISUAL82",
+      "class": "WEB:SCREEN:PANEL"
+    },
+    {
+      "browser": "AZ1018MASTER",
+      "tool": "AZ1018MASTER80",
+      "class": "WEB:BROWSER:LAYOUT"
+    },
+    {
+      "browser": "AZ1003MASTER",
+      "tool": "AZ1003MASTER80",
+      "class": "WEB:LOOKUP:LAYOUT"
+    },
+    {
+      "browser": "AZ1303MASTER",
+      "tool": "AZ1303MASTER80",
+      "class": "WEB:LOOKUP:LAYOUT"
+    },
+    {
+      "browser": "AZ1790MASTER",
+      "tool": "AZ1790MASTER80",
+      "class": "WEB:MENU:EDIT"
+    }
+  ],
+  "registeredToolbarHeadersAdded": 2,
+  "reviewMenu": "Design and administration \u2192 Class actions",
+  "metadataCacheTracking": [
+    "AZ1036",
+    "AZ1312",
+    "AZ1012"
+  ],
+  "checks": {
+    "regressionTestsPassed": 266,
+    "finalFocusedTestsPassed": 8,
+    "registeredAPILaunchesPassed": 7,
+    "idempotencyVerified": true,
+    "databaseClassCacheInvalidationVerified": true,
+    "keyAndForeignKeyVerificationPassed": true,
+    "servedEditorScriptMatchesSource": true
+  },
+  "currentNativeRecordTables": [
+    "AZ1790"
+  ],
+  "workflowCapabilities": [
+    {
+      "step": "Create SQL table and multiple fields through a toolbar",
+      "status": "missing interactive implementation",
+      "evidence": "AZ1001/AZ1002 forms save drafts; native adoption exists as a command-line utility, not an app toolbar handler."
+    },
+    {
+      "step": "Create container and panel",
+      "status": "implemented editor, SQL persistence, now class-linked toolbar actions",
+      "evidence": "erp/screen_designer.py; WEB:SCREEN:NEW and WEB:SCREEN:PANEL"
+    },
+    {
+      "step": "Create browser",
+      "status": "template-based creation available in menu designer",
+      "evidence": "erp/menu_designer.py requires existing same-table browser template."
+    },
+    {
+      "step": "Create lookup layout",
+      "status": "supported from an existing browser layout; native layouts use native column metadata",
+      "evidence": "erp/column_appearance.py creates AZ1003/AZ1303 on first legacy lookup edit."
+    },
+    {
+      "step": "Create records in a new table",
+      "status": "backend supports registered native tables; new-table UI registration path missing"
+    },
+    {
+      "step": "Create child table with parent foreign key and lookup",
+      "status": "native FK/lookup backend exists; interactive table/FK authoring missing"
+    }
+  ],
+  "UIEndToEndTestCompleted": false,
+  "UIBlocker": "Local browser use is disabled in Work settings; user requested continued wiring checks for now.",
+  "parentChildDemoCreated": false,
+  "retainedReviewObjects": "Six AZ1036 class rows, seven AZ1312 toolbar rows, two AZ1012 toolbar headers and the class-review menu entry remain.",
+  "newSQLTables": [],
+  "newSQLFields": []
+}
