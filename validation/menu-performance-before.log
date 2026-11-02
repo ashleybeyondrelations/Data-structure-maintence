@@ -40,5 +40,3 @@ SECONDS 88.63441832800163 ROUTES 1829
      5343    0.078    0.000   13.870    0.003 connections.py:663(connect)
       565    0.921    0.002   10.549    0.019 metadata.py:39(epoch)
      2874    1.895    0.001   10.379    0.004 frame_variants.py:16(mobile_target)
-
-

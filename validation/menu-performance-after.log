@@ -26,5 +26,3 @@ WARM SECONDS 0.04037614801200107
      8154    9.584    0.001    9.584    0.001 {method 'read' of '_ssl._SSLSocket' objects}
      3796    0.019    0.000    8.332    0.002 navigation.py:21(browser_route)
         1    0.003    0.003    7.941    7.941 menu_generator.py:6(render)
-
-
