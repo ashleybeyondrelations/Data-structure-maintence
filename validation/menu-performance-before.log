@@ -1,0 +1,44 @@
+SECONDS 88.63441832800163 ROUTES 1829
+         75185948 function calls (71280753 primitive calls) in 88.631 seconds
+
+   Ordered by: cumulative time
+   List reduced from 500 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.012    0.012   88.633   88.633 navigation.py:136(graph)
+        1    0.215    0.215   88.621   88.621 navigation.py:9(_graph)
+     5343    0.036    0.000   65.386    0.012 db.py:9(query)
+     3796    0.024    0.000   59.778    0.016 navigation.py:21(browser_route)
+        1    0.004    0.004   57.468   57.468 menu_generator.py:6(render)
+  382/357    0.005    0.000   57.461    0.161 menu_generator.py:63(group)
+     1726    0.013    0.000   57.455    0.033 menu_generator.py:21(item)
+      546    0.013    0.000   52.784    0.097 production.py:58(query_plan)
+     1557    1.541    0.001   52.379    0.034 metadata.py:22(records)
+     5343    0.047    0.000   40.006    0.007 db.py:7(connect)
+     5343    0.183    0.000   39.568    0.007 connections.py:177(__init__)
+     1836    0.016    0.000   32.165    0.018 query_adapters.py:210(plan)
+     5343    0.071    0.000   25.483    0.005 connections.py:382(_create_ssl_ctx)
+     5343    0.079    0.000   25.226    0.005 ssl.py:682(create_default_context)
+     5343    0.012    0.000   24.763    0.005 cursors.py:150(execute)
+     5343    0.015    0.000   24.620    0.005 cursors.py:332(_query)
+     5343    0.014    0.000   24.328    0.005 connections.py:575(query)
+     5343    0.013    0.000   24.155    0.005 connections.py:851(_read_query_result)
+     5343    0.017    0.000   24.139    0.005 connections.py:1288(read)
+     5343    0.015    0.000   24.008    0.004 ssl.py:528(load_default_certs)
+     5343   23.991    0.004   23.991    0.004 {method 'set_default_verify_paths' of '_ssl._SSLContext' objects}
+   273651    0.672    0.000   23.660    0.000 connections.py:763(_read_packet)
+   547302    0.249    0.000   22.338    0.000 connections.py:813(_read_bytes)
+   547311    0.216    0.000   22.030    0.000 {method 'read' of '_io.BufferedReader' objects}
+     1836    0.044    0.000   21.944    0.012 query_adapters.py:179(_plan)
+    34695    0.063    0.000   21.814    0.001 socket.py:712(readinto)
+     2005    1.672    0.001   21.275    0.011 metadata.py:13(source)
+    29352    0.066    0.000   19.675    0.001 ssl.py:1289(recv_into)
+    29352    0.027    0.000   19.593    0.001 ssl.py:1129(read)
+    29352   19.562    0.001   19.562    0.001 {method 'read' of '_ssl._SSLSocket' objects}
+     1836    0.832    0.000   18.492    0.010 query_adapters.py:37(__init__)
+     1983    0.006    0.000   17.660    0.009 query_adapters.py:43(add_table)
+     5343    0.078    0.000   13.870    0.003 connections.py:663(connect)
+      565    0.921    0.002   10.549    0.019 metadata.py:39(epoch)
+     2874    1.895    0.001   10.379    0.004 frame_variants.py:16(mobile_target)
+
+

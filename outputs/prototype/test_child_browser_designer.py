@@ -10,6 +10,7 @@ class ChildBrowserDesignerTests(unittest.TestCase):
   child={'id':'new:browser','title':'Test children','browser':'AZ1792CHILDS','editScreen':'AZ1792MASTER','defaultCommand':'','x':0,'y':0,'width':640,'height':304,'hidden':False}
   doc={'id':CID,'title':'Disposable child designer test','new':True,'width':1000,'height':760,'header':CID,'tabs':[{'id':'new:tab','title':'Children','screen':CONTENT}],'buttons':[],'screens':{s:{'id':s,'title':'Test content','fields':[],'panels':[],'browsers':[child] if s==CONTENT else []} for s in [CID,CONTENT]},'base':{}}
   result=sd.save(USER,{'document':doc,'base':{}});doc=result['document'];b=doc['screens'][CONTENT]['browsers'][0]
+  self.assertIn({'table':'AZ1633','owner':CONTENT,'temporary':'new:browser','id':b['id']},result['identities'])
   self.assertEqual(b['browser'],'AZ1792CHILDS');self.assertEqual(b['resolvedEditor'],'AZ1792MASTER');self.assertEqual(b['relationships'][0]['parent'],'AZ1791')
   self.assertFalse(sd.save(USER,{'document':copy.deepcopy(doc),'base':doc['base']})['sources'])
   # A parent without the browsers property is an older editor, not a delete request.

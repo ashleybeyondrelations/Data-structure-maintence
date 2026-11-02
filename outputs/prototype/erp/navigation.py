@@ -37,7 +37,7 @@ def _graph(user):
   if 'queryIndex' in (parameters or {}):
    value['queryIndex']=parameters['queryIndex']
    try:
-    plan=production.query_plan(value)
+    plan=production.query_plan(value,header=header,version=version)
     if not allowed(user['group'],plan['securityGroup']):value['reason']='This browser index is not authorized for your group.'
    except ValueError as error:value['reason']='This browser index needs an adapter: '+str(error)
   browser_routes[route_key]=value;return value
@@ -90,6 +90,8 @@ def _graph(user):
   for route in routes.values():allowed_screens.update(a['containerKey'] for a in route.get('frameActions',[]) if a.get('containerKey') and not a.get('reason'))
   # Preserve explicitly connected tabs, not arbitrary same-table screens.
   frames={r['key_text']:r for r in m.records('AZ1039')}
+  frames_by_table={}
+  for row in frames.values():frames_by_table.setdefault(row['key_text'][:6],[]).append(row)
   tabs=m.records('AZ1439');scrolls=[r for r in m.records('AZ1633') if float((r.get('numbers') or [0]*6)[5] or 0) and not float(r['numbers'][20] or 0)];changed=True
   while changed:
    changed=False
@@ -97,7 +99,7 @@ def _graph(user):
     frame=frames.get(key)
     if frame and not float(frame['numbers'][38] or 0):
      from .frame_variants import mobile_target
-     variant=mobile_target(frame,list(frames.values()))
+     variant=mobile_target(frame,frames_by_table.get(key[:6],[]))
      if variant and allowed(user['group'],variant['strings'][39].strip()) and not float(variant['numbers'][92] or 0) and variant['key_text'] not in allowed_screens:allowed_screens.add(variant['key_text']);changed=True
     header=key[:6]+frame['strings'][15].strip() if frame and frame['strings'][15].strip() else None
     if header in screens and header not in allowed_screens:allowed_screens.add(header);changed=True
@@ -134,7 +136,8 @@ def _graph(user):
  return value
 
 def graph(user):
- with LOCK:return _graph(user)
+ from .db import read_session
+ with LOCK,read_session():return _graph(user)
 
 def public(user):
  g=graph(user);return {'root':g['root'],'pages':g['pages'],'metadataVersion':g['version'],'launchable':len(g['routes'])}

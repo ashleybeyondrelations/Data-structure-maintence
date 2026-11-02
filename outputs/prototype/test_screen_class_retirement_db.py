@@ -6,9 +6,10 @@ from erp.screen_links import resolve,compatibility_columns
 class ScreenClassRetirementTests(unittest.TestCase):
  def test_custom_browser_and_registered_web_handlers_remain(self):
   from erp.studio_actions import ACTIONS,MODULE
+  from erp.menu_callers import CALLERS
   rows=m.records('AZ1036');legacy=[r for r in rows if not r['key_text'].strip().startswith('WEB:')];web={r['key_text'].strip():r for r in rows if r['key_text'].strip().startswith('WEB:')}
-  self.assertEqual(len(legacy),1101);self.assertEqual(set(web),set(ACTIONS));self.assertTrue(all(not r['strings'][4].strip() for r in rows))
-  for key,row in web.items():self.assertEqual((row['strings'][15].strip(),row['strings'][16].strip()),(MODULE,ACTIONS[key]['method']))
+  self.assertEqual(len(legacy),1101);self.assertEqual(set(web),set(ACTIONS)|set(CALLERS));self.assertTrue(all(not r['strings'][4].strip() for r in rows))
+  for key,row in web.items():self.assertEqual((row['strings'][15].strip(),row['strings'][16].strip()),(MODULE,{**ACTIONS,**CALLERS}[key]['method']))
  def test_native_toolbar_targets_do_not_depend_on_class_records(self):
   self.assertEqual(query('SELECT COUNT(*) n FROM toolbar_frame_targets WHERE legacy_class IS NOT NULL')[0]['n'],0)
   self.assertEqual(query('SELECT COUNT(*) n FROM toolbar_frame_targets WHERE tab_id IS NOT NULL')[0]['n'],0)

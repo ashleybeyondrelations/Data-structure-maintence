@@ -132,7 +132,7 @@ function updateStudioTools(){
  const editor=$('editContainer'),id=activeFrame?.definition.id;
  const details=inDetailsEditor();
  $('detailsToGui').hidden=!(details&&sessionUser?.studio);$('detailsToGui').disabled=!!frameCommandBusy;$('backToBrowser').disabled=!!(details&&frameCommandBusy);
- editor.hidden=details||!(enabled&&id)||!!appSurfaceDefinitions.screenStudio?.buttons?.editContainer?.hidden;
+ editor.disabled=!!frameCommandBusy;editor.hidden=details||!(enabled&&id)||!!appSurfaceDefinitions.screenStudio?.buttons?.editContainer?.hidden;
  editor.dataset.container=id||'';editor.title=id?'Open GUI editor for '+id:'Open GUI editor';
 }
 function setMode(mode){
@@ -143,6 +143,7 @@ function setMode(mode){
 }
 function toggleStudio(){setMode(appMode==='studio'?'run':'studio');}
 async function editCurrentContainer(){
+ if(frameCommandBusy){status('Wait for the record command to finish before opening the editor.');return;}
  if(appMode!=='studio'||!sessionUser?.studio||!activeFrame||!captureFrame(true))return;
  const frame=activeFrame,origin=currentRoute,scroll={x:window.scrollX,y:window.scrollY};
  const returnToRecord=async()=>{

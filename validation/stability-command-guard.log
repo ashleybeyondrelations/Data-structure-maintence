@@ -1,0 +1,1 @@
+PASS: New blocks form entry and editor navigation while pending; both recover when complete, and GUI opens without saving or creating a business record.

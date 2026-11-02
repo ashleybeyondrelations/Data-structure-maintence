@@ -144,14 +144,16 @@ def save(user,body):
       for i in range(len(r[array])):
        if i not in only.get(array,set()):r[array][i]=original[array][i]
     if version(r)!=before:registrar.put(table,r,replace=before is not None)
-   allocated={}
+   allocated={};identities=[]
    def child_id(table,owner,temporary):
     if isinstance(temporary,str) and temporary.startswith(owner.ljust(12)) and re.fullmatch(r'\d{6}',temporary[12:]):return temporary
     if not isinstance(temporary,str) or not temporary.startswith('new:'):raise ValueError('Invalid control identity.')
     src=registrar.sources[table];q.execute('SELECT key_text FROM '+m.record_sql(src['id'])+' WHERE source_id=%s AND key_text LIKE %s FOR UPDATE',[src['id'],owner.ljust(12)+'%']);ids=[int(r['key_text'][12:]) for r in q.fetchall() if r['key_text'][12:].isdigit()];number=((max(ids+[allocated.get((table,owner),0)],default=0)//100)+1)*100
     allocated[(table,owner)]=number
     if number>999999:raise ValueError('No unused control IDs remain in this screen.')
-    return owner.ljust(12)+str(number).zfill(6)
+    key=owner.ljust(12)+str(number).zfill(6)
+    identities.append({'table':table,'owner':owner,'temporary':temporary,'id':key})
+    return key
    def changes(before,after,mapping):
     if before is None:return None
     result={'strings':set(),'numbers':set()}
@@ -283,4 +285,4 @@ def save(user,body):
    transitions=registrar.finish();db.commit()
   except BaseException:db.rollback();raise
  m.CACHE.clear();frames.CACHE.clear();native.invalidate()
- return {'saved':True,'document':document(cid),'sources':transitions,'schemaChanges':[]}
+ return {'saved':True,'document':document(cid),'identities':identities,'sources':transitions,'schemaChanges':[]}

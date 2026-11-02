@@ -2,7 +2,7 @@
 import hashlib,json,re,traceback,uuid,os
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs,unquote
-from erp.db import ROOT,query,connect
+from erp.db import ROOT,query,connect,read_session
 from erp import metadata as m
 from erp import app_surfaces,frame_variants,beans,lifecycle,login_actions,temporary_objects
 from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded,lookup_edit
@@ -27,6 +27,9 @@ class Handler(SimpleHTTPRequestHandler):
   if etag:self.send_header('ETag','"'+etag+'"')
   self.end_headers();self.wfile.write(raw)
  def do_GET(self):
+  if not urlsplit(self.path).path.startswith('/api/'):return super().do_GET()
+  with read_session():return self._get_api()
+ def _get_api(self):
   native.begin_request()
   path=urlsplit(self.path);q=parse_qs(path.query);arg=lambda k,default='':q.get(k,[default])[0]
   if not path.path.startswith('/api/'):return super().do_GET()
@@ -116,6 +119,8 @@ class Handler(SimpleHTTPRequestHandler):
   except ValueError as e:return self.reply({'error':str(e)},400)
   except Exception:traceback.print_exc();return self.reply({'error':'Database request failed; see local server log.'},500)
  def do_POST(self):
+  with read_session():return self._post_api()
+ def _post_api(self):
   native.begin_request()
   if (ROOT.parents[1]/'work/sql-table-migration.lock').exists():return self.reply({'error':'SQL table migration is in progress. Record writes are temporarily paused; your edits have not been submitted.'},503)
   # Browser writes must originate from the same address used to reach the app.

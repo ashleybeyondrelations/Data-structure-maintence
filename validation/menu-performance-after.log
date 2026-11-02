@@ -1,0 +1,30 @@
+COLD SECONDS 21.406336368992925 ROUTES 1829
+WARM SECONDS 0.04037614801200107
+         33341966 function calls (29442113 primitive calls) in 21.403 seconds
+
+   Ordered by: cumulative time
+   List reduced from 505 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.013    0.013   21.405   21.405 navigation.py:138(graph)
+        1    0.114    0.114   21.385   21.385 navigation.py:9(_graph)
+      465    0.139    0.000   15.511    0.033 metadata.py:22(records)
+     2067    0.007    0.000   14.082    0.007 db.py:22(query)
+     2067    0.004    0.000   14.064    0.007 cursors.py:150(execute)
+     2067    0.005    0.000   14.032    0.007 cursors.py:332(_query)
+     2067    0.006    0.000   13.821    0.007 connections.py:575(query)
+     2067    0.004    0.000   13.708    0.007 connections.py:851(_read_query_result)
+     2067    0.006    0.000   13.704    0.007 connections.py:1288(read)
+   209149    0.393    0.000   10.631    0.000 connections.py:763(_read_packet)
+   418298    0.161    0.000    9.946    0.000 connections.py:813(_read_bytes)
+     1836    0.010    0.000    9.753    0.005 query_adapters.py:210(plan)
+   418307    0.113    0.000    9.747    0.000 {method 'read' of '_io.BufferedReader' objects}
+     1836    0.033    0.000    9.737    0.005 query_adapters.py:179(_plan)
+     8155    0.012    0.000    9.634    0.001 socket.py:712(readinto)
+     8154    0.016    0.000    9.612    0.001 ssl.py:1289(recv_into)
+     8154    0.007    0.000    9.592    0.001 ssl.py:1129(read)
+     8154    9.584    0.001    9.584    0.001 {method 'read' of '_ssl._SSLSocket' objects}
+     3796    0.019    0.000    8.332    0.002 navigation.py:21(browser_route)
+        1    0.003    0.003    7.941    7.941 menu_generator.py:6(render)
+
+

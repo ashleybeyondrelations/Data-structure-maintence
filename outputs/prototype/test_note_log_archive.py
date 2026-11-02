@@ -67,6 +67,6 @@ class NoteLogArchiveTests(unittest.TestCase):
   self.assertNotIn(key,graph['routes'])
   archived=archived_note_log_tables()
   self.assertFalse([s for s in graph['screens'] if s[:6] in archived])
-  self.assertFalse([r for r in graph['routes'].values() if r['table'] in archived])
+  self.assertFalse([r for r in graph['routes'].values() if r.get('table') in archived])
 
 if __name__=='__main__':unittest.main()

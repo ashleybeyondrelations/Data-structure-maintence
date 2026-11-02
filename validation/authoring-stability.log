@@ -1,0 +1,21 @@
+PASS: New blocks field entry until the new-record load finishes.
+Saving /api/records/save
+Saved /api/records/save in 19769 ms
+PASS: created dictionary field through standard rendered maintenance form.
+PASS: dictionary save → GUI → Details → GUI remains usable.
+PASS: applied new native SQL column through the SQL projection dialog.
+PASS: new field added through palette; first design save retains its selected control.
+Saving /api/records/save
+Saved /api/records/save in 26558 ms
+PASS: repeated editor lifecycle 1 preserves selected field, multi-tab edits, grid/pixels and help.
+Saving /api/records/save
+Saved /api/records/save in 27956 ms
+PASS: repeated editor lifecycle 2 preserves selected field, multi-tab edits, grid/pixels and help.
+Saving /api/records/save
+Saved /api/records/save in 28095 ms
+PASS: repeated editor lifecycle 3 preserves selected field, multi-tab edits, grid/pixels and help.
+Saving /api/records/save
+Saved /api/records/save in 1276 ms
+PASS: rendered business save, reload and editor switching persist the new field value without JavaScript errors.
+PASS: SQL independently confirms the UI-created dictionary field, native column and saved record value.
+Fixture cleanup complete: temporary native table, dictionary records and screens removed.
