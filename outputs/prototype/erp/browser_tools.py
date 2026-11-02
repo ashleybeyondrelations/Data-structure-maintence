@@ -93,6 +93,12 @@ def catalog(version):
   inbound.setdefault(fk['parentSql'],[]).append(fk)
  return specs,inbound
 
+def optional_alternate_reference(parent,child,fk):
+ """Only AZ1039's nullable desktop/mobile counterpart is a detachable reference."""
+ if parent['table']!='AZ1039' or not child or child['table']!='AZ1039':return False
+ c=next((c for c in child['columns'] if c['code']=='A038'),None)
+ return bool(c and c['nullable'] and fk['local']==[column(child,k) for k in ['C000','C001','A038']] and fk['remote']==[column(parent,k) for k in parent['primaryKey']])
+
 def route_context(user,body):
  from . import navigation,production,browser_query
  if not user.get('studio'):raise PermissionError('Application Studio access is required.')
@@ -128,7 +134,7 @@ def route_context(user,body):
 class Impact:
  def __init__(self,user,body,q,lock=False):
   if not user.get('studio'):raise PermissionError('Application Studio access is required.')
-  self.user=user;self.body=body;self.q=q;self.lock=lock;self.version=m.epoch();self.specs,self.inbound=catalog(self.version);self.nodes={};self.roots=[];self.blocked=[];self.links=[]
+  self.user=user;self.body=body;self.q=q;self.lock=lock;self.version=m.epoch();self.specs,self.inbound=catalog(self.version);self.nodes={};self.roots=[];self.blocked=[];self.links=[];self.detachments=[]
   self.route,self.spec,self.keys,self.operation=route_context(user,body)
   for record_key in self.keys:
    if self.spec['adapter']=='columns':where,args=native.where_key(self.spec,record_key)
@@ -155,14 +161,23 @@ class Impact:
      else:child_id=node_id(self.specs[fk['child']],child) if fk['child'] else None
      targets.append(child_id)
     if rows and fk['rule']=='CASCADE' and not fk['owned']:self.blocked.append('Dependent storage '+fk['childSql']+' requires its metadata adapter; no records will be changed.')
-    if rows:self.links.append({'parent':nid,'children':targets,'fk':fk,'count':len(rows)})
+    if rows:self.links.append({'parent':nid,'children':targets,'rows':rows,'fk':fk,'count':len(rows)})
   if self.operation=='delete':
    for link in self.links:
-    outside=sum(nid not in self.nodes for nid in link['children'])
-    if outside:self.blocked.append(str(outside)+' referencing record(s) in '+link['fk']['childSql']+' must be resolved first.')
+    fk=link['fk'];cs=self.specs.get(fk['child']);parent=self.nodes[link['parent']]
+    outside=[(nid,row) for nid,row in zip(link['children'],link['rows']) if nid not in self.nodes]
+    if outside and optional_alternate_reference(parent['spec'],cs,fk):
+     try:allowed(cs,user,'delete')
+     except (ValueError,PermissionError) as error:self.blocked.append(str(error));continue
+     for nid,row in outside:
+      if len(self.nodes)+len(self.detachments)>=MAX_ROWS:raise ValueError('This operation exceeds the 5,000-record review limit.')
+      self.detachments.append({'spec':cs,'row':row,'key':key(cs,row),'target':parent['key'],'field':'A038'})
+    elif outside:
+     examples=', '.join(key(cs,row) for nid,row in outside[:3]) if cs else ''
+     self.blocked.append(str(len(outside))+' referencing record(s) in '+fk['childSql']+(' ('+examples+')' if examples else '')+' must be resolved first.')
   self.fields=[];self.replacements={};self.overrides={}
   if self.operation=='clone':self.clone_inputs()
-  self.token=digest([user['username'],self.version,self.route['id'],self.operation,sorted(self.keys),body.get('query') or {},body.get('q',''),body.get('newKey'),body.get('overrides') or {},[(nid,digest(n['row'])) for nid,n in sorted(self.nodes.items())],self.blocked])
+  self.token=digest([user['username'],self.version,self.route['id'],self.operation,sorted(self.keys),body.get('query') or {},body.get('q',''),body.get('newKey'),body.get('overrides') or {},[(nid,digest(n['row'])) for nid,n in sorted(self.nodes.items())],[(n['key'],n['target'],n['field'],digest(n['row'])) for n in self.detachments],self.blocked])
  def select(self,table,where,args,alias=''):
   self.q.execute('SELECT '+(alias+'.' if alias else '')+'* FROM '+native.ident(table)+(' '+alias if alias else '')+' WHERE '+where+' LIMIT '+str(MAX_ROWS+1)+(' FOR UPDATE' if self.lock else ''),args);rows=self.q.fetchall()
   if len(rows)>MAX_ROWS:raise ValueError('This operation exceeds the 5,000-record review limit.')
@@ -202,7 +217,9 @@ class Impact:
   counts={}
   for node in self.nodes.values():
    spec=node['spec'];item=counts.setdefault(spec['table'],{'table':spec['table'],'title':spec['title'],'count':0});item['count']+=1
-  return {'token':self.token,'operation':self.operation,'selected':len(self.roots),'total':len(self.nodes),'tables':list(counts.values()),'blocked':sorted(set(self.blocked)),'canExecute':not self.blocked,'fields':self.fields,'policy':'Owned key-prefix/cascade children are included. Other references are not copied and must be resolved before deletion.'}
+  policy='Owned key-prefix/cascade children are included. '
+  policy+=('Listed optional alternate-frame links are cleared; referring frames are kept. ' if self.detachments else '')+'Other references must be resolved before deletion.' if self.operation=='delete' else 'Other references are not copied.'
+  return {'token':self.token,'operation':self.operation,'selected':len(self.roots),'total':len(self.nodes),'tables':list(counts.values()),'blocked':sorted(set(self.blocked)),'canExecute':not self.blocked,'fields':self.fields,'detachedLinks':[{'table':n['spec']['table'],'key':n['key'],'field':n['field'],'target':n['target'],'label':'Alternate frame'} for n in self.detachments],'policy':policy}
 
 def preview(user,body):
  with connect() as db,db.cursor() as q:return Impact(user,body,q).public()
@@ -257,8 +274,13 @@ def execute(user,body):
    impact=Impact(user,body,q,True)
    if body.get('token')!=impact.token:raise native.Conflict('Records or definitions changed after review. Review the operation again.')
    if impact.blocked:raise ValueError('; '.join(sorted(set(impact.blocked))))
+   if impact.detachments and body.get('reviewedDetachments')!=impact.public()['detachedLinks']:raise native.Conflict('Refresh the app and review the optional alternate-frame link cleanup before deleting.')
    for table in {n['spec']['table'] for n in impact.nodes.values()}:ds.require_current(table)
    if impact.operation=='delete':
+    # Reviewed optional counterpart links are cleared; the referring frame survives.
+    for node in impact.detachments:
+     persist(q,node['spec']['sqlName'],{column(node['spec'],node['field']):None},identity(node['spec'],node['row']))
+     audit(user,node,'Cleared alternate frame '+node['target'],None,q)
     # Nullable internal references can form cycles; clear only reviewed internal links.
     for link in impact.links:
      fk=link['fk']
@@ -280,7 +302,7 @@ def execute(user,body):
     for nid in impact.roots:audit(user,impact.nodes[nid],'Deleted',None,q)
     for nid in order:
      node=impact.nodes[nid];persist(q,node['spec']['sqlName'],{},identity(node['spec'],node['row']),operation='delete')
-    result={'deleted':len(impact.roots),'total':len(order)}
+    result={'deleted':len(impact.roots),'total':len(order),'detachedLinks':len(impact.detachments)}
    else:
     newrows={};staged=[]
     for nid,node in impact.nodes.items():

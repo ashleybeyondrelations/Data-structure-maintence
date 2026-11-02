@@ -24,7 +24,7 @@ class BrowserToolTests(unittest.TestCase):
  def context(self,table):
   return patch('erp.navigation.graph',return_value={'routes':{'TEST_ROUTE':{'id':'TEST_ROUTE','kind':'browser','table':table,'browser':table+'MASTER'}}})
  def run_tool(self,body):
-  preview=tools.preview(USER,body);self.assertFalse(preview['blocked'],preview);return tools.execute(USER,{**body,'token':preview['token']})
+  preview=tools.preview(USER,body);self.assertFalse(preview['blocked'],preview);return tools.execute(USER,{**body,'token':preview['token'],'reviewedDetachments':preview.get('detachedLinks',[])})
  def test_nonstudio_cannot_preview_or_execute(self):
   body=self.body('AZ1791',['1'])
   for fn in [tools.preview,tools.execute]:
@@ -89,3 +89,30 @@ class BrowserToolTests(unittest.TestCase):
   spec=tools.ds.definition('AZ1791')
   with self.assertRaises(PermissionError):tools.allowed({**spec,'allowDelete':False},USER,'delete')
   with self.assertRaises(PermissionError):tools.allowed({**spec,'allowCreate':False},USER,'clone')
+
+ def test_delete_mobile_detaches_counterpart_and_checks_its_version(self):
+  desktop='AZ1792BTVDSK';mobile='AZ1792BTVMOB';self.meta.extend([desktop,mobile])
+  for cid in [desktop,mobile]:
+   self.assertFalse(m.records('AZ1039',keys=[cid]))
+   doc={'id':cid,'title':'Variant deletion fixture','new':True,'width':1000,'height':760,'header':cid,'tabs':[],'buttons':[],'screens':{cid:{'id':cid,'title':'Variant fixture','fields':[],'panels':[],'browsers':[]}},'base':{}}
+   sd.save(USER,{'document':doc,'base':{}})
+  with connect() as db,db.cursor() as q:
+   q.execute('UPDATE azJavaFrame SET alternateFrameId=%s WHERE __legacy_key=%s',[mobile[6:],desktop])
+   q.execute('UPDATE azJavaFrame SET alternateFrameId=%s WHERE __legacy_key=%s',[desktop[6:],mobile])
+  with self.context('AZ1039'):
+   together=tools.preview(USER,self.body('AZ1039',[desktop,mobile]));self.assertTrue(together['canExecute']);self.assertFalse(together['detachedLinks'])
+   body=self.body('AZ1039',[mobile]);preview=tools.preview(USER,body);self.assertTrue(preview['canExecute']);self.assertEqual(preview['total'],1);self.assertEqual(preview['detachedLinks'][0]['key'],desktop)
+   self.assertTrue(m.records('AZ1039',keys=[mobile]))
+   with connect() as db,db.cursor() as q:q.execute('UPDATE azJavaFrame SET javaFrameDesc=%s WHERE __legacy_key=%s',['Changed counterpart',desktop])
+   with self.assertRaises(native.Conflict):tools.execute(USER,{**body,'token':preview['token']})
+   refreshed=tools.preview(USER,body)
+   with self.assertRaisesRegex(native.Conflict,'review'):tools.execute(USER,{**body,'token':refreshed['token']})
+   original=tools.persist
+   def fail_delete(q,table,values,key_values=None,operation='save'):
+    if operation=='delete':raise ValueError('Injected deletion failure')
+    return original(q,table,values,key_values,operation)
+   with patch('erp.browser_tools.persist',side_effect=fail_delete):
+    with self.assertRaisesRegex(ValueError,'Injected'):tools.execute(USER,{**body,'token':refreshed['token'],'reviewedDetachments':refreshed['detachedLinks']})
+   self.assertEqual(m.records('AZ1039',keys=[desktop])[0]['strings'][38],mobile[6:]);self.assertTrue(m.records('AZ1039',keys=[mobile]))
+   result=self.run_tool(body);self.assertEqual(result['detachedLinks'],1)
+   survivor=m.records('AZ1039',keys=[desktop])[0];self.assertFalse(survivor['strings'][38].strip());self.assertEqual(survivor['strings'][1].strip(),'Changed counterpart');self.assertFalse(m.records('AZ1039',keys=[mobile]))

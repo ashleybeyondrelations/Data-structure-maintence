@@ -1,0 +1,2 @@
+PASS: LOGMOB preview lists 3 deletions and the optional LOGTMP link cleanup, preserves the referring frame, and permits confirmation. Cancelled without deleting.
+PASS: both login containers and their alternate links remain unchanged in SQL.
