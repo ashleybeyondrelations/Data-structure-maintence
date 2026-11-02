@@ -37,10 +37,15 @@ def capabilities(table,user):
   except (ValueError,PermissionError) as error:reasons[operation]=str(error)
  classes={r['key_text'].strip():r for r in m.records('AZ1036',keys=[k.ljust(60) for k in ACTIONS])}
  result=[]
- for class_id,spec in ACTIONS.items():
-  row=classes.get(class_id);reason=reasons.get(spec['operation'])
+ from .toolbar_tabs import category,SHARED_TOOLBAR
+ from .auth import allowed as group_allowed
+ tools=sorted(m.records('AZ1312',prefix=SHARED_TOOLBAR),key=lambda r:float(r['numbers'][0] or 0))
+ for tool in tools:
+  class_id=tool['strings'][9].strip()
+  if category(tool)!='STUDIO' or class_id not in ACTIONS or float(tool['numbers'][19] or 0) or not group_allowed(user['group'],tool['strings'][4].strip()):continue
+  spec=ACTIONS[class_id];row=classes.get(class_id);reason=reasons.get(spec['operation'])
   if not row or row['strings'][15].strip()!=MODULE or row['strings'][16].strip()!=spec['method']:reason='This shared browser tool is not registered in AZ1036.'
-  result.append({'classId':class_id,'operation':spec['operation'],'label':'Delete selected' if spec['operation']=='delete' else 'Clone record','reason':reason})
+  result.append({'toolKey':tool['key_text'],'tab':'STUDIO','classId':class_id,'operation':spec['operation'],'label':tool['strings'][2].strip() or tool['strings'][1].strip(),'reason':reason})
  return result
 
 @lru_cache(maxsize=2)
@@ -95,7 +100,8 @@ def route_context(user,body):
  if not route or route.get('kind')!='browser':raise PermissionError('This browser is not available.')
  operation=body.get('operation')
  if operation not in ['delete','clone']:raise ValueError('Unknown browser operation.')
- capability=next(a for a in capabilities(route['table'],user) if a['operation']==operation)
+ capability=next((a for a in capabilities(route['table'],user) if a['operation']==operation),None)
+ if capability is None:raise PermissionError('This Studio browser tool is unavailable.')
  if capability['reason']:raise PermissionError(capability['reason'])
  keys=body.get('keys')
  if not isinstance(keys,list) or not 1<=len(keys)<=250 or any(not isinstance(k,str) or not k or len(k)>4096 for k in keys) or len(set(keys))!=len(keys):raise ValueError('Select between 1 and 250 distinct records.')

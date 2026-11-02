@@ -269,3 +269,5 @@ Embedded-browser verification completed: 171 regression tests passed, plus authe
 Defaults implementation follow-up — October 31, 2026
 ----------------------------------------------------
 The portable default runtime now covers screen/dictionary precedence, session and verified settings values, M1–M6 field references, simple BASIC array references, arithmetic, lazy conditionals, selected string/numeric helpers and Java-compatible current date/time helpers. Request-stable clocks, typed validation and cycle/convergence diagnostics preserve metadata-driven behavior without executing arbitrary Java. No permanent tables were added. 183 regression tests passed. See metadata-defaults-implementation.txt for supported rules and remaining adapters.
+
+Pending Java browser gap: AZ1312 A090 / azToolbarTool.toolTab distinguishes TOOLBAR and STUDIO. Java browser tool loading, shortcuts and default selection must filter strictly toolTab = 'TOOLBAR'. Add the bean/dictionary field and update any BDK-emitted loader query; retain TOOLBAR defaults/backfill. STUDIO tools are web-only. See docs/DEVELOPMENT.md.

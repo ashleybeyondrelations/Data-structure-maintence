@@ -2,6 +2,10 @@
 
 This is the consolidated pending-work list. Completed historical audit findings are not automatically outstanding. The current Java editor review is `outputs/java-frame-editor-gap-review.txt`, with 216 inventoried direct input slots across 23 listings and 22 review groups. Detailed evidence is in the adjacent JSON/CSV.
 
+## Java browser toolbar-tab gap
+
+AZ1312 A090 (`toolTab`, SQL VARCHAR(16)) now separates `TOOLBAR` from `STUDIO`. Existing tool records are backfilled to `TOOLBAR`; shared Delete selected and Clone record records are `STUDIO`. Pending Java change: make the Java browser tool query/load path select **only `toolTab = 'TOOLBAR'`**. Add the field to Java’s AZ1312 bean/dictionary mapping and retain the default/backfill when importing or creating tools. Studio actions must not appear in Java’s ordinary toolbar, shortcuts or default-action selection. Update the relevant BDK emitter if it produces that query. Verify existing Java toolbars remain unchanged and exclude STUDIO and unknown categories. The web implements both categories; the Java filtering change is intentionally pending.
+
 ## Next implementation slices
 
 1. Establish an editing path for every supported Java frame generator input: shared inspector, advanced metadata properties, or dedicated Java layout editor. Classify derived/retired inputs explicitly. Web and Java output may differ; both must preserve and edit compatible underlying native metadata. Define explicit target-specific overrides and precedence when values differ.
@@ -117,7 +121,7 @@ Screen-designer Save returns scoped temporary-to-permanent identities for newly 
 
 ## Studio browser record tools
 
-`erp.browser_tools` implements two bounded AZ1036 callers in module `web.browser_tools`: `WEB:BROWSER:DELETE` / `deleteSelected` and `WEB:BROWSER:CLONE` / `cloneRecord`. Register them with `install_browser_tools.py`. `navigation.frame_actions` passes the metadata version into the cached class registry; existing direct container links continue to resolve without class lookup. Existing `COPY_DATA.CLONE_GLOBAL` class actions reuse the clone adapter.
+`install_toolbar_tabs.py` registers AZ1312 A090 (`toolTab`) and the shared AZ1312STUDIO01/02 records. Normal and Studio tabs read these metadata categories; local toolbar actions marked STUDIO are available only in the Studio tab. `erp.browser_tools` implements two bounded AZ1036 callers in module `web.browser_tools`: `WEB:BROWSER:DELETE` / `deleteSelected` and `WEB:BROWSER:CLONE` / `cloneRecord`. Register them with `install_browser_tools.py`. `navigation.frame_actions` passes the metadata version into the cached class registry; existing direct container links continue to resolve without class lookup. Existing `COPY_DATA.CLONE_GLOBAL` class actions reuse the clone adapter.
 
 Java references: `browserAll.java` Delete Selected listener and `SCREEN_CODE.DELETE_RANGE` establish selection/count confirmation; `beanAll.deleteData` and `beanAll.copy` establish key-owned child handling; `COPY_DATA.CLONE_GLOBAL` preserves ancestor key parts and assigns a new final key. The web implementation merges physical foreign keys with complete AZ1002 relationship segments, copies/deletes owned key-prefix descendants, and keeps other references unchanged. Unlike Java’s optional forced unlink, deletion blocks external references. Protected cascading metadata requires a specific adapter. AZ1001/AZ1002 operations require schema maintenance; native column tables retain their allowCreate/allowDelete policy.
 

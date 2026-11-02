@@ -1,0 +1,5 @@
+PASS: Studio shared tab, selection, automatic clone key, required unique-value review and clone refresh.
+PASS: cancelling Delete selected leaves records unchanged.
+PASS: reviewed multi-selection deletion refreshes browser and clears selection.
+PASS: CSRF and non-Studio server authorization reject forged operations.
+PASS: native SQL confirms source and clone deleted.

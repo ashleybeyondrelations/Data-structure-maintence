@@ -5,7 +5,7 @@ from erp.db import connect
 from erp.browser_tools import ACTIONS,MODULE
 from register_native import Registrar
 
-def install():
+def install_classes():
  added=[]
  with connect() as db,db.cursor() as q:
   db.begin();reg=Registrar(q,['AZ1036'])
@@ -19,4 +19,8 @@ def install():
    reg.finish();db.commit()
   except BaseException:db.rollback();raise
  return {'classes':added}
+def install():
+ from install_toolbar_tabs import install as tabs
+ return tabs()
+
 if __name__=='__main__':print(json.dumps(install(),indent=2))

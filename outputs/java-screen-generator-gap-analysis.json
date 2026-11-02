@@ -533,6 +533,17 @@
       "implementationReport": "frame-record-command-implementation.txt",
       "gap": "G23",
       "status": "partial: standard commands implemented; extra Java business adapters remain"
+    },
+    {
+      "area": "Browser toolbar tab categories",
+      "status": "Java implementation pending; web metadata implemented",
+      "field": "AZ1312A090",
+      "sqlColumn": "azToolbarTool.toolTab",
+      "requirement": "Java browser tool loading, shortcut registration and default selection must use only toolTab = 'TOOLBAR'. Exclude STUDIO tools; update the Java bean mapping and any BDK-emitted query. Preserve TOOLBAR defaults/backfill.",
+      "webSharedTools": [
+        "AZ1312STUDIO01",
+        "AZ1312STUDIO02"
+      ]
     }
   ]
 }

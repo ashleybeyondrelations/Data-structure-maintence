@@ -22,7 +22,7 @@ def new_record_action(action,screen,tab=None):
          'create':True,'copyOnCreate':False,'requiresSelection':False,
          'selection':'none','recordOperation':'new','persistence':'on-save'}
 
-def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,features=None,version=None):
+def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,features=None,version=None,tool_tab='TOOLBAR'):
  rows=[header] if header is not None else m.records('AZ1018',keys=[browser])
  if not rows:return []
  header=rows[0]['strings'];prefix=browser[:6]+(toolbar or header[27].strip() or 'MASTER').ljust(6)
@@ -30,6 +30,8 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
  if targets is None:targets={r['toolbar_key']:r for r in query('SELECT toolbar_key,frame_id,tab_id,container_key,legacy_program FROM '+toolbar_links()+' WHERE toolbar_key LIKE %s',(prefix+'%',))}
  result=[]
  for r in (tools if tools is not None else m.records('AZ1312',prefix=prefix)):
+  from .toolbar_tabs import category
+  if category(r)!=tool_tab:continue
   s,n=r['strings'],r['numbers'];key=r['key_text'].strip();ref=targets.get(key)
   if not allowed(user['group'],s[4].strip()) or (s[6].strip() and not features.get(s[6].strip(),False)) or float(n[19] or 0):continue
   create=bool(float(n[8] or 0));independent=bool(float(n[9] or 0));copy=create and not bool(float(n[10] or 0))
@@ -66,7 +68,8 @@ def default_action(actions):
 
 def resolve_launch(route,action_id,keys,user):
  """Re-resolve an authorized action and record identity; never trust client targets."""
- action=next((a for a in route.get('frameActions',[]) if a['id']==action_id),None)
+ actions=route.get('frameActions',[])+(route.get('studioActions',[]) if user.get('studio') else [])
+ action=next((a for a in actions if a['id']==action_id),None)
  if not action:raise PermissionError('This toolbar action is not available to your user.')
  if action.get('reason'):raise ValueError(action['reason'])
  if not isinstance(keys,list) or len(keys)>250 or any(not isinstance(k,str) or len(k)>4096 for k in keys):raise ValueError('Invalid record selection.')

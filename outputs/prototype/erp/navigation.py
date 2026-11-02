@@ -23,6 +23,7 @@ def _graph(user):
   route_key=(browser,toolbar,(parameters or {}).get('editor'),('queryIndex' in (parameters or {}),str((parameters or {}).get('queryIndex'))))
   if route_key in browser_routes:return browser_routes[route_key]
   actions=frame_actions(browser,user,direct_targets,header=header,tools=tools_by_toolbar.get(prefix,[]),toolbar=toolbar,features=features,version=version);edit=default_action(actions)
+  studio_actions=frame_actions(browser,user,direct_targets,header=header,tools=tools_by_toolbar.get(prefix,[]),toolbar=toolbar,features=features,version=version,tool_tab='STUDIO') if user.get('studio') else []
   if (parameters or {}).get('editor')=='screen-container':
    require_studio(user)
    actions=[a for a in actions if a.get('studioOperation') in {'screen-edit','screen-new','screen-panel'}]
@@ -33,7 +34,7 @@ def _graph(user):
    if not edit:
     edit={'id':table+':edit','label':'Edit','screen':native_spec['editor'],'containerKey':native_spec['editor'],'tab':None,'create':False,'requiresSelection':True,'reason':None};actions.append(edit)
    if native_spec.get('allowCreate'):actions.append(new_record_action({'id':table+':create','label':'New record','reason':None},native_spec['editor']))
-  value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};
+  value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,'studioActions':studio_actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};
   if 'queryIndex' in (parameters or {}):
    value['queryIndex']=parameters['queryIndex']
    try:
@@ -71,7 +72,7 @@ def _graph(user):
  for row in production_rows:production_by_identity.setdefault(production.identity(row['key_text']),[]).append(row)
  queue=list(routes.values());visited=set()
  for origin in queue:
-  for action in origin.get('frameActions',[]):
+  for action in origin.get('frameActions',[])+origin.get('studioActions',[]):
    if action.get('kind')!='browser':continue
    ref=action['productionReference']
    if ref.get('selected'):candidates=production_rows if origin['table']=='MF4317' else []
