@@ -20,7 +20,7 @@ def _graph(user):
  browser_routes={}
  def browser_route(browser,parameters=None):
   table=browser[:6];header=browsers[browser];toolbar=(parameters or {}).get('toolbar') or header['strings'][27].strip() or 'MASTER';prefix=table+toolbar.ljust(6)
-  route_key=(browser,toolbar,(parameters or {}).get('editor'))
+  route_key=(browser,toolbar,(parameters or {}).get('editor'),('queryIndex' in (parameters or {}),str((parameters or {}).get('queryIndex'))))
   if route_key in browser_routes:return browser_routes[route_key]
   actions=frame_actions(browser,user,direct_targets,header=header,tools=tools_by_toolbar.get(prefix,[]),toolbar=toolbar,features=features);edit=default_action(actions)
   if (parameters or {}).get('editor')=='screen-container':
@@ -33,7 +33,14 @@ def _graph(user):
    if not edit:
     edit={'id':table+':edit','label':'Edit','screen':native_spec['editor'],'containerKey':native_spec['editor'],'tab':None,'create':False,'requiresSelection':True,'reason':None};actions.append(edit)
    if native_spec.get('allowCreate'):actions.append(new_record_action({'id':table+':create','label':'New record','reason':None},native_spec['editor']))
-  value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};browser_routes[route_key]=value;return value
+  value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};
+  if 'queryIndex' in (parameters or {}):
+   value['queryIndex']=parameters['queryIndex']
+   try:
+    plan=production.query_plan(value)
+    if not allowed(user['group'],plan['securityGroup']):value['reason']='This browser index is not authorized for your group.'
+   except ValueError as error:value['reason']='This browser index needs an adapter: '+str(error)
+  browser_routes[route_key]=value;return value
  nodes=m.query('SELECT * FROM '+menu_links()+' WHERE active=TRUE ORDER BY sort_order,node_id')
  production_rows=m.records('MF4317');production_groups={r['key_text'].strip().casefold():r for r in m.records('MF4017')}
  def menu_production_route(browser,parameters):

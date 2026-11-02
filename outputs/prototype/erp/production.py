@@ -57,6 +57,14 @@ def description(row,user,features,headers,groups,version=None):
 
 def query_plan(route,row=None):
  from . import query_adapters
+ if not route.get('productionKey'):
+  index=route.get('queryIndex')
+  if not isinstance(index,str) or not re.fullmatch(r'[A-Z0-9_-]{1,6}',index):raise ValueError('Invalid browser query index.')
+  browser=route['browser'];headers=m.records('AZ1018',keys=[browser])
+  if not headers or not m.records('AZ1004',keys=[browser[:6]+index]):raise ValueError('The browser query index is missing.')
+  synthetic={'key_text':'MENU:'+browser+':'+index,'strings':['']*21}
+  synthetic['strings'][2:5]=[browser[:2],browser[2:6],browser[6:]];synthetic['strings'][7]=index
+  return query_adapters.plan(synthetic,headers[0])
  rows=[row] if row is not None else m.records('MF4317',keys=[route['productionKey']])
  headers=m.records('AZ1018',keys=[route['browser']])
  if not rows or not headers:raise ValueError('The production-browser definition is missing.')

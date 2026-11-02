@@ -94,7 +94,7 @@ class Handler(SimpleHTTPRequestHandler):
     nav.require_table(user,arg('table'));native.require_access(arg('table'),user)
     route=nav.graph(user)['routes'].get(arg('route')) if arg('route') else None
     if arg('route') and (not route or route.get('kind')!='browser' or route['table']!=arg('table') or route['browser']!=arg('browser')):raise PermissionError('This browser route is not available to your user.')
-    query_plan=production.query_plan(route) if route and route.get('productionKey') else None
+    query_plan=production.query_plan(route) if route and (route.get('productionKey') or route.get('queryIndex')) else None
     data=m.lookup(arg('table'),arg('q'),max(0,int(arg('offset','0'))),25,arg('browser') or None,query_plan=query_plan,context=arg('context','browser'),user=user)
     if arg('context')=='lookup':data['editAction']=lookup_edit.target(user,arg('table'))
     return self.reply(data)
@@ -148,13 +148,13 @@ class Handler(SimpleHTTPRequestHandler):
     native.require_access(route['table'],user)
     offset=d.get('offset',0);search=d.get('q','')
     if not isinstance(offset,int) or isinstance(offset,bool) or not 0<=offset<=1000000 or not isinstance(search,str) or len(search)>200:raise ValueError('Invalid browser page or search.')
-    base=production.query_plan(route) if route.get('productionKey') else None
+    base=production.query_plan(route) if route.get('productionKey') or route.get('queryIndex') else None
     plan=browser_query.compose(route,user,d.get('query',{}),base)
     return self.reply(m.lookup(route['table'],search,offset,25,route['browser'],query_plan=plan,user=user))
    if path=='/api/toolbar/launch':
     route=nav.graph(user)['routes'].get(d.get('route'))
     if not route or route['kind']!='browser':raise PermissionError('This browser is not available to your user.')
-    if route.get('productionKey'):production.require_members(route,d.get('keys',[]))
+    if route.get('productionKey') or route.get('queryIndex'):production.require_members(route,d.get('keys',[]))
     result=toolbar.resolve_launch(route,d.get('action'),d.get('keys',[]),user)
     if result['action'].get('kind')=='browser':
      target=nav.graph(user)['routes'].get(result['routeId'])

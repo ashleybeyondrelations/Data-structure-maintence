@@ -74,7 +74,7 @@ def preview(user,body):
    route=nav.graph(user)['routes'].get(origin['route'])
    if not route or route.get('kind')!='browser':raise PermissionError('This browser is unavailable.')
    table=route['table']
-   if route.get('productionKey'):production.require_members(route,[key])
+   if route.get('productionKey') or route.get('queryIndex'):production.require_members(route,[key])
   else:
    table=origin.get('table')
    if not isinstance(table,str) or not b.TABLE.fullmatch(table):raise ValueError('Invalid lookup table.')

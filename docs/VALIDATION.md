@@ -101,3 +101,7 @@ The new regressions passed **11 tests**: six integration checks in `validation/m
 ## Lookup Edit actions
 
 `validation/lookup-edit-tests.log`: **13 tests passed**, covering lookup edit resolution, composite-key preservation, server-selected targets, permission/save gating, missing-record rejection and existing embedded lookup rules. `tools/run_lookup_edit_check.py` exercises the UI with disposable native Parent/Child records and accounts; `validation/lookup-edit-browser.log` records touch opening, related-record Save, return with lookup search and unsaved calling-form values intact, Select, cancellation, editor-load failure recovery and embedded row Edit. It also verifies native SQL contains only the saved related edit and no cancelled or unsaved changes. The wrapper removes the test records and accounts afterward.
+
+## Workflo Tables link
+
+`validation/workflow-tables-tests.log`: 26 focused query/menu tests passed, followed by one additional malformed-index test (27 total). The actual authorized HTTP route opens `MF4317ATABLE` with the ATABLE index; returned rows satisfy its type and hidden rules. Forged preview and toolbar selections outside the index return 403. The repair and previous metadata are recorded in `validation/workflow-tables-link.json`.

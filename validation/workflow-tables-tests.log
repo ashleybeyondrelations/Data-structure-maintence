@@ -1,0 +1,37 @@
+test_missing_index_never_falls_back_to_unfiltered (test_workflow_tables_link.BrowserIndexTests.test_missing_index_never_falls_back_to_unfiltered) ... ok
+test_real_tables_index_uses_type_and_hidden_rules (test_workflow_tables_link.BrowserIndexTests.test_real_tables_index_uses_type_and_hidden_rules) ... ok
+test_live_link_launches_only_index_members (test_workflow_tables_link.WorkflowTablesHTTPTests.test_live_link_launches_only_index_members) ... ok
+test_preview_cannot_escape_index_scope (test_workflow_tables_link.WorkflowTablesHTTPTests.test_preview_cannot_escape_index_scope) ... ok
+test_selection_cannot_escape_index_scope (test_workflow_tables_link.WorkflowTablesHTTPTests.test_selection_cannot_escape_index_scope) ... ok
+test_destination_honors_features_and_browser_security (test_production.ProductionBrowserTests.test_destination_honors_features_and_browser_security) ... ok
+test_existing_direct_fields_take_precedence (test_production.ProductionBrowserTests.test_existing_direct_fields_take_precedence) ... ok
+test_missing_or_filtered_definition_does_not_open_unrestricted (test_production.ProductionBrowserTests.test_missing_or_filtered_definition_does_not_open_unrestricted) ... ok
+test_numeric_child_identity_and_case_match_legacy_references (test_production.ProductionBrowserTests.test_numeric_child_identity_and_case_match_legacy_references) ... ok
+test_selected_record_and_literal_arguments_are_data_not_code (test_production.ProductionBrowserTests.test_selected_record_and_literal_arguments_are_data_not_code) ... ok
+test_toolbar_exposes_launch_without_a_container_or_class_lookup (test_production.ProductionBrowserTests.test_toolbar_exposes_launch_without_a_container_or_class_lookup) ... ok
+test_filter_literals_are_bound_and_legacy_trailing_and_is_supported (test_query_adapters.QueryAdapterTests.test_filter_literals_are_bound_and_legacy_trailing_and_is_supported) ... ok
+test_forged_selection_cannot_escape_production_scope (test_query_adapters.QueryAdapterTests.test_forged_selection_cannot_escape_production_scope) ... ok
+test_grouped_boolean_precedence (test_query_adapters.QueryAdapterTests.test_grouped_boolean_precedence) ... ok
+test_index_inclusion_and_exclusion_literals (test_query_adapters.QueryAdapterTests.test_index_inclusion_and_exclusion_literals) ... ok
+test_join_aliases_and_qualified_names (test_query_adapters.QueryAdapterTests.test_join_aliases_and_qualified_names) ... ok
+test_join_binds_come_before_where_and_order_binds (test_query_adapters.QueryAdapterTests.test_join_binds_come_before_where_and_order_binds) ... ok
+test_lookup_uses_same_scope_for_count_search_and_paging (test_query_adapters.QueryAdapterTests.test_lookup_uses_same_scope_for_count_search_and_paging) ... ok
+test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved (test_query_adapters.QueryAdapterTests.test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved) ... ok
+test_null_not_in_order_and_limit (test_query_adapters.QueryAdapterTests.test_null_not_in_order_and_limit) ... ok
+test_sql_statements_functions_and_unknown_fields_rejected (test_query_adapters.QueryAdapterTests.test_sql_statements_functions_and_unknown_fields_rejected) ... ok
+test_unknown_route_definition_is_not_silently_unfiltered (test_query_adapters.QueryAdapterTests.test_unknown_route_definition_is_not_silently_unfiltered) ... ok
+test_menu_identity_and_caption_survive_production_resolution (test_menu_production_render.MenuProductionRenderTests.test_menu_identity_and_caption_survive_production_resolution) ... ok
+test_missing_or_unsupported_resolver_never_launches_unfiltered (test_menu_production_render.MenuProductionRenderTests.test_missing_or_unsupported_resolver_never_launches_unfiltered) ... ok
+test_production_security_denial_hides_destination (test_menu_production_render.MenuProductionRenderTests.test_production_security_denial_hides_destination) ... ok
+test_unavailable_legacy_filter_is_not_ignored_when_reference_is_added (test_menu_production_render.MenuProductionRenderTests.test_unavailable_legacy_filter_is_not_ignored_when_reference_is_added) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 36.753s
+
+OK
+test_invalid_declared_index_is_rejected (test_workflow_tables_link.BrowserIndexTests.test_invalid_declared_index_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

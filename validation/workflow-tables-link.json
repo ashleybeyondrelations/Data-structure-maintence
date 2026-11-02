@@ -1,0 +1,45 @@
+{
+  "node": "JAVA:AdministrationMenu:btnAdsyTables",
+  "destination": "MF4317ATABLE",
+  "queryIndex": "ATABLE",
+  "changed": [
+    "node_kind",
+    "browser_module",
+    "browser_table",
+    "browser_id",
+    "requested_target",
+    "disabled_reason",
+    "parameters"
+  ],
+  "before": {
+    "node_id": "JAVA:AdministrationMenu:btnAdsyTables",
+    "parent_id": "JAVA:AdministrationMenu:panel:jpAdSysRiseBtns",
+    "node_kind": "unavailable",
+    "title": "Tables *",
+    "sort_order": 0,
+    "target_menu_id": null,
+    "requested_target": null,
+    "browser_module": null,
+    "browser_table": null,
+    "browser_id": null,
+    "container_module": null,
+    "container_table": null,
+    "container_id": null,
+    "required_group": "",
+    "feature_id": null,
+    "permission_flag": null,
+    "disabled_reason": "This Java action requires a business-logic adapter.",
+    "parameters": "{\"sourceLine\": 690}",
+    "source_system": "java",
+    "source_key": "AdministrationMenu:btnAdsyTables",
+    "source_panel": "JAVA:AdministrationMenu:panel:jpAdSysRiseBtns",
+    "source_sha": "b411107fde8a81c023f08d0a1193d7c72158427fa137dfacfc0acb73a17b2b8d",
+    "local_override": 1,
+    "active": 1
+  },
+  "parameters": {
+    "sourceLine": 690,
+    "queryIndex": "ATABLE"
+  },
+  "reason": "Java handler launches MF4317ATABLE and AZ1001JAVA01. The requested web action selects only the production-item listing, retaining metadata index filters."
+}

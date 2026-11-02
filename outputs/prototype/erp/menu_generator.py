@@ -43,7 +43,10 @@ def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,pr
      if target is None:return None
      if target.get('reason'):reason=target['reason']
      else:value.update(target);value['title']=r['title'];value['launchParameters']=p;value['destinationTitle']=target.get('title') or header['strings'][1].strip()
-   else:value.update(browser_route(key,p) if p else browser_route(key));value['launchParameters']=p;value['destinationTitle']=header['strings'][1].strip()
+   else:
+    target=browser_route(key,p) if p else browser_route(key)
+    if target.get('reason'):reason=target['reason']
+    else:value.update(target);value['launchParameters']=p;value['destinationTitle']=header['strings'][1].strip()
   elif not reason and kind=='frame':
    key=r['container_key']
    if not key:reason='This container is missing.'
