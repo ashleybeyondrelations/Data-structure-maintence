@@ -1,0 +1,3 @@
+PASS: launch settings are prominent and show stored production, layout, index and toolbar metadata.
+PASS: production item uses the standard scoped lookup, opens its record editor, and returns to the unsaved menu and lookup search.
+PASS: production reference and index changes persist through SQL save/re-render; other launch settings remain intact; no JavaScript errors.

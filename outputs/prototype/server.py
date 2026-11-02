@@ -95,6 +95,9 @@ class Handler(SimpleHTTPRequestHandler):
     route=nav.graph(user)['routes'].get(arg('route')) if arg('route') else None
     if arg('route') and (not route or route.get('kind')!='browser' or route['table']!=arg('table') or route['browser']!=arg('browser')):raise PermissionError('This browser route is not available to your user.')
     query_plan=production.query_plan(route) if route and (route.get('productionKey') or route.get('queryIndex')) else None
+    if arg('destinationBrowser'):
+     if arg('table')!='MF4317' or arg('context')!='lookup' or route:raise ValueError('Invalid production-item lookup context.')
+     query_plan=menu_designer.production_lookup_plan(user,arg('destinationBrowser'))
     data=m.lookup(arg('table'),arg('q'),max(0,int(arg('offset','0'))),25,arg('browser') or None,query_plan=query_plan,context=arg('context','browser'),user=user)
     if arg('context')=='lookup':data['editAction']=lookup_edit.target(user,arg('table'))
     return self.reply(data)

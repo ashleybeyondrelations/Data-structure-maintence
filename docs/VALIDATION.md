@@ -105,3 +105,9 @@ The new regressions passed **11 tests**: six integration checks in `validation/m
 ## Workflo Tables link
 
 `validation/workflow-tables-tests.log`: 26 focused query/menu tests passed, followed by one additional malformed-index test (27 total). The actual authorized HTTP route opens `MF4317ATABLE` with the ATABLE index; returned rows satisfy its type and hidden rules. Forged preview and toolbar selections outside the index return 403. The repair and previous metadata are recorded in `validation/workflow-tables-link.json`.
+
+## Menu generator fields and complete Workflo launch audit
+
+`validation/menu-generator-fields-tests.log` records 14 passing parser, metadata save, scoped lookup and menu-document checks. `validation/menu-generator-clear-reference.log` adds one passing check that clearing an item reference preserves its explicit index and toolbar (15 total). `validation/menu-generator-fields-browser.log` confirms the lookup-backed item field, opening its record editor and returning to the menu draft, selecting an item, SQL save/re-render, clearing it, editing the index, preserving the toolbar, and absence of browser JavaScript errors. The browser check waits for the completed menu refresh as well as the save response. The inspector was visually checked at desktop size.
+
+The source audit covered 1,373 entries across 15 local Java menu classes; `validation/workflo-menu-audit-applied.json` records 823 changed entries. `validation/workflo-menu-audit-postcheck.json` reports zero further changes. Generated panel navigation and empty Java handlers are classified separately. Source hashes, exact mappings and unresolved cases are included in the JSON reports and summarized in [Workflo menu review](WORKFLO_MENU_REVIEW.md). No Java code or external LLM was executed, and no additional business data was imported.

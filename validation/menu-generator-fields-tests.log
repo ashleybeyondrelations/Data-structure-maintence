@@ -1,0 +1,19 @@
+test_browser_index_and_conditions_are_literal_data (test_workflo_menu_audit.LiteralMenuLaunchTests.test_browser_index_and_conditions_are_literal_data) ... ok
+test_explicit_production_reference (test_workflo_menu_audit.LiteralMenuLaunchTests.test_explicit_production_reference) ... ok
+test_multiple_or_conditional_or_dynamic_code_is_not_guessed (test_workflo_menu_audit.LiteralMenuLaunchTests.test_multiple_or_conditional_or_dynamic_code_is_not_guessed) ... ok
+test_index_and_toolbar_save_and_clear_preserve_other_parameters (test_menu_launch_fields.MenuLaunchFieldTests.test_index_and_toolbar_save_and_clear_preserve_other_parameters) ... ok
+test_invalid_index_or_toolbar_rejected (test_menu_launch_fields.MenuLaunchFieldTests.test_invalid_index_or_toolbar_rejected) ... ok
+test_standard_lookup_is_scoped_to_matching_browser_and_supports_edit (test_menu_launch_fields.MenuLaunchFieldTests.test_standard_lookup_is_scoped_to_matching_browser_and_supports_edit) ... ok
+test_stored_metadata_and_launch_fields_are_returned (test_menu_launch_fields.MenuLaunchFieldTests.test_stored_metadata_and_launch_fields_are_returned) ... ok
+test_unregistered_lookup_destination_rejected (test_menu_launch_fields.MenuLaunchFieldTests.test_unregistered_lookup_destination_rejected) ... ok
+test_captions_and_access_lengths (test_menu_designer.MenuDesignerTests.test_captions_and_access_lengths) ... ok
+test_document_preserves_hidden_rows_in_version_but_omits_inactive_group_children (test_menu_designer.MenuDesignerTests.test_document_preserves_hidden_rows_in_version_but_omits_inactive_group_children) ... ok
+test_nested_groups_keep_parent_and_order (test_menu_designer.MenuDesignerTests.test_nested_groups_keep_parent_and_order) ... ok
+test_scope_stays_with_page_and_nested_groups (test_menu_designer.MenuDesignerTests.test_scope_stays_with_page_and_nested_groups) ... ok
+test_studio_required (test_menu_designer.MenuDesignerTests.test_studio_required) ... ok
+test_token_covers_launch_and_permissions_but_not_fetch_order (test_menu_designer.MenuDesignerTests.test_token_covers_launch_and_permissions_but_not_fetch_order) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 82.317s
+
+OK
