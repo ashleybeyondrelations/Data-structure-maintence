@@ -3,7 +3,7 @@ from .relational_links import toolbar_links,menu_links
 import re,threading
 from .auth import allowed
 from . import metadata as m
-from .toolbar import frame_actions,default_action,new_record_action
+from .toolbar import frame_actions,default_action
 from . import menu_permissions,menu_generator,native,production
 LOCK=threading.RLock();CACHE={}
 def _graph(user):
@@ -33,7 +33,6 @@ def _graph(user):
    native.require_access(native_spec,user)
    if not edit:
     edit={'id':table+':edit','label':'Edit','screen':native_spec['editor'],'containerKey':native_spec['editor'],'tab':None,'create':False,'requiresSelection':True,'reason':None};actions.append(edit)
-   if native_spec.get('allowCreate'):actions.append(new_record_action({'id':table+':create','label':'New record','reason':None},native_spec['editor']))
   value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,'studioActions':studio_actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};
   if 'queryIndex' in (parameters or {}):
    value['queryIndex']=parameters['queryIndex']

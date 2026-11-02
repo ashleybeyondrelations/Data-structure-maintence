@@ -79,3 +79,6 @@ After the base menu/designer registrations, run `python outputs/prototype/instal
 For the Studio browser record tools, run `python outputs/prototype/install_browser_tools.py` after the base dictionary/class registrations. It registers the two bounded AZ1036 callers. Rerun `install_screen_metadata_editor.py` with the current source to install the consumed-property allowlist, compact rows and consolidated tabs. It marks unused controls/tabs inactive and preserves their records. Restart after code upgrades.
 
 Run `python outputs/prototype/install_toolbar_tabs.py` after the browser-tool class installer. It registers AZ1312 A090 / `toolTab`, reconciles its native SQL column/default, backfills ordinary tools to TOOLBAR, registers the two shared STUDIO tool records, and exposes the field on the standard toolbar-tool edit forms.
+
+
+After older class cleanup, Studio-action and toolbar-tab installers, run `outputs/prototype/install_create_tools.py --apply` with the configured Python environment/database. It restores Java-compatible frame classes and fills missing Create tools; reruns add no duplicates. Apply it last so older cleanup does not remove restored frame references. Current native-table registration also installs these tools automatically.

@@ -1,12 +1,12 @@
 from .relational_links import toolbar_links,menu_links
-"""Direct frame references for the web port of Java toolbar screen actions."""
+"""Java frame-class Create and direct references for ordinary screen actions."""
 from . import metadata as m
 from .auth import allowed
 from .db import query
 from .screen_links import tab_number
 
 def converted_target(tool,java_class):
- """Import adapter only: runtime resolution never reads AZ1036."""
+ """Import adapter for old direct links; Create uses AZ1036 at runtime."""
  s=java_class['strings']
  if not s[4].strip():return None
  return {'toolbarKey':tool['key_text'].strip(),'screen':''.join(v.strip() for v in s[2:5]),'tab':tab_number(s[5]),'legacyClass':s[0].strip()}
@@ -34,9 +34,13 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
   if category(r)!=tool_tab:continue
   s,n=r['strings'],r['numbers'];key=r['key_text'].strip();ref=targets.get(key)
   if not allowed(user['group'],s[4].strip()) or (s[6].strip() and not features.get(s[6].strip(),False)) or float(n[19] or 0):continue
-  create=bool(float(n[8] or 0));independent=bool(float(n[9] or 0));copy=create and not bool(float(n[10] or 0))
+  create=bool(float(n[8] or 0));independent=bool(float(n[9] or 0));copy=False
   number=int(key[12:]) if key[12:].isdigit() else 0
   base={'id':key,'label':s[2].strip() or s[1].strip() or 'Open','create':create,'copyOnCreate':copy,'requiresSelection':not(create or independent),'selection':'none' if create or independent else 'single','defaultOnly':number==99,'shortcut':('F'+str(number)) if 1<=number<=12 else ('Alt+'+'1234567890-='[number-13]) if 13<=number<=24 else None,'position':float(n[0] or 0),'viewOnly':bool(float(n[3] or 0))}
+  from .record_creation import action as create_action
+  registered_create=create_action(browser,r,user,version=version) if create else None
+  if registered_create:
+   result.append({**base,**registered_create});continue
   from .studio_actions import action as studio_action
   registered=studio_action(browser,r,user)
   if registered:
@@ -55,10 +59,9 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
   reason='This action requires Java argument handling that is not available yet.' if s[17].strip() else 'This action requires a related-record key mapping that is not available yet.' if ref['frame_id'][:6]!=browser[:6] else None
   container=ref.get('container_key',ref['frame_id'])
   if not container:reason='The requested edit screen has not been built. Return to the browser and choose another action.'
-  if copy:reason=reason or 'Copy-on-create needs a record-copy adapter; no source values will be discarded.'
   if base['viewOnly']:reason=reason or 'This action needs a view-only screen adapter.'
   action={**base,'kind':'frame','legacyProgram':ref.get('legacy_program'),'behaviorNotice':'This action currently opens a preview. Its processing steps are not available yet.' if ref.get('legacy_program') else None,'containerKey':container,'screen':container or ref['frame_id'],'tab':tab_number(ref['tab_id']),'reason':reason}
-  if create and not copy and not reason and not ref.get('legacy_program'):
+  if create and not reason and not ref.get('legacy_program'):
    action=new_record_action(action,container,action['tab'])
   result.append(action)
  return sorted(result,key=lambda a:(a['position'],a['id']))

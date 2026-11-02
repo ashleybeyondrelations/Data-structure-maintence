@@ -17,8 +17,9 @@ class NativeBackendTests(unittest.TestCase):
  def test_new_launch_and_defaults_do_not_insert_until_save(self):
   from erp.toolbar import resolve_launch
   before=query('SELECT COUNT(*) n FROM app_menu_nodes')[0]['n']
-  route=next(r for r in nav.graph(USER)['routes'].values() if r.get('table')=='AZ1790' and any(a['id']=='AZ1790:create' for a in r.get('frameActions',[])))
-  launch=resolve_launch(route,'AZ1790:create',[],USER);action=launch['action']
+  route=next(r for r in nav.graph(USER)['routes'].values() if r.get('table')=='AZ1790' and any(a.get('recordOperation')=='new' for a in r.get('frameActions',[])))
+  create=next(a for a in route['frameActions'] if a.get('recordOperation')=='new');self.assertEqual(create['classId'],'EDITAZ1790MASTER')
+  launch=resolve_launch(route,create['id'],[],USER);action=launch['action']
   self.assertEqual(action['kind'],'frame');self.assertEqual(action['containerKey'],self.spec['editor']);self.assertEqual(action['persistence'],'on-save');self.assertNotIn('studioOperation',action)
   self.assertEqual(launch['key'],'')
   frame=frames.definition(action['containerKey']);state=frames.run(frame,USER,key=launch['key'],event='new')

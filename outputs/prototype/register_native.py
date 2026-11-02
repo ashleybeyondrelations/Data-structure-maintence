@@ -126,6 +126,9 @@ def register(plan):
  if m.records('AZ1001',keys=[table]):
   current=native.definition(table)
   if current and current['sqlName']==plan['sqlName']:
+   if current.get('role')=='application' and current.get('allowCreate'):
+    from install_create_tools import install as create_tools
+    create_tools([table])
    report_path=ROOT.parent/('native-registration-'+table+'.json');report=json.loads(report_path.read_text()) if report_path.exists() else {'table':table,'sqlName':current['sqlName'],'columns':len(current['columns'])};return {**report,'alreadyRegistered':True}
   raise ValueError('Metadata table ID is already assigned')
  if query('SELECT 1 FROM sources WHERE table_id=%s',(table,)):raise ValueError('Metadata ID belongs to an existing source')
@@ -160,6 +163,9 @@ def register(plan):
  manifest['tables'].extend(transitions);manifest_path.write_text(json.dumps(manifest,indent=2))
  from erp.dictionary_schema import invalidate
  invalidate();sql_storage.invalidate();native.invalidate()
+ if plan['spec']['role']=='application' and plan['spec'].get('allowCreate'):
+  from install_create_tools import install as create_tools
+  create_tools([table])
  report={'table':table,'sqlName':plan['sqlName'],'explicitlyDefined':True,'interpretedFromData':False,'columns':len(plan['fields']),'dictionaryExtensions':[],'schemaAuthority':'standard dictionary plus relational SQL attributes','sourceTransitions':transitions,'screen':screen,'spec':plan['spec'],'fields':[{'code':f['code'],'name':f['name']} for f in plan['fields']]};(ROOT.parent/('native-registration-'+table+'.json')).write_text(json.dumps(report,indent=2));return report
 
 def main():

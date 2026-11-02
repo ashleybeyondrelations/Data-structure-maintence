@@ -12,12 +12,13 @@ class ToolbarTests(unittest.TestCase):
   self.assertEqual(frame_actions(browser['key_text'],{'group':'Z'},{},header=browser,tools=[tool],features={}),[])
   action=frame_actions(browser['key_text'],{'group':'Z'},{},header=browser,tools=[tool],features={'FEATURE':True})[0]
   self.assertEqual(action['kind'],'unavailable');self.assertTrue(action['requiresSelection']);self.assertEqual(action['shortcut'],'F2')
- def test_clone_is_distinct_from_blank_creation(self):
-  browser=row('AA9001MASTER');tool=row('AA9001MASTER02');tool['numbers'][8]='1';refs={tool['key_text']:{'frame_id':'AA9001MASTER','tab_id':''}}
-  clone=frame_actions(browser['key_text'],{'group':'Z'},refs,header=browser,tools=[tool])[0]
-  self.assertTrue(clone['copyOnCreate']);self.assertIsNotNone(clone['reason'])
-  tool['numbers'][10]='1';new=frame_actions(browser['key_text'],{'group':'Z'},refs,header=browser,tools=[tool])[0]
-  self.assertFalse(new['requiresSelection']);self.assertIsNone(new['reason']);self.assertEqual(new['recordOperation'],'new');self.assertEqual(new['persistence'],'on-save');self.assertNotIn('recordOperation',clone)
+ def test_java_copy_lookup_flag_does_not_turn_create_into_clone(self):
+  browser=row('AA9001MASTER');tool=row('AA9001MASTER02');tool['numbers'][8]='1';tool['strings'][9]='EDITAA9001MASTER'
+  registry=({'EDITAA9001MASTER':{'target':'AA9001MASTER'}},{'AA9001MASTER':{'key':'AA9001MASTER','group':'','hidden':False}})
+  with patch('erp.record_creation.registry',return_value=registry),patch('erp.record_creation.ds.definition',return_value={'role':'application','adapter':'record'}):
+   for flag in ['0','1']:
+    tool['numbers'][10]=flag;new=frame_actions(browser['key_text'],{'group':'Z'},{},header=browser,tools=[tool])[0]
+    self.assertFalse(new['copyOnCreate']);self.assertFalse(new['requiresSelection']);self.assertIsNone(new['reason']);self.assertEqual(new['recordOperation'],'new');self.assertEqual(new['offerCopyLookupInJava'],flag=='0')
  def test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection(self):
   action={'id':'EDIT','create':False,'requiresSelection':True,'containerKey':'AA9001MASTER'};route={'id':'ROUTE','table':'AA9001','frameActions':[action]}
   with self.assertRaises(PermissionError):resolve_launch(route,'FORGED',[],{})

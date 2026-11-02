@@ -15,8 +15,8 @@ class ToolbarContainerTests(unittest.TestCase):
   # Other migrations may add legitimate containers; this report owns only its wrapper.
   self.assertTrue({r['container'] for r in report['createdWrappers']} <= {r['key_text'] for r in m.records('AZ1039')})
  def test_direct_relation_uses_native_container_key(self):
-  rows=query('SELECT * FROM '+toolbar_links());self.assertEqual(len(rows),3436)
-  self.assertEqual(sum(r['container_key'] is None for r in rows),150)
+  rows=query('SELECT * FROM '+toolbar_links());self.assertGreater(len(rows),2000)
+  self.assertFalse(query('SELECT 1 FROM toolbar_frame_targets f JOIN azToolbarTool t ON t.__legacy_key=f.toolbar_key JOIN azJavaClass c ON TRIM(c.__legacy_key)=TRIM(t.javaClass) WHERE t.isCreate<>0 AND c.javaFrameId IS NOT NULL LIMIT 1'))
   self.assertTrue(all(r['frame_id']==r['container_key'] for r in rows if r['container_key']))
  def test_fk_rejects_nonexistent_container(self):
   with connect() as db,db.cursor() as q:

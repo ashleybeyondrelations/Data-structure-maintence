@@ -1,0 +1,5 @@
+PASS: real AZ1312/AZ1036 Create opens a blank native editor despite an existing selection; opening and cancelling insert no records.
+PASS: native Create allocates its SQL ID only on Save and returns to the filtered browser.
+PASS: the BDK Create toolbar opens its Java-compatible frame class and saves a new composite-key content record.
+PASS: the former web-only New container action now creates a container through the standard Java frame-class editor.
+PASS: native SQL confirms both inserts and the selected original remains unchanged.

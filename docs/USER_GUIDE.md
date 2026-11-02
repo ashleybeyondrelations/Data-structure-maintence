@@ -22,6 +22,9 @@ After creating a new container, reload the page and turn Studio mode on again be
 
 ## Browse and edit records
 
+**Create record** opens the table's configured editor with a blank record, even if a browser row is selected. Opening or cancelling the form inserts nothing; **Save** writes the new record. SQL-generated IDs are assigned on Save. This uses the same toolbar frame-class reference as Java. Specialized business creation commands retain their own behavior. A disabled Create explains when its editor or adapter is unavailable.
+
+
 Open a browser menu card. Use the search box, **Previous/Next**, selection checkboxes and the toolbar. Actions requiring a selection remain disabled until one is selected. Double-clicking a row runs its configured default action, which may be **Design screen** in an administration browser rather than ordinary record editing. **Preview** is a separate read-only view.
 
 **Columns** opens the visual browser/lookup column editor. Select a heading to change caption, width, alignment, wrapping, mask or decimals. Drag headings to reorder, resize their right edge, or use the detailed settings view. Hidden and available dictionary fields can be added from the library. Save updates the shared browser/lookup definition; it can affect every place using that definition. Undo changes before saving if you are only experimenting.
@@ -104,13 +107,8 @@ The view is saved for the signed-in user and browser route in **this browser tab
 
 ## Create a screen and attach fields
 
-![Existing table, container ID, title and Create design highlighted](images/12-new-container.png)
-
-This screenshot is a draft dialog; the example `GUIDE2` design was cancelled after capture.
-
-
-1. Open **Design and administration → Screen containers → New container**.
-2. Choose an existing, active registered table, a unique **Container ID** of up to six characters and a title. The full identity combines the six-character table ID and suffix, for example `AZ1791GUIDE1`.
+1. Open **Design and administration → Screen containers** and choose **Create record** on the normal toolbar. This opens the standard Container Frame form.
+2. Enter the module, table, unique container suffix (up to six characters), and description; Save. The full identity combines the six-character table ID and suffix, for example `AZ1791GUIDE1`. Return to the browser, select the new container and choose **Design screen**.
 3. Choose **New content frame**. Select the table, a unique frame suffix and title, and attach it as **Header** or **New tab**. A header uses the container's table. Tabs may use other tables, but their data relationship must already be supported.
 4. Select **Fields**, choose the dictionary table and search by full field ID or caption. Click a field to add it to the selected content region, or drag it to a position. Select it in **Objects & fields** to set label, control, enabled state, width, rows and coordinates. Use the position inputs' committed change/blur before moving on.
 5. Add panels with **Panel object**, and add existing frames by dragging the Frames library to the header/tab area. Content definitions may be shared: editing one changes every container that uses it.

@@ -1,0 +1,13 @@
+{
+  "toolChanges": 1047,
+  "added": 268,
+  "toolbars": 1039,
+  "specializedJavaActions": 11,
+  "missingEditors": [
+    {
+      "toolbar": "AZ9999MASTER",
+      "editor": "AZ9999MASTER",
+      "reason": "No editor container exists; Create remains visibly unavailable."
+    }
+  ]
+}

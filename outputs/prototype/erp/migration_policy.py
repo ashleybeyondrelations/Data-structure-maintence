@@ -53,7 +53,7 @@ def retired_relationship(field_id):
 def field_overrides(field_id):
  if field_id=='AA9088A009':return {'lookup':None,'enabled':False,'referenceKind':'execution_provenance','help':'Server-authored execution provenance; not a registered Java screen class.'}
  if field_id=='AZ1039A006':return {'lookup':None,'label':'Implementation container','referenceKind':'java_container_implementation','help':'Blank derives the implementation from this container; an alias does not redirect its BDK content.'}
- if field_id in {'AZ1036A004','AZ1036A005'}:return {'lookup':None,'enabled':False,'compatibilityOnly':True,'referenceKind':'retired_screen_class_target'}
+ if field_id=='AZ1036A005':return {'lookup':None,'enabled':False,'compatibilityOnly':True,'referenceKind':'retired_screen_class_target'}
  kind=retired_relationship(field_id)
  return {'lookup':None,'enabled':False,'compatibilityOnly':True,'retiredRelationship':kind,'default':{'expression':'','legacy':'','force':False}} if kind else {}
 

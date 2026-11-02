@@ -1,0 +1,9 @@
+test_all_active_bdk_toolbars_have_real_create_metadata (test_create_tools.CreateToolsTests.test_all_active_bdk_toolbars_have_real_create_metadata) ... ok
+test_missing_class_or_editor_is_disabled (test_create_tools.CreateToolsTests.test_missing_class_or_editor_is_disabled) ... ok
+test_real_class_launch_is_blank_and_does_not_insert (test_create_tools.CreateToolsTests.test_real_class_launch_is_blank_and_does_not_insert) ... ok
+test_specialized_java_creation_commands_are_preserved (test_create_tools.CreateToolsTests.test_specialized_java_creation_commands_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 44.087s
+
+OK

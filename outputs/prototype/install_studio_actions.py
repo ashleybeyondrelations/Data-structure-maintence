@@ -33,6 +33,7 @@ def install():
     header=headers.get(browser)
     if not header:raise ValueError('Missing editor catalog browser: '+browser)
     prefix=browser[:6]+(header['strings'][27].strip() or 'MASTER').ljust(6)
+    if key=='WEB:SCREEN:NEW' and any(r['key_text'].startswith(prefix) and float(r['numbers'][8] or 0) and r['strings'][9].strip().startswith('EDIT') for r in tools):continue
     if prefix not in toolbar_headers:
      toolbar=registrar.record('AZ1012',prefix);toolbar['strings'][0]=prefix;toolbar['strings'][1]='Web editor tools';registrar.put('AZ1012',toolbar);toolbar_headers.add(prefix)
     existing=next((r for r in tools if r['key_text'].startswith(prefix) and r['strings'][9].strip()==key),None)
