@@ -27,7 +27,7 @@ def install():
     for i,v in (s or {}).items():r['strings'][i]=v
     for i,v in (n or {}).items():r['numbers'][i]=str(v)
     reg.put(table,r);added.append(table+':'+key);return r
-   put('AZ1039',CONTAINER,{1:'Screen metadata editor',15:'WHEAD',39:'Z'},{1:3,15:1,16:1,22:1140,23:900})
+   put('AZ1039',CONTAINER,{1:'Details editor',15:'WHEAD',39:'Z'},{1:3,15:1,16:1,22:1140,23:900})
    for sid,title in [(HEADER,'Selected screen'),(PROPERTIES,'Screen properties'),(FIELDS,'Fields'),(OBJECTS,'Objects')]:put('AZ1033',sid,{1:title})
    for i,(sid,title) in enumerate([(PROPERTIES,'Screen properties'),(FIELDS,'Fields'),(OBJECTS,'Objects')],1):
     put('AZ1439',CONTAINER.ljust(12)+str(i*1000).zfill(6),{1:title,2:title,11:'AZ',12:'1033',13:sid[6:]},{0:i,7:13})
@@ -58,6 +58,10 @@ def install():
    from erp.app_surfaces import BINDINGS
    binding=BINDINGS.get('layoutDialog',{})
    for table,key,code,old,new in [
+    ('AZ1039',CONTAINER,'A001','Screen metadata editor','Details editor'),
+    ('AZ1039',BINDINGS.get('screenDesigner',{}).get('frame'),'A001','Screen container designer','GUI editor'),
+    ('AZ1033',BINDINGS.get('screenDesigner',{}).get('frame'),'A001','Screen container designer','GUI editor'),
+    ('AZ1339',BINDINGS.get('screenStudio',{}).get('buttons',{}).get('editContainer'),'A002','Edit container','Editor'),
     ('AZ1039',binding.get('frame'),'A001','Shape the generated screen','Edit screen metadata'),
     ('AZ1033',binding.get('frame'),'A001','Shape the generated screen','Edit screen metadata'),
     ('AZ1339',binding.get('buttons',{}).get('saveLayout'),'A002','Save metadata & render','Open metadata editor')]:

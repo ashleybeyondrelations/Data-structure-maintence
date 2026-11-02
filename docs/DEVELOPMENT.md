@@ -50,3 +50,7 @@ Validation: the broad run completed 375 tests with 374 passes and one missing Ja
 Browser regression: run `node tools/check_screen_metadata_editor.cjs` with a disposable studio account JSON (`username` and `password`) on stdin. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` if needed. The test uses the existing Site content frame `AA9001TABCTL`, opens the metadata editor from Edit layout, checks both child tabs and their selected-record versions, and does not save design changes.
 
 The earlier `java-frame-editor-gap-review.txt` is a checkpoint audit of the visual inspector and remains historical evidence; it does not measure the new SQL-defined property forms. Their AZ1033/AZ1333/AZ1633 dictionary coverage is checked by `test_screen_metadata_editor.py`.
+
+### Unified editor entry and switcher
+
+The single **Editor** button defaults to **GUI editor**. **Details editor** switches to the selected content frame's metadata properties; **GUI editor** returns to the same container and content frame. Switching requires saving current edits first. The original record/return callback is retained. Switch buttons are ordinary app surface metadata controls. The retired Edit layout picker is removed. Run the app-surfaces installer before the metadata-editor installer when restoring the earlier checkpoint. Checkbox/radio controls retain their original encoding when unchanged so opening a property tab does not falsely create unsaved changes. Regression coverage: `test_editor_switcher.cjs`, the updated browser walkthrough, and focused Python checks.

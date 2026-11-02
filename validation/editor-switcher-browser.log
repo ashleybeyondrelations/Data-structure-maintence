@@ -1,0 +1,4 @@
+GUI editor context verified
+Details child selections verified
+GUI editor context verified
+PASS: one Editor entry defaults to GUI; GUI/Details round trip retains container and child bindings; Back restores originating screen; no JavaScript errors.

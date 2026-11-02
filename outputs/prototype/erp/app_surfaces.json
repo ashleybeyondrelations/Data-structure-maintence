@@ -25,8 +25,8 @@
     "buttons": {
       "backToBrowser": "AZ1790U00003001000",
       "editContainer": "AZ1790U00003011000",
+      "detailsToGui": "AZ1790U00003012000",
       "refresh": "AZ1790U00003002000",
-      "design": "AZ1790U00003003000",
       "schema": "AZ1790U00003004000",
       "record": "AZ1790U00003005000",
       "generateMobile": "AZ1790U00003010000",
@@ -37,8 +37,9 @@
   },
   "screenDesigner": {
     "frame": "AZ1790U00004",
-    "title": "Screen container designer",
+    "title": "GUI editor",
     "buttons": {
+      "sdDetails": "AZ1790U00004015000",
       "sdBack": "AZ1790U00004001000",
       "sdUndo": "AZ1790U00004002000",
       "sdRedo": "AZ1790U00004003000",
@@ -93,10 +94,7 @@
   "layoutDialog": {
     "frame": "AZ1790U00008",
     "title": "Edit screen metadata",
-    "buttons": {
-      "closeLayout": "AZ1790U00008001000",
-      "saveLayout": "AZ1790U00008002000"
-    }
+    "buttons": {}
   },
   "schemaDialog": {
     "frame": "AZ1790U00009",

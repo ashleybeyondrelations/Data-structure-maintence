@@ -83,12 +83,12 @@ function writeTypedValue(f,input,value,display){
  }else if(input.tagName==='SELECT'){
   if(value!==null&&value!==undefined&&![...input.options].some(o=>o.value===String(value))){const o=el('option','',String(value)+' (current)');o.value=String(value);input.append(o);}input.value=value??'';
  }else input.value=['integer','decimal'].includes(spec.kind)?formatNumeric(value,spec):value??'';
- input._rendered=input.value;
+ input._rendered=input.value;input._renderedChecked=input.checked;
 }
 function readTypedValue(f,input){
  const spec=controlSpec(f);if(['static','action','unsupported'].includes(spec.kind)||input.readOnly&&spec.kind!=='text')return undefined;
  input.setCustomValidity?.('');input.removeAttribute('aria-invalid');
- if(['boolean','radio'].includes(spec.kind))return input.checked;
+ if(['boolean','radio'].includes(spec.kind))return input.checked===input._renderedChecked?input._raw:input.checked;
  if(input.validity?.badInput){input.setCustomValidity('Enter a valid '+spec.kind+'.');input.setAttribute('aria-invalid','true');throw Error(f.label+': '+input.validationMessage);}
  if(input.value===input._rendered)return input._raw;
  try{

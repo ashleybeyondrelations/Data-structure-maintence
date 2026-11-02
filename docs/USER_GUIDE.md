@@ -12,7 +12,7 @@ Sign in with your existing User ID and password. Login uses the normal screen re
 
 **Applications** opens the menu root. The application shortcuts include **BDK menus**, **Workflow**, and **Design and administration**. Menu cards open another menu or a record browser. Browser cards retain the list/hamburger icon even when unavailable; grey disabled cards show their reason. Use breadcrumbs or **Parent menu** to go up, and the menu search to find tasks.
 
-**Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Edit container** opens the visual designer for the current container. **Edit layout** opens a screen picker, then the standard, metadata-defined **Screen metadata editor** (`AZ1033WEBMET`). **Edit container** remains the custom drag-and-drop editor.
+**Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Editor** opens the **GUI editor** for the current container. Its **Details editor** button switches to the standard metadata-defined property editor (`AZ1033WEBMET`); **GUI editor** switches back. Save changes before switching views. Older screenshots show the former **Edit container** and **Edit layout** labels.
 
 ![Studio mode, screen search and application menus highlighted](images/02-navigation.png)
 
@@ -140,7 +140,7 @@ The example exercise uses `AZ1791A099`, SQL name `guide_note`, type `VARCHAR`, m
 
 1. Open **Guide field maintenance** and choose **New**. Enter Module `AZ`, Table `1791`, Field `A099`, Description `Guide note`, SQL Name `guide_note`, SQL Type `VARCHAR`, Maximum length `80`, Precision `0`. Save and verify a successful database-save message. If a lookup shows an existing field, do not reuse its ID.
 2. Open the Parent test screen (`AZ1791MASTER`) in Studio. Choose **SQL projection**. The current dialog still uses old “view” wording; its service reconciles a native base table. The dialog currently shows the existing CREATE TABLE statement and mapped-field count, not the proposed ALTER steps. For this tested optional-field exercise, choose **Apply generated view** and verify **Native schema verified; 1 changes applied.** General schema work needs better plan visibility; do not use this dialog to guess at incompatible changes. Existing-table changes that require backfills, renames, key changes or incompatible types are blocked and require an explicit migration.
-3. Open **Edit container**, select the desired content frame and choose **Fields**, table `AZ1791`. Search `AZ1791A099` and add **Guide note**. Position it and Save design. Return to the normal form and choose **Refresh** to load the new control; the current return action can restore the prior form definition.
+3. Open **Editor**, select the desired content frame and choose **Fields**, table `AZ1791`. Search `AZ1791A099` and add **Guide note**. Position it and Save design. Return to the normal form and choose **Refresh** to load the new control; the current return action can restore the prior form definition.
 4. Create/open a Parent test record, enter a value in Guide note and Save. Reopen the same record and verify the value remains. This is the check that proves both the screen binding and physical SQL persistence.
 
 ![Native SQL table definition and schema action highlighted](images/10-native-schema.png)
@@ -153,7 +153,7 @@ This procedure extends an already registered table with an optional scalar field
 
 ## Tabs, child lists and mobile layouts
 
-In Edit container, select a tab to see its child lists and **Add child list** from a registered lookup. Select a list to edit title, lookup, visibility and geometry. Its inspector shows the parent relationship and child editor; it can open the shared lookup column editor or the child container and return. New child bindings require a complete unambiguous parent relationship. Dragging/resizing list objects and their containing panels supports Undo.
+In the GUI editor, select a tab to see its child lists and **Add child list** from a registered lookup. Select a list to edit title, lookup, visibility and geometry. Its inspector shows the parent relationship and child editor; it can open the shared lookup column editor or the child container and return. New child bindings require a complete unambiguous parent relationship. Dragging/resizing list objects and their containing panels supports Undo.
 
 The running form offers **Automatic / Desktop / Mobile**. Automatic chooses a layout on launch; resizing an already open form does not automatically replace it. Mode switches preserve the record key and reject unsaved changes. If no mobile alternate exists, authorized designers can generate one. In the container editor, **Create mobile version** creates and links a separate initial layout, stacking horizontal groups vertically. Review the result; existing alternates are not overwritten.
 
@@ -165,7 +165,7 @@ The running form offers **Automatic / Desktop / Mobile**. Automatic chooses a la
 
 ### Edit screen, field, and object properties
 
-In Studio mode, open a screen and select **Edit layout**. Choose the content screen in the picker, then **Open metadata editor**. The editor itself is defined in the ordinary screen tables and uses the standard renderer and Save command.
+In Studio mode, open a screen and select **Editor**. In the GUI editor, select the content frame or a control within it and press **Details editor**. The editor itself is defined in the ordinary screen tables and uses the standard renderer and Save command.
 
 - **Screen properties** edits the selected AZ1033 record. The header identifies its module, table, and screen; its description is editable there.
 - **Fields** lists AZ1333 records belonging to that screen. Select a row to load its properties below the lookup. Until a row is selected, its property controls are disabled.
@@ -173,4 +173,4 @@ In Studio mode, open a screen and select **Edit layout**. Choose the content scr
 
 Property labels include dictionary codes such as `N027`. These are the shared metadata used by web and Java emitters. Coordinates retain their character/line units and pixel tweak properties; zero/blank values may mean inheritance. Java hooks and other Java-only settings remain metadata and do not become executable Java in the web app. `N061` unpins both the label and description. This editor exposes the declared AZ1033/AZ1333/AZ1633 properties; it does not yet cover all container, tab, font-catalog, and button metadata from the wider Java gap review.
 
-Use **Save** before selecting a different child record. The standard writer changes edited properties and checks record versions. **Back to …** returns to the originating screen; use **Refresh** there to load the changed design. The editor does not remove any older web layout overrides, which can still take precedence in web rendering. Keep using **Edit container** for dragging and visual layout work.
+Use **Save** before selecting a different child record. The standard writer changes edited properties and checks record versions. **Back to …** returns to the originating screen; use **Refresh** there to load the changed design. The editor does not remove any older web layout overrides, which can still take precedence in web rendering. Press **GUI editor** to return to dragging and visual layout work. Save changes before switching in either direction; switching with unsaved changes shows a save-first message.
