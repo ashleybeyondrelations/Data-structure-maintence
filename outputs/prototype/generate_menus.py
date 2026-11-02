@@ -64,7 +64,7 @@ def panel_pages(name,groups,owners,entries):
  """Persist panel destinations and explicit links; layout-only wrappers stay groups."""
  by_id={g['id']:g for g in groups};direct={key for key in owners.values() if key in by_id}
  promoted={g['id'] for g in groups if g['title'] or g['id'] in direct}
- # Workflow's colored panels have no captions in Java; author readable page titles.
+ # Workflo's colored panels have no captions in Java; author readable page titles.
  workflow_titles={'jPanel2':'Sales and customer service','jPanel3':'Order processing and shipping','jPanel1':'Accounting and operations','jPanel4':'Quick entry','jPanel6':'Application menus','jPanel7':'Customer service','jPanel5':'Setup and reference data'}
  def parent_page(key):
   seen=set()
@@ -119,7 +119,7 @@ def build():
  nodes.append(node('JAVA:categories','page','Other Java menus','JAVA:Workflow3'))
  nodes.append(node('APP:ROOT','page','Applications','APP:ROOT',source='app'))
  nodes.append(node('APP:BDK','menu','BDK menus','APP:ROOT',menu=root,source='app',order=0))
- nodes.append(node('JAVA:entry','menu','Workflow','APP:ROOT',menu='JAVA:Workflow3',source='app',order=1))
+ nodes.append(node('JAVA:entry','menu','Workflo','APP:ROOT',menu='JAVA:Workflow3',source='app',order=1))
  nodes.append(node('JAVA:other','menu','Other Java menus','JAVA:Workflow3',menu='JAVA:categories',order=-1,source='app'))
  for i,(name,(title,permission,feature)) in enumerate(CLASSES.items()):
   if name=='Workflow3':continue

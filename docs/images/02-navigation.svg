@@ -23,5 +23,5 @@
 <circle cx="35" cy="858" r="11" fill="#7552a2"/>
 <text x="35" y="863" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">3</text>
 <text x="55" y="863" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Application menus</text>
-<text x="55" y="883" font-family="DejaVu Sans" font-size="13" fill="#334155">Open BDK, Workflow, or Design and administration.</text>
+<text x="55" y="883" font-family="DejaVu Sans" font-size="13" fill="#334155">Open BDK, Workflo, or Design and administration.</text>
 </svg>
