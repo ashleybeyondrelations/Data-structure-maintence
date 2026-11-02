@@ -1,0 +1,425 @@
+{
+  "AZ1033": {
+    "A000": [
+      "generator: references/bdk-generators/AZJFRM04.BBR:BASIC 0510"
+    ],
+    "A001": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 0915"
+    ],
+    "A025": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 0269"
+    ],
+    "A026": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 0602"
+    ],
+    "A027": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 2720"
+    ],
+    "A028": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 2890"
+    ],
+    "A029": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 0368"
+    ],
+    "A077": [
+      "generator: references/bdk-generators/AZJFRM00.BBR:BASIC 5685"
+    ],
+    "A078": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 0602"
+    ],
+    "A079": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 2720"
+    ],
+    "A080": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 2890"
+    ],
+    "A081": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 0368"
+    ],
+    "N009": [
+      "generator: references/bdk-generators/AZJFRM.BBR:BASIC 1525"
+    ],
+    "N012": [
+      "generator: references/bdk-generators/AZJFRM37.BBR:BASIC 1530"
+    ],
+    "N013": [
+      "generator: references/bdk-generators/AZJFRM37.BBR:BASIC 1530"
+    ],
+    "N014": [
+      "generator: references/bdk-generators/AZJFRM37.BBR:BASIC 1535"
+    ],
+    "N015": [
+      "generator: references/bdk-generators/AZJFRM37.BBR:BASIC 1535"
+    ],
+    "N016": [
+      "generator: references/bdk-generators/AZJFRM37.BBR:BASIC 1530"
+    ],
+    "N017": [
+      "generator: references/bdk-generators/AZJFRM37.BBR:BASIC 1535"
+    ],
+    "N028": [
+      "generator: references/bdk-generators/AZJFRM.BBR:BASIC 2840"
+    ]
+  },
+  "AZ1333": {
+    "A000": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0175"
+    ],
+    "A001": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 1535"
+    ],
+    "A002": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0130"
+    ],
+    "A003": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0130"
+    ],
+    "A004": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0135"
+    ],
+    "A005": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 1665"
+    ],
+    "A008": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4030"
+    ],
+    "A011": [
+      "generator: references/bdk-generators/AZJFRM04.BBR:BASIC 0540"
+    ],
+    "A025": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4220"
+    ],
+    "A030": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0355"
+    ],
+    "A031": [
+      "generator: references/bdk-generators/AZJFRM4C.BBR:BASIC 8355"
+    ],
+    "A032": [
+      "generator: references/bdk-generators/AZJFRM4C.BBR:BASIC 8045"
+    ],
+    "A040": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1540"
+    ],
+    "A041": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1540"
+    ],
+    "A042": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 7560"
+    ],
+    "A043": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0305"
+    ],
+    "A044": [
+      "generator: references/bdk-generators/AZJFRM4B.BBR:BASIC 4130"
+    ],
+    "A045": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0215"
+    ],
+    "A048": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 8710"
+    ],
+    "A050": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 1065"
+    ],
+    "A051": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 1070"
+    ],
+    "A052": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 1075"
+    ],
+    "A053": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 1015"
+    ],
+    "A054": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1318"
+    ],
+    "A055": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 2060"
+    ],
+    "A056": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 2065"
+    ],
+    "A057": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 2070"
+    ],
+    "A058": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 2015"
+    ],
+    "A059": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1298"
+    ],
+    "A060": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 3060"
+    ],
+    "A061": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 3065"
+    ],
+    "A062": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 3070"
+    ],
+    "A063": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 3015"
+    ],
+    "A064": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1362"
+    ],
+    "A068": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 8115",
+      "web runtime: related key module"
+    ],
+    "A069": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 8115",
+      "web runtime: related key table"
+    ],
+    "A088": [
+      "generator: references/bdk-generators/AZJFRM.BBR:BASIC 9910"
+    ],
+    "A090": [
+      "web runtime: rendered-screen help"
+    ],
+    "N001": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0425"
+    ],
+    "N002": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0430"
+    ],
+    "N003": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4040"
+    ],
+    "N004": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 7155"
+    ],
+    "N005": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 7155"
+    ],
+    "N007": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0345"
+    ],
+    "N008": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0350"
+    ],
+    "N009": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 10105"
+    ],
+    "N012": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0330"
+    ],
+    "N013": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0335"
+    ],
+    "N015": [
+      "web runtime: label visibility"
+    ],
+    "N017": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 1085"
+    ],
+    "N020": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1780"
+    ],
+    "N022": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0440"
+    ],
+    "N023": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0445"
+    ],
+    "N025": [
+      "web runtime: input visibility"
+    ],
+    "N027": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 2080"
+    ],
+    "N028": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4050"
+    ],
+    "N029": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4055"
+    ],
+    "N032": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0455"
+    ],
+    "N033": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0460"
+    ],
+    "N035": [
+      "web runtime: description visibility"
+    ],
+    "N037": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 3080"
+    ],
+    "N038": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0300"
+    ],
+    "N039": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 6020"
+    ],
+    "N047": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4060"
+    ],
+    "N052": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0320",
+      "web runtime: field enabled"
+    ],
+    "N055": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 0975",
+      "web runtime: ignored control"
+    ],
+    "N057": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 8335"
+    ],
+    "N061": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 4035"
+    ],
+    "N062": [
+      "web runtime: related read cancellation"
+    ],
+    "N066": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 4025"
+    ],
+    "N067": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 4130",
+      "web runtime: lookup availability"
+    ],
+    "N068": [
+      "generator: references/bdk-generators/AZJAVA46.BBR:BASIC 0375"
+    ],
+    "N069": [
+      "generator: references/bdk-generators/AZJFRM30.BBR:BASIC 3330"
+    ],
+    "N070": [
+      "Java: rise/editAP3010MASTER.java:5785",
+      "Java: rise/editAP3011MASTER.java:1348",
+      "Java: rise/editAP3012MASTER.java:1423",
+      "Java: rise/editAP3013MASTER.java:1288"
+    ],
+    "N071": [
+      "generator: references/bdk-generators/AZJFRM4C.BBR:BASIC 2365"
+    ],
+    "N072": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1472"
+    ],
+    "N073": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1458"
+    ],
+    "N088": [
+      "generator: references/bdk-generators/AZJFRM.BBR:BASIC 9910"
+    ],
+    "N090": [
+      "web runtime: web absolute input X"
+    ],
+    "N091": [
+      "web runtime: web absolute input Y"
+    ],
+    "N092": [
+      "web runtime: web label X"
+    ],
+    "N093": [
+      "web runtime: web label Y"
+    ],
+    "N094": [
+      "web runtime: web description X"
+    ],
+    "N095": [
+      "web runtime: web description Y"
+    ],
+    "N096": [
+      "web runtime: web absolute position flag"
+    ],
+    "A007": [
+      "web runtime: input mask"
+    ],
+    "A013": [
+      "web runtime: vertical panel membership"
+    ],
+    "A014": [
+      "web runtime: horizontal panel membership"
+    ]
+  },
+  "AZ1633": {
+    "A000": [
+      "generator: references/bdk-generators/AZJFRM04.BBR:BASIC 0640"
+    ],
+    "A001": [
+      "generator: references/bdk-generators/AZJFRM4C.BBR:BASIC 0705"
+    ],
+    "A008": [
+      "generator: references/bdk-generators/AZJFRM2A.BBR:BASIC 8820"
+    ],
+    "A010": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 8020"
+    ],
+    "A011": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 2070"
+    ],
+    "A012": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 8020"
+    ],
+    "A014": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 1095",
+      "web runtime: child editor screen"
+    ],
+    "A024": [
+      "generator: references/bdk-generators/AZJFRM.BBR:BASIC 9925"
+    ],
+    "N000": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 6030"
+    ],
+    "N001": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 6040"
+    ],
+    "N002": [
+      "generator: references/bdk-generators/AZJFRM2A.BBR:BASIC 8230"
+    ],
+    "N003": [
+      "generator: references/bdk-generators/AZJFRM2C.BBR:BASIC 6045"
+    ],
+    "N005": [
+      "generator: references/bdk-generators/AZJFRM04.BBR:BASIC 0655"
+    ],
+    "N006": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 2130"
+    ],
+    "N007": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 2130"
+    ],
+    "N015": [
+      "generator: references/bdk-generators/AZJFRM2A.BBR:BASIC 8215"
+    ],
+    "N016": [
+      "generator: references/bdk-generators/AZJFRM1A.BBR:BASIC 2110"
+    ],
+    "N017": [
+      "generator: references/bdk-generators/AZJFRM1C.BBR:BASIC 2130"
+    ],
+    "N020": [
+      "web runtime: hidden object"
+    ],
+    "N024": [
+      "generator: references/bdk-generators/AZJFRM.BBR:BASIC 9925"
+    ],
+    "N090": [
+      "web runtime: web absolute X"
+    ],
+    "N091": [
+      "web runtime: web absolute Y"
+    ],
+    "N096": [
+      "web runtime: web absolute position flag"
+    ],
+    "A003": [
+      "web runtime: panel title"
+    ],
+    "A004": [
+      "web runtime: title alignment"
+    ],
+    "A005": [
+      "web runtime: bottom title"
+    ],
+    "A006": [
+      "web runtime: bottom alignment"
+    ],
+    "A013": [
+      "web runtime: child default command"
+    ]
+  }
+}

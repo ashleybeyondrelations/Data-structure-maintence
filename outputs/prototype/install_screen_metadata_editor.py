@@ -6,14 +6,14 @@ from erp import metadata as m,frames,native,beans,navigation,dictionary_schema
 from erp.db import connect
 from erp.controls import text
 from register_native import Registrar
-from erp.details_properties import FIELD_GROUPS,OBJECT_GROUPS,group,enabled,help_content,evidence
+from erp.details_properties import FIELD_GROUPS,OBJECT_GROUPS,group,enabled,help_content,evidence,used
 CONTAINER='AZ1033WEBMET'
 HEADER='AZ1033WHEAD';PROPERTIES='AZ1033WPROPS';FIELDS='AZ1033WFLDS';OBJECTS='AZ1033WOBJS'
 TABLES=['AZ1039','AZ1439','AZ1033','AZ1333','AZ1633','AZ1003','AZ1004','AZ1303']
 
 def editable(table):
  spec=dictionary_schema.definition(table)
- return sorted([c for c in spec['columns'] if c['binding']['kind'] in ['strings','numbers'] and c['code']!='A000' and not c['readOnly'] and not c['sensitive']],key=lambda c:c['code'])
+ return sorted([c for c in spec['columns'] if c['binding']['kind'] in ['strings','numbers'] and c['code']!='A000' and not c['readOnly'] and not c['sensitive'] and used(table,c['code'])],key=lambda c:c['code'])
 
 def install():
  added=[]
@@ -34,22 +34,29 @@ def install():
    for ordinal,sid,title,order in [(1000,PROPERTIES,'Screen properties',20),(2000,FIELDS,'Fields',0),(3000,OBJECTS,'Objects',7)]:
     key=CONTAINER.ljust(12)+str(ordinal).zfill(6);row=put('AZ1439',key,{1:title,2:title,11:'AZ',12:'1033',13:sid[6:]},{0:order,7:13})
     if float(row['numbers'][0] or 0)!=order:row['numbers'][0]=str(order);reg.put('AZ1439',row,replace=True)
+   control_rows={}
    def control(sid,ordinal,table,code,label,x,y,enabled=True):
     dictionary=m.records('AZ1002',keys=[table+code])[0]
     kind='CHECKB' if text(dictionary,16).upper() in ['BOOLEAN','BOOL'] else (text(dictionary,29) or 'INPUTE')
     key=sid.ljust(12)+str(ordinal*100).zfill(6)
-    existing=m.records('AZ1333',prefix=sid.ljust(12))
+    if sid not in control_rows:control_rows[sid]=m.records('AZ1333',prefix=sid.ljust(12))
+    existing=control_rows[sid]
     bound=next((r for r in existing if text(r,2)+text(r,3)+text(r,4)==table+code),None)
     if bound:key=bound['key_text']
     elif any(r['key_text']==key for r in existing):
      key=sid.ljust(12)+str(max([int(r['key_text'][12:]) for r in existing]+[0])+100).zfill(6)
-     x=0;y=max([float(r['numbers'][2] or 0)*19 for r in existing]+[0])+57
     row=put('AZ1333',key,{1:label,8:label,2:table[:2],3:table[2:],4:code,30:kind}, {1:(x+240)//8,2:y//19,22:(x+240)%8,23:y%19,7:x//8,8:y//19,12:x%8,13:y%19,3:30,35:1,52:int(enabled),61:1})
     updates={}
+    if sid in ['AZ1033WPROPS']+['AZ1033'+suffix for suffix,title in FIELD_GROUPS+OBJECT_GROUPS]:
+     # Standard writer reconciles web absolute positions from these grid edits.
+     target={'N001':str((x+240)//8),'N002':str(y//19),'N007':str(x//8),'N008':str(y//19),'N055':'0'}
+     for code,value in target.items():
+      if float(row['numbers'][int(code[1:])] or 0)!=float(value):updates[code]=value
     if text(row,30)=='INPUTE' and kind!='INPUTE':updates['A030']=kind
     if not enabled and str(row['numbers'][52]) not in ['0','0.0']:updates['N052']='0'
     if updates:
-     plan=beans.definition('AZ1333');locked=beans.read(plan,key,q);beans.write(plan,key,updates,beans.version(locked),q)
+     plan=beans.definition('AZ1333');locked=beans.read(plan,key,q);beans.write(plan,key,updates,beans.version(locked),q);row=beans.read(plan,key,q)
+    control_rows[sid]=[r for r in existing if r['key_text']!=key]+[row]
     return row
    for i,code in enumerate(['C000','C001','C002','A001'],1):control(HEADER,i,'AZ1033',code,{'C000':'Module','C001':'Table','C002':'Screen','A001':'Description'}[code],0,(i-1)*38,code=='A001')
    for sid,table in [(PROPERTIES,'AZ1033'),(FIELDS,'AZ1333'),(OBJECTS,'AZ1633')]:
@@ -76,6 +83,21 @@ def install():
     key=sid.ljust(12)+'001000';plan=beans.definition('AZ1633');row=beans.read(plan,key,q)
     if not str(beans.value(row,plan['fields']['A014']) or '').strip():beans.write(plan,key,{'A014':'WEBMET'},beans.version(row),q)
    refs=evidence()
+   # Retire unused and moved controls before rebuilding compact active groups.
+   managed=['WPROPS','WBIND','WPLACE','WLABEL','WSTYLE','WBEHAV','WHOOK','WOBIND','WOPOS','WOSTYL']
+   for suffix in managed:
+    for row in m.records('AZ1333',prefix=('AZ1033'+suffix).ljust(12)):
+     table=text(row,2)+text(row,3);code=text(row,4)
+     if table not in ['AZ1033','AZ1333','AZ1633']:continue
+     active=used(table,code) and (suffix=='WPROPS' or group(table,code)==suffix)
+     if bool(float(row['numbers'][55] or 0))==active:
+      row['numbers'][55]='0' if active else '1';reg.put('AZ1333',row,replace=True)
+   for container in [CONTAINER,'AZ1333WEBMET','AZ1633WEBMET']:
+    for row in m.records('AZ1439',prefix=container.ljust(12)):
+     suffix=text(row,13)
+     if suffix in ['WBIND','WPLACE','WLABEL','WSTYLE','WBEHAV','WHOOK','WOBIND','WOPOS','WOSTYL'] and not float(row['numbers'][44] or 0):
+      row['numbers'][44]='1';reg.put('AZ1439',row,replace=True)
+
    # Retain old flat property controls as ignored metadata rather than losing custom values.
    for sid,table in [(FIELDS,'AZ1333'),(OBJECTS,'AZ1633'),('AZ1333WEBMET','AZ1333'),('AZ1633WEBMET','AZ1633')]:
     for row in m.records('AZ1333',prefix=sid.ljust(12)):
@@ -88,9 +110,10 @@ def install():
      sid='AZ1033'+suffix;put('AZ1033',sid,{1:title})
      for container,position,sequence in [(CONTAINER,offset+index*1000,order+index),(table+'WEBMET',(index+1)*1000,index)]:
       key=container.ljust(12)+str(position).zfill(6)
-      put('AZ1439',key,{1:title,2:title,11:'AZ',12:'1033',13:suffix},{0:sequence,7:13})
+      row=put('AZ1439',key,{1:title,2:title,11:'AZ',12:'1033',13:suffix},{0:sequence,7:13})
+      row['strings'][1]=title;row['strings'][2]=title;row['strings'][13]=suffix;row['numbers'][0]=str(sequence);row['numbers'][44]='0';reg.put('AZ1439',row,replace=True)
      for ordinal,column in enumerate(buckets[suffix],1):
-      row=control(sid,ordinal,table,column['code'],column['label']+' ['+column['code']+']',(ordinal-1)%2*550,(ordinal-1)//2*114,enabled(table,column['code']))
+      row=control(sid,ordinal,table,column['code'],column['label']+' ['+column['code']+']',(ordinal-1)%2*550,(ordinal-1)//2*57,enabled(table,column['code']))
       description=help_content(table,column,refs)
       if text(row,90)!=description:
        if len(row['strings'])<=90:row['strings'].extend(['']*(91-len(row['strings'])))

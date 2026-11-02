@@ -1,9 +1,20 @@
 """Logical Details property groups and generator-backed authoring help."""
 import csv
+import json
+from functools import lru_cache
 from pathlib import Path
-FIELD_GROUPS=[('WBIND','Field binding'),('WPLACE','Field position'),('WLABEL','Label & description'),('WSTYLE','Appearance'),('WBEHAV','Defaults & behavior'),('WHOOK','Java & routines')]
-OBJECT_GROUPS=[('WOBIND','Object binding'),('WOPOS','Object position'),('WOSTYL','Object appearance')]
+FIELD_GROUPS=[('WBIND','Binding'),('WPLACE','Position & size'),('WLABEL','Labels & appearance'),('WBEHAV','Behavior & Java')]
+OBJECT_GROUPS=[('WOBIND','Object binding'),('WOPOS','Position & appearance')]
+@lru_cache(maxsize=1)
+def usage():
+ return json.loads(Path(__file__).with_name('details_usage.json').read_text())
+def used(table,code):
+ return code in usage().get(table,{})
 def group(table,code):
+ result=legacy_group(table,code)
+ return {'WSTYLE':'WLABEL','WHOOK':'WBEHAV','WOSTYL':'WOPOS'}.get(result,result)
+
+def legacy_group(table,code):
  i=int(code[1:])
  if table=='AZ1633':
   if code in ['A003','A004','A005','A006','A007','A008'] or code.startswith('N') and i in [4,6,7,8,9,10,15,16,17,18,19,20]:return 'WOSTYL'

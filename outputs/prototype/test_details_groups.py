@@ -23,5 +23,17 @@ class DetailsGroupTests(unittest.TestCase):
    child=frames.definition(table+'WEBMET');self.assertEqual([p['screen'] for p in child['panels']],['AZ1033'+suffix for suffix,title in groups])
    self.assertTrue(all('AZ1033'+suffix in definition['screens'] for suffix,title in groups))
  def test_generator_help_distinguishes_web_pixels_and_java_grid(self):
-  columns={c['code']:c for c in editable('AZ1333')};refs=evidence()
+  from erp.dictionary_schema import definition
+  columns={c['code']:c for c in definition('AZ1333')['columns']};refs=evidence()
   self.assertIn('column × 8',help_content('AZ1333',columns['N001'],refs));self.assertIn('row × 19',help_content('AZ1333',columns['N002'],refs));self.assertIn('Web-only',help_content('AZ1333',columns['N090'],refs));self.assertIn('Java pixel tweak',help_content('AZ1333',columns['N022'],refs))
+
+ def test_compact_groups_hide_unused_controls_and_keep_web_extensions(self):
+  self.assertEqual(len(FIELD_GROUPS),4);self.assertEqual(len(OBJECT_GROUPS),2)
+  fields={c['code'] for c in editable('AZ1333')};objects={c['code'] for c in editable('AZ1633')}
+  self.assertNotIn('N019',fields);self.assertNotIn('N011',objects)
+  self.assertTrue({'A013','A014','A090','N090','N091','N096'}<=fields)
+  for suffix,title in FIELD_GROUPS+OBJECT_GROUPS:
+   rows=[r for r in m.records('AZ1333',prefix=('AZ1033'+suffix).ljust(12)) if not float(r['numbers'][55] or 0)]
+   positions=[(int(float(r['numbers'][1])),int(float(r['numbers'][2]))) for r in rows]
+   self.assertEqual(len(set(positions)),len(rows))
+   levels=sorted({y for x,y in positions});self.assertEqual(levels,list(range(0,3*len(levels),3)))
