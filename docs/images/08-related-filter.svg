@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1230" height="940" viewBox="0 0 1230 940">
+<rect width="1230" height="940" fill="white"/>
+<image width="1230" height="712" xlink:href="raw/08-related-filter.jpg"/>
+<rect x="90.5" y="238.34375" width="271" height="27" rx="6" fill="#c45112" fill-opacity="0.04" stroke="none"/><line x1="90.5" y1="238.34375" x2="361.5" y2="238.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="361.5" y1="238.34375" x2="361.5" y2="265.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="265.34375" x2="361.5" y2="265.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="238.34375" x2="90.5" y2="265.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/>
+<circle cx="100.5" cy="230.34375" r="12" fill="#c45112" stroke="white" stroke-width="2"/>
+<text x="100.5" y="235.34375" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">1</text>
+<rect x="411.5" y="193.546875" width="776" height="118" rx="6" fill="#007c91" fill-opacity="0.04" stroke="none"/><line x1="411.5" y1="193.546875" x2="1187.5" y2="193.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="1187.5" y1="193.546875" x2="1187.5" y2="311.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="411.5" y1="311.546875" x2="1187.5" y2="311.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="411.5" y1="193.546875" x2="411.5" y2="311.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/>
+<circle cx="421.5" cy="185.546875" r="12" fill="#007c91" stroke="white" stroke-width="2"/>
+<text x="421.5" y="190.546875" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">2</text>
+<rect x="1102.921875" y="628.4375" width="86.578125" height="42.5" rx="6" fill="#7552a2" fill-opacity="0.04" stroke="none"/><line x1="1102.921875" y1="628.4375" x2="1189.5" y2="628.4375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="1189.5" y1="628.4375" x2="1189.5" y2="670.9375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="1102.921875" y1="670.9375" x2="1189.5" y2="670.9375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="1102.921875" y1="628.4375" x2="1102.921875" y2="670.9375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/>
+<circle cx="1112.921875" cy="620.4375" r="12" fill="#7552a2" stroke="white" stroke-width="2"/>
+<text x="1112.921875" y="625.4375" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">3</text>
+<line x1="0" x2="1230" y1="712" y2="712" stroke="#cbd5e1"/>
+<text x="24" y="745" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#17383a">Filter Child rows using the Parent name</text>
+<circle cx="35" cy="774" r="11" fill="#c45112"/>
+<text x="35" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">1</text>
+<text x="55" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Follow the path</text>
+<text x="55" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Child records → Parent id → Parent test records.</text>
+<circle cx="650" cy="774" r="11" fill="#007c91"/>
+<text x="650" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">2</text>
+<text x="670" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Parent name, not Child name</text>
+<text x="670" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">The field path identifies which Name is being tested.</text>
+<circle cx="35" cy="850" r="11" fill="#7552a2"/>
+<text x="35" y="855" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">3</text>
+<text x="55" y="855" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Apply the related filter</text>
+<text x="55" y="875" font-family="DejaVu Sans" font-size="13" fill="#334155">Show Child records whose Parent name contains Alpha.</text>
+</svg>

@@ -1,0 +1,479 @@
+[
+  {
+    "name": "02-navigation",
+    "title": "Navigate and switch on Studio",
+    "highlights": [
+      {
+        "height": 36,
+        "selector": "#studioNav",
+        "text": "Adds design tools without changing your current task.",
+        "title": "Studio mode",
+        "width": 226,
+        "x": 19,
+        "y": 175
+      },
+      {
+        "height": 40,
+        "selector": "#screenSearch",
+        "text": "Search by full screen ID or caption.",
+        "title": "Find a screen",
+        "width": 226,
+        "x": 19,
+        "y": 334.5
+      },
+      {
+        "height": 107,
+        "selector": "#menuCards",
+        "text": "Open BDK, Workflow, or Design and administration.",
+        "title": "Application menus",
+        "width": 944,
+        "x": 300,
+        "y": 262
+      }
+    ]
+  },
+  {
+    "name": "03-record-browser",
+    "title": "Browse records and open Filter & sort",
+    "highlights": [
+      {
+        "height": 41,
+        "selector": "#browserToolbar",
+        "text": "Select a row for Edit, or choose New record.",
+        "title": "Record actions",
+        "width": 887,
+        "x": 321,
+        "y": 312
+      },
+      {
+        "height": 40,
+        "selector": "#browserSearch",
+        "text": "Text search stays active alongside advanced filters.",
+        "title": "Quick search",
+        "width": 360,
+        "x": 321,
+        "y": 395
+      },
+      {
+        "height": 38,
+        "selector": "#browserQueryButton",
+        "text": "Build your own conditions and ordering.",
+        "title": "Filter & sort",
+        "width": 89.34375,
+        "x": 796.359375,
+        "y": 396
+      },
+      {
+        "height": 38,
+        "selector": "#browserColumns",
+        "text": "Edit the shared browser column layout.",
+        "title": "Columns",
+        "width": 75.359375,
+        "x": 701,
+        "y": 396
+      }
+    ]
+  },
+  {
+    "name": "04-filter-sort",
+    "title": "Build filters and set sort priority",
+    "highlights": [
+      {
+        "height": 34.5,
+        "selector": ".query-mode",
+        "text": "Add filter or Add sort, then pick a field below.",
+        "title": "Choose an action",
+        "width": 265,
+        "x": 93.5,
+        "y": 165.046875
+      },
+      {
+        "height": 232,
+        "selector": "#queryRuleRows",
+        "text": "Sample code starts GUIDE-; Active equals Yes.",
+        "title": "Conditions",
+        "width": 755,
+        "x": 414.5,
+        "y": 196.546875
+      },
+      {
+        "height": 28,
+        "selector": "#queryMatch",
+        "text": "all rules = AND; any rule = OR.",
+        "title": "Combine conditions",
+        "width": 74,
+        "x": 1095.5,
+        "y": 153.296875
+      },
+      {
+        "height": 99.390625,
+        "selector": "#querySortRows",
+        "text": "Scroll this pane to see every sort rule.",
+        "title": "Sort priority",
+        "width": 755,
+        "x": 414.5,
+        "y": 497.046875
+      },
+      {
+        "height": 36.5,
+        "selector": "#applyBrowserQuery",
+        "text": "Runs the query; does not edit database records.",
+        "title": "Apply view",
+        "width": 80.578125,
+        "x": 1105.921875,
+        "y": 631.4375
+      }
+    ]
+  },
+  {
+    "name": "05-filter-results",
+    "title": "Check the applied view",
+    "highlights": [
+      {
+        "height": 38,
+        "selector": "#browserQueryButton",
+        "text": "The badge counts filters plus sort fields.",
+        "title": "Active rule count",
+        "width": 106.6875,
+        "x": 796.359375,
+        "y": 396
+      },
+      {
+        "height": 19.796875,
+        "selector": "#browserQuerySummary",
+        "text": "Two filters and two sort rules are active.",
+        "title": "View summary",
+        "width": 78.25,
+        "x": 1003.0625,
+        "y": 405.09375
+      },
+      {
+        "height": 53.5,
+        "selector": "#browserRows",
+        "text": "The GUIDE- example matches both conditions.",
+        "title": "Filtered records",
+        "width": 1760,
+        "x": 321,
+        "y": 498.5
+      }
+    ]
+  },
+  {
+    "name": "06-sort-priority",
+    "title": "Set priority and decide whether to apply changes",
+    "highlights": [
+      {
+        "height": 244,
+        "selector": "#querySortRows",
+        "text": "Name ascending, then Parent id descending for ties.",
+        "title": "First field takes priority",
+        "width": 755,
+        "x": 414.5,
+        "y": 315.046875
+      },
+      {
+        "height": 41,
+        "selector": "#querySortRows [data-index=\"1\"] [aria-label=\"Move sort up\"]",
+        "text": "Use \u2191 or \u2193; boundary arrows are disabled.",
+        "title": "Move a sort rule",
+        "width": 35,
+        "x": 1044.3125,
+        "y": 505.046875
+      },
+      {
+        "height": 36.5,
+        "selector": "#clearBrowserQuery",
+        "text": "Removes filters and sorts in the dialog; Apply commits it.",
+        "title": "Clear rules",
+        "width": 81.1875,
+        "x": 78.5,
+        "y": 631.4375
+      },
+      {
+        "height": 36.5,
+        "selector": "#cancelBrowserQuery",
+        "text": "Keeps the previously applied browser view.",
+        "title": "Cancel",
+        "width": 62.25,
+        "x": 1034.671875,
+        "y": 631.4375
+      },
+      {
+        "height": 36.5,
+        "selector": "#applyBrowserQuery",
+        "text": "Applies your edited conditions and ordering.",
+        "title": "Apply view",
+        "width": 80.578125,
+        "x": 1105.921875,
+        "y": 631.4375
+      }
+    ]
+  },
+  {
+    "name": "07-as-field-as-key",
+    "title": "Choose the stored key or a field from its related table",
+    "highlights": [
+      {
+        "height": 54,
+        "selector": ".query-key-choice [data-query-use=\"field\"]",
+        "text": "Use the stored Parent id number on the Child record.",
+        "title": "As field",
+        "width": 129,
+        "x": 93.5,
+        "y": 495.34375
+      },
+      {
+        "height": 54,
+        "selector": ".query-key-choice [data-query-use=\"key\"]",
+        "text": "Browse fields of the related Parent record.",
+        "title": "As key \u2192",
+        "width": 129,
+        "x": 229.5,
+        "y": 495.34375
+      },
+      {
+        "height": 21,
+        "selector": "#queryFieldTrail",
+        "text": "Breadcrumbs show which table you are choosing from.",
+        "title": "Relationship path",
+        "width": 265,
+        "x": 93.5,
+        "y": 241.34375
+      }
+    ]
+  },
+  {
+    "name": "08-related-filter",
+    "title": "Filter Child rows using the Parent name",
+    "highlights": [
+      {
+        "height": 21,
+        "selector": "#queryFieldTrail",
+        "text": "Child records \u2192 Parent id \u2192 Parent test records.",
+        "title": "Follow the path",
+        "width": 265,
+        "x": 93.5,
+        "y": 241.34375
+      },
+      {
+        "height": 112,
+        "selector": "#queryRuleRows",
+        "text": "The field path identifies which Name is being tested.",
+        "title": "Parent name, not Child name",
+        "width": 770,
+        "x": 414.5,
+        "y": 196.546875
+      },
+      {
+        "height": 36.5,
+        "selector": "#applyBrowserQuery",
+        "text": "Show Child records whose Parent name contains Alpha.",
+        "title": "Apply the related filter",
+        "width": 80.578125,
+        "x": 1105.921875,
+        "y": 631.4375
+      }
+    ]
+  },
+  {
+    "name": "09-field-definition",
+    "title": "Define the dictionary field before placing a screen control",
+    "highlights": [
+      {
+        "height": 21,
+        "selector": "[id=\"AZ1002GUIDE1000300\"]",
+        "text": "A099 belongs to module AZ and table 1791.",
+        "title": "Dictionary field ID",
+        "width": 48,
+        "x": 513,
+        "y": 310.5
+      },
+      {
+        "height": 21,
+        "selector": "[id=\"AZ1002GUIDE1000500\"]",
+        "text": "guide_note is the physical column name.",
+        "title": "SQL Name",
+        "width": 160,
+        "x": 513,
+        "y": 424.5
+      },
+      {
+        "height": 21,
+        "selector": "[id=\"AZ1002GUIDE1000600\"]",
+        "text": "VARCHAR stores text; use the intended database type.",
+        "title": "SQL Type",
+        "width": 96,
+        "x": 513,
+        "y": 481.5
+      },
+      {
+        "height": 21,
+        "selector": "[id=\"AZ1002GUIDE1000700\"]",
+        "text": "80 defines the text column width for this example.",
+        "title": "Maximum length",
+        "width": 48,
+        "x": 513,
+        "y": 538.5
+      },
+      {
+        "height": 21,
+        "selector": "[id=\"AZ1002GUIDE1000800\"]",
+        "text": "0 for this text field; numeric definitions can differ.",
+        "title": "Precision",
+        "width": 48,
+        "x": 513,
+        "y": 595.5
+      }
+    ]
+  },
+  {
+    "name": "10-native-schema",
+    "title": "Review the native SQL table from the screen",
+    "highlights": [
+      {
+        "height": 33,
+        "selector": "#schemaTitle",
+        "text": "This example maps Parent metadata to interface_test_parents.",
+        "title": "Table and mapped fields",
+        "width": 533.09375,
+        "x": 127.5,
+        "y": 192.65625
+      },
+      {
+        "height": 216.875,
+        "selector": "#schemaSQL",
+        "text": "guide_note now exists as VARCHAR(80); this is current DDL.",
+        "title": "Current table definition",
+        "width": 1010,
+        "x": 127.5,
+        "y": 274.453125
+      },
+      {
+        "height": 36.5,
+        "selector": "#applySchema",
+        "text": "The old button wording remains; it handles native tables.",
+        "title": "Apply / verify schema",
+        "width": 133.1875,
+        "x": 1004.3125,
+        "y": 511.328125
+      }
+    ]
+  },
+  {
+    "name": "11-screen-binding",
+    "title": "Attach a dictionary field in Edit container",
+    "highlights": [
+      {
+        "height": 104.59375,
+        "selector": "#sdPalette",
+        "text": "Choose Fields and search AZ1791A099 to find Guide note.",
+        "title": "Dictionary field library",
+        "width": 176,
+        "x": 315,
+        "y": 580.859375
+      },
+      {
+        "height": 14.30242919921875,
+        "selector": "#sdCanvas [data-control=\"AZ1791MASTER005200\"]",
+        "text": "The selected control uses the same SQL dictionary field.",
+        "title": "Bound screen control",
+        "width": 114.419677734375,
+        "x": 667.1406860351562,
+        "y": 489.51025390625
+      },
+      {
+        "height": 356.703125,
+        "selector": "#sdInspector",
+        "text": "Set caption, state, width and placement here.",
+        "title": "Control properties",
+        "width": 225,
+        "x": 1003,
+        "y": 342.296875
+      },
+      {
+        "height": 41,
+        "selector": "#sdSave",
+        "text": "Enabled after a design change; saves metadata, not record values.",
+        "title": "Save design",
+        "width": 105.0625,
+        "x": 1123.9375,
+        "y": 101.75
+      }
+    ]
+  },
+  {
+    "name": "12-new-container",
+    "title": "Start a new screen container",
+    "highlights": [
+      {
+        "height": 38,
+        "selector": "#sdNewTable",
+        "text": "Select the registered table the screen will edit.",
+        "title": "Existing active table",
+        "width": 470,
+        "x": 397.5,
+        "y": 242.703125
+      },
+      {
+        "height": 40,
+        "selector": "#sdNewId",
+        "text": "Up to six characters; choose an unused identity.",
+        "title": "Container suffix",
+        "width": 470,
+        "x": 397.5,
+        "y": 316.703125
+      },
+      {
+        "height": 40,
+        "selector": "#sdNewTitle",
+        "text": "Use a caption that explains the task.",
+        "title": "Screen title",
+        "width": 470,
+        "x": 397.5,
+        "y": 392.703125
+      },
+      {
+        "height": 41,
+        "selector": "#sdNewConfirm",
+        "text": "Opens the draft designer; attach content, then Save design.",
+        "title": "Create design",
+        "width": 115.171875,
+        "x": 469.09375,
+        "y": 496.296875
+      }
+    ]
+  },
+  {
+    "name": "13-running-form",
+    "title": "Use the added field in the normal record screen",
+    "highlights": [
+      {
+        "height": 41,
+        "selector": "#saveRecord",
+        "text": "This Save writes business values, separate from Save design.",
+        "title": "Save record data",
+        "width": 59.921875,
+        "x": 387.015625,
+        "y": 51.5
+      },
+      {
+        "height": 21,
+        "selector": "[id=\"AZ1791MASTER005200\"]",
+        "text": "The saved SQL value is displayed through its new screen binding.",
+        "title": "Guide note",
+        "width": 320,
+        "x": 653,
+        "y": 481.5
+      },
+      {
+        "height": 44,
+        "selector": "#tabs",
+        "text": "Children are scoped to the currently opened Parent record.",
+        "title": "Related child tab",
+        "width": 895,
+        "x": 333,
+        "y": 534.5
+      }
+    ]
+  }
+]

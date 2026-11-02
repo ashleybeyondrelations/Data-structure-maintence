@@ -65,3 +65,11 @@ Post-walkthrough: **30 focused tests passed** after the guide field/layout chang
 Final native audit: 991 base tables, 375,788 rows, 836 foreign keys and five CHECK constraints inspected; zero views, historical runtime stores, active incomplete key rows or audit failures. Two preserved historical null logical-key rows remain explicitly reported. Every one of the 991 native schema plans matches (`validation/native-schema-audit.json`).
 
 Independent restore: **passed**. Restored `bdk-20261102T115655Z.sql.gz` into a separate MySQL 8.4 container and compared all 991 table counts and extended checksums: zero mismatches, 375,788 restored rows, zero views and no archive database. The temporary container was removed. See `backups/restore-validation.json` and `validation/restore-check.log`.
+
+## Illustrated guide and Filter & sort update — November 2, 2026
+
+The user guide now includes 13 actual interface screenshots with numbered highlights and legends. Raw screenshots, editable vector annotation layers, annotation coordinates and image hashes are retained under `docs/images/`. Every embedded figure exists and was visually checked; clipped/offscreen callouts were corrected before publication.
+
+Direct browser checks verified: Parent baseline six rows; Sample code Starts with GUIDE- plus Active Equals Yes returns one row with all rules and five with any rule; two sort rules can move up/down; refresh preserves the applied view; removing/clearing pending rules then Cancel preserves it; Clear rules + Apply restores baseline; Child Parent id → As key → Parent Name Contains Alpha returns Child keys 1 and 2; adding description quick search “item two” narrows that to key 2. Views were reset, the draft new-container dialog was cancelled, and disposable accounts/sessions were removed. No record or design Save was performed during screenshot capture.
+
+The focused browser-query/query-adapter suite passed **27 tests** (`validation/guide-filter-sort-tests.log`). The application source and database backup were not replaced by this documentation update. Screenshot/prose comparison has not been added to regression testing.

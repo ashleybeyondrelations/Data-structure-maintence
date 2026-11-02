@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1230" height="940" viewBox="0 0 1230 940">
+<rect width="1230" height="940" fill="white"/>
+<image width="1230" height="712" xlink:href="raw/07-as-field-as-key.jpg"/>
+<rect x="90.5" y="492.34375" width="135" height="60" rx="6" fill="#c45112" fill-opacity="0.04" stroke="none"/><line x1="90.5" y1="492.34375" x2="225.5" y2="492.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="225.5" y1="492.34375" x2="225.5" y2="552.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="552.34375" x2="225.5" y2="552.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="492.34375" x2="90.5" y2="552.34375" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/>
+<circle cx="100.5" cy="484.34375" r="12" fill="#c45112" stroke="white" stroke-width="2"/>
+<text x="100.5" y="489.34375" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">1</text>
+<rect x="226.5" y="492.34375" width="135" height="60" rx="6" fill="#007c91" fill-opacity="0.04" stroke="none"/><line x1="226.5" y1="492.34375" x2="361.5" y2="492.34375" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="361.5" y1="492.34375" x2="361.5" y2="552.34375" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="226.5" y1="552.34375" x2="361.5" y2="552.34375" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="226.5" y1="492.34375" x2="226.5" y2="552.34375" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/>
+<circle cx="236.5" cy="484.34375" r="12" fill="#007c91" stroke="white" stroke-width="2"/>
+<text x="236.5" y="489.34375" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">2</text>
+<rect x="90.5" y="238.34375" width="271" height="27" rx="6" fill="#7552a2" fill-opacity="0.04" stroke="none"/><line x1="90.5" y1="238.34375" x2="361.5" y2="238.34375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="361.5" y1="238.34375" x2="361.5" y2="265.34375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="265.34375" x2="361.5" y2="265.34375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="238.34375" x2="90.5" y2="265.34375" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/>
+<circle cx="100.5" cy="230.34375" r="12" fill="#7552a2" stroke="white" stroke-width="2"/>
+<text x="100.5" y="235.34375" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">3</text>
+<line x1="0" x2="1230" y1="712" y2="712" stroke="#cbd5e1"/>
+<text x="24" y="745" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#17383a">Choose the stored key or a field from its related table</text>
+<circle cx="35" cy="774" r="11" fill="#c45112"/>
+<text x="35" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">1</text>
+<text x="55" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">As field</text>
+<text x="55" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Use the stored Parent id number on the Child record.</text>
+<circle cx="650" cy="774" r="11" fill="#007c91"/>
+<text x="650" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">2</text>
+<text x="670" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">As key →</text>
+<text x="670" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Browse fields of the related Parent record.</text>
+<circle cx="35" cy="850" r="11" fill="#7552a2"/>
+<text x="35" y="855" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">3</text>
+<text x="55" y="855" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Relationship path</text>
+<text x="55" y="875" font-family="DejaVu Sans" font-size="13" fill="#334155">Breadcrumbs show which table you are choosing from.</text>
+</svg>

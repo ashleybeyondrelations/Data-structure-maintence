@@ -1,0 +1,93 @@
+[
+  {
+    "name": "01-login",
+    "width": 1230,
+    "height": 940,
+    "highlights": 3,
+    "rawSHA256": "e9490002cfb157a140f0be2b0d2b523ee246efe7290dcd759e46cbc16a37c992"
+  },
+  {
+    "name": "02-navigation",
+    "width": 1244,
+    "height": 948,
+    "highlights": 3,
+    "rawSHA256": "e9e5ebb62d88cd4a7d042e05193c1457667f826d47fa7fc8ca9f279e5b7cea6c"
+  },
+  {
+    "name": "03-record-browser",
+    "width": 1230,
+    "height": 940,
+    "highlights": 4,
+    "rawSHA256": "0a920db5159e37b3338a3c8ef47eb4bb9c2f6541909fb466b874e0b076692515"
+  },
+  {
+    "name": "04-filter-sort",
+    "width": 1230,
+    "height": 1016,
+    "highlights": 5,
+    "rawSHA256": "c80468c2d245a6209e7ebf48ec3ba322fcfa977b42fb522e753228421d7fe5a7"
+  },
+  {
+    "name": "05-filter-results",
+    "width": 1244,
+    "height": 948,
+    "highlights": 3,
+    "rawSHA256": "4216faaa5b5195a7bd81826aab89e862e8225d01c69594179b507cfb8135c6cf"
+  },
+  {
+    "name": "06-sort-priority",
+    "width": 1230,
+    "height": 1016,
+    "highlights": 5,
+    "rawSHA256": "9442186bda2b43eeb5b94371ffc8c2809812133b51e5222f6dcb06a54dd21719"
+  },
+  {
+    "name": "07-as-field-as-key",
+    "width": 1230,
+    "height": 940,
+    "highlights": 3,
+    "rawSHA256": "18735d262ff45ee644afc8cc92c89320c931f91045bc131eb08a6a63280f0429"
+  },
+  {
+    "name": "08-related-filter",
+    "width": 1230,
+    "height": 940,
+    "highlights": 3,
+    "rawSHA256": "6b011177bb36904b2170f548fcc0578bef070418e7b26ed157d29edbbf7fe66e"
+  },
+  {
+    "name": "09-field-definition",
+    "width": 1230,
+    "height": 1016,
+    "highlights": 5,
+    "rawSHA256": "102586778d444b9a53b83a5cc3b1197efdbceecbcc7958c7bf6e18bcd43e72e3"
+  },
+  {
+    "name": "10-native-schema",
+    "width": 1230,
+    "height": 940,
+    "highlights": 3,
+    "rawSHA256": "5bf70f667da4c37f8191d7a373b2a8a93ec312cf9ad0c45949a58a7c1c8878df"
+  },
+  {
+    "name": "11-screen-binding",
+    "width": 1230,
+    "height": 940,
+    "highlights": 4,
+    "rawSHA256": "89668fa002e273f8df9265032c4237fd422dd04b79fecf8f8395d4e3c86f5ab8"
+  },
+  {
+    "name": "12-new-container",
+    "width": 1230,
+    "height": 940,
+    "highlights": 4,
+    "rawSHA256": "035429eaea84f1cb76af4c51154dc6346dd702d6dfb54508566271886bdf1b87"
+  },
+  {
+    "name": "13-running-form",
+    "width": 1230,
+    "height": 940,
+    "highlights": 3,
+    "rawSHA256": "2239c1b33cd0f322cdba2c986ee92dbbc50f93dfcc8190450218553dadaf5d1e"
+  }
+]

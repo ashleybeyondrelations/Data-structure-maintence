@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1230" height="1016" viewBox="0 0 1230 1016">
+<rect width="1230" height="1016" fill="white"/>
+<image width="1230" height="712" xlink:href="raw/04-filter-sort.jpg"/>
+<rect x="90.5" y="162.046875" width="271" height="40.5" rx="6" fill="#c45112" fill-opacity="0.04" stroke="none"/><line x1="90.5" y1="162.046875" x2="361.5" y2="162.046875" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="361.5" y1="162.046875" x2="361.5" y2="202.546875" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="202.546875" x2="361.5" y2="202.546875" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="90.5" y1="162.046875" x2="90.5" y2="202.546875" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/>
+<circle cx="100.5" cy="154.046875" r="12" fill="#c45112" stroke="white" stroke-width="2"/>
+<text x="100.5" y="159.046875" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">1</text>
+<rect x="411.5" y="193.546875" width="761" height="238" rx="6" fill="#007c91" fill-opacity="0.04" stroke="none"/><line x1="411.5" y1="193.546875" x2="1172.5" y2="193.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="1172.5" y1="193.546875" x2="1172.5" y2="431.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="411.5" y1="431.546875" x2="1172.5" y2="431.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="411.5" y1="193.546875" x2="411.5" y2="431.546875" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/>
+<circle cx="421.5" cy="185.546875" r="12" fill="#007c91" stroke="white" stroke-width="2"/>
+<text x="421.5" y="190.546875" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">2</text>
+<rect x="1092.5" y="150.296875" width="80" height="34" rx="6" fill="#7552a2" fill-opacity="0.04" stroke="none"/><line x1="1092.5" y1="150.296875" x2="1172.5" y2="150.296875" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="1172.5" y1="150.296875" x2="1172.5" y2="184.296875" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="1092.5" y1="184.296875" x2="1172.5" y2="184.296875" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="1092.5" y1="150.296875" x2="1092.5" y2="184.296875" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/>
+<circle cx="1102.5" cy="142.296875" r="12" fill="#7552a2" stroke="white" stroke-width="2"/>
+<text x="1102.5" y="147.296875" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">3</text>
+<rect x="411.5" y="494.046875" width="761" height="105.390625" rx="6" fill="#237243" fill-opacity="0.04" stroke="none"/><line x1="411.5" y1="494.046875" x2="1172.5" y2="494.046875" opacity="1" stroke="#237243" stroke-opacity="1" stroke-width="3"/><line x1="1172.5" y1="494.046875" x2="1172.5" y2="599.4375" opacity="1" stroke="#237243" stroke-opacity="1" stroke-width="3"/><line x1="411.5" y1="599.4375" x2="1172.5" y2="599.4375" opacity="1" stroke="#237243" stroke-opacity="1" stroke-width="3"/><line x1="411.5" y1="494.046875" x2="411.5" y2="599.4375" opacity="1" stroke="#237243" stroke-opacity="1" stroke-width="3"/>
+<circle cx="421.5" cy="486.046875" r="12" fill="#237243" stroke="white" stroke-width="2"/>
+<text x="421.5" y="491.046875" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">4</text>
+<rect x="1102.921875" y="628.4375" width="86.578125" height="42.5" rx="6" fill="#ae315f" fill-opacity="0.04" stroke="none"/><line x1="1102.921875" y1="628.4375" x2="1189.5" y2="628.4375" opacity="1" stroke="#ae315f" stroke-opacity="1" stroke-width="3"/><line x1="1189.5" y1="628.4375" x2="1189.5" y2="670.9375" opacity="1" stroke="#ae315f" stroke-opacity="1" stroke-width="3"/><line x1="1102.921875" y1="670.9375" x2="1189.5" y2="670.9375" opacity="1" stroke="#ae315f" stroke-opacity="1" stroke-width="3"/><line x1="1102.921875" y1="628.4375" x2="1102.921875" y2="670.9375" opacity="1" stroke="#ae315f" stroke-opacity="1" stroke-width="3"/>
+<circle cx="1112.921875" cy="620.4375" r="12" fill="#ae315f" stroke="white" stroke-width="2"/>
+<text x="1112.921875" y="625.4375" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">5</text>
+<line x1="0" x2="1230" y1="712" y2="712" stroke="#cbd5e1"/>
+<text x="24" y="745" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#17383a">Build filters and set sort priority</text>
+<circle cx="35" cy="774" r="11" fill="#c45112"/>
+<text x="35" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">1</text>
+<text x="55" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Choose an action</text>
+<text x="55" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Add filter or Add sort, then pick a field below.</text>
+<circle cx="650" cy="774" r="11" fill="#007c91"/>
+<text x="650" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">2</text>
+<text x="670" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Conditions</text>
+<text x="670" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Sample code starts GUIDE-; Active equals Yes.</text>
+<circle cx="35" cy="850" r="11" fill="#7552a2"/>
+<text x="35" y="855" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">3</text>
+<text x="55" y="855" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Combine conditions</text>
+<text x="55" y="875" font-family="DejaVu Sans" font-size="13" fill="#334155">all rules = AND; any rule = OR.</text>
+<circle cx="650" cy="850" r="11" fill="#237243"/>
+<text x="650" y="855" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">4</text>
+<text x="670" y="855" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Sort priority</text>
+<text x="670" y="875" font-family="DejaVu Sans" font-size="13" fill="#334155">Scroll this pane to see every sort rule.</text>
+<circle cx="35" cy="926" r="11" fill="#ae315f"/>
+<text x="35" y="931" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">5</text>
+<text x="55" y="931" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Apply view</text>
+<text x="55" y="951" font-family="DejaVu Sans" font-size="13" fill="#334155">Runs the query; does not edit database records.</text>
+</svg>

@@ -2,6 +2,10 @@
 
 This guide describes the local checkpoint at http://127.0.0.1:8766. Use a Studio-authorized account for design and schema work. Only available actions are implemented; a disabled Java routine is not a working web operation. See VALIDATION.md for the checks behind the instructions and DEVELOPMENT.md for limitations.
 
+Jump to: [Navigation](#find-your-way-around) · [Records](#browse-and-edit-records) · [Filter & sort](#filter-and-sort-your-browser-view) · [Create screens](#create-a-screen-and-attach-fields) · [Database fields](#add-a-database-field-through-the-interface) · [Tabs and mobile](#tabs-child-lists-and-mobile-layouts) · [Menus](#menus-and-other-tools)
+
+![Login inputs and the Log in action highlighted](images/01-login.png)
+
 ## Find your way around
 
 Sign in with your existing User ID and password. Login uses the normal screen renderer with restricted prelogin controls. Site/location and “For 30 days?” depend on the configured feature/security rules; these inputs do not grant permissions.
@@ -9,6 +13,8 @@ Sign in with your existing User ID and password. Login uses the normal screen re
 **Applications** opens the menu root. The application shortcuts include **BDK menus**, **Workflow**, and **Design and administration**. Menu cards open another menu or a record browser. Browser cards retain the list/hamburger icon even when unavailable; grey disabled cards show their reason. Use breadcrumbs or **Parent menu** to go up, and the menu search to find tasks.
 
 **Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Edit container** opens the visual designer for the current container. **Edit layout** is the older layout tool and exposes a different subset of properties; it is not a replacement for the full container editor.
+
+![Studio mode, screen search and application menus highlighted](images/02-navigation.png)
 
 After creating a new container, reload the page and turn Studio mode on again before searching for it. The current catalog does not refresh automatically after designer Save. Initial catalog/frame loads can be slow when metadata caches are cold; wait for the requested title and controls before entering data.
 
@@ -18,13 +24,81 @@ Open a browser menu card. Use the search box, **Previous/Next**, selection check
 
 **Columns** opens the visual browser/lookup column editor. Select a heading to change caption, width, alignment, wrapping, mask or decimals. Drag headings to reorder, resize their right edge, or use the detailed settings view. Hidden and available dictionary fields can be added from the library. Save updates the shared browser/lookup definition; it can affect every place using that definition. Undo changes before saving if you are only experimenting.
 
-**Filter & sort** builds a structured query. Pick **As field** for a value or **As key** to traverse an available relation, then add conditions and sort rules. This query traversal does not yet provide guided cross-table bean reads in screen design.
+For conditions, related-table fields and multi-field ordering, see [Filter and sort your browser view](#filter-and-sort-your-browser-view) below.
 
 Open a record using the available toolbar/row action. **New/Add** clears the form to create a record; opening a form alone does not insert anything. **Save** writes to native SQL after permission, schema, version and lifecycle checks. **Open record** uses the current screen's record picker. Fields with lookup buttons can search and select related keys; Preview opens the referenced record without replacing the form. Child-list tabs are scoped to the selected parent record.
 
 If Save says the record or metadata changed, reopen/reload before retrying. Do not overwrite another user's changes. Unported Java hooks, invalid references or schema drift can block Save with a reason. Delete is not available for every table.
 
+## Filter and sort your browser view
+
+Open any available record browser and choose **Filter & sort** beside **Columns**. This changes which rows you see and their order; it does not edit records, column layouts or shared browser definitions. Studio mode is not required if you already have access to the browser.
+
+![Browser actions, quick search, Filter & sort and Columns highlighted](images/03-record-browser.png)
+
+### Add conditions
+
+1. Choose **Add filter** in the left pane. The hint confirms that the next field you choose will become a filter.
+2. Pick a field under **Browser columns** or **Other fields**. **Find a field** searches the current table's labels, SQL names and field IDs; it does not search record values. A field need not be a visible browser column to be used here.
+3. On the right, choose an operator and enter a value. Text fields offer **Contains**, **Starts with**, **Ends with**, comparisons, **Between**, **Is empty** and **Is not empty**. Number/date fields offer the relevant comparisons and range controls. Boolean fields use **Yes/No**. The actual menu depends on the field type.
+4. Add further filters in the same way. Choose **Match all rules** when every condition must hold (AND), or **Match any rule** when at least one may hold (OR). This one setting applies to the whole filter list; nested groups are not provided.
+5. Choose **Apply view**. The browser reloads from the first page and clears its row selection. The button badge and summary show the active filter and sort counts, not the number of matching records.
+
+![Two conditions and the all/any match control highlighted](images/04-filter-sort.png)
+
+**Example using the checkpoint's Parent records:** open **Design and administration → Interface tests → Parent test records**. Add **Sample code → Starts with → GUIDE-** and **Active → Equals → Yes**, with **all rules**. This selects the saved user-guide example. The same two rules with **any rule** also include other active parents. During validation these returned one and five rows respectively; your counts can change as you add data.
+
+**Between** takes lower and upper values and includes both endpoints. **Is empty / Is not empty** needs no value; zero and No are values, not empty numbers/booleans. Enter ordinary text rather than SQL or wildcard syntax. Percent and underscore are treated as literal text in Contains/Starts with/Ends with.
+
+The browser's quick-search box still applies in addition to these rules. Quick search follows that browser's key/description search; it does not necessarily search every visible column. For example, use a Sample code filter when you need to match that specific column. Its existing scope and permissions also remain in force: **any rule** does not bypass them. If a view unexpectedly returns no rows, check both quick search and the advanced filters.
+
+### Choose the order
+
+1. Choose **Add sort**, then pick a field from the same left-hand chooser. This adds a sort rule rather than another filter.
+2. Set **Ascending ↑** or **Descending ↓**. Ascending puts smaller numbers and earlier dates first; descending reverses the order. Text ordering follows the table's configured text comparison rules.
+3. Add another sort field to break ties. The first field takes priority; the second orders rows with equal first-field values, and so on.
+4. Use the small **↑ / ↓** buttons to change rule priority. An arrow at the beginning/end is disabled. **×** removes that sort rule. Scroll the right pane if the sort list is below the filters.
+5. Choose **Apply view** to use the new order. With no sort rules, the browser uses its default order.
+
+![Sort priority arrows and Apply, Cancel and Clear rules highlighted](images/06-sort-priority.png)
+
+For example, **Name → Ascending**, followed by **Parent id → Descending**, sorts names first and puts higher IDs first only where names are equal. You can apply sorts without any additional filters. The limit is **20 filters and five sort fields** per view.
+
+### Use a related table: As field versus As key
+
+A foreign-key field offers two choices:
+
+- **As field** uses the key value stored on the current record. In the Child browser, **Parent id → As field** lets you compare the child's parent ID number.
+- **As key →** follows the declared relationship and shows fields of the referenced table. **Parent id → As key → Name** lets you filter or sort Child rows using the Parent's name.
+
+![As field and As key choices highlighted on the Child Parent id field](images/07-as-field-as-key.png)
+
+The breadcrumb path shows the related table you are exploring. Select a breadcrumb to go back; use **Find a field** within the current table. You can follow another available key to continue down a chain. Only accessible fields and complete supported relationships are offered. This works for both **Add filter** and **Add sort**; it does not automatically add columns to the browser or author screen related-read bindings.
+
+![A Parent name condition with its relationship path highlighted](images/08-related-filter.png)
+
+**Related-field example:** open **Child test records**, choose **Add filter → Parent id → As key → Name**, then **Contains → Alpha**. Apply the view to see children whose Parent name contains Alpha, rather than children whose own name contains Alpha.
+
+### Apply, cancel, clear and remember
+
+| Control | Effect |
+| --- | --- |
+| **Apply view** | Applies the pending filters and sort order to this browser view. |
+| **Cancel** or the dialog's close **×** | Discards dialog edits and keeps the previously applied view. |
+| **×** beside a filter/sort rule | Removes that rule in the dialog; choose Apply view to use the removal. |
+| **Clear rules**, then **Apply view** | Removes all added filters and sorts and restores the browser's default view. The quick-search text is separate and is not cleared. |
+| Click the selected field button on a rule | Switches the chooser into replacement mode; the hint says you are replacing the selected field. |
+
+![Applied view summary and matching guide record highlighted](images/05-filter-results.png)
+
+The view is saved for the signed-in user and browser route in **this browser tab**. Refresh retains it; another route has its own view. It is not a shared saved filter or a change to another user's screen, and it is not a preference synchronized across devices. Closing the tab ends its normal session-storage lifetime. To reset immediately, clear quick search and use **Clear rules → Apply view**.
+
 ## Create a screen and attach fields
+
+![Existing table, container ID, title and Create design highlighted](images/12-new-container.png)
+
+This screenshot is a draft dialog; the example `GUIDE2` design was cancelled after capture.
+
 
 1. Open **Design and administration → Screen containers → New container**.
 2. Choose an existing, active registered table, a unique **Container ID** of up to six characters and a title. The full identity combines the six-character table ID and suffix, for example `AZ1791GUIDE1`.
@@ -34,6 +108,10 @@ If Save says the record or metadata changed, reopen/reload before retrying. Do n
 6. Double-click a field, or choose **Edit default**, for literal/expression/inherited defaults. Use only supported expressions. The designer also offers explicit session-object controls under **Temporary fields**; those do not create database fields.
 7. Use Preview, zoom/Fit screen, grid, Undo/Redo and keyboard positioning to review the result. **Save design** saves screen metadata; it does not save a business record. Reopen the saved design to verify it.
 8. Reload the page, enable Studio mode and find the new full screen ID to open the normal rendered form. A separate browser/menu definition is needed to make it an ordinary application entry point.
+
+![Dictionary library, selected control, inspector and Save design highlighted](images/11-screen-binding.png)
+
+The saved example is selected here. **Save design** becomes available after a design change.
 
 ## Add a database field through the interface
 
@@ -52,6 +130,10 @@ The old Field forms disable SQL Name and omit SQL Type. The checkpoint guide exa
 | Maximum length | AZ1002N002 |
 | Precision | AZ1002N005 |
 
+![Saved dictionary field with its SQL name, type, length and precision highlighted](images/09-field-definition.png)
+
+The screenshot shows the **existing saved example**, so its key inputs are disabled. Choose **New** before defining a different field.
+
 To build the same maintenance screen yourself, follow the previous screen-creation procedure using table **AZ1002 · Field**, with a new container and header content frame. Add those eight Fields controls and leave them enabled. Give each its caption and distinct vertical position. Save design, reload, then open its full ID from Studio search. This changes only metadata, not application code.
 
 The example exercise uses `AZ1791A099`, SQL name `guide_note`, type `VARCHAR`, maximum length `80`, precision `0`. Once it exists in the checkpoint, use another unused `Axxx` ID and unique SQL name to repeat the exercise.
@@ -60,6 +142,12 @@ The example exercise uses `AZ1791A099`, SQL name `guide_note`, type `VARCHAR`, m
 2. Open the Parent test screen (`AZ1791MASTER`) in Studio. Choose **SQL projection**. The current dialog still uses old “view” wording; its service reconciles a native base table. The dialog currently shows the existing CREATE TABLE statement and mapped-field count, not the proposed ALTER steps. For this tested optional-field exercise, choose **Apply generated view** and verify **Native schema verified; 1 changes applied.** General schema work needs better plan visibility; do not use this dialog to guess at incompatible changes. Existing-table changes that require backfills, renames, key changes or incompatible types are blocked and require an explicit migration.
 3. Open **Edit container**, select the desired content frame and choose **Fields**, table `AZ1791`. Search `AZ1791A099` and add **Guide note**. Position it and Save design. Return to the normal form and choose **Refresh** to load the new control; the current return action can restore the prior form definition.
 4. Create/open a Parent test record, enter a value in Guide note and Save. Reopen the same record and verify the value remains. This is the check that proves both the screen binding and physical SQL persistence.
+
+![Native SQL table definition and schema action highlighted](images/10-native-schema.png)
+
+This schema screenshot was taken **after** the column was added; the dialog shows the current table definition.
+
+![Saved Guide note value, record Save and Children tab highlighted](images/13-running-form.png)
 
 This procedure extends an already registered table with an optional scalar field. It does not provide a complete UI for creating a brand-new physical table registration, SQL constraints, arbitrary foreign keys or required-column backfills. Those remain planned development work. Fields from other tables also need valid read-chain metadata; simply adding them from the palette is not enough.
 

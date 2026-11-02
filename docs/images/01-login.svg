@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1230" height="940" viewBox="0 0 1230 940">
+<rect width="1230" height="940" fill="white"/>
+<image width="1230" height="712" xlink:href="raw/01-login.jpg"/>
+<rect x="473" y="312" width="231" height="72" rx="6" fill="#c45112" fill-opacity="0.04" stroke="none"/><line x1="473" y1="312" x2="704" y2="312" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="704" y1="312" x2="704" y2="384" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="473" y1="384" x2="704" y2="384" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/><line x1="473" y1="312" x2="473" y2="384" opacity="1" stroke="#c45112" stroke-opacity="1" stroke-width="3"/>
+<circle cx="483" cy="304" r="12" fill="#c45112" stroke="white" stroke-width="2"/>
+<text x="483" y="309" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">1</text>
+<rect x="474" y="390" width="129" height="106" rx="6" fill="#007c91" fill-opacity="0.04" stroke="none"/><line x1="474" y1="390" x2="603" y2="390" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="603" y1="390" x2="603" y2="496" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="474" y1="496" x2="603" y2="496" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/><line x1="474" y1="390" x2="474" y2="496" opacity="1" stroke="#007c91" stroke-opacity="1" stroke-width="3"/>
+<circle cx="484" cy="382" r="12" fill="#007c91" stroke="white" stroke-width="2"/>
+<text x="484" y="387" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">2</text>
+<rect x="401" y="266" width="59" height="33" rx="6" fill="#7552a2" fill-opacity="0.04" stroke="none"/><line x1="401" y1="266" x2="460" y2="266" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="460" y1="266" x2="460" y2="299" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="401" y1="299" x2="460" y2="299" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/><line x1="401" y1="266" x2="401" y2="299" opacity="1" stroke="#7552a2" stroke-opacity="1" stroke-width="3"/>
+<circle cx="411" cy="258" r="12" fill="#7552a2" stroke="white" stroke-width="2"/>
+<text x="411" y="263" text-anchor="middle" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="white">3</text>
+<line x1="0" x2="1230" y1="712" y2="712" stroke="#cbd5e1"/>
+<text x="24" y="745" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#17383a">Sign in with your application credentials</text>
+<circle cx="35" cy="774" r="11" fill="#c45112"/>
+<text x="35" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">1</text>
+<text x="55" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">User ID and password</text>
+<text x="55" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Use your existing application login; credentials are blank here.</text>
+<circle cx="650" cy="774" r="11" fill="#007c91"/>
+<text x="650" y="779" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">2</text>
+<text x="670" y="779" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Optional context</text>
+<text x="670" y="799" font-family="DejaVu Sans" font-size="13" fill="#334155">Site, location and remember-me depend on enabled features.</text>
+<circle cx="35" cy="850" r="11" fill="#7552a2"/>
+<text x="35" y="855" text-anchor="middle" font-family="DejaVu Sans" font-size="13" font-weight="bold" fill="white">3</text>
+<text x="55" y="855" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#17383a">Log in</text>
+<text x="55" y="875" font-family="DejaVu Sans" font-size="13" fill="#334155">Submit credentials after the metadata-defined form loads.</text>
+</svg>

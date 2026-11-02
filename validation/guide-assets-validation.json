@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "embeddedImages": 13,
+  "missingImages": [],
+  "figureSource": "live local application",
+  "annotationMethod": "vector highlights and numbered legend over unchanged raw screenshot",
+  "guideComparedInRegressionTests": false
+}
