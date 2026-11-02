@@ -458,3 +458,5 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 .browser-tool-tabs{display:flex;flex-basis:100%;gap:6px;border-bottom:1px solid #d7e4e1;padding-bottom:6px}.browser-tool-tabs [aria-selected="true"]{background:#0e7f76;color:white}#browserToolDialog{width:min(660px,90vw);max-height:85vh;overflow:auto}.browser-tool-blocked{color:#983a29}.browser-tool-tabs button[role="tab"]{padding:8px 12px}
 
 .browser-tool-detachment{padding:10px 12px;border-left:3px solid #d29828;background:#fff6df;color:#4b3a16}
+
+.browser-clear-option{display:flex;align-items:center;gap:8px;margin:12px 0}.browser-clear-option input{width:auto}

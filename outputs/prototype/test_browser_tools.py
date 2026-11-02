@@ -116,3 +116,35 @@ class BrowserToolTests(unittest.TestCase):
    self.assertEqual(m.records('AZ1039',keys=[desktop])[0]['strings'][38],mobile[6:]);self.assertTrue(m.records('AZ1039',keys=[mobile]))
    result=self.run_tool(body);self.assertEqual(result['detachedLinks'],1)
    survivor=m.records('AZ1039',keys=[desktop])[0];self.assertFalse(survivor['strings'][38].strip());self.assertEqual(survivor['strings'][1].strip(),'Changed counterpart');self.assertFalse(m.records('AZ1039',keys=[mobile]))
+
+ def test_opt_in_reference_clearing_preserves_referring_record(self):
+  source='AZ1792BTRSRC';target='AZ1792BTRDST';self.meta.extend([source,target])
+  for cid in [source,target]:
+   self.assertFalse(m.records('AZ1039',keys=[cid]))
+   doc={'id':cid,'title':'Reference clearing fixture','new':True,'width':1000,'height':760,'header':cid,'tabs':[],'buttons':[],'screens':{cid:{'id':cid,'title':'Reference fixture','fields':[],'panels':[],'browsers':[]}},'base':{}}
+   sd.save(USER,{'document':doc,'base':{}})
+  with connect() as db,db.cursor() as q:q.execute('UPDATE azJavaFrame SET swapFrame=%s WHERE __legacy_key=%s',[target[6:],source])
+  with self.context('AZ1039'):
+   body=self.body('AZ1039',[target]);blocked=tools.preview(USER,body);self.assertFalse(blocked['canExecute']);self.assertTrue(any(source in reason for reason in blocked['blocked']))
+   opted={**body,'clearReferences':True}
+   with self.assertRaises(native.Conflict):tools.execute(USER,{**opted,'token':blocked['token']})
+   reviewed=tools.preview(USER,opted);self.assertTrue(reviewed['canExecute']);self.assertEqual(reviewed['detachedLinks'][0]['field'],'A037');self.assertEqual(reviewed['detachedLinks'][0]['key'],source)
+   result=self.run_tool(opted);self.assertEqual(result['deleted'],1);self.assertEqual(result['detachedLinks'],1);self.assertFalse(m.records('AZ1039',keys=[target]))
+   survivor=m.records('AZ1039',keys=[source])[0];self.assertFalse(survivor['strings'][37].strip());self.assertEqual(survivor['strings'][1].strip(),'Reference clearing fixture')
+ def test_reference_clearing_does_not_blank_required_sql_links(self):
+  parent=self.create('AZ1791',name='Required parent');child=self.create('AZ1792',parent_id=parent,name='Required child')
+  with self.context('AZ1791'):
+   body=self.body('AZ1791',[parent],clearReferences=True);review=tools.preview(USER,body);self.assertFalse(review['canExecute']);self.assertTrue(any('required' in r for r in review['blocked']))
+   with self.assertRaises(ValueError):tools.execute(USER,{**body,'token':review['token']})
+  self.assertTrue(native.get('AZ1791',parent,USER));self.assertEqual(str(native.get('AZ1792',child,USER)['native']['parent_id']),parent)
+ def test_clear_anchor_respects_identity_and_field_permissions(self):
+  spec=tools.ds.definition('AZ1792')
+  self.assertIsNone(tools.reference_clear_value(spec,{'local':['child_id'],'physical':True}))
+  self.assertIsNone(tools.reference_clear_value(spec,{'local':['parent_id'],'physical':True}))
+  c,value=tools.reference_clear_value(spec,{'local':['name'],'physical':False});self.assertEqual(value,'');self.assertEqual(c['code'],'A002')
+  mirrored=copy.deepcopy(spec);mirrored['columns'].append({'name':'key_mirror','code':'A000','nullable':True,'readOnly':False,'sensitive':False,'sqlType':'varchar(60)'})
+  self.assertIsNone(tools.reference_clear_value(mirrored,{'local':['key_mirror'],'physical':False}))
+  protected=copy.deepcopy(spec)
+  for c in protected['columns']:
+   if c['name']=='name':c['readOnly']=True
+  self.assertIsNone(tools.reference_clear_value(protected,{'local':['name'],'physical':False}))

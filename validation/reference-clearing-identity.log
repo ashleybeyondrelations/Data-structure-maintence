@@ -1,0 +1,6 @@
+test_clear_anchor_respects_identity_and_field_permissions (test_browser_tools.BrowserToolTests.test_clear_anchor_respects_identity_and_field_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.634s
+
+OK

@@ -69,7 +69,7 @@ def catalog(version):
  rows=m.query('SELECT k.TABLE_NAME child,k.REFERENCED_TABLE_NAME parent,k.CONSTRAINT_NAME name,k.COLUMN_NAME local,k.REFERENCED_COLUMN_NAME remote,r.DELETE_RULE rule FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME AND r.TABLE_NAME=k.TABLE_NAME WHERE k.TABLE_SCHEMA=DATABASE() AND k.REFERENCED_TABLE_SCHEMA=DATABASE() ORDER BY k.TABLE_NAME,k.CONSTRAINT_NAME,k.ORDINAL_POSITION')
  grouped={}
  for r in rows:
-  fk=grouped.setdefault((r['child'],r['name']),{'childSql':r['child'],'parentSql':r['parent'],'name':r['name'],'local':[],'remote':[],'rule':r['rule']});fk['local'].append(r['local']);fk['remote'].append(r['remote'])
+  fk=grouped.setdefault((r['child'],r['name']),{'childSql':r['child'],'parentSql':r['parent'],'name':r['name'],'local':[],'remote':[],'rule':r['rule'],'physical':True});fk['local'].append(r['local']);fk['remote'].append(r['remote'])
  # Java owns children through dictionary key segments, including relations without SQL FKs.
  from .migration_policy import retired_relationship
  field_spec=specs['AZ1002'];parts=[column(field_spec,'A0'+str(i)) for i in range(20,24)]
@@ -83,7 +83,7 @@ def catalog(version):
   if len(codes)!=len(parent['primaryKey']) or any(c not in {v['code'] for v in child['columns']} for c in codes):continue
   local=[column(child,c) for c in codes];remote=[column(parent,c) for c in parent['primaryKey']];signature=(child['sqlName'],parent['sqlName'],tuple(local),tuple(remote))
   if signature in signatures:continue
-  signatures.add(signature);grouped[(child['sqlName'],fid)]={'childSql':child['sqlName'],'parentSql':parent['sqlName'],'name':fid,'local':local,'remote':remote,'rule':'RESTRICT'}
+  signatures.add(signature);grouped[(child['sqlName'],fid)]={'childSql':child['sqlName'],'parentSql':parent['sqlName'],'name':fid,'local':local,'remote':remote,'rule':'RESTRICT','physical':False}
  inbound={}
  for fk in grouped.values():
   child=by_sql.get(fk['childSql']);parent=by_sql.get(fk['parentSql']);fk['child']=child['table'] if child else None
@@ -98,6 +98,17 @@ def optional_alternate_reference(parent,child,fk):
  if parent['table']!='AZ1039' or not child or child['table']!='AZ1039':return False
  c=next((c for c in child['columns'] if c['code']=='A038'),None)
  return bool(c and c['nullable'] and fk['local']==[column(child,k) for k in ['C000','C001','A038']] and fk['remote']==[column(parent,k) for k in parent['primaryKey']])
+
+def reference_clear_value(spec,fk):
+ """Clear a writable non-key anchor, retaining SQL identities and constraints."""
+ if not spec:return None
+ columns={c['name']:c for c in spec['columns']};keys={column(spec,c) for c in spec['primaryKey']}
+ for name in reversed(fk['local']):
+  c=columns.get(name)
+  if not c or name in keys or c['code']=='A000' or c['readOnly'] or c['sensitive']:continue
+  if c['nullable']:return c,None
+  if not fk.get('physical',True) and re.match(r'^(?:char|varchar|tinytext|text|mediumtext|longtext)\b',c['sqlType']) and (not c.get('choices') or '' in c['choices']):return c,''
+ return None
 
 def route_context(user,body):
  from . import navigation,production,browser_query
@@ -136,6 +147,9 @@ class Impact:
   if not user.get('studio'):raise PermissionError('Application Studio access is required.')
   self.user=user;self.body=body;self.q=q;self.lock=lock;self.version=m.epoch();self.specs,self.inbound=catalog(self.version);self.nodes={};self.roots=[];self.blocked=[];self.links=[];self.detachments=[]
   self.route,self.spec,self.keys,self.operation=route_context(user,body)
+  clear=body.get('clearReferences',False)
+  if type(clear) is not bool:raise ValueError('Clear references must be a boolean.')
+  if clear and self.operation!='delete':raise ValueError('Clearing references is only available for deletion.')
   for record_key in self.keys:
    if self.spec['adapter']=='columns':where,args=native.where_key(self.spec,record_key)
    else:where,args=sql_storage.key_expression(sql_storage.definition(self.spec['source']),'t')+'=%s',[record_key]
@@ -166,18 +180,22 @@ class Impact:
    for link in self.links:
     fk=link['fk'];cs=self.specs.get(fk['child']);parent=self.nodes[link['parent']]
     outside=[(nid,row) for nid,row in zip(link['children'],link['rows']) if nid not in self.nodes]
-    if outside and optional_alternate_reference(parent['spec'],cs,fk):
-     try:allowed(cs,user,'delete')
+    optional=optional_alternate_reference(parent['spec'],cs,fk)
+    clearing=reference_clear_value(cs,fk) if outside and (optional or clear) else None
+    if clearing:
+     try:allowed(cs,user)
      except (ValueError,PermissionError) as error:self.blocked.append(str(error));continue
+     c,value=clearing
      for nid,row in outside:
       if len(self.nodes)+len(self.detachments)>=MAX_ROWS:raise ValueError('This operation exceeds the 5,000-record review limit.')
-      self.detachments.append({'spec':cs,'row':row,'key':key(cs,row),'target':parent['key'],'field':'A038'})
+      self.detachments.append({'spec':cs,'row':row,'key':key(cs,row),'target':parent['key'],'field':c['code'],'value':value,'label':'Alternate frame' if optional else c['label']})
     elif outside:
      examples=', '.join(key(cs,row) for nid,row in outside[:3]) if cs else ''
-     self.blocked.append(str(len(outside))+' referencing record(s) in '+fk['childSql']+(' ('+examples+')' if examples else '')+' must be resolved first.')
+     reason=' This link is required, protected, or part of a record key and cannot be blanked.' if clear else ' Enable Clear references to review clearing writable links.'
+     self.blocked.append(str(len(outside))+' referencing record(s) in '+fk['childSql']+(' ('+examples+')' if examples else '')+' must be resolved first.'+reason)
   self.fields=[];self.replacements={};self.overrides={}
   if self.operation=='clone':self.clone_inputs()
-  self.token=digest([user['username'],self.version,self.route['id'],self.operation,sorted(self.keys),body.get('query') or {},body.get('q',''),body.get('newKey'),body.get('overrides') or {},[(nid,digest(n['row'])) for nid,n in sorted(self.nodes.items())],[(n['key'],n['target'],n['field'],digest(n['row'])) for n in self.detachments],self.blocked])
+  self.token=digest([user['username'],self.version,self.route['id'],self.operation,sorted(self.keys),body.get('query') or {},clear,body.get('q',''),body.get('newKey'),body.get('overrides') or {},[(nid,digest(n['row'])) for nid,n in sorted(self.nodes.items())],[(n['spec']['table'],n['key'],n['target'],n['field'],n['value'],digest(n['row'])) for n in self.detachments],self.blocked])
  def select(self,table,where,args,alias=''):
   self.q.execute('SELECT '+(alias+'.' if alias else '')+'* FROM '+native.ident(table)+(' '+alias if alias else '')+' WHERE '+where+' LIMIT '+str(MAX_ROWS+1)+(' FOR UPDATE' if self.lock else ''),args);rows=self.q.fetchall()
   if len(rows)>MAX_ROWS:raise ValueError('This operation exceeds the 5,000-record review limit.')
@@ -218,8 +236,8 @@ class Impact:
   for node in self.nodes.values():
    spec=node['spec'];item=counts.setdefault(spec['table'],{'table':spec['table'],'title':spec['title'],'count':0});item['count']+=1
   policy='Owned key-prefix/cascade children are included. '
-  policy+=('Listed optional alternate-frame links are cleared; referring frames are kept. ' if self.detachments else '')+'Other references must be resolved before deletion.' if self.operation=='delete' else 'Other references are not copied.'
-  return {'token':self.token,'operation':self.operation,'selected':len(self.roots),'total':len(self.nodes),'tables':list(counts.values()),'blocked':sorted(set(self.blocked)),'canExecute':not self.blocked,'fields':self.fields,'detachedLinks':[{'table':n['spec']['table'],'key':n['key'],'field':n['field'],'target':n['target'],'label':'Alternate frame'} for n in self.detachments],'policy':policy}
+  policy+=('Listed references are cleared; referring records are kept. ' if self.detachments else '')+'Other references must be resolved before deletion.' if self.operation=='delete' else 'Other references are not copied.'
+  return {'token':self.token,'operation':self.operation,'selected':len(self.roots),'total':len(self.nodes),'tables':list(counts.values()),'blocked':sorted(set(self.blocked)),'canExecute':not self.blocked,'fields':self.fields,'detachedLinks':[{'table':n['spec']['table'],'key':n['key'],'field':n['field'],'target':n['target'],'label':n['label']} for n in self.detachments],'policy':policy}
 
 def preview(user,body):
  with connect() as db,db.cursor() as q:return Impact(user,body,q).public()
@@ -274,13 +292,13 @@ def execute(user,body):
    impact=Impact(user,body,q,True)
    if body.get('token')!=impact.token:raise native.Conflict('Records or definitions changed after review. Review the operation again.')
    if impact.blocked:raise ValueError('; '.join(sorted(set(impact.blocked))))
-   if impact.detachments and body.get('reviewedDetachments')!=impact.public()['detachedLinks']:raise native.Conflict('Refresh the app and review the optional alternate-frame link cleanup before deleting.')
-   for table in {n['spec']['table'] for n in impact.nodes.values()}:ds.require_current(table)
+   if impact.detachments and body.get('reviewedDetachments')!=impact.public()['detachedLinks']:raise native.Conflict('Refresh the app and review the reference cleanup before deleting.')
+   for table in {n['spec']['table'] for n in [*impact.nodes.values(),*impact.detachments]}:ds.require_current(table)
    if impact.operation=='delete':
-    # Reviewed optional counterpart links are cleared; the referring frame survives.
+    # Clear only reviewed non-key anchors; referring records survive.
     for node in impact.detachments:
-     persist(q,node['spec']['sqlName'],{column(node['spec'],node['field']):None},identity(node['spec'],node['row']))
-     audit(user,node,'Cleared alternate frame '+node['target'],None,q)
+     persist(q,node['spec']['sqlName'],{column(node['spec'],node['field']):node['value']},identity(node['spec'],node['row']))
+     audit(user,node,'Cleared '+node['field']+' reference to '+node['target'],None,q)
     # Nullable internal references can form cycles; clear only reviewed internal links.
     for link in impact.links:
      fk=link['fk']
@@ -359,11 +377,15 @@ def execute(user,body):
     for spec,row,restore in staged:persist(q,spec['sqlName'],restore,identity(spec,row))
     for nid in impact.roots:audit(user,impact.nodes[nid],'Cloned',key(impact.nodes[nid]['spec'],newrows[nid]),q)
     result={'cloned':key(impact.spec,newrows[impact.roots[0]]),'total':len(newrows)}
-   metadata_changed=any(n['spec'].get('hooks',{}).get('metadataEpoch') or n['spec'].get('affectsMenus') or (n['spec']['adapter']=='record' and (m.source(n['spec']['table']).get('metadata_file') or n['spec']['table'] in m.RUNTIME_METADATA_TABLES)) for n in impact.nodes.values())
+   metadata_changed=any(n['spec'].get('hooks',{}).get('metadataEpoch') or n['spec'].get('affectsMenus') or (n['spec']['adapter']=='record' and (m.source(n['spec']['table']).get('metadata_file') or n['spec']['table'] in m.RUNTIME_METADATA_TABLES)) for n in [*impact.nodes.values(),*impact.detachments])
    if metadata_changed:q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1')
    db.commit()
   except pymysql.IntegrityError as error:
    db.rollback();raise ValueError('The operation would violate a unique value or a record relationship. No records were changed.') from None
+  except pymysql.OperationalError as error:
+   db.rollback()
+   if error.args[0]==3819:raise ValueError('A table constraint prevents clearing this reference. No records were changed.') from None
+   raise
   except BaseException:db.rollback();raise
  if metadata_changed:
   m.CACHE.clear();beans.CACHE.clear();native.invalidate()

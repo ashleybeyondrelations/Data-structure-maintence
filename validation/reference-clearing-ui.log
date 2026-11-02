@@ -1,0 +1,3 @@
+PASS: reference clearing is off by default; opting in rebuilds the reviewed plan, lists the preserved source, and toggling off blocks deletion again.
+PASS: confirmed browser deletion includes reviewed-reference acknowledgment, clears the reference and refreshes the browser.
+PASS: native SQL confirms target deleted, source preserved and reference cleared.
