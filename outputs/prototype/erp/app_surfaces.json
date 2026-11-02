@@ -92,7 +92,7 @@
   },
   "layoutDialog": {
     "frame": "AZ1790U00008",
-    "title": "Shape the generated screen",
+    "title": "Edit screen metadata",
     "buttons": {
       "closeLayout": "AZ1790U00008001000",
       "saveLayout": "AZ1790U00008002000"

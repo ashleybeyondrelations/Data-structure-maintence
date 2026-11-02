@@ -1,0 +1,1 @@
+Local Java menu declarations and NetBeans form definitions used by the existing menu importer and its regeneration regression. Copied from the development workspace reference set on 2026-11-02. These are local parser inputs; the importer does not execute Java or call an LLM.

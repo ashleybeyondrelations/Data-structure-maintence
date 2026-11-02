@@ -1,0 +1,6 @@
+test_local_menu_edit_survives_source_regeneration (test_unified_menus.UnifiedMenuTests.test_local_menu_edit_survives_source_regeneration) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.087s
+
+OK

@@ -12,7 +12,7 @@ Sign in with your existing User ID and password. Login uses the normal screen re
 
 **Applications** opens the menu root. The application shortcuts include **BDK menus**, **Workflow**, and **Design and administration**. Menu cards open another menu or a record browser. Browser cards retain the list/hamburger icon even when unavailable; grey disabled cards show their reason. Use breadcrumbs or **Parent menu** to go up, and the menu search to find tasks.
 
-**Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Edit container** opens the visual designer for the current container. **Edit layout** is the older layout tool and exposes a different subset of properties; it is not a replacement for the full container editor.
+**Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Edit container** opens the visual designer for the current container. **Edit layout** opens a screen picker, then the standard, metadata-defined **Screen metadata editor** (`AZ1033WEBMET`). **Edit container** remains the custom drag-and-drop editor.
 
 ![Studio mode, screen search and application menus highlighted](images/02-navigation.png)
 
@@ -162,3 +162,15 @@ The running form offers **Automatic / Desktop / Mobile**. Automatic chooses a la
 **Menu page designer** or **Edit menu page** opens the visual menu editor. Pages contain vertical groups of launch controls. Move controls between groups, edit captions and access settings, and double-click to change a destination. A destination may be an existing/new page or a browser copied from a same-table template. **Save menus** commits changed pages and pending browser definitions; **Open saved page** checks the result. New standalone pages need a link from a reachable page.
 
 **Interpreted metadata** shows inferred field definitions, confidence and evidence; provisional names need review. It is not a general schema-authoring wizard. **Class actions** shows registered actions; unsupported Java routines remain unavailable in the web runtime. Changes to metadata invalidate cached definitions, so other open designers may need to reload.
+
+### Edit screen, field, and object properties
+
+In Studio mode, open a screen and select **Edit layout**. Choose the content screen in the picker, then **Open metadata editor**. The editor itself is defined in the ordinary screen tables and uses the standard renderer and Save command.
+
+- **Screen properties** edits the selected AZ1033 record. The header identifies its module, table, and screen; its description is editable there.
+- **Fields** lists AZ1333 records belonging to that screen. Select a row to load its properties below the lookup. Until a row is selected, its property controls are disabled.
+- **Objects** does the same for AZ1633 records, including panels and child-browser objects. All object types share this tab; object-type filtering is deferred.
+
+Property labels include dictionary codes such as `N027`. These are the shared metadata used by web and Java emitters. Coordinates retain their character/line units and pixel tweak properties; zero/blank values may mean inheritance. Java hooks and other Java-only settings remain metadata and do not become executable Java in the web app. `N061` unpins both the label and description. This editor exposes the declared AZ1033/AZ1333/AZ1633 properties; it does not yet cover all container, tab, font-catalog, and button metadata from the wider Java gap review.
+
+Use **Save** before selecting a different child record. The standard writer changes edited properties and checks record versions. **Back to …** returns to the originating screen; use **Refresh** there to load the changed design. The editor does not remove any older web layout overrides, which can still take precedence in web rendering. Keep using **Edit container** for dragging and visual layout work.

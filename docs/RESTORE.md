@@ -50,3 +50,7 @@ The backup is a single-transaction dump of `bdk` only, not `--all-databases`. Ve
 Use PROJECT_HISTORY.md for the corrected high-level sequence. The legacy import scripts depend on original external files that are intentionally absent. Restoring this active database is the supported route to this exact development state; replaying all old migration/cleanup scripts is not.
 
 On the original workstation the live app remains in `/home/devuser/Documents/Codex/2026-10-30/erp-web-migration`; this checkout is `/home/devuser/Data-structure-maintence`. They share no committed connection config. To run this checkout against the existing container, privately copy the existing `work/mysql-config.json` into this checkout's ignored `work/` directory before launch (or supply its path through `ERP_DB_CONFIG` to the server). Do not generate unrelated credentials for an already initialized container or restore the checkpoint over the live database.
+
+### Apply the metadata editor added after the checkpoint
+
+The checkpoint SQL dump predates the metadata-defined text editor. With the restored application's database configuration active, run `python outputs/prototype/install_screen_metadata_editor.py`. This adds ordinary AZ1039/AZ1033/AZ1439/AZ1333/AZ1633 and lookup definitions without replacing existing user edits. The Edit layout entry then opens `AZ1033WEBMET`, initially on its Fields tab. The Java menu reference files needed by the menu-regeneration regression are included under `work/java-menus`.

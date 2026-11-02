@@ -1,0 +1,6 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const context={EventTarget,CustomEvent:global.CustomEvent||class{},api:async()=>({metadataVersion:'m',accessVersion:'a'}),post:async()=>context.response};vm.createContext(context);vm.runInContext(fs.readFileSync(__dirname+'/web/frames.js','utf8')+'\nthis.FrameInstance=FrameInstance;',context);
+(async()=>{const frame=new context.FrameInstance({id:'parent',metadataVersion:'m',accessVersion:'a',screens:{},panels:[]});frame.recordKeys={P:'p',C:'c1'};frame.recordVersions={P:'p-old',C:'c1-old'};frame.values={};frame.original={};
+context.response={values:{},recordKeys:{P:'p',C:'c2'},recordVersions:{P:'p-new',C:'c2-new'},controls:{},warnings:[]};await frame.evaluate();assert.equal(frame.recordVersions.P,'p-old');assert.equal(frame.recordVersions.C,'c2-new');
+context.response.recordVersions.C='c2-concurrent';await frame.evaluate();assert.equal(frame.recordVersions.C,'c2-new');assert.equal(frame.recordVersions.P,'p-old');
+context.response.recordKeys.D='d1';context.response.recordVersions.D='d-new';await frame.evaluate();assert.equal(frame.recordVersions.D,'d-new');console.log('PASS: selected child versions follow record changes; existing parent/child versions retain stale-write protection.');})().catch(e=>{console.error(e);process.exit(1)});

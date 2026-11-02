@@ -36,3 +36,17 @@ Each slice must round-trip raw metadata and inheritance, preserve settings used 
 - Cold metadata/frame/catalog loads can take roughly 50 seconds in this environment after broad invalidation. Investigate eager full-dictionary compilation and improve visible loading/error feedback before usability review.
 - Returning from Edit container restores the prior running-form definition. Use Refresh to load newly added controls; automatically refresh a clean form after designer Save/return in a future fix.
 - The guide's field-maintenance example exposes a layout issue: related description text near the Module key can overlap the key input after loading a record. Review label/input/description placement and pinning as part of the planned three-part field editor work; the SQL property inputs remain usable.
+
+### Metadata-defined text editor (2026-11-02)
+
+`install_screen_metadata_editor.py` installs `AZ1033WEBMET`, with a key/description header, a Screen properties tab, and scoped Fields/Objects lookup tabs. The child property controls bind to the selected AZ1333/AZ1633 beans through the existing embedded selection mechanism. No separate editor API, JSON property store, renderer, writer, or object-type filter was introduced. The visual container designer is unchanged.
+
+After restoring the earlier checkpoint database, run `python outputs/prototype/install_screen_metadata_editor.py` using the application's database configuration. Installation is transactional and preserves existing records on rerun. The earlier checkpoint dump is intentionally unchanged; this installer recreates the new metadata.
+
+Follow-up usability work: group advanced properties into shorter forms, provide property discovery/help and lookup references, and consider editable row expanders as a reusable renderer capability. Wider Java gaps remain for AZ1039 containers, AZ1439 tabs, AZ1339 commands, specialized object rendering, target-specific precedence, and safe runtime read-chain support. Existing web overrides can mask native edits and need an explicit reconciliation UI. Filtering by object type is deferred at the user's request.
+
+Validation: the broad run completed 375 tests with 374 passes and one missing Java-menu-fixture error. Adding `work/java-menus` from the local Java reference source allowed that regeneration test to pass on recheck. After correcting the generated control types, 18 focused tests passed, including the new metadata-editor checks. `test_frame_selected_versions.cjs` covers selection version updates while preserving stale-write protection for already-loaded records. The browser walkthrough passed Fields/Objects selection and binding without JavaScript errors. Logs are in `validation/screen-metadata-*` and `validation/menu-regeneration-recheck.log`.
+
+Browser regression: run `node tools/check_screen_metadata_editor.cjs` with a disposable studio account JSON (`username` and `password`) on stdin. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` if needed. The test uses the existing Site content frame `AA9001TABCTL`, opens the metadata editor from Edit layout, checks both child tabs and their selected-record versions, and does not save design changes.
+
+The earlier `java-frame-editor-gap-review.txt` is a checkpoint audit of the visual inspector and remains historical evidence; it does not measure the new SQL-defined property forms. Their AZ1033/AZ1333/AZ1633 dictionary coverage is checked by `test_screen_metadata_editor.py`.
