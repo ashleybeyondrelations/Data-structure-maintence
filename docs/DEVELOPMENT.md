@@ -64,3 +64,7 @@ Bootstrap order after restoring the older checkpoint: install absolute-position 
 ### GUI hover/zoom and related descriptions
 
 Shift+wheel now shares pointer-anchored zoom with Ctrl+wheel in the canvas; linked hover outlines visible parts of one control within its content frame. The layout description remains a placeholder. Runtime legacy description reads now resolve each field's own composite key and read related A001 directly, instead of reusing whichever bean was last loaded for that table. This fixes multiple foreign-key fields pointing to different rows of the same table, and self-references. Native relationships retain configured description-field semantics. Java's original A001 assumption and configurable native description fields remain a parity consideration for future emitter work. No raw Java SQL or business code is executed.
+
+## Resolved startup transition
+
+The initial HTML now shows a loading splash rather than an obsolete login form. Session validation precedes metadata login rendering. Successful sign-in resets workspace state without focusing sign-in controls, and the splash remains until the menu/catalog and requested initial route are ready. Menu loading precedes catalog loading to avoid overlapping cold menu builds. Workspace load errors retain the authenticated session and offer retry.

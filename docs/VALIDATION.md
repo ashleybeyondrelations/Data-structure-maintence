@@ -85,3 +85,7 @@ The 385-test broad run initially had 382 passes, two outdated UI/coordinate fixt
 ## GUI zoom/hover and description reads
 
 `validation/editor-hover-zoom-browser.log` verifies real Shift+wheel zoom in/out without page scrolling or coordinate changes, plus linked highlighting of all three field parts. The same walkthrough rechecks mouse/touch movement, pinning, zoomed integer placement, and native SQL Save/reload. `validation/editor-hover-description-tests.log` records 18 passing tests covering per-field and composite-key descriptions, clearing missing references, a live Bill-to country read against the related A001 field, frame behavior, and native child scopes. The GUI caption remains a placeholder; native tables retain their configured description-field semantics.
+
+## Startup and sign-in splash
+
+`validation/startup-splash-auth-tests.log`: **21 tests passed** across `test_prelogin_renderer`, `test_login_objects`, and `test_sessions`. `validation/startup-splash-browser.log` records the Playwright check in `tools/run_startup_splash_check.py`: delayed session/login-screen/menu responses stay behind the splash, successful sign-in never refocuses the user field, authenticated refresh skips login rendering, menu failure retries the valid session, and invalid credentials return an error with the password cleared. No browser JavaScript errors were observed. The splash was also visually checked at desktop size.

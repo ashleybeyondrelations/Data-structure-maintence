@@ -8,7 +8,7 @@ let menuRequest=0,menuAccessVersion=null;
 let sessionTemporaryObjects={};
 let sessionUser=null,appMode='run',menuGraph=null,menuTrail=[],currentPage=null,currentRoute=null,browserOffset=0,browserTimer;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
-async function api(path,options){const viewer=sessionUser,r=await fetch(path,{credentials:'same-origin',...options});if(r.status===401){if(sessionUser===viewer)showSignin();throw Error('Your session ended. Sign in again.');}if(!r.ok){const d=await r.json();const error=Error(d.error||r.statusText);error.fieldErrors=d.fieldErrors||{};throw error;}return r.json();}
+async function api(path,options){const viewer=sessionUser,r=await fetch(path,{credentials:'same-origin',...options});if(r.status===401){if(viewer&&sessionUser===viewer)showSignin('Your session ended. Sign in again.');throw Error('Your session ended. Sign in again.');}if(!r.ok){const d=await r.json();const error=Error(d.error||r.statusText);error.fieldErrors=d.fieldErrors||{};throw error;}return r.json();}
 const post=(path,body)=>api(path,{method:'POST',headers:{'Content-Type':'application/json',...(sessionUser?{'X-CSRF-Token':sessionUser.csrf}:{})},body:JSON.stringify(body)});
 function status(s){$('status').textContent=s;}
 function listScreens(){const q=$('screenSearch').value.toLowerCase();const matches=allScreens.filter(s=>(s.id+' '+s.title).toLowerCase().includes(q));$('catalog').replaceChildren();for(const s of matches.slice(0,100)){const b=el('button','screen-link'+(s.id===model?.id?' selected':''));b.append(el('span','',s.title),el('small','',s.id+' · '+(s.kind==='java_container'?'Container':'BDK content')));b.onclick=()=>enterStudio(s.id);$('catalog').append(b);}if(matches.length>100)$('catalog').append(el('div','empty',`${matches.length.toLocaleString()} matches · refine your search`));}
@@ -100,7 +100,17 @@ async function switchToGuiEditor(){
 $('detailsToGui').onclick=async()=>{$('detailsToGui').disabled=true;try{await switchToGuiEditor();}catch(e){status(e.message);}finally{$('detailsToGui').disabled=false;}};
 $('schema').onclick=async()=>{try{schemaPlan=await api('/api/schema?table='+model.table);$('schemaTitle').textContent=model.table+' → '+schemaPlan.view+' · '+schemaPlan.columns.length+' mapped fields';$('schemaSQL').textContent=schemaPlan.sql;$('schemaStatus').textContent=schemaPlan.strategy;$('schemaDialog').showModal();}catch(e){status(e.message);}};
 $('closeSchema').onclick=()=>$('schemaDialog').close();$('applySchema').onclick=async()=>{try{const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(schemaPlan.sql));const digest=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');const d=await post('/api/schema/apply',{table:schemaPlan.table,digest,nativePlanToken:schemaPlan.nativePlanToken});$('schemaStatus').textContent=d.storage==='native'?`Native schema verified; ${d.changes} changes applied.`:`Created ${d.view} with ${d.columns} metadata-mapped columns.`;}catch(e){$('schemaStatus').textContent=e.message;}};
-function showSignin(){menuRequest++;menuAccessVersion=null;for(const id of ['recordPreview','appearanceDialog','lookup'])if($(id)?.open)$(id).close();lookupState=null;if($('browserQueryDialog')?.open)$('browserQueryDialog').close();embeddedOrigins.length=0;sessionUser=null;sessionTemporaryObjects={};screenDesignerReturn=null;editorContext=null;for(const input of document.querySelectorAll('input[type=password]'))input.value='';$('fields').replaceChildren();currentRoute=null;clearTimeout(browserTimer);menuTrail=[];currentPage=null;resetBrowserSelection();activeFrame=null;frameInstances.clear();definitions.clear();frameDefinitions.clear();allScreens=[];model=null;document.body.classList.remove('signed-in');document.body.classList.add('signed-out');if($('password'))$('password').value='';if($('signinError'))$('signinError').textContent='';$('username')?.focus();}
+function resetWorkspace(){menuRequest++;menuAccessVersion=null;for(const id of ['recordPreview','appearanceDialog','lookup'])if($(id)?.open)$(id).close();lookupState=null;if($('browserQueryDialog')?.open)$('browserQueryDialog').close();embeddedOrigins.length=0;sessionUser=null;sessionTemporaryObjects={};screenDesignerReturn=null;editorContext=null;for(const input of document.querySelectorAll('input[type=password]'))input.value='';$('fields').replaceChildren();currentRoute=null;clearTimeout(browserTimer);menuTrail=[];currentPage=null;resetBrowserSelection();activeFrame=null;frameInstances.clear();definitions.clear();frameDefinitions.clear();allScreens=[];model=null;menuGraph=null;}
+async function showSignin(message=''){
+ const generation=++startupGeneration;resetWorkspace();
+ showSplash('Opening sign-in','Preparing your sign-in screen…');
+ try{await loadLoginScreen();if(generation!==startupGeneration)return;
+  document.body.classList.remove('signed-in');document.body.classList.add('signed-out');
+  if($('password'))$('password').value='';$('signinError').textContent=message;
+  hideSplash();$('username')?.focus();
+ }catch(error){if(generation===startupGeneration)showStartupError(error,()=>showSignin(message));}
+}
+
 function showPane(id){for(const pane of ['applicationHome','runtimeBrowser','screenStudio','screenDesigner','menuDesigner'])$(pane).hidden=pane!==id;updateStudioTools();}
 function updateStudioTools(){
  const enabled=appMode==='studio'&&!!sessionUser?.studio,button=$('studioNav');
@@ -164,12 +174,51 @@ async function openToolbarAction(action,key){if(toolbarBusy||!currentRoute)retur
 $('closeRecordActions').onclick=()=>$('recordActions').close();
 $('dismissFrameLaunchWarning').onclick=()=>$('frameLaunchWarning').close();
 async function enterStudio(screen){if(!sessionUser?.studio)return;setMode('studio');if(screen){embeddedOrigins.length=0;currentRoute=null;await load(screen);}}
-async function boot(){await loadAppSurfaces();setMode('run');showPane('applicationHome');$('homeSubtitle').textContent='Loading your applications…';document.body.classList.remove('signed-out');document.body.classList.add('signed-in');$('userIdentity').textContent=sessionUser.name+' · '+sessionUser.company+' / '+sessionUser.location;const [screens,s,menus]=await Promise.all([api('/api/screens'),api('/api/status'),api('/api/menu')]);allScreens=screens;menuGraph=menus;$('count').textContent=screens.length.toLocaleString();document.querySelector('.connected').textContent='● Local snapshot';applicationNav();listScreens();const hash=decodeURIComponent(location.hash.slice(1));if(hash.startsWith('screen/')&&sessionUser.studio)await enterStudio(hash.slice(7));else if(hash.startsWith('route/'))await openRoute(hash.slice(6),false);else showMenu(hash.startsWith('menu/')&&menus.pages[hash.slice(5)]?hash.slice(5):menus.root,false);}
-async function completeLogin(data){showSignin();sessionUser=data.user;sessionTemporaryObjects=data.temporaryObjects||{};history.replaceState(null,'','#menu/');await boot();}
-$('signinForm').onsubmit=async e=>{e.preventDefault();$('signinButton').disabled=true;$('signinError').textContent='';try{const data=await post('/api/login',loginScreenPayload());await completeLogin(data);}catch(e){showSignin();$('signinError').textContent=e.message;}finally{$('signinButton').disabled=false;}};
-$('signout').onclick=async()=>{try{await post('/api/logout',{});}finally{history.replaceState(null,'',location.pathname);showSignin();try{await loadLoginScreen();}catch(error){$('signinError').textContent=error.message;}}};$('homeNav').onclick=()=>showMenu(menuGraph.root);$('studioNav').onclick=toggleStudio;$('menuSearch').oninput=renderMenuCards;$('backToMenu').onclick=()=>showMenu(currentPage||menuGraph.root);$('backToBrowser').onclick=async()=>{if(activeFrame?.definition.id==='AZ1033WEBMET'&&editorContext){if(activeFrame.dirty&&!confirm('Discard unsaved Details changes?'))return;const context=editorContext;editorContext=null;if(context.returnTo){await context.returnTo();return;}if(context.origin?.instance){activeFrame=context.origin.instance;currentRoute=context.origin.route;syncFrame();showPane('screenStudio');return;}showPane('runtimeBrowser');renderBrowser();return;}if(embeddedOrigins.length){if(activeFrame?.dirty&&!window.confirm('Discard unsaved changes to this related record?'))return;returnToEmbeddedParent(true);return;}if(currentRoute?.kind==='browser'){showPane('runtimeBrowser');renderBrowser();}else showMenu(currentPage||menuGraph.root);};$('browserSearch').oninput=()=>{clearTimeout(browserTimer);browserOffset=0;resetBrowserSelection();browserTimer=setTimeout(renderBrowser,200);};$('browserNext').onclick=()=>{browserOffset+=25;resetBrowserSelection();renderBrowser();};$('browserPrevious').onclick=()=>{browserOffset=Math.max(0,browserOffset-25);resetBrowserSelection();renderBrowser();};
+async function boot(){
+ const viewer=sessionUser;if(!viewer)return false;
+ showSplash('Opening your workspace','Preparing your applications. The first visit may take a little longer.');
+ await loadAppSurfaces();if(sessionUser!==viewer)return false;
+ setMode('run');showPane('applicationHome');
+ let menus=await api('/api/menu');if(sessionUser!==viewer)return false;
+ const [screens,s]=await Promise.all([api('/api/screens'),api('/api/status')]);
+ if(sessionUser!==viewer)return false;
+ if(s.metadataVersion!==menus.metadataVersion)menus=await api('/api/menu');
+ if(sessionUser!==viewer)return false;
+ allScreens=screens;menuGraph=menus;$('count').textContent=screens.length.toLocaleString();
+ $('userIdentity').textContent=viewer.name+' · '+viewer.company+' / '+viewer.location;
+ document.querySelector('.connected').textContent='● Local snapshot';applicationNav();listScreens();
+ const hash=decodeURIComponent(location.hash.slice(1));
+ if(hash.startsWith('screen/')&&viewer.studio)await enterStudio(hash.slice(7));
+ else if(hash.startsWith('route/'))await openRoute(hash.slice(6),false);
+ else renderCurrentMenu(hash.startsWith('menu/')&&menus.pages[hash.slice(5)]?hash.slice(5):menus.root,false);
+ if(sessionUser!==viewer)return false;
+ document.body.classList.remove('signed-out');document.body.classList.add('signed-in');return true;
+}
+function revealWorkspace(){hideSplash();const heading=document.querySelector('main>section:not([hidden]) h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+async function completeLogin(data){
+ const generation=++startupGeneration;resetWorkspace();sessionUser=data.user;sessionTemporaryObjects=data.temporaryObjects||{};
+ history.replaceState(null,'','#menu/');
+ try{if(await boot()&&generation===startupGeneration)revealWorkspace();}
+ catch(error){if(generation===startupGeneration)showStartupError(error,()=>start(),!!sessionUser);}
+}
+$('signinForm').onsubmit=async e=>{
+ e.preventDefault();if($('signinButton'))$('signinButton').disabled=true;$('signinError').textContent='';
+ try{const payload=loginScreenPayload();showSplash('Signing in','Checking your credentials…');const data=await post('/api/login',payload);await completeLogin(data);}
+ catch(error){await showSignin(error.message);}
+ finally{if($('signinButton'))$('signinButton').disabled=false;}
+};
+$('signout').onclick=async()=>{showSplash('Signing out','Closing your workspace…');try{await post('/api/logout',{});}finally{history.replaceState(null,'',location.pathname);await showSignin();}};
+$('homeNav').onclick=()=>showMenu(menuGraph.root);$('studioNav').onclick=toggleStudio;$('menuSearch').oninput=renderMenuCards;$('backToMenu').onclick=()=>showMenu(currentPage||menuGraph.root);$('backToBrowser').onclick=async()=>{if(activeFrame?.definition.id==='AZ1033WEBMET'&&editorContext){if(activeFrame.dirty&&!confirm('Discard unsaved Details changes?'))return;const context=editorContext;editorContext=null;if(context.returnTo){await context.returnTo();return;}if(context.origin?.instance){activeFrame=context.origin.instance;currentRoute=context.origin.route;syncFrame();showPane('screenStudio');return;}showPane('runtimeBrowser');renderBrowser();return;}if(embeddedOrigins.length){if(activeFrame?.dirty&&!window.confirm('Discard unsaved changes to this related record?'))return;returnToEmbeddedParent(true);return;}if(currentRoute?.kind==='browser'){showPane('runtimeBrowser');renderBrowser();}else showMenu(currentPage||menuGraph.root);};$('browserSearch').oninput=()=>{clearTimeout(browserTimer);browserOffset=0;resetBrowserSelection();browserTimer=setTimeout(renderBrowser,200);};$('browserNext').onclick=()=>{browserOffset+=25;resetBrowserSelection();renderBrowser();};$('browserPrevious').onclick=()=>{browserOffset=Math.max(0,browserOffset-25);resetBrowserSelection();renderBrowser();};
 window.addEventListener('popstate',()=>{if(!sessionUser)return;const hash=decodeURIComponent(location.hash.slice(1));if(hash.startsWith('route/'))openRoute(hash.slice(6),false);else if(hash.startsWith('screen/')&&sessionUser.studio)enterStudio(hash.slice(7));else showMenu(menuGraph.pages[hash.slice(5)]?hash.slice(5):menuGraph.root,false);});
-async function start(){try{await loadLoginScreen();const data=await api('/api/session');if(!data.authenticated){showSignin();return;}sessionUser=data.user;await boot();}catch(e){showSignin();if($('signinError'))$('signinError').textContent=e.message;}}
+async function start(){
+ const generation=++startupGeneration;showSplash('Opening your workspace','Checking your sign-in…');
+ try{const data=await api('/api/session');if(generation!==startupGeneration)return;
+  if(!data.authenticated){await showSignin();return;}
+  resetWorkspace();sessionUser=data.user;
+  if(await boot()&&generation===startupGeneration)revealWorkspace();
+ }catch(error){if(generation===startupGeneration)showStartupError(error,()=>start(),!!sessionUser);}
+}
+
 initBrowserQuery();
 initTablePresentation();
 

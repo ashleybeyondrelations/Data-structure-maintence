@@ -1,0 +1,4 @@
+PASS: splash covers session check, dynamic login rendering, successful login and slow menu; no user-field focus flash.
+PASS: returning authenticated session skips login-screen loading and stays behind splash until ready.
+PASS: workspace loading failure retries the existing session without requesting credentials again.
+PASS: invalid credentials return to the rendered login with an error and cleared password; no JavaScript errors.

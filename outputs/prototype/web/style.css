@@ -443,3 +443,13 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 
 /* Link separately positioned pieces without changing selection or geometry. */
 .sd-field-part.sd-linked-hover{outline:2px solid #1685d0;box-shadow:0 0 0 3px rgba(22,133,208,.12);}
+
+/* App shell stays visible until session, screen and workspace preparation finish. */
+.app-loading>aside,.app-loading>.workspace,.app-loading>#signinView{display:none!important;}
+.app-splash{min-height:100vh;width:100%;padding:36px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 10% 10%,#29534d 0,transparent 50%),#143535;color:white;}
+.app-splash h1{font-size:25px;margin:20px 0 8px;}
+.app-splash p{max-width:430px;color:#c2d9d2;margin:0 0 24px;}
+.app-splash button{background:white;color:#244a43;padding:10px 24px;}
+.splash-spinner{width:34px;height:34px;border:3px solid #ffffff30;border-top-color:#b7dacc;border-radius:50%;animation:splash-spin 1s linear infinite;}
+@keyframes splash-spin{to{transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce){.splash-spinner{animation:none;border-color:#b7dacc;}}

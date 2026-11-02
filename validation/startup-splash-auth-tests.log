@@ -1,0 +1,26 @@
+test_anonymous_context_cannot_enable_runtime_services (test_prelogin_renderer.PreloginRendererTests.test_anonymous_context_cannot_enable_runtime_services) ... ok
+test_definition_is_shared_shape_with_server_side_skips (test_prelogin_renderer.PreloginRendererTests.test_definition_is_shared_shape_with_server_side_skips) ... ok
+test_feature_hidden_fields_are_omitted_from_renderer (test_prelogin_renderer.PreloginRendererTests.test_feature_hidden_fields_are_omitted_from_renderer) ... ok
+test_action_and_frame_are_server_resolved (test_login_objects.LoginObjectTests.test_action_and_frame_are_server_resolved) ... ok
+test_client_cannot_change_security_group_site_or_location (test_login_objects.LoginObjectTests.test_client_cannot_change_security_group_site_or_location) ... ok
+test_modified_class_and_feature_disabled_remember_are_rejected (test_login_objects.LoginObjectTests.test_modified_class_and_feature_disabled_remember_are_rejected) ... ok
+test_normal_sessions_still_expire_after_idle_timeout (test_login_objects.LoginObjectTests.test_normal_sessions_still_expire_after_idle_timeout) ... ok
+test_public_frame_and_button_use_sql_names_without_private_data (test_login_objects.LoginObjectTests.test_public_frame_and_button_use_sql_names_without_private_data) ... ok
+test_remember_me_uses_revocable_token_and_thirty_day_expiry (test_login_objects.LoginObjectTests.test_remember_me_uses_revocable_token_and_thirty_day_expiry) ... ok
+test_sql_named_objects_authenticate_without_persisting_objects (test_login_objects.LoginObjectTests.test_sql_named_objects_authenticate_without_persisting_objects) ... ok
+test_unknown_objects_columns_and_non_string_values_are_rejected (test_login_objects.LoginObjectTests.test_unknown_objects_columns_and_non_string_values_are_rejected) ... ok
+test_anonymous_and_bad_password (test_sessions.SessionTests.test_anonymous_and_bad_password) ... ok
+test_cookie_logout_and_expiry (test_sessions.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_draft_ownership (test_sessions.SessionTests.test_draft_ownership) ... ok
+test_group_restrictions_are_enforced_on_server (test_sessions.SessionTests.test_group_restrictions_are_enforced_on_server) ... ok
+test_menu_route_and_csrf (test_sessions.SessionTests.test_menu_route_and_csrf) ... ok
+test_anonymous_and_bad_password (test_sessions.SessionTests.test_anonymous_and_bad_password) ... ok
+test_cookie_logout_and_expiry (test_sessions.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_draft_ownership (test_sessions.SessionTests.test_draft_ownership) ... ok
+test_group_restrictions_are_enforced_on_server (test_sessions.SessionTests.test_group_restrictions_are_enforced_on_server) ... ok
+test_menu_route_and_csrf (test_sessions.SessionTests.test_menu_route_and_csrf) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 58.117s
+
+OK
