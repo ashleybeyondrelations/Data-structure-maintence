@@ -1,0 +1,8 @@
+{
+  "added": [],
+  "schemaChanges": {
+    "AZ1333": 0,
+    "AZ1633": 0
+  },
+  "policy": "Existing records fall back to legacy placement. Existing Java tweaks are unchanged."
+}

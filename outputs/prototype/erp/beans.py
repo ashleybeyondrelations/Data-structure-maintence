@@ -199,6 +199,8 @@ def write(plan,key,values,expected,q,context=None,system_fields=()):
   b=field['binding'];arr=record[b['kind']]
   if len(arr)<=b['index']:arr.extend(['' if b['kind']=='strings' else '0']*(b['index']+1-len(arr)))
   arr[b['index']]=v;changed.add(code)
+ from .positioning import reconcile
+ reconcile(plan['table'],record,changed,current)
  if not current:
   for code in plan['keys']:
    if code!=plan['auto'] and code not in keyvalues:raise ValueError('Enter '+plan['fields'][code]['label']+'.')

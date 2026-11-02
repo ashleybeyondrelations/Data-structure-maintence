@@ -174,3 +174,17 @@ In Studio mode, open a screen and select **Editor**. In the GUI editor, select t
 Property labels include dictionary codes such as `N027`. These are the shared metadata used by web and Java emitters. Coordinates retain their character/line units and pixel tweak properties; zero/blank values may mean inheritance. Java hooks and other Java-only settings remain metadata and do not become executable Java in the web app. `N061` unpins both the label and description. This editor exposes the declared AZ1033/AZ1333/AZ1633 properties; it does not yet cover all container, tab, font-catalog, and button metadata from the wider Java gap review.
 
 Use **Save** before selecting a different child record. The standard writer changes edited properties and checks record versions. **Back to …** returns to the originating screen; use **Refresh** there to load the changed design. The editor does not remove any older web layout overrides, which can still take precedence in web rendering. Press **GUI editor** to return to dragging and visual layout work. Save changes before switching in either direction; switching with unsaved changes shows a save-first message.
+
+### Positioning in GUI and Details editors
+
+The GUI editor works in whole pixels. Select the **input**, **label**, or **description** separately, then drag it or edit its pixel coordinates. Mouse and touch use the same movement rules. With Snap to grid off, movement remains at whole-pixel precision even when zoomed. With snapping on, drag movement follows the existing 8 × 19 grid.
+
+Saving a changed position also writes the nearest whole Java column/row (`column = nearest(X / 8)`, `row = nearest(Y / 19)`) and clears the corresponding field offsets to zero. Panels and child-browser objects use precise web X/Y plus rounded Java grid coordinates, with no new Java panel offsets. The original Java generator is unchanged; the Java feasibility emitter reads the legacy grid and offset coordinates rather than web absolute positions.
+
+The **Details editor** edits whole column/row values. Its web absolute coordinates and legacy tweaks are displayed read-only. Changing a column sets web X to `column × 8`; changing a row sets web Y to `row × 19`. Only edited axes are recalculated. Merely opening or switching editors, or saving an unrelated property, does not snap the web position.
+
+For example, GUI X **83** is stored as web X **83** and Java column **10**, corresponding to Java X **80**. Changing that column to **11** in Details intentionally moves web X to **88**. Similarly, a panel can retain web Y **642** while Java row **34** corresponds to Y **646**. Editing its row to **35** sets web Y to **665**. These are the expected differences between pixel placement and grid placement, not accumulated rounding errors.
+
+**Pinned to input** keeps the label and description following the input. Their own absolute coordinates remain stored but inactive; dragging the input preserves pinning. Choose **Independent positions** to activate their stored positions and drag them separately. Selecting any of the three parts edits the same underlying field. Unpinning can visibly move the label/description to their saved positions. Moving an entire panel translates its fields and their stored coordinates together, preserving the panel-relative layout and pin flags.
+
+Font metrics and Java's existing control-specific spacing rules can still produce different appearances. No Java pixel-perfect matching or offset modifier has been added.

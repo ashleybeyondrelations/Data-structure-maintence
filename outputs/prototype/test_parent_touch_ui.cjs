@@ -38,7 +38,7 @@ const fs=require('fs'),assert=require('node:assert/strict');const {chromium}=req
  await p.getByRole('button',{name:'Add child list',exact:true}).click();assert.equal(await p.evaluate(()=>screenDesign.doc.screens.AZ1791CHILDS.browsers.length),2);
  await p.locator('#sdUndo').click();assert.equal(await p.evaluate(()=>screenDesign.doc.screens.AZ1791CHILDS.browsers.length),1);
  const info=await p.evaluate(()=>{const sid=screenDesign.doc.header,f=screenDesign.doc.screens[sid].fields.find(f=>f.label==='Name');return {sid,id:f.id,x:f.x,y:f.y};});
- const field=p.locator('#sdCanvas [data-control="'+info.id+'"]');await field.scrollIntoViewIfNeeded();const target=field.locator('.sd-fake-input'),rect=await target.boundingBox();assert.ok(rect);const point={x:rect.x+Math.min(20,rect.width/2),y:rect.y+rect.height/2};
+ const field=p.locator('#sdCanvas [data-control="'+info.id+'"][data-part="data"]');await field.scrollIntoViewIfNeeded();const target=field.locator('.sd-fake-input'),rect=await target.boundingBox();assert.ok(rect);const point={x:rect.x+Math.min(20,rect.width/2),y:rect.y+rect.height/2};
  const beforeScroll=await p.evaluate(()=>({page:scrollY,view:document.querySelector('.sd-viewport').scrollTop}));const session=await p.context().newCDPSession(p);
  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,id:1}]});
  for(let i=1;i<=8;i++)await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:point.x+i*6,y:point.y+i*5,id:1}]});

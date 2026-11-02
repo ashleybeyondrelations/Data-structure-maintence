@@ -4,6 +4,9 @@ from unittest.mock import patch
 from erp import screen_designer as d
 from erp import frame_commands
 class ScreenDesignerTests(unittest.TestCase):
+ def test_version_normalizes_unused_native_numeric_slots(self):
+  a={'strings':['Name',None],'numbers':['1',None,'0']};b={'strings':['Name',''],'numbers':['1','0','0']}
+  self.assertEqual(d.version(a),d.version(b));b['numbers'][0]='2';self.assertNotEqual(d.version(a),d.version(b))
  def test_editor_requires_studio(self):
   with self.assertRaises(PermissionError):d.require({'studio':False})
  def test_valid_metadata_id_only(self):

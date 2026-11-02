@@ -1,0 +1,50 @@
+{
+  "AZ1333": {
+    "sqlName": "azScreenField",
+    "integerPositionFields": [
+      "N001",
+      "N002",
+      "N004",
+      "N005",
+      "N007",
+      "N008",
+      "N090",
+      "N091",
+      "N092",
+      "N093",
+      "N094",
+      "N095"
+    ],
+    "schemaMatches": true,
+    "records": 51634,
+    "uninitialized": "0",
+    "fractional": "0",
+    "AZ1002NewFields": [
+      "AZ1333N090",
+      "AZ1333N091",
+      "AZ1333N092",
+      "AZ1333N093",
+      "AZ1333N094",
+      "AZ1333N095",
+      "AZ1333N096"
+    ]
+  },
+  "AZ1633": {
+    "sqlName": "azScreenObject",
+    "integerPositionFields": [
+      "N000",
+      "N002",
+      "N090",
+      "N091"
+    ],
+    "schemaMatches": true,
+    "records": 16855,
+    "uninitialized": "0",
+    "fractional": "0",
+    "AZ1002NewFields": [
+      "AZ1633N090",
+      "AZ1633N091",
+      "AZ1633N096"
+    ]
+  }
+}

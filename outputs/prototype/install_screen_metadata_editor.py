@@ -36,8 +36,11 @@ def install():
     kind='CHECKB' if text(dictionary,16).upper() in ['BOOLEAN','BOOL'] else (text(dictionary,29) or 'INPUTE')
     key=sid.ljust(12)+str(ordinal*100).zfill(6)
     row=put('AZ1333',key,{1:label,8:label,2:table[:2],3:table[2:],4:code,30:kind}, {1:(x+240)//8,2:y//19,22:(x+240)%8,23:y%19,7:x//8,8:y//19,12:x%8,13:y%19,3:30,35:1,52:int(enabled),61:1})
-    if text(row,30)=='INPUTE' and kind!='INPUTE':
-     plan=beans.definition('AZ1333');locked=beans.read(plan,key,q);beans.write(plan,key,{'A030':kind},beans.version(locked),q)
+    updates={}
+    if text(row,30)=='INPUTE' and kind!='INPUTE':updates['A030']=kind
+    if not enabled and str(row['numbers'][52]) not in ['0','0.0']:updates['N052']='0'
+    if updates:
+     plan=beans.definition('AZ1333');locked=beans.read(plan,key,q);beans.write(plan,key,updates,beans.version(locked),q)
    for i,code in enumerate(['C000','C001','C002','A001'],1):control(HEADER,i,'AZ1033',code,{'C000':'Module','C001':'Table','C002':'Screen','A001':'Description'}[code],0,(i-1)*38,code=='A001')
    for sid,table in [(PROPERTIES,'AZ1033'),(FIELDS,'AZ1333'),(OBJECTS,'AZ1633')]:
     start=0
@@ -53,7 +56,7 @@ def install():
     for i,c in enumerate(editable(table),1):
      if table=='AZ1033' and c['code']=='A001':continue # Header already edits the description.
      label=c['label']+' ['+c['code']+']'
-     control(sid,i,table,c['code'],label,(i-1)%2*550,start+(i-1)//2*44)
+     control(sid,i,table,c['code'],label,(i-1)%2*550,start+(i-1)//2*44,not ((table in ['AZ1333','AZ1633'] and c['code'] in ['N090','N091','N092','N093','N094','N095','N096']) or (table=='AZ1333' and c['code'] in ['N012','N013','N022','N023','N032','N033'])))
    # Upgrade only the former default adapter captions; keep customized captions.
    from erp.app_surfaces import BINDINGS
    binding=BINDINGS.get('layoutDialog',{})

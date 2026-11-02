@@ -11,7 +11,7 @@ def text(record,index):
 def definition(raw,dictionary,datatype,radio=None):
  code=text(dictionary,2);control=text(raw,30) or text(dictionary,29) or text(datatype,2) or 'INPUTE'
  kind={'INPUTE':'text','INPUTB':'textarea','JTEXTA':'textarea','INPUTN':'decimal','INPUTD':'date','INPUTX':'date','CHECKB':'boolean','RADIOB':'radio','STATIC':'static','ACTION':'action','LISTBN':'list'}.get(control,'unsupported')
- if kind=='decimal' and (text(dictionary,16) in ['INT','INTEGER'] or code[:1] in ['U','I','K']):kind='integer'
+ if kind=='decimal' and (text(dictionary,16) in ['INT','INTEGER','BIGINT','SMALLINT','MEDIUMINT','TINYINT'] or code[:1] in ['U','I','K']):kind='integer'
  if kind=='date' and (code=='J2' or text(dictionary,16)=='DATETIME'):kind='datetime'
  if code=='C5' and kind=='text' and dictionary.get('key_text','')[6:7]=='C':kind='integer'
  mask=text(raw,67) or text(dictionary,35) or text(datatype,21)

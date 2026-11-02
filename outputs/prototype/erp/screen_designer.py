@@ -3,13 +3,18 @@ import hashlib,json,re,copy
 from . import metadata as m,native,frames
 from .db import connect
 from .controls import text
-from .layout import number
+from .layout import number,field as field_placement
+from . import positioning
 TABLES=['AZ1039','AZ1439','AZ1033','AZ1333','AZ1339','AZ1633']
 IDENT=re.compile(r'[A-Z][A-Z0-9][0-9]{4}[A-Z0-9_-]{1,6}')
 
 def require(user):
  if not user.get('studio'):raise PermissionError('Application studio access is required to design screens.')
-def version(row):return hashlib.sha256(json.dumps([row['strings'],row['numbers']],sort_keys=True).encode()).hexdigest()
+def version(row):
+ # The metadata projection presents undeclared/empty numeric slots as zero.
+ # Normalize only that representation difference for optimistic locking.
+ arrays=[['' if v is None else v for v in row['strings']],['0' if v is None else v for v in row['numbers']]]
+ return hashlib.sha256(json.dumps(arrays,sort_keys=True).encode()).hexdigest()
 def ref(row):return ''.join(text(row,i) for i in [11,12,13])
 def identity(value):
  if not isinstance(value,str) or not IDENT.fullmatch(value):raise ValueError('Use a defined table plus a container/frame ID of up to six characters.')
@@ -22,10 +27,11 @@ def content(screen):
  for r in m.records('AZ1333',prefix=screen.ljust(12)):
   base['AZ1333:'+r['key_text']]=version(r)
   if number(r,55) or number(r,84):continue
-  fields.append({'id':r['key_text'],'field':text(r,2)+text(r,3)+text(r,4),'label':text(r,8) or text(r,1),'control':text(r,30),'x':number(r,1)*8+number(r,22),'y':number(r,2)*19+number(r,23),'labelX':number(r,7)*8+number(r,12),'labelY':number(r,8)*19+number(r,13),'descX':number(r,4)*8+number(r,32),'descY':number(r,5)*19+number(r,33),'width':number(r,3) or 12,'rows':number(r,29) or 4,'defaultMode':'expression' if text(r,45) else 'literal' if text(r,25) else 'inherit','defaultValue':text(r,45) or text(r,25),'forceDefault':bool(number(r,57)),'labelHidden':bool(number(r,15)),'dataHidden':bool(number(r,25)),'enabled':bool(number(r,52)),'masked':bool(number(r,66))})
+  placement=runtime_fields.get(r['key_text'],{}).get('placement') or field_placement(r)
+  fields.append({'id':r['key_text'],'field':text(r,2)+text(r,3)+text(r,4),'label':text(r,8) or text(r,1),'control':text(r,30),'x':placement.get('data',{}).get('x',0),'y':placement.get('data',{}).get('y',0),'labelX':placement.get('label',{}).get('x',0),'labelY':placement.get('label',{}).get('y',0),'descX':placement.get('description',{}).get('x',0),'descY':placement.get('description',{}).get('y',0),'width':number(r,3) or 12,'rows':number(r,29) or 4,'defaultMode':'expression' if text(r,45) else 'literal' if text(r,25) else 'inherit','defaultValue':text(r,45) or text(r,25),'forceDefault':bool(number(r,57)),'labelHidden':bool(number(r,15)),'dataHidden':bool(number(r,25)),'enabled':bool(number(r,52)),'masked':bool(number(r,66))})
  for r in m.records('AZ1633',prefix=screen.ljust(12)):
   base['AZ1633:'+r['key_text']]=version(r)
-  if (number(r,16) or number(r,15)) and not number(r,20):panels.append({'id':r['key_text'],'title':text(r,3),'description':text(r,1),'x':number(r,0)*8,'y':number(r,2)*19,'width':number(r,1)*8,'height':number(r,3)*19,'border':text(r,8),'kind':'horizontal' if number(r,16) else 'vertical','bottomTitle':text(r,5),'titleAlign':text(r,4) or 'LEFT','bottomAlign':text(r,6) or 'LEFT'})
+  if (number(r,16) or number(r,15)) and not number(r,20):panels.append({**positioning.object_position(r),'id':r['key_text'],'title':text(r,3),'description':text(r,1),'width':number(r,1)*8,'height':number(r,3)*19,'border':text(r,8),'kind':'horizontal' if number(r,16) else 'vertical','bottomTitle':text(r,5),'titleAlign':text(r,4) or 'LEFT','bottomAlign':text(r,6) or 'LEFT'})
  for f in fields:
   live=runtime_fields.get(f['id'],{});f.update(placement=live.get('placement',{}),ui=live.get('ui',{}),lookup=live.get('lookup'),unpinned=live.get('placement',{}).get('unpinned',False),descHidden=live.get('placement',{}).get('description',{}).get('hidden',True),panelRefs=live.get('panelRefs',{'vertical':'','horizontal':''}))
   if live.get('temporaryBinding'):
@@ -203,10 +209,9 @@ def save(user,body):
      def set_field(s,n,f=f,field=field,control=control,mode=mode,value=value,d=d):
       s[13]=resolved_refs['vertical'];s[14]=resolved_refs['horizontal'];s[1]=str(f['label'])[:90];s[8]=s[1];s[2:5]=[field[:2],field[2:6],field[6:]];s[30]=control
       if not binding:s[25]=value if mode=='literal' else '';s[45]=value if mode=='expression' else ''
-      for index,name,unit,tweak in [(1,'x',8,22),(2,'y',19,23),(7,'labelX',8,12),(8,'labelY',19,13),(4,'descX',8,32),(5,'descY',19,33)]:
-       value_px=metric(f,original_field,name,-200);n[index]=str(int(value_px//unit));n[tweak]=str(value_px%unit)
+      positioning.gui_field(n,f,original_field)
       n[61]=str(int(bool(f.get('unpinned',True))));n[3]=str(metric(f,original_field,'width',1,200));n[29]=str(metric(f,original_field,'rows',1,30));n[52]=str(int(bool(f.get('enabled',True))));n[55]=str(int(bool(f.get('removed'))));n[57]=str(int(bool(f.get('forceDefault'))));n[66]=str(int(bool(f.get('masked')) or text(d,2)=='C9'))
-     write('AZ1333',key,set_field,changes(original_field,f,{'panelRefs':('strings',[13,14]),'label':('strings',[1,8]),'field':('strings',[2,3,4]),'control':('strings',[30]),'defaultMode':('strings',[25,45]),'defaultValue':('strings',[25,45]),'x':('numbers',[1,22]),'y':('numbers',[2,23]),'labelX':('numbers',[7,12,61]),'labelY':('numbers',[8,13,61]),'unpinned':('numbers',[61]),'descX':('numbers',[4,32]),'descY':('numbers',[5,33]),'width':('numbers',[3]),'rows':('numbers',[29]),'enabled':('numbers',[52]),'removed':('numbers',[55]),'forceDefault':('numbers',[57]),'masked':('numbers',[66])}))
+     write('AZ1333',key,set_field,changes(original_field,f,{'panelRefs':('strings',[13,14]),'label':('strings',[1,8]),'field':('strings',[2,3,4]),'control':('strings',[30]),'defaultMode':('strings',[25,45]),'defaultValue':('strings',[25,45]),'x':('numbers',[1,90,91,92,93,94,95,96,22]),'y':('numbers',[2,90,91,92,93,94,95,96,23]),'labelX':('numbers',[7,61,90,91,92,93,94,95,96,12]),'labelY':('numbers',[8,61,90,91,92,93,94,95,96,13]),'unpinned':('numbers',[61]),'descX':('numbers',[4,90,91,92,93,94,95,96,32]),'descY':('numbers',[5,90,91,92,93,94,95,96,33]),'width':('numbers',[3]),'rows':('numbers',[29]),'enabled':('numbers',[52]),'removed':('numbers',[55]),'forceDefault':('numbers',[57]),'masked':('numbers',[66])}))
      if binding and not f.get('removed'):temporary.bind(q,key,binding)
      elif original_field and original_field.get('temporaryBinding'):q.execute('DELETE FROM temporary_control_bindings WHERE control_id=%s',[key])
     for panel in panels:
@@ -225,9 +230,10 @@ def save(user,body):
        align=panel.get(name,'LEFT') or 'LEFT'
        if align not in ['LEFT','CENTER','RIGHT'] and (not original_panel or align!=original_panel.get(name)):raise ValueError('Invalid panel title alignment.')
        s[slot]=align
-      for slot,name,unit,minimum in [(0,'x',8,0),(2,'y',19,0),(1,'width',8,8),(3,'height',19,19)]:n[slot]=str(metric(panel,original_panel,name,minimum)/unit)
+      for slot,name,unit,minimum in [(1,'width',8,8),(3,'height',19,19)]:n[slot]=str(metric(panel,original_panel,name,minimum)/unit)
+      positioning.gui_object(n,panel,original_panel)
       n[15]=str(int(kind=='vertical'));n[16]=str(int(kind=='horizontal'));n[20]=str(int(bool(panel.get('removed'))))
-     write('AZ1633',key,set_panel,changes(next((p for p in original_screens.get(sid,{}).get('panels',[]) if p['id']==key),None),panel,{'title':('strings',[3]),'description':('strings',[1]),'bottomTitle':('strings',[5]),'titleAlign':('strings',[4]),'bottomAlign':('strings',[6]),'border':('strings',[8]),'kind':('numbers',[15,16]),'x':('numbers',[0]),'y':('numbers',[2]),'width':('numbers',[1]),'height':('numbers',[3]),'removed':('numbers',[20])}))
+     write('AZ1633',key,set_panel,changes(next((p for p in original_screens.get(sid,{}).get('panels',[]) if p['id']==key),None),panel,{'title':('strings',[3]),'description':('strings',[1]),'bottomTitle':('strings',[5]),'titleAlign':('strings',[4]),'bottomAlign':('strings',[6]),'border':('strings',[8]),'kind':('numbers',[15,16]),'x':('numbers',[0,90,91,96]),'y':('numbers',[2,90,91,96]),'width':('numbers',[1]),'height':('numbers',[3]),'removed':('numbers',[20])}))
    # Browser objects live beside panel objects in AZ1633, with their own type.
    for sid,screen in screens.items():
     old_browsers={b['id']:b for b in original_screens.get(sid,{}).get('browsers',[])}
@@ -258,9 +264,10 @@ def save(user,body):
        matches=[fk for fk in spec.get('foreignKeys',[]) if parent and fk['targetTable']==cid[:6] and set(fk['targetFields'])==set(parent['primaryKey'])]
        if len(matches)!=1:raise ValueError('This child table needs one unambiguous parent relationship.')
      def set_browser(st,n,b=b,browser=browser,editor=editor,caption=caption):
+      positioning.gui_object(n,b,original)
       st[1]=caption;st[3]=caption;st[10:13]=[browser[:2],browser[2:6],browser[6:]];st[13]=b.get('defaultCommand','');st[14]=editor;n[5]='1';n[20]=str(int(bool(b.get('removed') or b.get('hidden'))))
-      for slot,name,unit,minimum in [(0,'x',8,0),(2,'y',19,0),(1,'width',8,320),(3,'height',19,240)]:n[slot]=str(metric(b,original,name,minimum)/unit)
-     write('AZ1633',key,set_browser,changes(original,b,{'title':('strings',[1,3]),'browser':('strings',[10,11,12]),'defaultCommand':('strings',[13]),'editScreen':('strings',[14]),'x':('numbers',[0]),'y':('numbers',[2]),'width':('numbers',[1]),'height':('numbers',[3]),'hidden':('numbers',[20]),'removed':('numbers',[20])}))
+      for slot,name,unit,minimum in [(1,'width',8,320),(3,'height',19,240)]:n[slot]=str(metric(b,original,name,minimum)/unit)
+     write('AZ1633',key,set_browser,changes(original,b,{'title':('strings',[1,3]),'browser':('strings',[10,11,12]),'defaultCommand':('strings',[13]),'editScreen':('strings',[14]),'x':('numbers',[0,90,91,96]),'y':('numbers',[2,90,91,96]),'width':('numbers',[1]),'height':('numbers',[3]),'hidden':('numbers',[20]),'removed':('numbers',[20])}))
    for b in buttons:
     key=child_id('AZ1339',cid,b['id']);standard=b.get('standard','')
     if standard and standard not in standards:raise ValueError('Choose an existing standard button.')

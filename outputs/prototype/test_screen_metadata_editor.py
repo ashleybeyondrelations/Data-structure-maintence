@@ -21,6 +21,11 @@ class ScreenMetadataEditorTests(unittest.TestCase):
   for screen in self.frame['screens'].values():
    for field in screen['fields']:
     if field['key'] in boolean_fields:self.assertIn(field['ui']['kind'],['boolean','radio'])
+ def test_absolute_positions_are_display_only_and_grid_is_editable(self):
+  for sid in [FIELDS,OBJECTS]:
+   controls={f['key'][6:]:f for f in self.frame['screens'][sid]['fields']}
+   self.assertFalse(controls['N090']['enabled']);self.assertFalse(controls['N091']['enabled']);self.assertFalse(controls['N096']['enabled'])
+   self.assertTrue(controls['N002']['enabled']);self.assertEqual(controls['N002']['ui']['kind'],'integer')
  def test_child_lists_scope_and_selection_use_shared_runtime(self):
   f=self.frame;r=frames.run(f,USER,HEADER)
   for sid,table in [(FIELDS,'AZ1333'),(OBJECTS,'AZ1633')]:

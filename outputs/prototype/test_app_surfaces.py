@@ -25,7 +25,7 @@ class AppSurfaceTests(unittest.TestCase):
    for r in rows:
     if table=='AZ1333':
      r['strings'][25]='PRIVATE DEFAULT';r['strings'][43]='PRIVATE HOOK'
-     if r['strings'][4].strip()=='C000':r['strings'][8]='Employee code';r['numbers'][1]='25'
+     if r['strings'][4].strip()=='C000':r['strings'][8]='Employee code';r['numbers'][1]='25';r['numbers'][90]='200';r['numbers'][96]='1'
     if table=='AZ1339' and r['strings'][14].strip()=='LOGIN':r['strings'][2]='Enter workspace'
    return rows
   with patch.object(m,'records',side_effect=modified):definition=a.login()

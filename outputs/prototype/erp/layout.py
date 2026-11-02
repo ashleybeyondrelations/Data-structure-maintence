@@ -10,14 +10,16 @@ def field(record):
  result={'unpinned':bool(number(record,61))}
  for name,start,size,font in [('label',7,10,50),('data',1,20,55),('description',4,30,60)]:
   result[name]={'x':number(record,start)*8+number(record,size+2),'y':number(record,start+1)*19+number(record,size+3),'length':number(record,start+2),'hidden':bool(number(record,size+5)),'fontSize':number(record,size+7) or 13,'fontFace':text(font),'fontStyle':text(font+1)}
- return result
+ from .positioning import field_layout
+ return field_layout(record,result)
 
 def screen(objects, fields):
  panels=[]
  for record in objects:
   s=record.get('strings') or []
   if not (number(record,16) or number(record,15)):continue
-  panels.append({'id':record['key_text'],'title':s[3].strip() if len(s)>3 else '', 'description':s[1].strip() if len(s)>1 else '', 'x':number(record,0)*8,'y':number(record,2)*19,'width':max(8,number(record,1)*8),'height':max(19,number(record,3)*19),'rawHeight':max(19,number(record,3)*19),'hidden':bool(number(record,20)),'border':s[8].strip() if len(s)>8 else '', 'kind':'horizontal' if number(record,16) else 'vertical','bottomTitle':s[5].strip() if len(s)>5 else '', 'titleAlign':s[4].strip() if len(s)>4 else '', 'bottomAlign':s[6].strip() if len(s)>6 else ''})
+  from .positioning import object_position
+  panels.append({**object_position(record),'id':record['key_text'],'title':s[3].strip() if len(s)>3 else '', 'description':s[1].strip() if len(s)>1 else '', 'width':max(8,number(record,1)*8),'height':max(19,number(record,3)*19),'rawHeight':max(19,number(record,3)*19),'hidden':bool(number(record,20)),'border':s[8].strip() if len(s)>8 else '', 'kind':'horizontal' if number(record,16) else 'vertical','bottomTitle':s[5].strip() if len(s)>5 else '', 'titleAlign':s[4].strip() if len(s)>4 else '', 'bottomAlign':s[6].strip() if len(s)>6 else ''})
  from .panel_layout import parents
  parent_ids=parents(panels)
  # Swing expands a pane to fit its multiline controls. Keep the same lower bound.

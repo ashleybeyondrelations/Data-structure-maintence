@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const tools=fs.readFileSync(__dirname+'/web/screen_designer_tools.js','utf8');const start=tools.indexOf('function sdMoveField('),end=tools.indexOf('\nfunction sdTranslatePanel',start),messages=[];const c={sdMessage:s=>messages.push(s)};vm.createContext(c);vm.runInContext(tools.slice(start,end),c);vm.runInContext(fs.readFileSync(__dirname+'/web/layout_metrics.js','utf8'),c);
+const f={x:80,y:38,labelX:24,labelY:38,descX:200,descY:38,unpinned:false,width:12,control:'INPUTE'};
+c.sdMoveField({},f,3,4);assert.equal(f.x,83);assert.equal(f.labelX,24);assert.equal(f.descX,200);assert.equal(f.unpinned,false);
+c.sdMoveField({},f,3,4,null,'label');assert.equal(f.labelX,24);assert.match(messages.pop(),/Unpin/);
+f.unpinned=true;c.sdMoveField({},f,5,6,null,'label');assert.equal(f.labelX,29);assert.equal(f.x,83);assert.equal(f.descX,200);
+c.sdMoveField({},f,7,8,null,'description');assert.equal(f.descX,207);assert.equal(f.x,83);assert.equal(f.labelX,29);
+f.unpinned=false;c.sdMoveField({},f,8,19,null,'all');assert.equal(f.x,91);assert.equal(f.labelX,37);assert.equal(f.descX,215);assert.equal(f.unpinned,false);
+const g=c.screenFieldGeometry(f);assert.notEqual(g.labelX,f.labelX);assert.notEqual(g.descX,f.descX);
+console.log('PASS: independent input/label/description movement, pinning preservation, inactive absolute coordinates, panel translation.');

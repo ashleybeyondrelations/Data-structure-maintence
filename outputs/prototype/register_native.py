@@ -73,8 +73,17 @@ class Registrar:
   if not stored:raise ValueError('Metadata registration requires a native SQL table: '+table)
   if not old:self.added[table]+=1
   if stored:
-   definitions={r['key_text'][6:]:r for r in self.fields[table]};physical={}
+   definitions={r['key_text'][6:]:r for r in self.fields[table]};physical={};changed=None
+   if old:
+    old=m.unpack(old);changed=set()
+    for code,field in stored['fields'].items():
+     b=field['binding']
+     if b['kind']=='key':continue
+     index=b['index'];before=old[b['kind']][index] if index<len(old[b['kind']]) else None;after=record[b['kind']][index] if index<len(record[b['kind']]) else None
+     def normal(v):return str(v or ('0' if b['kind']=='numbers' else ''))
+     if normal(before)!=normal(after):changed.add(code)
    for code in stored['converted']:
+    if changed is not None and code not in changed:continue
     field=stored['fields'][code];binding=field['binding'];value=key[binding['start']:binding['start']+binding['length']].strip() if binding['kind']=='key' else record[binding['kind']][binding['index']] if binding['index']<len(record[binding['kind']]) else ''
     if str(value).strip()=='':value=None
     elif field['sqlType'].startswith(('bigint','int','smallint','tinyint','mediumint')):value=int(value)
@@ -85,13 +94,17 @@ class Registrar:
     self.foreign_keys[table]=list(grouped.values())
    identity={f['column'] for f in stored['fields'].values() if f['binding']['kind']=='key'}
    for parts in self.foreign_keys[table]:
-    if any(physical.get(c) is None for c in parts):
+    if old and not any(c in physical for c in parts):continue
+    complete=physical
+    if old and any(c not in physical for c in parts):
+     q.execute('SELECT '+','.join(native.ident(c) for c in parts)+' FROM '+native.ident(stored['sqlName'])+' WHERE __legacy_hash=%s',[digest]);complete={**q.fetchone(),**physical}
+    if any(complete.get(c) is None for c in parts):
      # Optional references may reuse an owning key (for example screenFormId).
      # MATCH SIMPLE permits the reference to be absent without erasing identity.
      # Keep valid prefixes: they may also bind the field's data source. A NULL
      # anchor is enough to omit an optional MATCH SIMPLE relationship.
      if parts[-1] not in identity:physical[parts[-1]]=None
-   sql_storage.put(q,source['id'],{**record,'key_hash':digest},physical);self.changed.add(table);return
+   sql_storage.put(q,source['id'],{**record,'key_hash':digest},physical,changed=changed);self.changed.add(table);return
  def record(self,table,key):
   if table not in self.templates:
    sample=query('SELECT strings,numbers FROM '+m.record_sql(self.sources[table]['id'])+' WHERE source_id=%s LIMIT 1',(self.sources[table]['id'],))[0];self.templates[table]=(len(native.decode(sample['strings'])),len(native.decode(sample['numbers'])))

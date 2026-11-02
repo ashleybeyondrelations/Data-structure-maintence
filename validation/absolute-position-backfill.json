@@ -1,0 +1,14 @@
+{
+  "AZ1333": {
+    "initialized": 10,
+    "legacyUnchanged": true,
+    "legacySHA256": "112fd0f9191c398233168cb04e163faa68fe01fe13fafaeb15a4b4718f32bd41",
+    "newPlacementMismatches": 0
+  },
+  "AZ1633": {
+    "initialized": 16855,
+    "legacyUnchanged": true,
+    "legacySHA256": "bfee51b963107459ed19e731fac027551d836bf68d55c5f39f47ce9fc8193804",
+    "newPlacementMismatches": 0
+  }
+}

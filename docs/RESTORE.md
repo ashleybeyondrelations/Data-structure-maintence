@@ -54,3 +54,18 @@ On the original workstation the live app remains in `/home/devuser/Documents/Cod
 ### Apply the metadata editor added after the checkpoint
 
 The checkpoint SQL dump predates the metadata-defined text editor. With the restored application's database configuration active, run `python outputs/prototype/install_screen_metadata_editor.py`. This adds ordinary AZ1039/AZ1033/AZ1439/AZ1333/AZ1633 and lookup definitions without replacing existing user edits. Run `python outputs/prototype/install_app_surfaces.py` first to register the editor switch buttons, then the metadata-editor installer. **Editor** opens the GUI editor; **Details editor** opens `AZ1033WEBMET`, initially on its Fields tab. The Java menu reference files needed by the menu-regeneration regression are included under `work/java-menus`.
+
+### Apply absolute/integer positioning
+
+After restoring the checkpoint, run with the private app database configuration:
+
+```sh
+work/venv/bin/python outputs/prototype/install_absolute_positions.py
+work/venv/bin/python outputs/prototype/backfill_absolute_positions.py
+work/venv/bin/python outputs/prototype/integerize_position_grid.py
+work/venv/bin/python outputs/prototype/install_app_surfaces.py
+work/venv/bin/python outputs/prototype/install_screen_metadata_editor.py
+work/venv/bin/python outputs/prototype/backfill_absolute_positions.py
+```
+
+The final backfill initializes any new metadata-editor controls. Absolute pixels are whole numbers; Details grid edits intentionally move them onto the Java grid. Existing initialized web coordinates are preserved on rerun. The earlier checkpoint dump is unchanged; these scripts apply the subsequent metadata/schema changes.

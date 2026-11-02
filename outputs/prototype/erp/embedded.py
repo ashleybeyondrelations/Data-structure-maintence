@@ -5,13 +5,14 @@ from . import metadata as m,menu_permissions,toolbar
 from .auth import allowed
 from .layout import number
 from .controls import text
+from .positioning import object_position
 
 class Unavailable(ValueError):pass
 TABLE=re.compile(r'[A-Z][A-Z0-9][0-9]{4}')
 FIELD=re.compile(r'[ACN][0-9]{3}')
 
 def definitions(objects):
- return [{'id':r['key_text'],'screen':r['key_text'][:12],'table':text(r,10)+text(r,11),'browser':text(r,10)+text(r,11)+(text(r,12) or 'MASTER'),'title':text(r,3) or text(r,1) or 'Related records','defaultCommand':text(r,13),'editScreen':text(r,14),'hidden':bool(number(r,20)),'geometry':{'x':number(r,0)*8,'y':number(r,2)*19,'width':max(320,number(r,1)*8),'height':max(240,number(r,3)*19)},'provenance':'AZ1633'} for r in objects if number(r,5)]
+ return [{'id':r['key_text'],'screen':r['key_text'][:12],'table':text(r,10)+text(r,11),'browser':text(r,10)+text(r,11)+(text(r,12) or 'MASTER'),'title':text(r,3) or text(r,1) or 'Related records','defaultCommand':text(r,13),'editScreen':text(r,14),'hidden':bool(number(r,20)),'geometry':{**object_position(r),'width':max(320,number(r,1)*8),'height':max(240,number(r,3)*19)},'provenance':'AZ1633'} for r in objects if number(r,5)]
 
 def keys(table):return sorted((d for d in m.records('AZ1002',prefix=table) if re.fullmatch(r'C[0-9]{3}',d['key_text'][6:])),key=lambda d:d['key_text'])
 

@@ -1,0 +1,1 @@
+PASS: GUI/Details context round trip, unsaved-change guards, and unchanged checkbox/radio encoding preservation.

@@ -1,0 +1,14 @@
+{
+  "AZ1333": {
+    "absoluteSHA256": "c6cdbfe387e923c6829af8a9aaa5a79cd620dbfd32b315ac9d22344f2d08f121",
+    "roundedLegacyRecords": 0,
+    "integerColumns": 6,
+    "absolutePixelsUnchanged": true
+  },
+  "AZ1633": {
+    "absoluteSHA256": "efa4d2b5a0e7727ae2e8188560c1ab3a0854f3e2f617ebc53224815980671dcd",
+    "roundedLegacyRecords": 0,
+    "integerColumns": 2,
+    "absolutePixelsUnchanged": true
+  }
+}
