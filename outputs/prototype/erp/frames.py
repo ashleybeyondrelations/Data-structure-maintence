@@ -78,6 +78,32 @@ def field_value(record,binding):
  arr=record[binding['kind']] or [];v=arr[binding['index']] if binding['index']<len(arr) else ''
  return v.strip() if isinstance(v,str) else v
 
+def related_description(field,beans,user,definitions=None):
+ """Read this field's related description; another field's loaded bean is not its key."""
+ definitions=definitions if definitions is not None else {}
+ source=field['table'];code=field['key'][6:];target=field['lookup']['table']
+ if source not in definitions:definitions[source]=m.records('AZ1002',prefix=source)
+ dictionary=next((d for d in definitions[source] if d['key_text']==source+code),None)
+ if not dictionary:return ''
+ parts=[v.strip() for v in dictionary['strings'][20:24] if v.strip()]+[code]
+ values=[beans.get(source,{}).get(p) for p in parts]
+ if any(v in [None,''] for v in values):return ''
+ if target not in definitions:definitions[target]=m.records('AZ1002',prefix=target)
+ keys=sorted((d for d in definitions[target] if re.fullmatch(target+r'C[0-9]{3}',d['key_text'])),key=lambda d:d['key_text'])
+ if len(keys)!=len(values):return ''
+ spec=native.definition(target)
+ try:
+  if spec:
+   native.require_access(spec,user);columns=native.key_columns(spec)
+   if len(columns)!=len(values):return ''
+   key=native.record_key(spec,{c['name']:native.coerce(v,c) for c,v in zip(columns,values)})
+   row=native.get(target,key,user)
+   return str(row['native'][native.by_code(spec)[spec['descriptionField']]['name']] or '') if row else ''
+  key=legacy_lookup_key(keys,values)
+ except ValueError:return ''
+ rows=m.records(target,keys=[key])
+ return str(rows[0]['strings'][1] or '').strip() if rows and len(rows[0]['strings'])>1 else ''
+
 def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None,previous_keys=None,_depth=0,_selected_records=None,_default_context=None,_temporary_objects=None):
  if event not in ['open','new','change','repaint']:raise ValueError('Invalid frame event')
  clock=_default_context or defaults.context(user)
@@ -203,9 +229,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
    if f['lookup'] and f.get('nativeColumn'):
     descriptions[f['id']]=native.reference_description(f['table'],f['key'][6:],beans.get(f['table'],{}),user)
    elif f['lookup']:
-    target=f['lookup']['table'];rkey=record_keys.get(target)
-    if rkey:
-     src=m.source(target);row=m.query('SELECT description FROM '+m.record_sql(src['id'])+' WHERE source_id=%s AND key_text=%s LIMIT 1',(src['id'],rkey));descriptions[f['id']]=row[0]['description'] if row else ''
+    descriptions[f['id']]=related_description(f,beans,user,definitions)
  for f in fields:
   if f['table']!=frame['table'] and not record_keys.get(f['table']) and not f['sensitive'] and not f['ignored']:warn('unresolved-related-record',f['id'],'No verified key loads this field’s record')
  for p in frame['panels']:

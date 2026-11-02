@@ -1,0 +1,23 @@
+test_composite_key_is_built_from_this_fields_source_values (test_related_descriptions.RelatedDescriptionTests.test_composite_key_is_built_from_this_fields_source_values) ... ok
+test_live_billto_country_description_reads_related_A001 (test_related_descriptions.RelatedDescriptionTests.test_live_billto_country_description_reads_related_A001) ... ok
+test_missing_related_record_clears_description (test_related_descriptions.RelatedDescriptionTests.test_missing_related_record_clears_description) ... ok
+test_two_fields_to_same_table_do_not_reuse_last_loaded_record (test_related_descriptions.RelatedDescriptionTests.test_two_fields_to_same_table_do_not_reuse_last_loaded_record) ... ok
+test_clearing_relation_removes_old_related_values (test_frames.FrameTests.test_clearing_relation_removes_old_related_values) ... ok
+test_default_visibility_numeric_zero_and_sensitive (test_frames.FrameTests.test_default_visibility_numeric_zero_and_sensitive) ... ok
+test_defaulted_key_loads_related_record_in_same_event (test_frames.FrameTests.test_defaulted_key_loads_related_record_in_same_event) ... ok
+test_defaults_session_reference_and_force (test_frames.FrameTests.test_defaults_session_reference_and_force) ... ok
+test_expression_subset (test_frames.FrameTests.test_expression_subset) ... ok
+test_instances_and_definitions_do_not_share_values (test_frames.FrameTests.test_instances_and_definitions_do_not_share_values) ... ok
+test_metadata_disabled_field_remains_visible_without_lookup (test_frames.FrameTests.test_metadata_disabled_field_remains_visible_without_lookup) ... ok
+test_related_key_change_drops_stale_record_values (test_frames.FrameTests.test_related_key_change_drops_stale_record_values) ... ok
+test_unsupported_java_is_diagnostic_and_not_executed (test_frames.FrameTests.test_unsupported_java_is_diagnostic_and_not_executed) ... ok
+test_browser_only_child_tab_gets_layout (test_native_embedded.NativeEmbeddedTests.test_browser_only_child_tab_gets_layout) ... ok
+test_cross_parent_selection_is_rejected (test_native_embedded.NativeEmbeddedTests.test_cross_parent_selection_is_rejected) ... ok
+test_parent_scope_and_metadata_columns (test_native_embedded.NativeEmbeddedTests.test_parent_scope_and_metadata_columns) ... ok
+test_search_and_pagination_keep_parent_scope (test_native_embedded.NativeEmbeddedTests.test_search_and_pagination_keep_parent_scope) ... ok
+test_unsaved_parent_and_forged_key_are_rejected (test_native_embedded.NativeEmbeddedTests.test_unsaved_parent_and_forged_key_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 10.259s
+
+OK

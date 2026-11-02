@@ -188,3 +188,11 @@ For example, GUI X **83** is stored as web X **83** and Java column **10**, corr
 **Pinned to input** keeps the label and description following the input. Their own absolute coordinates remain stored but inactive; dragging the input preserves pinning. Choose **Independent positions** to activate their stored positions and drag them separately. Selecting any of the three parts edits the same underlying field. Unpinning can visibly move the label/description to their saved positions. Moving an entire panel translates its fields and their stored coordinates together, preserving the panel-relative layout and pin flags.
 
 Font metrics and Java's existing control-specific spacing rules can still produce different appearances. No Java pixel-perfect matching or offset modifier has been added.
+
+### Zoom and identify a field's pieces
+
+Over the GUI canvas, hold **Shift** and scroll up/down to zoom in/out around the pointer. **Ctrl+scroll** remains available. Ordinary scrolling is unchanged; zoom does not alter saved coordinates.
+
+Hover an input, label, or description to highlight all visible pieces belonging to that same control in the current content frame. Hovering does not change selection or edit data. Moving away clears the highlight.
+
+The GUI's **Related description** caption is a layout placeholder. In the running form, the description beside a lookup field comes from the related record selected by that field's key, rather than the table definition or the field's label. Existing ERP relationships read the related A001 description as the original Java generator does. Native tables use their configured description field, which can have a different code.

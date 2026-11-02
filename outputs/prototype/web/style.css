@@ -440,3 +440,6 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 #loginMetadataFields{position:relative;max-width:100%;overflow:auto;}
 #signinForm{display:block;}
 #signinForm #signinError{margin-top:12px;}
+
+/* Link separately positioned pieces without changing selection or geometry. */
+.sd-field-part.sd-linked-hover{outline:2px solid #1685d0;box-shadow:0 0 0 3px rgba(22,133,208,.12);}

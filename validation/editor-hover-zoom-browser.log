@@ -1,0 +1,3 @@
+PASS: Shift+wheel zoom, no page scroll or coordinate change, and linked highlighting for all three field parts.
+{"passed":true,"desktopInputAndLabelDrag":true,"touchDescriptionDrag":true,"pinningPreserved":true,"SQLReloadMatches":true,"position":{"x":94,"y":90,"labelX":27,"labelY":80,"descX":310,"descY":82,"unpinned":false}}
+Native SQL confirms exact web positions, nearest Java grid, zero offsets, and preserved pinning.
