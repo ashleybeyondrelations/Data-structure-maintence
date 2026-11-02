@@ -198,3 +198,7 @@ Over the GUI canvas, hold **Shift** and scroll up/down to zoom in/out around the
 Hover an input, label, or description to highlight all visible pieces belonging to that same control in the current content frame. Hovering does not change selection or edit data. Moving away clears the highlight.
 
 The GUI's **Related description** caption is a layout placeholder. In the running form, the description beside a lookup field comes from the related record selected by that field's key, rather than the table definition or the field's label. Existing ERP relationships read the related A001 description as the original Java generator does. Native tables use their configured description field, which can have a different code.
+
+### Production browser items on menu buttons
+
+In Studio mode, open **Edit menu page** and select a browser button. Its inspector now offers **Production browser item**, showing items for that browser. Select the MF4317 group/item that supplies its filter, joins, order and index, then **Save**. The browser layout still controls columns and toolbar. **Standard browser (no production item)** removes the production scope. Missing or unsupported definitions remain unavailable with a reason. Some legacy SQL/Java expressions still need adapters; see [Beycube reference](BEYCUBE_REFERENCE.md).

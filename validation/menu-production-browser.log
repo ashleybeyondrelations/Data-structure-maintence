@@ -1,0 +1,5 @@
+Opened app
+Signed in
+Opened menu editor
+Found production selector
+PASS: production-item selector exposes compatible items; selection saves and re-renders from SQL metadata without JavaScript errors.

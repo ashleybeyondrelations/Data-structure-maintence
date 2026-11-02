@@ -1,0 +1,11 @@
+test_designer_updates_reference_and_preserves_other_launch_options (test_menu_production.MenuProductionTests.test_designer_updates_reference_and_preserves_other_launch_options) ... ok
+test_missing_item_is_disabled_not_unfiltered (test_menu_production.MenuProductionTests.test_missing_item_is_disabled_not_unfiltered) ... ok
+test_reference_is_a_literal_composite_identity (test_menu_production.MenuProductionTests.test_reference_is_a_literal_composite_identity) ... ok
+test_same_layout_menu_routes_keep_distinct_production_filters (test_menu_production.MenuProductionTests.test_same_layout_menu_routes_keep_distinct_production_filters) ... ok
+test_toolbar_scope_rejects_record_outside_filter (test_menu_production.MenuProductionTests.test_toolbar_scope_rejects_record_outside_filter) ... ok
+test_wrong_browser_reference_cannot_be_saved (test_menu_production.MenuProductionTests.test_wrong_browser_reference_cannot_be_saved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 104.465s
+
+OK

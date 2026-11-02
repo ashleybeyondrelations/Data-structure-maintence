@@ -1,0 +1,3516 @@
+{
+  "count": 585,
+  "policy": "Inventory only. Production MF4317 clauses corrected to TEXT; other schemas left for a scoped follow-up review.",
+  "fields": [
+    {
+      "fieldKey": "M34005A007",
+      "sqlName": "stepText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1023A010",
+      "sqlName": "commment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A073",
+      "sqlName": "rulesSummary",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4550A005",
+      "sqlName": "containerNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54710A006",
+      "sqlName": "primaryImageURL",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9545A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14010A008",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54830A014",
+      "sqlName": "fieldInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4333A008",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5002A008",
+      "sqlName": "commentText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "GL8025A007",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54509A010",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54043A002",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A118",
+      "sqlName": "evaluatedCertNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24066A005",
+      "sqlName": "certificationText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54048A008",
+      "sqlName": "anotherComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9099A008",
+      "sqlName": "oldValue",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4038A007",
+      "sqlName": "calculation",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A007",
+      "sqlName": "productionAreanotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4061A037",
+      "sqlName": "serialNumbers",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24010A002",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A051",
+      "sqlName": "preventionTextBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24017A022",
+      "sqlName": "toolingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2057A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A092",
+      "sqlName": "cUPSAdministrationUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A050",
+      "sqlName": "commentsAboutTheCustomer",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2019A003",
+      "sqlName": "status",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4750A012",
+      "sqlName": "extraDesc",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4088A027",
+      "sqlName": "reference",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4450A019",
+      "sqlName": "inspectionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54048A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54350A033",
+      "sqlName": "exceptionsText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34002A009",
+      "sqlName": "customerSpec",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4402A019",
+      "sqlName": "inspectionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A095",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54330A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4071A003",
+      "sqlName": "quoteText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A013",
+      "sqlName": "workInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3001A008",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4061A019",
+      "sqlName": "itemComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2355A003",
+      "sqlName": "notes2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4002A080",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54830A015",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4950A002",
+      "sqlName": "specialNote",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34061A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54830A016",
+      "sqlName": "inventoryComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34002A019",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54004A091",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A025",
+      "sqlName": "extraComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4088A028",
+      "sqlName": "serialNumbers",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4340A030",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54033A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A029",
+      "sqlName": "problembox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54302A009",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A045",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24312A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4561A117",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24010A003",
+      "sqlName": "shopNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1002A046",
+      "sqlName": "userHelp",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54309A009",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54510A005",
+      "sqlName": "acceptanceCriteria",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2019A004",
+      "sqlName": "aspectNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4016A015",
+      "sqlName": "certification",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4033A018",
+      "sqlName": "serialNumber",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A068",
+      "sqlName": "popUpShowNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A080",
+      "sqlName": "workInstructionsSignOn",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A076",
+      "sqlName": "resultsText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9445A002",
+      "sqlName": "body",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A113",
+      "sqlName": "acceptanceCriteria",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1037A021",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14009A018",
+      "sqlName": "printOnTraveler",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2018A002",
+      "sqlName": "shipTicketComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A048",
+      "sqlName": "customerServiceComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4510A054",
+      "sqlName": "rulesSummary",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A016",
+      "sqlName": "operatorWorkInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54730A008",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3340A034",
+      "sqlName": "orderStatus",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4510A046",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54037A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2014A036",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A078",
+      "sqlName": "reviewTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A068",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2014A014",
+      "sqlName": "commentBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4661A089",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A021",
+      "sqlName": "sharedNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54610A033",
+      "sqlName": "filmSizes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A041",
+      "sqlName": "rejectReason",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5920A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A081",
+      "sqlName": "workInstructionsSignOff",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "GL8001A015",
+      "sqlName": "journalNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A115",
+      "sqlName": "nadcapCertification",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24320A002",
+      "sqlName": "owiText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9030A004",
+      "sqlName": "defaultYesText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A025",
+      "sqlName": "userInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A096",
+      "sqlName": "worxDataManagerUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4008A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54034A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2555A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9052A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7020A073",
+      "sqlName": "alert1Message",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9065A021",
+      "sqlName": "suppliers",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1055A006",
+      "sqlName": "warnings",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A009",
+      "sqlName": "pricingComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54033A008",
+      "sqlName": "formula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A062",
+      "sqlName": "specialCertificationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54610A003",
+      "sqlName": "positioning",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2011A079",
+      "sqlName": "billtoBillingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4710A056",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A048",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A094",
+      "sqlName": "externalWebappUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14305A014",
+      "sqlName": "textBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4328A007",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9052A003",
+      "sqlName": "requirements",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3320A008",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54050A016",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4063A006",
+      "sqlName": "aggregateTechs",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24005A105",
+      "sqlName": "pumpingSystem",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A099",
+      "sqlName": "environmentalNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54802A007",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A005",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A114",
+      "sqlName": "specificationComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14021A029",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4661A091",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A025",
+      "sqlName": "promptExamples",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3010A053",
+      "sqlName": "insuranceComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5023A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A089",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2810A002",
+      "sqlName": "specialNote",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1057A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9330A005",
+      "sqlName": "buttonText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24066A003",
+      "sqlName": "processText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9045A012",
+      "sqlName": "scope",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54004A012",
+      "sqlName": "workInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14021A030",
+      "sqlName": "acceptanceCriteria1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A027",
+      "sqlName": "processNotes3",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A046",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1055A007",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4035A020",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A088",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9045A011",
+      "sqlName": "purpose",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A045",
+      "sqlName": "languageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54002A040",
+      "sqlName": "partDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9045A016",
+      "sqlName": "compliance",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1050A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A048",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3040A020",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1055A005",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9044A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3510A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9095A008",
+      "sqlName": "uri",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4440A019",
+      "sqlName": "inspectionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4033A046",
+      "sqlName": "quoteNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A023",
+      "sqlName": "operatorComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A047",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24005A045",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9011A003",
+      "sqlName": "bodyText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4002A057",
+      "sqlName": "certificationText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A022",
+      "sqlName": "promptContext",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54004A090",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A048",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3030A011",
+      "sqlName": "voucherComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34307A010",
+      "sqlName": "evaluationFindings",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2013A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4070A035",
+      "sqlName": "quoteNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4061A035",
+      "sqlName": "noteField",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54502A022",
+      "sqlName": "temperLotNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34017A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1037A022",
+      "sqlName": "userHelp",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A033",
+      "sqlName": "quoteInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3340A028",
+      "sqlName": "vendorInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14020A011",
+      "sqlName": "descriptionText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4070A021",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4002A074",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9085A008",
+      "sqlName": "uri",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A095",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14021A028",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4033A042",
+      "sqlName": "partNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A062",
+      "sqlName": "jSONTemplate",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3410A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9089A008",
+      "sqlName": "note",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2655A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3014A023",
+      "sqlName": "personalEmails",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A048",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4033A022",
+      "sqlName": "temperLotNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A026",
+      "sqlName": "processNotes2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A027",
+      "sqlName": "ourInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34003A007",
+      "sqlName": "stepText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2060A011",
+      "sqlName": "whyTheChange",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4028A014",
+      "sqlName": "areaFormula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54609A010",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A023",
+      "sqlName": "specificationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4002A100",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4340A017",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7020A075",
+      "sqlName": "alert3Message",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14030A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54070A002",
+      "sqlName": "orderSelectQuery",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9033A004",
+      "sqlName": "formula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1095A013",
+      "sqlName": "note1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2040A011",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24017A023",
+      "sqlName": "loadSizeFormula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34002A008",
+      "sqlName": "formalSpec",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4066A020",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1018A049",
+      "sqlName": "joinClause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "GL8050A005",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1026A003",
+      "sqlName": "reasonForTheUpdate",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4350A009",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1058A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A097",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A034",
+      "sqlName": "resolutionbox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14505A030",
+      "sqlName": "rulesSummary",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24017A035",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4561A097",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A144",
+      "sqlName": "reviewTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54302A030",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54610A050",
+      "sqlName": "inspectionRequired",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A027",
+      "sqlName": "contactEmail",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4320A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5025A031",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5040A007",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2019A007",
+      "sqlName": "scriptText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54710A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14905A003",
+      "sqlName": "inspectionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14014A009",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3510A003",
+      "sqlName": "contactName",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M64005A007",
+      "sqlName": "combinedValuesForEntireRecord",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4390A010",
+      "sqlName": "message",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4561A047",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34002A018",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A047",
+      "sqlName": "customerQualityRequirements",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A028",
+      "sqlName": "certificationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24422A057",
+      "sqlName": "rulesSummary",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A037",
+      "sqlName": "qualityManagerNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4350A018",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4002A040",
+      "sqlName": "partDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4003A002",
+      "sqlName": "whereNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A095",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1037A027",
+      "sqlName": "whereClause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54343A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7425A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A023",
+      "sqlName": "operatorComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3011A013",
+      "sqlName": "contactNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A097",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A130",
+      "sqlName": "reviewTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34004A005",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4361A017",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2002A008",
+      "sqlName": "commentText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54610A006",
+      "sqlName": "primaryImageURL",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34003A008",
+      "sqlName": "stepComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A096",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3040A009",
+      "sqlName": "deliveryNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9030A006",
+      "sqlName": "defaultOptionText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1918A005",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7820A003",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9098A009",
+      "sqlName": "reviewComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A123",
+      "sqlName": "reviewTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9065A020",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4640A014",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3040A031",
+      "sqlName": "proposalTerms",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5095A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1018A047",
+      "sqlName": "orderByClause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4328A008",
+      "sqlName": "certifications",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A100",
+      "sqlName": "travelerNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5022A009",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9052A004",
+      "sqlName": "warnings",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24012A006",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A131",
+      "sqlName": "reviewApprovalTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14009A019",
+      "sqlName": "showOnClockIn",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54302A017",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A090",
+      "sqlName": "certText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9011A005",
+      "sqlName": "exceptionRegistered",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A116",
+      "sqlName": "qualityCertificationTextBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A117",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A026",
+      "sqlName": "promptOutputFormat",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5820A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M64001A023",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9092A017",
+      "sqlName": "serviceResponse",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A036",
+      "sqlName": "yesMessage",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A004",
+      "sqlName": "vendorContactEmails",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54036A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A096",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9046A002",
+      "sqlName": "line1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A076",
+      "sqlName": "resultsText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3010A017",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14505A036",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4059A006",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4328A004",
+      "sqlName": "inspectionLocation",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M64002A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5015A015",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "GL8020A007",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A035",
+      "sqlName": "actionbox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A052",
+      "sqlName": "shippingComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A117",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14020A010",
+      "sqlName": "composition",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A097",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54830A017",
+      "sqlName": "warnings",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M64000A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7020A053",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M44037A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2015A031",
+      "sqlName": "invoiceNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A118",
+      "sqlName": "evaluatedCertNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54035A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A064",
+      "sqlName": "scannerShareDirectory",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2355A002",
+      "sqlName": "notes1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9379A008",
+      "sqlName": "onRejectMessage",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A057",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54002A117",
+      "sqlName": "compiledNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54550A002",
+      "sqlName": "serialNumbersBlock",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A037",
+      "sqlName": "noMessage",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A011",
+      "sqlName": "deliveryNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A045",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3002A008",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9029A008",
+      "sqlName": "documentationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A117",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2012A018",
+      "sqlName": "shiptoShippingInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14001A038",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1095A016",
+      "sqlName": "note4",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1066A014",
+      "sqlName": "changeTrackingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A071",
+      "sqlName": "lastLanguageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34307A009",
+      "sqlName": "indicationDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4561A048",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A097",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4650A002",
+      "sqlName": "partData",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4788A012",
+      "sqlName": "extraDesc",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A087",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A030",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4350A030",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4390A011",
+      "sqlName": "cc",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2015A032",
+      "sqlName": "printNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54055A010",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A079",
+      "sqlName": "materialSpecNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A095",
+      "sqlName": "customerPortalUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4302A018",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3340A033",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2003A015",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A020",
+      "sqlName": "internalNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2315A018",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4093A020",
+      "sqlName": "priceFormula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9045A013",
+      "sqlName": "policy",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9029A010",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24422A050",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A070",
+      "sqlName": "firstLanguageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2011A030",
+      "sqlName": "commentBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54038A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2311A005",
+      "sqlName": "condChargesMustContainProductTypes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54032A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1081A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4561A096",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4561A095",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54029A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14705A054",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2012A017",
+      "sqlName": "commentBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2910A002",
+      "sqlName": "specialNote",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4850A007",
+      "sqlName": "warningText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1037A028",
+      "sqlName": "customerDocumentation",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9091A008",
+      "sqlName": "uri",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4049A026",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A101",
+      "sqlName": "certificationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1066A012",
+      "sqlName": "orderLevelNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A033",
+      "sqlName": "partNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4087A006",
+      "sqlName": "clause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3340A003",
+      "sqlName": "itemDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24022A034",
+      "sqlName": "reviewTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14305A015",
+      "sqlName": "printBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A098",
+      "sqlName": "languageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3340A029",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9006A020",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4042A089",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4042A011",
+      "sqlName": "workInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A003",
+      "sqlName": "preparation",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9379A007",
+      "sqlName": "onAcceptMessage",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34019A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54031A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9090A002",
+      "sqlName": "qualifiedName",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54302A018",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3014A017",
+      "sqlName": "emailAddresses",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A091",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54610A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14021A032",
+      "sqlName": "acceptanceCriteria3",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A032",
+      "sqlName": "quoteNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54004A089",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2014A017",
+      "sqlName": "emailAddresses",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4015A100",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4077A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A030",
+      "sqlName": "customerbox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7030A005",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1095A015",
+      "sqlName": "note3",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7020A074",
+      "sqlName": "alert2Message",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9035A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A013",
+      "sqlName": "commentBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A023",
+      "sqlName": "promptConstraints",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4350A017",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A002",
+      "sqlName": "comment1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A013",
+      "sqlName": "workInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4060A032",
+      "sqlName": "orderReferenceComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A060",
+      "sqlName": "specialHeaderNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A047",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2920A002",
+      "sqlName": "specialNote",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A046",
+      "sqlName": "customerShippingInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9098A008",
+      "sqlName": "changeSummary",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34014A003",
+      "sqlName": "formula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4388A006",
+      "sqlName": "serialNumbers",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3410A003",
+      "sqlName": "contactName",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1051A003",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9601A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54038A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A095",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24014A050",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A005",
+      "sqlName": "prompt",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54830A018",
+      "sqlName": "configurationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54710A003",
+      "sqlName": "positioning",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14301A003",
+      "sqlName": "clause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2030A014",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9006A018",
+      "sqlName": "body",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9487A005",
+      "sqlName": "useCase",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2455A010",
+      "sqlName": "comment1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54037A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A024",
+      "sqlName": "preprocessNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A076",
+      "sqlName": "resultsText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14010A012",
+      "sqlName": "forTheTraveler",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24317A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A079",
+      "sqlName": "reviewApprovalTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A020",
+      "sqlName": "promptRole",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7060A004",
+      "sqlName": "scope",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1018A048",
+      "sqlName": "whereClause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14805A018",
+      "sqlName": "textBox",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4388A027",
+      "sqlName": "itemNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A025",
+      "sqlName": "processNotes1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34003A009",
+      "sqlName": "certificationText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3540A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A093",
+      "sqlName": "internalWebappUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54040A002",
+      "sqlName": "specialNote",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4060A018",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A049",
+      "sqlName": "commentsToACustomer",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54002A074",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1060A010",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54002A100",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1030A049",
+      "sqlName": "messageComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3014A034",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4470A003",
+      "sqlName": "inspectionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4302A009",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A024",
+      "sqlName": "promptSuccessVerifications",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A003",
+      "sqlName": "lLM",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54003A042",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54049A008",
+      "sqlName": "anotherComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3010A058",
+      "sqlName": "internalComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4015A040",
+      "sqlName": "partDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3010A035",
+      "sqlName": "paymentComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3010A057",
+      "sqlName": "userMemo",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A006",
+      "sqlName": "response",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1095A018",
+      "sqlName": "risk",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9080A008",
+      "sqlName": "defaultProblemText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24016A029",
+      "sqlName": "quoteNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3010A042",
+      "sqlName": "vendorFacingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9045A008",
+      "sqlName": "overview",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9099A009",
+      "sqlName": "newValue",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4060A020",
+      "sqlName": "comments2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4640A018",
+      "sqlName": "grindLayDirection",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A010",
+      "sqlName": "laborNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54060A022",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4661A090",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4042A091",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3330A011",
+      "sqlName": "itemDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24020A082",
+      "sqlName": "processSummaryNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34001A010",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A101",
+      "sqlName": "octopartUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4361A018",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A094",
+      "sqlName": "evaluatedCertNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24022A035",
+      "sqlName": "reviewApprovalTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4070A020",
+      "sqlName": "languageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A047",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4400A016",
+      "sqlName": "violationMessage",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3015A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A096",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1095A014",
+      "sqlName": "note2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7020A036",
+      "sqlName": "cameraSubfolder",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9411A005",
+      "sqlName": "generatedAttachment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4034A030",
+      "sqlName": "itemNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14009A020",
+      "sqlName": "showOnClockOut",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14009A010",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34004A006",
+      "sqlName": "certifications",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A097",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A046",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A020",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A005",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54402A019",
+      "sqlName": "inspectionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9052A005",
+      "sqlName": "scriptText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5092A002",
+      "sqlName": "explanation",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3320A003",
+      "sqlName": "itemdescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2058A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5035A008",
+      "sqlName": "commentText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A021",
+      "sqlName": "promptTask",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A096",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5091A002",
+      "sqlName": "explanation",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9002A027",
+      "sqlName": "promptDefaults",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5002A015",
+      "sqlName": "journalNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A044",
+      "sqlName": "followUpNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A124",
+      "sqlName": "approvalTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4790A095",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A026",
+      "sqlName": "vendorInstructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1066A011",
+      "sqlName": "usageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2056A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1066A013",
+      "sqlName": "stepLevelNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4000A063",
+      "sqlName": "cameraShareDirectory",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3310A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "HR7020A035",
+      "sqlName": "scannerSubfolder",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3020A013",
+      "sqlName": "invoiceComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4042A090",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4028A015",
+      "sqlName": "setupSheetDetailUri",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9046A006",
+      "sqlName": "clipText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9071A005",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A049",
+      "sqlName": "teamMembers",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2310A003",
+      "sqlName": "clause",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A008",
+      "sqlName": "vendorPartComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4070A022",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4016A014",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A097",
+      "sqlName": "pricingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9045A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4302A030",
+      "sqlName": "whereToInspect",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4041A100",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24505A002",
+      "sqlName": "instructions",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1395A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4010A145",
+      "sqlName": "reviewApprovalTeam",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54004A094",
+      "sqlName": "processRuleTankText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14005A127",
+      "sqlName": "completeDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4340A009",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A088",
+      "sqlName": "routingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4515A022",
+      "sqlName": "temperLotNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24016A019",
+      "sqlName": "languageNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9030A003",
+      "sqlName": "defaultMessage",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9005A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A011",
+      "sqlName": "quoteComment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5520A035",
+      "sqlName": "materialSpecification",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5320A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5620A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A006",
+      "sqlName": "locationnotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9029A009",
+      "sqlName": "codeReferences",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4056A007",
+      "sqlName": "comment1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4029A012",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A089",
+      "sqlName": "routingComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "GL8001A008",
+      "sqlName": "commentText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1016A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5326A012",
+      "sqlName": "balanceRun",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2016A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54030A009",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54049A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2055A012",
+      "sqlName": "taxNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1055A002",
+      "sqlName": "exceptionNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AP3340A030",
+      "sqlName": "materialSpecifications",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4340A018",
+      "sqlName": "memo2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4640A007",
+      "sqlName": "calculationText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4051A095",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A098",
+      "sqlName": "purchasingNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4690A047",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9068A005",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24016A026",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5020A100",
+      "sqlName": "manufacturerUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "GL8010A005",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2318A003",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M14021A031",
+      "sqlName": "acceptanceCriteria2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9043A002",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A087",
+      "sqlName": "certComments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24016A008",
+      "sqlName": "applicationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2010A034",
+      "sqlName": "certNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M34005A009",
+      "sqlName": "certificationText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4053A011",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4004A002",
+      "sqlName": "formula",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M24420A061",
+      "sqlName": "specialFooterNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4015A074",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AZ1052A005",
+      "sqlName": "comments",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4590A010",
+      "sqlName": "explanationText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9030A007",
+      "sqlName": "applicationNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4034A005",
+      "sqlName": "partDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 90
+    },
+    {
+      "fieldKey": "MF4000A097",
+      "sqlName": "worxLineManagerUrl",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AA9030A005",
+      "sqlName": "defaultNoText",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4302A017",
+      "sqlName": "memo1",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4059A009",
+      "sqlName": "problemDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "AR2002A015",
+      "sqlName": "journalNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4061A030",
+      "sqlName": "partDimensionString",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4052A094",
+      "sqlName": "evaluatedCertNotes",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4090A036",
+      "sqlName": "causeDescription",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4650A003",
+      "sqlName": "workOrderData",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "MF4056A008",
+      "sqlName": "comment2",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "M54409A010",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    },
+    {
+      "fieldKey": "IC5720A004",
+      "sqlName": "comment",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 60
+    }
+  ]
+}

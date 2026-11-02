@@ -1,0 +1,438 @@
+{
+  "referenceDatabase": "beycube_reference_20261102",
+  "policy": "merge only mapped MF4017/MF4317 fields by composite identity; preserve unmatched local records and unmapped fields; no business records or dictionary import",
+  "tables": {
+    "MF4017": {
+      "referenceRows": 94,
+      "beforeRows": 111,
+      "unmatchedLocalPreserved": 17,
+      "unmappedReferenceColumns": [
+        "notes"
+      ],
+      "unchanged": 84,
+      "updated": 10
+    },
+    "MF4317": {
+      "referenceRows": 1024,
+      "beforeRows": 1532,
+      "unmatchedLocalPreserved": 832,
+      "unmappedReferenceColumns": [
+        "notes"
+      ],
+      "unchanged": 365,
+      "inserted": 301,
+      "updated": 303,
+      "deferred": 55
+    }
+  },
+  "menuReferences": [
+    {
+      "node": "JAVA:WoMenu:btnCredHoldOrd1",
+      "browser": "MF4050OLDWOS",
+      "parameters": {
+        "sourceLine": 4224,
+        "productionReference": {
+          "group": "SYSTEM",
+          "item": "0030"
+        }
+      }
+    }
+  ],
+  "ambiguousMenus": [
+    {
+      "node": "JAVA:BillingMenu:btnWoToPrice1",
+      "browser": "MF4033PRICES",
+      "candidates": [
+        {
+          "group": "SYSTEM",
+          "item": "0035"
+        },
+        {
+          "group": "SYSTEM",
+          "item": "0070"
+        }
+      ]
+    },
+    {
+      "node": "JAVA:WoMenu:btnWoToPrice1",
+      "browser": "MF4033PRICES",
+      "candidates": [
+        {
+          "group": "SYSTEM",
+          "item": "0035"
+        },
+        {
+          "group": "SYSTEM",
+          "item": "0070"
+        }
+      ]
+    }
+  ],
+  "deferredItems": [
+    {
+      "group": "BROW BUTTONS",
+      "item": "0515",
+      "targetTable": "AA9012",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "BUNDLES",
+      "item": "0200",
+      "targetTable": "M54013",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "HMI DISPLAY",
+      "item": "3200",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "HMI DISPLAY",
+      "item": "3700",
+      "targetTable": "M54521",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0100",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0120",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0150",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0190",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0220",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0240",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0260",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0300",
+      "targetTable": "M54321",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0500",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0600",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "0900",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "1000",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "1100",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "1200",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "1900",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "2000",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "3000",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD PROD",
+      "item": "5000",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0005",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0100",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0110",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0120",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0150",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0160",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0180",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0181",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "LOAD SCHD",
+      "item": "0200",
+      "targetTable": "M54021",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "1000",
+      "targetTable": "M34008",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "1100",
+      "targetTable": "M34308",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "1200",
+      "targetTable": "M34408",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "2000",
+      "targetTable": "M34009",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "2100",
+      "targetTable": "M34309",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "2200",
+      "targetTable": "M34409",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NDT",
+      "item": "3000",
+      "targetTable": "M34010",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "0800",
+      "targetTable": "AA9310",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "1000",
+      "targetTable": "AA9012",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "2200",
+      "targetTable": "AA9032",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "2205",
+      "targetTable": "AA9332",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "2990",
+      "targetTable": "AA9032",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "4000",
+      "targetTable": "AA9910",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "NIST 171",
+      "item": "4100",
+      "targetTable": "AA9932",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROD LOADS",
+      "item": "1000",
+      "targetTable": "M54521",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "0800",
+      "targetTable": "AA9310",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "1000",
+      "targetTable": "AA9012",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "2200",
+      "targetTable": "AA9032",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "2205",
+      "targetTable": "AA9332",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "2990",
+      "targetTable": "AA9032",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "4000",
+      "targetTable": "AA9910",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "PROJECT MAN",
+      "item": "4100",
+      "targetTable": "AA9932",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "STOP LOTS",
+      "item": "0100",
+      "targetTable": "MF4351",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    },
+    {
+      "group": "WORX LOAD 20",
+      "item": "0300",
+      "targetTable": "M54321",
+      "reason": "Target table is absent from the active dictionary (including intentionally archived tables). Definition retained in reference DB."
+    }
+  ],
+  "sources": [
+    {
+      "table": "MF4017",
+      "sourceId": 2241,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 2,
+        "sha": "6e793baa149279302ba645820e85233a26cb0b2f55f8dd3246d4c558d515287b",
+        "rows": 111
+      },
+      "after": {
+        "revision": 12,
+        "sha": "6e793baa149279302ba645820e85233a26cb0b2f55f8dd3246d4c558d515287b",
+        "rows": 111
+      },
+      "addedRecords": 0
+    },
+    {
+      "table": "MF4317",
+      "sourceId": 2527,
+      "operation": "explicit_native_metadata_registration",
+      "before": {
+        "revision": 3,
+        "sha": "05f772d614ec904ab55794ed6f0c3cad3f45ae047b9a02b3fe8fa21beabd9a54",
+        "rows": 1532
+      },
+      "after": {
+        "revision": 607,
+        "sha": "05f772d614ec904ab55794ed6f0c3cad3f45ae047b9a02b3fe8fa21beabd9a54",
+        "rows": 1833
+      },
+      "addedRecords": 301
+    }
+  ],
+  "applied": true
+}

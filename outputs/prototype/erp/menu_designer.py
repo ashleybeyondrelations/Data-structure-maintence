@@ -1,6 +1,6 @@
 """Visual menu authoring through registered AZ1790 and browser catalogs."""
 import copy,hashlib,json,re,uuid
-from . import metadata as m,native
+from . import metadata as m,native,production
 from .db import connect,query
 from .controls import text
 
@@ -37,7 +37,7 @@ def document(page,rows=None):
  return {'id':page,'title':root['title'],'requiredGroup':root['required_group'],'groups':groups,'base':token(owned),'new':False}
 
 def library():
- return {'pages':query("SELECT node_id id,title,active FROM app_menu_nodes WHERE node_kind='page' ORDER BY title,node_id"),'browsers':[{'id':r['key_text'],'title':text(r,1),'table':r['key_text'][:6]} for r in m.records('AZ1018')],'tables':[{'id':r['key_text'],'title':text(r,1)} for r in m.records('AZ1001')]}
+ return {'productionItems':[{'group':r['key_text'][:12].strip(),'item':r['key_text'][12:].strip(),'browser':''.join(v.strip() for v in r['strings'][2:5]),'title':text(r,1)} for r in m.records('MF4317')], 'pages':query("SELECT node_id id,title,active FROM app_menu_nodes WHERE node_kind='page' ORDER BY title,node_id"),'browsers':[{'id':r['key_text'],'title':text(r,1),'table':r['key_text'][:6]} for r in m.records('AZ1018')],'tables':[{'id':r['key_text'],'title':text(r,1)} for r in m.records('AZ1001')]}
 
 def caption(value):
  if not isinstance(value,str) or not value.strip() or len(value)>255:raise ValueError('Enter a caption of 1–255 characters.')
@@ -133,6 +133,19 @@ def save(user,body):
        previous=(oldbutton['target_menu_id'] if oldbutton and oldbutton['node_kind']=='menu' else (oldbutton['browser_module'] or '')+str(oldbutton['browser_table'] or '').zfill(4)+(oldbutton['browser_id'] or '') if oldbutton else '')
        if not oldbutton or kind!=oldbutton['node_kind'] or target!=previous:
         v.update(node_kind=kind,target_menu_id=target if kind=='menu' else None,browser_module=target[:2] if kind=='browser' else None,browser_table=int(target[2:6]) if kind=='browser' else None,browser_id=target[6:] if kind=='browser' else None,container_module=None,container_table=None,container_id=None,requested_target=target,parameters={})
+      if kind=='browser':
+       params=copy.deepcopy(decode(oldbutton['parameters'])) if oldbutton and target==previous else {}
+       incoming=b.get('parameters',params)
+       if not isinstance(incoming,dict):raise ValueError('Invalid browser launch options.')
+       ref=incoming.get('productionReference')
+       if 'productionReference' in incoming:
+        ref=production.validate_reference(ref)
+        row=next((r for r in m.records('MF4317') if production.matches(r,ref)),None)
+        if not row or ''.join(v.strip() for v in row['strings'][2:5])!=target:raise ValueError('Choose a production item for this browser.')
+        if v['disabled_reason']=='Choose an explicit production-browser item: multiple SYSTEM Menu override records match.':v['disabled_reason']=None
+        params['productionReference']={'group':row['key_text'][:12].strip(),'item':row['key_text'][12:].strip()}
+       else:params.pop('productionReference',None)
+       if (params!=decode(oldbutton['parameters']) if oldbutton else bool(params)):v['parameters']=params
       if not oldbutton:v.update(node_id=bid,node_kind=kind,source_system='app',local_override=True)
       edit(oldbutton,v);kept.add(bid)
     # Group ancestry must reach the page (including empty groups).

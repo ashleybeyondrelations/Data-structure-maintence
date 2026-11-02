@@ -68,3 +68,9 @@ Shift+wheel now shares pointer-anchored zoom with Ctrl+wheel in the canvas; link
 ## Resolved startup transition
 
 The initial HTML now shows a loading splash rather than an obsolete login form. Session validation precedes metadata login rendering. Successful sign-in resets workspace state without focusing sign-in controls, and the splash remains until the menu/catalog and requested initial route are ready. Menu loading precedes catalog loading to avoid overlapping cold menu builds. Workspace load errors retain the authenticated session and offer retry.
+
+## Production-browser follow-up
+
+Beycube is isolated as a reference, and MF4017/MF4317 were selectively merged through native SQL. Menu buttons can store and edit explicit production references in AZ1790 parameters. See [reference, Java trace and import policy](BEYCUBE_REFERENCE.md).
+
+Pending: choose between SYSTEM/0035 and SYSTEM/0070 for the two Item Prices menu links; adapt required SQL Server/dynamic clauses (including Old Orders DATEADD/GETDATE); review the 55 production items targeting absent/archived tables without recreating those tables automatically. Separately review the 585 remaining CT dictionary fields with explicit non-TEXT types against Java DbFixFields semantics; inventory is `validation/ct-sql-type-review.json`. No general CT schema rewrite was performed in this change.

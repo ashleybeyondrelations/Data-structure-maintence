@@ -1,0 +1,21 @@
+{
+  "queryFields": [
+    {
+      "id": "MF4317A005",
+      "metadataType": "CT",
+      "declaredSQL": "text"
+    },
+    {
+      "id": "MF4317A006",
+      "metadataType": "CT",
+      "declaredSQL": "text"
+    },
+    {
+      "id": "MF4317A008",
+      "metadataType": "CT",
+      "declaredSQL": "text"
+    }
+  ],
+  "schemaBlocked": [],
+  "referenceTables": 1071
+}

@@ -1,0 +1,7 @@
+{
+  "dictionaryFieldsChanged": [],
+  "schemaSteps": [
+    "ALTER TABLE `mfProBrowserItems` MODIFY COLUMN `sqlwhere` TEXT CHARACTER SET `utf8mb4` COLLATE `utf8mb4_bin` NULL DEFAULT NULL",
+    "ALTER TABLE `mfProBrowserItems` MODIFY COLUMN `sqlorder` TEXT CHARACTER SET `utf8mb4` COLLATE `utf8mb4_bin` NULL DEFAULT NULL"
+  ]
+}

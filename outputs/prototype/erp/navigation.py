@@ -35,10 +35,20 @@ def _graph(user):
    if native_spec.get('allowCreate'):actions.append(new_record_action({'id':table+':create','label':'New record','reason':None},native_spec['editor']))
   value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};browser_routes[route_key]=value;return value
  nodes=m.query('SELECT * FROM '+menu_links()+' WHERE active=TRUE ORDER BY sort_order,node_id')
- root,result,routes=menu_generator.render(nodes,user,browsers,browser_route,features,archived)
+ production_rows=m.records('MF4317');production_groups={r['key_text'].strip().casefold():r for r in m.records('MF4017')}
+ def menu_production_route(browser,parameters):
+  try:
+   ref=production.validate_reference(parameters['productionReference'])
+   row=next((r for r in production_rows if production.matches(r,ref)),None)
+   if not row:return {'reason':'The referenced production-browser item is missing.'}
+   if ''.join(v.strip() for v in row['strings'][2:5])!=browser:return {'reason':'The production-browser item targets a different browser.'}
+   target=production.description(row,user,features,browsers,production_groups,version=version)
+   if target is None:return None
+   return {**browser_route(browser,parameters),**{k:v for k,v in target.items() if k!='id'}}
+  except (ValueError,KeyError,TypeError) as error:return {'reason':str(error)}
+ root,result,routes=menu_generator.render(nodes,user,browsers,browser_route,features,archived,menu_production_route)
  # Resolve browser destinations reachable through authorized toolbar actions.
  # Canonical MF4317 identities prevent cycles and require no new metadata table.
- production_rows=m.records('MF4317');production_groups={r['key_text'].strip().casefold():r for r in m.records('MF4017')}
  production_by_identity={}
  for row in production_rows:production_by_identity.setdefault(production.identity(row['key_text']),[]).append(row)
  queue=list(routes.values());visited=set()

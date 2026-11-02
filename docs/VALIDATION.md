@@ -89,3 +89,11 @@ The 385-test broad run initially had 382 passes, two outdated UI/coordinate fixt
 ## Startup and sign-in splash
 
 `validation/startup-splash-auth-tests.log`: **21 tests passed** across `test_prelogin_renderer`, `test_login_objects`, and `test_sessions`. `validation/startup-splash-browser.log` records the Playwright check in `tools/run_startup_splash_check.py`: delayed session/login-screen/menu responses stay behind the splash, successful sign-in never refocuses the user field, authenticated refresh skips login rendering, menu failure retries the valid session, and invalid credentials return an error with the password cleared. No browser JavaScript errors were observed. The splash was also visually checked at desktop size.
+
+## Beycube reference and production-menu scopes
+
+`validation/beycube-reference.json` records the verified dump checksum and 1,071 restored physical tables in the isolated reference database. `validation/beycube-production-import.json` records the selective native merge, explicit Old Orders reference, ambiguous Item Prices links and 55 deferred target-table references. `validation/beycube-production-postcheck.json` confirms all 94 source groups and 969 eligible source items are unchanged after the merge. `validation/beycube-readiness.json` verifies CT/TEXT for all three query clauses and no blocked schema differences for MF4317.
+
+The new regressions passed **11 tests**: six integration checks in `validation/menu-production-integration.log`, one omitted-options preservation check in `validation/menu-production-preservation.log`, and four fail-closed/rendering checks in `validation/menu-production-render-tests.log`. They cover separate menu scopes sharing one browser, HTTP row filtering, out-of-scope toolbar selections, native reference persistence, incompatible/missing items, menu caption/identity, denied access and unsupported legacy filters. Disposable metadata and accounts are removed afterward.
+
+`tools/run_menu_production_check.py` runs the Playwright selector check using those disposable fixtures. `validation/menu-production-browser.log` records compatible options, saving and reloading the selection from SQL metadata, and absence of browser JavaScript errors. This check waits for the completed menu save and refresh, not just the POST response.

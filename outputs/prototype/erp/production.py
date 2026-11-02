@@ -3,6 +3,13 @@ import json,re
 from . import metadata as m
 from .auth import allowed
 
+
+def validate_reference(ref):
+ if not isinstance(ref,dict) or set(ref)!={'group','item'}:raise ValueError('Choose a production-browser group and item.')
+ group,item=ref['group'],ref['item']
+ if not isinstance(group,str) or not 1<=len(group.strip())<=12 or not isinstance(item,str) or not 1<=len(item.strip())<=4:raise ValueError('Invalid production-browser identity.')
+ return {'group':group.strip(),'item':item.strip()}
+
 def reference(tool):
  s=tool['strings'];name=s[9].strip().upper();args=s[17].strip()
  if s[19].strip() and s[20].strip() not in ('','0000'):

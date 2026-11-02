@@ -3,7 +3,7 @@ import json
 from collections import defaultdict
 from .auth import allowed
 
-def render(nodes,user,browsers,browser_route,features,unavailable_tables=None):
+def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,production_route=None):
  by_id={r['node_id']:r for r in nodes};children=defaultdict(list)
  for r in nodes:children[r['parent_id']].append(r)
  def gate(r):
@@ -36,6 +36,13 @@ def render(nodes,user,browsers,browser_route,features,unavailable_tables=None):
    if not header:reason='This browser layout is missing.'
    elif not allowed(user['group'],header['strings'][22].strip()) or float(header['numbers'][146] or 0):return None
    elif p.get('filter'):reason='This menu filter is not supported yet.'
+   elif 'productionReference' in p:
+    if not production_route:reason='Production-browser launch support is unavailable.'
+    else:
+     target=production_route(key,p)
+     if target is None:return None
+     if target.get('reason'):reason=target['reason']
+     else:value.update(target);value['title']=r['title'];value['launchParameters']=p;value['destinationTitle']=target.get('title') or header['strings'][1].strip()
    else:value.update(browser_route(key,p) if p else browser_route(key));value['launchParameters']=p;value['destinationTitle']=header['strings'][1].strip()
   elif not reason and kind=='frame':
    key=r['container_key']
