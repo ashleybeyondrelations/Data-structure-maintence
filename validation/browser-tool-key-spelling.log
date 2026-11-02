@@ -1,0 +1,6 @@
+test_metadata_clone_copies_owned_fields_and_objects_then_deletes (test_browser_tools.BrowserToolTests.test_metadata_clone_copies_owned_fields_and_objects_then_deletes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 62.170s
+
+OK

@@ -1,0 +1,6 @@
+{
+  "classes": [
+    "WEB:BROWSER:DELETE",
+    "WEB:BROWSER:CLONE"
+  ]
+}

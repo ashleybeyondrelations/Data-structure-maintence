@@ -22,7 +22,7 @@ def _graph(user):
   table=browser[:6];header=browsers[browser];toolbar=(parameters or {}).get('toolbar') or header['strings'][27].strip() or 'MASTER';prefix=table+toolbar.ljust(6)
   route_key=(browser,toolbar,(parameters or {}).get('editor'),('queryIndex' in (parameters or {}),str((parameters or {}).get('queryIndex'))))
   if route_key in browser_routes:return browser_routes[route_key]
-  actions=frame_actions(browser,user,direct_targets,header=header,tools=tools_by_toolbar.get(prefix,[]),toolbar=toolbar,features=features);edit=default_action(actions)
+  actions=frame_actions(browser,user,direct_targets,header=header,tools=tools_by_toolbar.get(prefix,[]),toolbar=toolbar,features=features,version=version);edit=default_action(actions)
   if (parameters or {}).get('editor')=='screen-container':
    require_studio(user)
    actions=[a for a in actions if a.get('studioOperation') in {'screen-edit','screen-new','screen-panel'}]

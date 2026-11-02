@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,parse_qs,unquote
 from erp.db import ROOT,query,connect,read_session
 from erp import metadata as m
 from erp import app_surfaces,frame_variants,beans,lifecycle,login_actions,temporary_objects
-from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded,lookup_edit
+from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded,lookup_edit,browser_tools
 def allowed_origin(origin,host):
  if origin is None:return True
  try:
@@ -55,7 +55,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path.path=='/api/route':
     route=nav.graph(user)['routes'].get(arg('id'))
     if not route:raise PermissionError('This menu entry is not available to your user.')
-    return self.reply(route)
+    return self.reply({**route,**({'studioTools':browser_tools.capabilities(route['table'],user)} if route.get('kind')=='browser' and user.get('studio') else {})})
    if path.path=='/api/metadata/screen-link':
     nav.require_studio(user);return self.reply({'target':screen_links.resolve(arg('field'),arg('record'))})
    if path.path=='/api/metadata/interpretations':
@@ -159,6 +159,8 @@ class Handler(SimpleHTTPRequestHandler):
     base=production.query_plan(route) if route.get('productionKey') or route.get('queryIndex') else None
     plan=browser_query.compose(route,user,d.get('query',{}),base)
     return self.reply(m.lookup(route['table'],search,offset,25,route['browser'],query_plan=plan,user=user))
+   if path=='/api/browser-tools/preview':return self.reply(browser_tools.preview(user,d))
+   if path=='/api/browser-tools/execute':return self.reply(browser_tools.execute(user,d))
    if path=='/api/toolbar/launch':
     route=nav.graph(user)['routes'].get(d.get('route'))
     if not route or route['kind']!='browser':raise PermissionError('This browser is not available to your user.')

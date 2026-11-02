@@ -22,7 +22,7 @@ def new_record_action(action,screen,tab=None):
          'create':True,'copyOnCreate':False,'requiresSelection':False,
          'selection':'none','recordOperation':'new','persistence':'on-save'}
 
-def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,features=None):
+def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,features=None,version=None):
  rows=[header] if header is not None else m.records('AZ1018',keys=[browser])
  if not rows:return []
  header=rows[0]['strings'];prefix=browser[:6]+(toolbar or header[27].strip() or 'MASTER').ljust(6)
@@ -39,6 +39,10 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
   registered=studio_action(browser,r,user)
   if registered:
    result.append({**base,**registered});continue
+  from .browser_tools import toolbar_action
+  shared=toolbar_action(browser,r,user,version=version) if not ref or s[9].strip().startswith('WEB:BROWSER:') else None
+  if shared:
+   result.append({**base,**shared});continue
   from .production import reference
   production_ref=reference(r)
   if production_ref:

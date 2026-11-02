@@ -38,6 +38,13 @@ class ToolbarTests(unittest.TestCase):
   refs={tool['key_text']:{'frame_id':'AA9001MASTER','tab_id':''}}
   with patch('erp.toolbar.m.records',side_effect=records),patch('erp.toolbar.allowed',return_value=True):
    action=primary_edit(frame_actions(browser['key_text'],{'group':'Z'},refs));self.assertEqual(action['screen'],'AA9001MASTER');self.assertIsNone(action['reason'])
+ def test_java_clone_class_uses_shared_studio_adapter(self):
+  browser=row('AA9001MASTER');tool=row('AA9001MASTER02');tool['strings'][9]='JAVA_CLONE';tool['numbers'][8]='1'
+  handler=row('JAVA_CLONE');handler['strings'][15]='rise.COPY_DATA';handler['strings'][16]='CLONE_GLOBAL'
+  with patch('erp.browser_tools.class_registry',return_value={'JAVA_CLONE':handler}):
+   action=frame_actions(browser['key_text'],{'group':'Z','studio':True},{},header=browser,tools=[tool])[0]
+   self.assertEqual(action['kind'],'browser-tool');self.assertEqual(action['studioOperation'],'clone');self.assertFalse(action['create']);self.assertTrue(action['requiresSelection']);self.assertIsNone(action['reason'])
+   denied=frame_actions(browser['key_text'],{'group':'X','studio':False},{},header=browser,tools=[tool])[0];self.assertTrue(denied['reason'])
  def test_primary_edit_does_not_choose_create_action(self):
   self.assertIsNone(primary_edit([{'id':'AA9001MASTER01','create':True}]))
  def test_custom_argument_and_related_key_actions_are_guarded(self):

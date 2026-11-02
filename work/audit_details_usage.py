@@ -8,8 +8,12 @@ parser=argparse.ArgumentParser();parser.add_argument('--java-source',type=Path,r
 root=Path(__file__).resolve().parents[1];java=args.java_source
 tables=['AZ1033','AZ1333','AZ1633']; refs={t:{} for t in tables}
 def add(t,c,e):refs[t].setdefault(c,[]).append(e)
-for r in csv.DictReader((root/'outputs/java-frame-generator-inputs.csv').open()):
- if r['field'][:6] in refs:add(r['field'][:6],r['field'][6:],'generator: '+r['evidence'].split('; ')[0])
+for path in sorted({*(root/'references/bdk-generators').glob('AZJFRM*.BBR'),*(root/'references/bdk-generators').glob('AZJAVA*.BBR')}):
+ for line in path.read_text(errors='replace').splitlines():
+  if re.match(r'^\s*\d+\s+(REM|DIM)\b',line,re.I):continue
+  statement=re.match(r'^\s*(\d+)',line)
+  for table,dollar,index in re.findall(r'\b(AZ\d{4})(\$?)\[(\d+)\]',line):
+   if table in refs:add(table,('A' if dollar else 'N')+index.zfill(3),'generator: '+str(path.relative_to(root))+':BASIC '+(statement[1] if statement else '?'))
 getters={}
 for t in tables:
  source=(java/'rise'/('bean'+t+'.java')).read_text()
