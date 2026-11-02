@@ -74,3 +74,9 @@ The initial HTML now shows a loading splash rather than an obsolete login form. 
 Beycube is isolated as a reference, and MF4017/MF4317 were selectively merged through native SQL. Menu buttons can store and edit explicit production references in AZ1790 parameters. See [reference, Java trace and import policy](BEYCUBE_REFERENCE.md).
 
 Pending: choose between SYSTEM/0035 and SYSTEM/0070 for the two Item Prices menu links; adapt required SQL Server/dynamic clauses (including Old Orders DATEADD/GETDATE); review the 55 production items targeting absent/archived tables without recreating those tables automatically. Separately review the 585 remaining CT dictionary fields with explicit non-TEXT types against Java DbFixFields semantics; inventory is `validation/ct-sql-type-review.json`. No general CT schema rewrite was performed in this change.
+
+## Lookup record editing
+
+Lookup result rows now use Edit rather than Preview; the extra preview icon beside form lookup buttons is removed. Popup lookup Edit resolves the table's MASTER container (or its configured native editor), following Java `lookupAll.editAction`, while retaining the existing server screen, table, write and Save-command authorization. No new screen permissions are granted. Missing or unsupported editors show a disabled Edit action with a reason. Embedded lookup rows use their existing scoped edit toolbar action.
+
+Closing the related editor restores the calling frame and popup search/paging context. Calling-frame unsaved values remain in its own instance; opening its own record through a lookup isolates that edit. Lookup contexts clear previous rows on open/restore, and failed editor loading returns to the lookup rather than a standalone browser warning. Browser record previews remain available outside these lookup controls.

@@ -44,8 +44,7 @@ function createTypedInput(f,box,owner=activeFrame){
   if(f.lookup&&!f.sensitive){
    const wrap=el('div','field-control'),b=el('button','','…');b.type='button';b.dataset.lookup='true';b.setAttribute('aria-label','Look up '+f.label);
    b.onclick=()=>openLookup(f.lookup.table,f.label,selected=>applyLookupSelection(f,selected,owner),f.lookup.browser);
-   const preview=el('button','field-preview','ⓘ');preview.type='button';preview.dataset.previewField=f.id;preview.setAttribute('aria-label','Preview '+f.label);preview.title='Preview '+f.label;preview.onclick=()=>previewLookupField(f);
-   wrap.append(input,b,preview);box.append(wrap);
+   wrap.append(input,b);box.append(wrap);
   }else if(spec.kind==='datetime'){
    const wrap=el('div','field-control'),button=el('button','','▦'),picker=el('input','calendar-helper');button.type='button';button.dataset.calendar='true';button.setAttribute('aria-label','Choose date and time for '+f.label);picker.type='datetime-local';picker.step='0.001';picker.tabIndex=-1;picker.setAttribute('aria-hidden','true');button.onclick=()=>{picker.value=input.value.slice(0,23);if(picker.showPicker)picker.showPicker();else picker.focus();};picker.onchange=e=>{e.stopPropagation();input.value=picker.value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));};wrap.append(input,button,picker);box.append(wrap);
   }else box.append(input);

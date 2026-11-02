@@ -303,7 +303,6 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 .query-key-choice button:focus-visible{outline:2px solid #438f72;}
 #browserColumns,#lookupColumns{font-size:12px;white-space:nowrap;}
 .lookup-search{display:flex;gap:10px;}
-.field-preview{padding:6px 9px!important;}
 .record-preview{width:min(1000px,94vw);max-height:90vh;}
 #previewFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:58vh;overflow:auto;margin:18px 0 0;}
 .preview-field{border:1px solid #e1e9e3;border-radius:8px;padding:13px;min-width:0;}
@@ -324,10 +323,8 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 .record-preview{padding:18px;}
 #previewFields{max-height:55vh;}
 }
-.java-field .field-control .field-preview{line-height:18px;}
 .preview-related{white-space:normal;max-width:100%;}
-.java-field .field-control:has([data-preview-field]){gap:0;}
-.java-field .field-control button[data-lookup],.java-field .field-control .field-preview{width:16px;min-width:16px;flex:none;padding:0!important;font-size:12px;}
+.java-field .field-control button[data-lookup]{width:16px;min-width:16px;flex:none;padding:0!important;font-size:12px;}
 /* Visual editor: all persisted values map to existing AZ screen catalogs. */
 #screenDesigner .home-heading{margin-bottom:16px;}
 .sd-actions,.sd-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}

@@ -1,0 +1,8 @@
+Signed in
+Opened child form
+Found lookup row
+PASS: touch Edit opens the related MASTER frame, saves, returns to the same lookup search and preserves unsaved parent-form values; Select still works.
+PASS: editor-load failure stays in the lookup with an error and preserves the calling form.
+PASS: cancelling a lookup edit restores the original form without losing its pending edits.
+PASS: embedded child lookup rows also use Edit through their scoped toolbar action; no JavaScript errors.
+PASS: native SQL contains only the explicitly saved related edit; cancelled and unsaved form edits were not written.

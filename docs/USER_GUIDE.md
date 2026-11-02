@@ -28,7 +28,7 @@ Open a browser menu card. Use the search box, **Previous/Next**, selection check
 
 For conditions, related-table fields and multi-field ordering, see [Filter and sort your browser view](#filter-and-sort-your-browser-view) below.
 
-Open a record using the available toolbar/row action. **New/Add** clears the form to create a record; opening a form alone does not insert anything. **Save** writes to native SQL after permission, schema, version and lifecycle checks. **Open record** uses the current screen's record picker. Fields with lookup buttons can search and select related keys; Preview opens the referenced record without replacing the form. Child-list tabs are scoped to the selected parent record.
+Open a record using the available toolbar/row action. **New/Add** clears the form to create a record; opening a form alone does not insert anything. **Save** writes to native SQL after permission, schema, version and lifecycle checks. **Open record** uses the current screen's record picker. Use **…** beside a field to search related records. Lookup results offer **Select** to fill the key or **Edit** to open that record’s authorized editor. Save or cancel there, then return to the lookup with the search and original form’s unsaved values preserved. If Edit is disabled, hover over it for the reason. The former preview icon beside the field has been removed. Older lookup screenshots show the former Preview action. Child-list tabs are scoped to the selected parent record.
 
 If Save says the record or metadata changed, reopen/reload before retrying. Do not overwrite another user's changes. Unported Java hooks, invalid references or schema drift can block Save with a reason. Delete is not available for every table.
 

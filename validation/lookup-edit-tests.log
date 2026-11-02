@@ -1,0 +1,18 @@
+test_existing_permissions_and_save_capability_gate_target (test_lookup_edit.LookupEditTests.test_existing_permissions_and_save_capability_gate_target) ... ok
+test_invalid_table_rejected_before_resolution (test_lookup_edit.LookupEditTests.test_invalid_table_rejected_before_resolution) ... ok
+test_launch_keeps_composite_key_and_uses_server_resolved_editor (test_lookup_edit.LookupEditTests.test_launch_keeps_composite_key_and_uses_server_resolved_editor) ... ok
+test_missing_record_cannot_open_as_new (test_lookup_edit.LookupEditTests.test_missing_record_cannot_open_as_new) ... ok
+test_unauthorized_editor_cannot_be_forged (test_lookup_edit.LookupEditTests.test_unauthorized_editor_cannot_be_forged) ... ok
+test_forged_object_is_denied_before_query (test_embedded.EmbeddedTests.test_forged_object_is_denied_before_query) ... ok
+test_index_predicate_is_bound_and_scope_safe (test_embedded.EmbeddedTests.test_index_predicate_is_bound_and_scope_safe) ... ok
+test_java_lookup_columns_use_az1303_not_standalone_browser_columns (test_embedded.EmbeddedTests.test_java_lookup_columns_use_az1303_not_standalone_browser_columns) ... ok
+test_metadata_child_preserves_all_parent_components (test_embedded.EmbeddedTests.test_metadata_child_preserves_all_parent_components) ... ok
+test_numeric_keys_compare_semantically_without_padding (test_embedded.EmbeddedTests.test_numeric_keys_compare_semantically_without_padding) ... ok
+test_parent_prefix_requires_declared_relation_and_complete_key (test_embedded.EmbeddedTests.test_parent_prefix_requires_declared_relation_and_complete_key) ... ok
+test_scroll_definition_uses_existing_metadata (test_embedded.EmbeddedTests.test_scroll_definition_uses_existing_metadata) ... ok
+test_selection_is_rechecked_against_scoped_query (test_embedded.EmbeddedTests.test_selection_is_rechecked_against_scoped_query) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.825s
+
+OK

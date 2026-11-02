@@ -5,7 +5,7 @@ from urllib.parse import urlsplit,parse_qs,unquote
 from erp.db import ROOT,query,connect
 from erp import metadata as m
 from erp import app_surfaces,frame_variants,beans,lifecycle,login_actions,temporary_objects
-from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded
+from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded,lookup_edit
 def allowed_origin(origin,host):
  if origin is None:return True
  try:
@@ -95,7 +95,9 @@ class Handler(SimpleHTTPRequestHandler):
     route=nav.graph(user)['routes'].get(arg('route')) if arg('route') else None
     if arg('route') and (not route or route.get('kind')!='browser' or route['table']!=arg('table') or route['browser']!=arg('browser')):raise PermissionError('This browser route is not available to your user.')
     query_plan=production.query_plan(route) if route and route.get('productionKey') else None
-    return self.reply(m.lookup(arg('table'),arg('q'),max(0,int(arg('offset','0'))),25,arg('browser') or None,query_plan=query_plan,context=arg('context','browser'),user=user))
+    data=m.lookup(arg('table'),arg('q'),max(0,int(arg('offset','0'))),25,arg('browser') or None,query_plan=query_plan,context=arg('context','browser'),user=user)
+    if arg('context')=='lookup':data['editAction']=lookup_edit.target(user,arg('table'))
+    return self.reply(data)
    if path.path=='/api/record':
     nav.require_screen(user,arg('screen'));native.require_access(arg('screen')[:6],user);return self.reply(m.values(arg('screen'),arg('key')))
    if path.path=='/api/schema':
@@ -138,6 +140,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/columns':
     nav.require_studio(user);nav.require_table(user,d.get('table'));native.require_access(d.get('table'),user)
     return self.reply(column_appearance.save(d['table'],d['browser'],d.get('context','browser'),d.get('changes',[]),user,order=d.get('order'),additions=d.get('additions'),revisions=d.get('revisions')))
+   if path=='/api/lookup/edit':return self.reply(lookup_edit.launch(user,d))
    if path=='/api/record-preview':return self.reply(record_preview.preview(user,d))
    if path=='/api/browser/query':
     route=nav.graph(user)['routes'].get(d.get('route'))
