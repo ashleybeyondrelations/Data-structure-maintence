@@ -14,7 +14,7 @@ function renderBrowserSelection(){
  if(typeof sharedToolSelection==='function')sharedToolSelection();
  $('browserSelectionCount').textContent=selectedBrowserKeys.size+' selected · current page';
  const all=$('selectBrowserPage');if(all){all.checked=browserRecords.length>0&&selectedBrowserKeys.size===browserRecords.length;all.indeterminate=selectedBrowserKeys.size>0&&!all.checked;}
- for(const b of document.querySelectorAll('#browserToolbar button[data-action-id]')){const a=[...(currentRoute?.frameActions||[]),...(currentRoute?.studioActions||[])].find(a=>a.id===b.dataset.actionId);b.disabled=!a||toolbarBusy||!!a.reason||(!a.create&&(a.requiresSelection?selectedBrowserKeys.size!==1:selectedBrowserKeys.size>1));}
+ for(const b of document.querySelectorAll('#browserToolbar button[data-action-id]')){const a=[...(currentRoute?.frameActions||[]),...(currentRoute?.studioActions||[])].find(a=>a.id===b.dataset.actionId);b.disabled=!a||toolbarBusy||!!a.reason||(!a.create&&(a.selection==='multiple'?selectedBrowserKeys.size===0:a.requiresSelection?selectedBrowserKeys.size!==1:selectedBrowserKeys.size>1));}
 }
 function renderBrowserToolbar(){
  const bar=$('browserToolbar');bar.replaceChildren();bar.setAttribute('aria-label','Record actions');

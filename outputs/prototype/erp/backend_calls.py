@@ -314,12 +314,14 @@ def save_frame(frame,user,body,selected_records=None):
  return result
 
 
-def toolbar_call(route,launch,user):
+def toolbar_call(route,launch,user,call_input=None):
+ if call_input is None:call_input={}
+ if not isinstance(call_input,dict):raise ValueError('Backend action input must be an object.')
  from . import call_context
  table=route['table'];key=launch['key']
  frame={'id':'toolbar:'+route['browser'],'table':table,'screens':{},'header':None,'panels':[],'warnings':[],'cacheToken':str(m.epoch())+route['browser'],'metadataVersion':m.epoch()}
  token,state=call_context.acquire(frame,user,{'key':key})
- execution=Execution(frame,user,state)
+ execution=Execution(frame,user,state);execution.input=call_input
  try:
   with call_context.activate(execution):
    frames.run(frame,user,key,event='open')

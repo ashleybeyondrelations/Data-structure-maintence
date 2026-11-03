@@ -4,6 +4,13 @@ from erp.toolbar import converted_target,frame_actions,primary_edit,default_acti
 
 def row(key):return {'key_text':key,'strings':['']*75,'numbers':['0']*30}
 class ToolbarTests(unittest.TestCase):
+ def test_delete_toolbar_accepts_multiple_selected_rows_but_clone_requires_one(self):
+  delete={'id':'DELETE','kind':'browser-tool','create':False,'requiresSelection':True,'selection':'multiple'}
+  clone={**delete,'id':'CLONE','selection':'single'};route={'id':'ROUTE','table':'AZ1791','frameActions':[delete,clone]}
+  with patch('erp.native.table_definition',return_value=True),patch('erp.native.get',return_value={'key':'1'}):
+   self.assertEqual(resolve_launch(route,'DELETE',['1','2'],{})['selectedKeys'],['1','2'])
+   with self.assertRaises(ValueError):resolve_launch(route,'DELETE',[],{})
+   with self.assertRaises(ValueError):resolve_launch(route,'CLONE',['1','2'],{})
  def test_default_99_overrides_01_even_if_create(self):
   a=[{'id':'AA9001MASTER01','create':False},{'id':'AA9001MASTER99','create':True}]
   self.assertIs(default_action(a),a[1])

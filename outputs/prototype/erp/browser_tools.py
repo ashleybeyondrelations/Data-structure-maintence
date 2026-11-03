@@ -68,7 +68,7 @@ def toolbar_action(browser,tool,user,version=None):
   if not row or row['strings'][15].strip().split('.')[-1]!='COPY_DATA' or row['strings'][16].strip()!='CLONE_GLOBAL':return None
   class_id='WEB:BROWSER:CLONE'
  reason=None if user.get('studio') else 'Application Studio access is required.'
- return {'kind':'browser-tool','studioOperation':ACTIONS[class_id]['operation'],'classId':class_id,'screen':None,'containerKey':None,'tab':None,'create':False,'requiresSelection':True,'selection':'single','reason':reason}
+ return {'kind':'browser-tool','studioOperation':ACTIONS[class_id]['operation'],'classId':class_id,'screen':None,'containerKey':None,'tab':None,'create':False,'requiresSelection':True,'selection':'multiple' if ACTIONS[class_id]['operation']=='delete' else 'single','reason':reason}
 
 @lru_cache(maxsize=2)
 def catalog(version):

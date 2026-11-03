@@ -84,8 +84,11 @@ def resolve_launch(route,action_id,keys,user):
  if action.get('reason'):raise ValueError(action['reason'])
  if not isinstance(keys,list) or len(keys)>250 or any(not isinstance(k,str) or len(k)>4096 for k in keys):raise ValueError('Invalid record selection.')
  keys=list(dict.fromkeys(keys))
- if action.get('requiresSelection',not action['create']) and len(keys)!=1:raise ValueError('Select exactly one record for this action.')
- if not action['create'] and len(keys)>1:raise ValueError('This action accepts one record at a time.')
+ if action.get('selection')=='multiple':
+  if not keys:raise ValueError('Select at least one record for this action.')
+ else:
+  if action.get('requiresSelection',not action['create']) and len(keys)!=1:raise ValueError('Select exactly one record for this action.')
+  if not action['create'] and len(keys)>1:raise ValueError('This action accepts one record at a time.')
  key='' if action['create'] else next(iter(keys),'')
  if key:
   from . import native

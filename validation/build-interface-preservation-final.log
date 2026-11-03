@@ -1,0 +1,6 @@
+test_build_tools_skip_additions_and_scoped_child_lookup (test_table_interface.TableInterfaceTests.test_build_tools_skip_additions_and_scoped_child_lookup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 173.129s
+
+OK

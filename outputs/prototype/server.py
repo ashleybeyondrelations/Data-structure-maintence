@@ -170,7 +170,7 @@ class Handler(SimpleHTTPRequestHandler):
     result=toolbar.resolve_launch(route,d.get('action'),d.get('keys',[]),user)
     if result['action'].get('kind')=='backend-call':
      from erp.backend_calls import toolbar_call
-     return self.reply({**result,'backendResult':toolbar_call(route,result,user)})
+     return self.reply({**result,'backendResult':toolbar_call(route,result,user,d.get('callInput'))})
     if result['action'].get('kind')=='browser':
      target=nav.graph(user)['routes'].get(result['routeId'])
      if not target:raise PermissionError('This production browser is unavailable or not authorized for your user.')

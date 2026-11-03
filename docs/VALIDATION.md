@@ -322,3 +322,12 @@ The initial 42-test save regression had one failure: an unnecessary no-op AZ1039
 The separate legacy catalog audit in `frame-class-catalog-audit.log` has two errors in `test_create_tools` from an existing class mismatch: EDITAA9001MASTER (Site) points to AA1001MASTER with filename editAA1001MASTER.java. The implementation preserves that data pending an explicit choice about the redirect. This is not a clean full-catalog audit, and the on-save conflict guard intentionally refuses to overwrite a conflicting canonical class.
 
 Final focused regression: `validation/frame-class-final.log` passes all 37 tests across automatic registration, browser clone/delete/reference clearing, toolbar actions and container links, and the child-browser GUI designer. Runtime files were deployed and the local application restarted successfully.
+
+
+## Build interface choices and child lookups (2026-11-03)
+
+`test_table_interface.py` creates two disposable metadata/native tables through Setup keys and Update schema, builds their interfaces, verifies Save/Edit/Create/Clone/Delete metadata and the frame class, and checks that no menu entry was created. The child lookup returns only the selected parent's row even without a physical SQL foreign key. Rebuild tests skip then add new controls/columns, preserve an edited absolute position, and confirm repeated generation does not duplicate the parent tab or tools. The Chromium companion runs from the real Tables browser toolbar, exercises Cancel/skip/add/repeat and saves a new record using the generated Save button. Fixture tables and accounts are removed afterward.
+
+`validation/build-interface-ui.log` passes the complete initial integration/browser check. The subsequent broader run in `validation/build-interface-regression.log` passes 32 embedded-lookup, toolbar and backend-dispatch tests; its one error was an overlength custom label in the expanded test fixture, before generation. The fixture label was shortened to the declared database limit.
+
+`validation/build-interface-preservation-final.log` passes the corrected expanded integration check, including the occupied custom default-action slot, no duplicated tools after UI rebuilds, and the generated Save operation. Together with the 32 passing related checks above, all 33 relevant tests have passed after correction. The running app uses the final runtime files.

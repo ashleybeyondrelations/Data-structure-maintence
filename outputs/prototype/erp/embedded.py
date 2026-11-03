@@ -186,6 +186,15 @@ def prepare_native(frame,user,body,item,header,lookup):
  parent=native.get(parent_table,parent_key,user)
  if not parent:raise Unavailable('The parent record no longer exists.')
  matches=[fk for fk in spec.get('foreignKeys',[]) if fk['targetTable']==parent_table and len(fk['targetFields'])==len(parent_spec['primaryKey']) and set(fk['targetFields'])==set(parent_spec['primaryKey'])]
+ if not matches:
+  # New application tables carry Java's complete C-key relationship in AZ1002
+  # without needing a physical SQL foreign-key constraint.
+  child_keys=keys(table);parent_keys=keys(parent_table)
+  bindings=parent_bindings(child_keys,parent_table,parent_keys)
+  if len(bindings)!=len(child_keys)-1 or [r['key_text'][6:] for r in child_keys]!=spec['primaryKey'] or [r['key_text'][6:] for r in parent_keys]!=parent_spec['primaryKey']:raise Unavailable('The child key prefix does not match the complete parent key.')
+  from .foreign_fields import compatible
+  if not all(compatible(local,remote,spec,parent_spec) for local,remote in bindings):raise Unavailable('The child and parent key types do not match.')
+  matches=[{'fields':[r['key_text'][6:] for r,p in bindings],'targetFields':[p['key_text'][6:] for r,p in bindings]}]
  if len(matches)!=1:raise Unavailable('This child browser needs one unambiguous, complete parent foreign key.')
  relation=matches[0];runtime=frames.run(frame,user,parent_key,body.get('values'),event='repaint',selected=body.get('selectedPanel'),previous_keys=body.get('recordKeys'))
  children=native.by_code(spec);parents=native.by_code(parent_spec);conditions=[];args=[];scope={}

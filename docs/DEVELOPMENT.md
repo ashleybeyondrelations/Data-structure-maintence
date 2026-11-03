@@ -292,3 +292,12 @@ A normal frame `AA1001MAIN00` receives AZ1036 `EDITAA1001MAIN00`, target AA/1001
 Toolbar Edit and AZ1312 A009 editor links resolve the live AZ1036 target/tab, as Create already does. Specialized Java methods, argument-dependent actions and cross-table Edit mappings still need adapters; legacy unregistered actions retain their existing fallback. Metadata revision changes invalidate the cached registry.
 
 New registrations carry `Frame registration: <container>` in existing AZ1036 A012. Delete treats only that exact marked canonical registration as owned by the frame, showing it in the reviewed impact; unmarked/custom classes remain ordinary references. Clone does not copy the registration and instead registers the new frame. Generated SQL columns are excluded from raw clone inserts.
+
+
+## Build interface updates
+
+`table_interface.prepare` is read-only and returns the optional-additions dialog for an existing MASTER screen/browser. The backend call accepts boolean `addScreenFields`/`addBrowserFields` options; a fresh interface still receives all fields. Browser-toolbar calls now validate and pass an optional object `callInput` through the same execution context as frame calls. Every submission reauthorizes the action and selected record. The frontend shares one rebuild dialog between frame and browser callers. Cancel performs no generation.
+
+Generation does not insert/update/delete menu nodes. It ensures ordinary New/Save/Abandon frame buttons and Edit/Create toolbar classes, preserving occupied/custom IDs and using the active toolbar/header. Studio-authorized Clone/Delete tools use the existing reviewed operations; a regular-toolbar Delete action supports multiple selected rows. Frame classes are repaired through the shared transactional registration hook even for an existing frame.
+
+Child lookups use AZ1003/AZ1004/AZ1303 plus parent AZ1033/AZ1633/AZ1439 records. They are added only from a verified complete C-key parent prefix, preserve existing child lists, and do not create physical foreign keys. Native embedded lookups can use that complete type-compatible AZ1002 relationship when no SQL dictionary foreign key exists; ambiguous/incomplete/mismatched relations remain unavailable. No generic foreign-record save validation was added. Java source is unchanged.

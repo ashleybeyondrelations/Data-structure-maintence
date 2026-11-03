@@ -23,8 +23,14 @@ class dataMaintenance:
   if execution is None:raise PermissionError('A server-authorized call context is required.')
   nav.require_studio(execution.user)
   if not isinstance(azTable,RecordObject) or azTable.table!='AZ1001' or azTable.is_new:raise ValueError('Select a saved table definition first.')
-  from erp.table_interface import generate
-  return CallResult(value=generate(str(execution.keys.get('AZ1001') or '').strip()))
+  from erp.table_interface import generate,prepare
+  table=str(execution.keys.get('AZ1001') or '').strip()
+  request=getattr(execution,'input',{})
+  if not request:
+   proposal=prepare(table)
+   return CallResult(value=proposal if proposal else generate(table))
+  if request.get('kind')!='tableInterface' or request.get('stage')!='build':raise ValueError('Invalid Build interface request.')
+  return CallResult(value=generate(table,request.get('addScreenFields'),request.get('addBrowserFields')))
 
 
  @staticmethod

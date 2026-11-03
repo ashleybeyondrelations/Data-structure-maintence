@@ -135,11 +135,15 @@ The [narrated UI walkthrough](videos/create-native-table.mp4) creates the retain
 3. For a simple key, use `C000`, Field type `C0`, Maximum length `12`. It infers required status, Java key width `12` and key start `1`. For text use `C0` with width `80`. For quantity use `N2`, Maximum length `9`, Precision `2`, Default value `5`: this creates `DECIMAL(10,2)`. For long notes use `CT`, which creates `TEXT`.
 4. **Explicit SQL type** preserves a deliberate base-type override; otherwise Field type supplies it. **SQL required** controls `NOT NULL` and keys are required. **Infer SQL default** is on for new fields: blank text becomes an empty-string SQL default and blank numbers become zero. Turn it off to preserve an existing SQL default or to create a new column without a literal default. `call(...)` screen defaults never become executable SQL. Explicit precision `0` stays zero.
 5. Save every field. Return to **Tables**, select the table and choose **Update schema**. This uses the saved metadata to register/reconcile the native table; it also updates the table's key count and total Java key width. Review the status before proceeding. It does not silently rename, narrow, alter an existing key or backfill required columns.
-6. With the table selected, choose **Build interface**. This creates ordinary browser, container, frame, field, class and toolbar metadata locally. A menu entry is added under **Design and administration**. Existing designs are retained; newly missing fields are appended. Open that browser, choose **Create record**, enter values and **Save**. Reopen the record to verify persistence.
+6. With the table selected, choose **Build interface**. This creates ordinary browser, container, frame, field, class and toolbar metadata locally. No menu entry is added; attach the browser to a menu separately if desired. The generated screen has **New**, **Save** and **Abandon changes**, and its browser has **Edit**, **Create**, **Clone** and **Delete selected** tools. Clone/Delete retain Studio authorization and their impact-review dialogs. If the screen or browser already exists, Build interface first lets you choose whether to append missing screen fields and browser columns, or cancel. Existing controls/layouts remain intact. Open the browser, choose **Create record**, enter values and **Save**. Reopen the record to verify persistence.
 
 ![Update schema action and successful completion](images/schema-update-native-table.png)
 
 ![Generated stock browser with two saved records](images/schema-generated-records.png)
+
+The recorded walkthrough predates the optional rebuild dialog and still shows the older automatic menu entry. Current Build interface does not add menu entries.
+
+For a child table with a complete AZ1002 parent-key relationship, Build interface also creates a normal lookup definition and adds a scoped child tab to the parent editor when it exists. If the parent editor is not built yet, build it and then rebuild the child to attach the tab. Existing child tabs are preserved.
 
 The reduced [Customer/Bill-to examples](CUSTOMER_BILLTO_SCHEMA_VALIDATION.md) also remain available as **Validation customer** and **Validation customer billto** under Design and administration.
 

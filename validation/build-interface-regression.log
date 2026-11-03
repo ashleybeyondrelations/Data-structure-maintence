@@ -1,0 +1,77 @@
+test_build_tools_skip_additions_and_scoped_child_lookup (test_table_interface.TableInterfaceTests.test_build_tools_skip_additions_and_scoped_child_lookup) ... ERROR
+test_browser_only_child_tab_gets_layout (test_native_embedded.NativeEmbeddedTests.test_browser_only_child_tab_gets_layout) ... ok
+test_cross_parent_selection_is_rejected (test_native_embedded.NativeEmbeddedTests.test_cross_parent_selection_is_rejected) ... ok
+test_native_child_create_prefills_parent (test_native_embedded.NativeEmbeddedTests.test_native_child_create_prefills_parent) ... ok
+test_parent_scope_and_metadata_columns (test_native_embedded.NativeEmbeddedTests.test_parent_scope_and_metadata_columns) ... ok
+test_search_and_pagination_keep_parent_scope (test_native_embedded.NativeEmbeddedTests.test_search_and_pagination_keep_parent_scope) ... ok
+test_unsaved_parent_and_forged_key_are_rejected (test_native_embedded.NativeEmbeddedTests.test_unsaved_parent_and_forged_key_are_rejected) ... ok
+test_declared_child_editor_expands_legacy_suffix (test_embedded.EmbeddedTests.test_declared_child_editor_expands_legacy_suffix) ... ok
+test_forged_object_is_denied_before_query (test_embedded.EmbeddedTests.test_forged_object_is_denied_before_query) ... ok
+test_index_predicate_is_bound_and_scope_safe (test_embedded.EmbeddedTests.test_index_predicate_is_bound_and_scope_safe) ... ok
+test_java_lookup_columns_use_az1303_not_standalone_browser_columns (test_embedded.EmbeddedTests.test_java_lookup_columns_use_az1303_not_standalone_browser_columns) ... ok
+test_metadata_child_preserves_all_parent_components (test_embedded.EmbeddedTests.test_metadata_child_preserves_all_parent_components) ... ok
+test_numeric_keys_compare_semantically_without_padding (test_embedded.EmbeddedTests.test_numeric_keys_compare_semantically_without_padding) ... ok
+test_parent_prefix_requires_declared_relation_and_complete_key (test_embedded.EmbeddedTests.test_parent_prefix_requires_declared_relation_and_complete_key) ... ok
+test_scroll_definition_uses_existing_metadata (test_embedded.EmbeddedTests.test_scroll_definition_uses_existing_metadata) ... ok
+test_selection_is_rechecked_against_scoped_query (test_embedded.EmbeddedTests.test_selection_is_rechecked_against_scoped_query) ... ok
+test_custom_argument_and_related_key_actions_are_guarded (test_toolbar.ToolbarTests.test_custom_argument_and_related_key_actions_are_guarded) ... ok
+test_default_99_overrides_01_even_if_create (test_toolbar.ToolbarTests.test_default_99_overrides_01_even_if_create) ... ok
+test_delete_toolbar_accepts_multiple_selected_rows_but_clone_requires_one (test_toolbar.ToolbarTests.test_delete_toolbar_accepts_multiple_selected_rows_but_clone_requires_one) ... ok
+test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection (test_toolbar.ToolbarTests.test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection) ... ok
+test_hidden_tools_not_exposed (test_toolbar.ToolbarTests.test_hidden_tools_not_exposed) ... ok
+test_import_frame_only_and_preserve_tab (test_toolbar.ToolbarTests.test_import_frame_only_and_preserve_tab) ... ok
+test_java_clone_class_uses_shared_studio_adapter (test_toolbar.ToolbarTests.test_java_clone_class_uses_shared_studio_adapter) ... ok
+test_java_copy_lookup_flag_does_not_turn_create_into_clone (test_toolbar.ToolbarTests.test_java_copy_lookup_flag_does_not_turn_create_into_clone) ... ok
+test_primary_edit_does_not_choose_create_action (test_toolbar.ToolbarTests.test_primary_edit_does_not_choose_create_action) ... ok
+test_runtime_direct_target_needs_no_class_record (test_toolbar.ToolbarTests.test_runtime_direct_target_needs_no_class_record) ... ok
+test_unmapped_actions_visible_and_features_checked (test_toolbar.ToolbarTests.test_unmapped_actions_visible_and_features_checked) ... ok
+test_invalid_action_input_does_not_allocate_a_context (test_backend_calls.BackendCallTests.test_invalid_action_input_does_not_allocate_a_context) ... ok
+test_missing_method_does_not_evaluate_or_change_state (test_backend_calls.BackendCallTests.test_missing_method_does_not_evaluate_or_change_state) ... ok
+test_missing_or_outside_code_is_ignored (test_backend_calls.BackendCallTests.test_missing_or_outside_code_is_ignored) ... ok
+test_new_camel_case_and_existing_preserved (test_backend_calls.BackendCallTests.test_new_camel_case_and_existing_preserved) ... ok
+test_new_code_file_and_class_are_discovered_without_generation (test_backend_calls.BackendCallTests.test_new_code_file_and_class_are_discovered_without_generation) ... ok
+test_real_metadata_dispatch_and_generic_return (test_backend_calls.BackendCallTests.test_real_metadata_dispatch_and_generic_return) ... ok
+
+======================================================================
+ERROR: test_build_tools_skip_additions_and_scoped_child_lookup (test_table_interface.TableInterfaceTests.test_build_tools_skip_additions_and_scoped_child_lookup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_table_interface.py", line 48, in test_build_tools_skip_additions_and_scoped_child_lookup
+    t=reg.record('AZ1312',PARENT+'MASTER99');t['strings'][0]=t['key_text'];t['strings'][1]=t['strings'][2]='Preserved custom default';reg.put('AZ1312',t);reg.finish();q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1')
+                                                                                                                                      ~~~~~~~^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/register_native.py", line 107, in put
+    sql_storage.put(q,source['id'],{**record,'key_hash':digest},physical,changed=changed);self.changed.add(table);return
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/erp/sql_storage.py", line 197, in put
+    persist(q,spec['sqlName'],values)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/erp/row_writer.py", line 13, in persist
+    else:q.execute('INSERT INTO '+ident(table)+' ('+','.join(ident(n) for n in values)+') VALUES ('+','.join(['%s']*len(values))+')',list(values.values()))
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/cursors.py", line 170, in execute
+    result = self._query(query)
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/cursors.py", line 335, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/connections.py", line 581, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/connections.py", line 857, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/connections.py", line 1290, in read
+    first_packet = self.connection._read_packet()
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/connections.py", line 810, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/venv/lib/python3.14/site-packages/pymysql/err.py", line 154, in raise_mysql_exception
+    raise errorclass(errno, errval, sqlstate=sqlstate)
+pymysql.err.DataError: (1406, "Data too long for column 'label' at row 1")
+
+----------------------------------------------------------------------
+Ran 33 tests in 32.298s
+
+FAILED (errors=1)
