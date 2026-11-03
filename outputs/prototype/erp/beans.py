@@ -240,7 +240,8 @@ def write(plan,key,values,expected,q,context=None,system_fields=()):
   result=context.after(plan,key,result,q)
  return result
 
-def save_frame(frame,user,body,selected_records=None):
+def save_frame(frame,user,body,selected_records=None,_backend_changes=None):
+ backend_changes=_backend_changes or {}
  from . import frames,frame_commands,navigation as nav
  from . import lifecycle
  from .auth import allowed
@@ -268,9 +269,9 @@ def save_frame(frame,user,body,selected_records=None):
     continue
    if v!=baseline['values'].get(fk) and not f.get('readOnly') and not f.get('keyPolicy',{}).get('autoIncrement'):
     states=[evaluated['controls'][ff['id']] for sm in frame['screens'].values() for ff in sm['fields'] if ff['key']==fk]
-    if not any(s['visible'] and s['enabled'] for s in states):raise PermissionError(f['label']+' is not editable.')
+    if not any(s['visible'] and s['enabled'] for s in states) and not (fk in backend_changes and v==backend_changes[fk]):raise PermissionError(f['label']+' is not editable.')
   from .row_writer import save_columns
-  result=save_columns(frame['table'],key,{k:v for k,v in submitted.items() if bykey[k]['table']==frame['table']},versions.get(frame['table']),column_spec['token'],user,operation)
+  result=save_columns(frame['table'],key,{**backend_changes,**{k:v for k,v in submitted.items() if bykey[k]['table']==frame['table'] and (k not in backend_changes or any(evaluated['controls'].get(f['id'],{}).get('visible') and evaluated['controls'].get(f['id'],{}).get('enabled') for f in fields if f['key']==k))}},versions.get(frame['table']),column_spec['token'],user,operation)
   result.update(storage='sql',metadataChanged=column_spec.get('affectsMenus',False),records={frame['table']:{'key':result['key'],'version':result.get('record',{}).get('version')}})
   return result
  if operation!='save':raise ValueError('This table needs a configured delete lifecycle adapter.')
@@ -281,7 +282,7 @@ def save_frame(frame,user,body,selected_records=None):
   if not key and f.get('keyPolicy',{}).get('autoIncrement'):continue
   if v==old:continue
   states=[evaluated['controls'][ff['id']] for sm in frame['screens'].values() for ff in sm['fields'] if ff['key']==fk and not any(p['screen']==sm['id'] and p.get('feature') for p in frame['panels'])]
-  if not any(s['visible'] and s['enabled'] for s in states):raise PermissionError(f['label']+' is not editable.')
+  if not any(s['visible'] and s['enabled'] for s in states) and not (fk in backend_changes and v==backend_changes[fk]):raise PermissionError(f['label']+' is not editable.')
   if f['table']!=frame['table'] and evaluated['recordKeys'].get(f['table'])!=(body.get('recordKeys') or {}).get(f['table']):raise native.Conflict('Related record context changed. Refresh before saving.')
   if f['table']!=frame['table'] and not evaluated['recordKeys'].get(f['table']):raise ValueError('No verified related record is selected.')
   grouped.setdefault(f['table'],{})[fk[6:]]=v
@@ -294,6 +295,9 @@ def save_frame(frame,user,body,selected_records=None):
  # Always compare the owning bean's version, including no-op saves. This also
  # detects a concurrent update when a form only changed a related bean.
  grouped.setdefault(frame['table'],{})
+ for fk,value in backend_changes.items():
+  if fk[:6]!=frame['table']:raise ValueError('Only current-record changes can be deferred.')
+  if fk not in submitted or not any(evaluated['controls'].get(f['id'],{}).get('visible') and evaluated['controls'].get(f['id'],{}).get('enabled') for f in fields if f['key']==fk):grouped[frame['table']][fk[6:]]=value
  plans={}
  for table in grouped:
   nav.require_table(user,table);plans[table]=definition(table)

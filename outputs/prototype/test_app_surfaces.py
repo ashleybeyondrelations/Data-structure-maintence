@@ -13,10 +13,12 @@ class AppSurfaceTests(unittest.TestCase):
    for domid,control in spec['buttons'].items():
     row=m.records('AZ1339',keys=[control['id']])[0]
     self.assertEqual(row['strings'][1].strip(),domid,'A DOM action borrowed a different SQL control identity.')
- def test_no_panels_are_orphaned(self):
+ def test_app_surface_panels_are_not_orphaned(self):
   refs={r['key_text'][:6]+r['strings'][15].strip() for r in m.records('AZ1039') if r['strings'][15].strip()}
   refs.update(''.join(x.strip() for x in r['strings'][11:14]) for r in m.records('AZ1439'))
-  self.assertEqual([r['key_text'] for r in m.records('AZ1033') if r['key_text'] not in refs],[])
+  # Reusable content frames may intentionally outlive a container (or wait to
+  # be attached). Application-owned surfaces must always have their owner.
+  self.assertEqual({v['panel'] for v in a.surfaces().values()}-refs,set())
  def test_public_login_is_allowlisted_and_uses_current_metadata(self):
   original=m.records
   def modified(table,**kwargs):

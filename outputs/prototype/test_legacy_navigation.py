@@ -8,11 +8,18 @@ from import_workflow_menus import extract
 class LegacyNavigationTests(unittest.TestCase):
  def test_confirmed_legacy_programs_have_enforced_container_links(self):
   report=json.loads((ROOT.parent/'bdk-launch-resolution.json').read_text());self.assertEqual(report['summary']['resolvedActions'],491)
-  rows=query("SELECT * FROM "+toolbar_links()+" WHERE origin='bdk_program'");self.assertEqual(len(rows),491)
+  rows=query("SELECT * FROM "+toolbar_links()+" WHERE origin='bdk_program'")
+  recorded={r['toolbar']:r for r in report['resolved']};remaining={r['toolbar_key'] for r in rows};self.assertFalse(remaining-set(recorded))
+  # Ordinary Create now uses its Java class as the single target authority.
+  # Every historical resolution must still be represented by one of those paths.
+  class_targets=set()
+  for key in set(recorded)-remaining:
+   tool=m.records('AZ1312',keys=[key])[0];self.assertTrue(float(tool['numbers'][8] or 0));cid=tool['strings'][9].strip();self.assertTrue(cid.startswith('EDIT'))
+   cls=m.records('AZ1036',keys=[cid.ljust(60)])[0];target=''.join(v.strip() for v in cls['strings'][2:5]);self.assertEqual(cid,'EDIT'+target);self.assertTrue(m.records('AZ1039',keys=[target]));class_targets.add(target)
   self.assertTrue(all(r['container_key'] and r['legacy_program'] for r in rows))
   row=next(r for r in rows if r['toolbar_key']=='AA9050MASTER04');self.assertEqual(row['container_key'],'AA9050ALLEOP')
   frame=frames.definition(row['container_key']);self.assertEqual(frame['header'],'AA9050ALLEOP');self.assertEqual(frame['kind'],'java_container')
-  for key in report['createdContainers']:self.assertTrue(any(r['container_key']==key for r in rows))
+  for key in report['createdContainers']:self.assertTrue(key in class_targets or any(r['container_key']==key for r in rows))
  def test_ambiguous_programs_are_not_assigned_arbitrarily(self):
   report=json.loads((ROOT.parent/'bdk-launch-resolution.json').read_text());self.assertEqual(len(report['unresolved']),26)
   assigned={r['toolbar_key'] for r in query('SELECT toolbar_key FROM toolbar_frame_targets')};self.assertFalse(assigned&{r['toolbar'] for r in report['unresolved']})

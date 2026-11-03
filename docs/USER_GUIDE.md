@@ -225,3 +225,27 @@ Set a screen field's **Help content** in the GUI inspector or Details field prop
 On a new field definition, leave Description to suggest its **SQL Name** in camel case. The value remains unsaved until Save. An existing field's SQL name, or a name you have supplied yourself, is preserved.
 
 A screen-field's **Java After Class** reference also identifies a registered web backend call; **After Parameters** names its passed SQL objects (currently `azField`). The class record's **Backend code path** and **Backend method** select the trusted implementation. For the supplied example they are `backend_methods.field_metadata.FieldMetadata` and `validateFieldMeta`. These properties are ordinary metadata backed by native SQL. Unsupported/missing backend methods do nothing. The Java method properties remain separate.
+
+## Calling backend methods from defaults and events
+
+Use `call("VALIDATE_FIELD_META", azField)` in **After Parameters** to run the supplied field-metadata validator when Description loses focus. Its class record supplies the backend path and method. A missing backend implementation does nothing.
+
+For your own registered method, use the same notation in a default, Before Parameters, After Parameters, a frame button's Java parameters, or a browser tool's Java arguments. Arguments can include loaded SQL objects, their properties, literal values and arrays. A default method returns its field value; an event method can modify passed objects. This is app-side behavior; Java conversion has been deferred.
+
+Properties on the current record need not have controls on the screen. Backend changes remain unsaved until **Save**, and **Abandon changes** discards them along with visible edits. **Related record changes are saved before the method returns** and remain saved if you later abandon the current record. Browser toolbar calls operate immediately on the selected saved record. These methods retain normal access, identity, type and concurrency checks.
+
+Reopen an unsaved call-backed form after a server restart or expired edit context. Adding a new backend class file and metadata record requires no code generation; replacing an already imported implementation requires a server restart.
+
+Screen lifecycle calls use the existing screen metadata parameter fields:
+
+| When | Parameter field |
+| --- | --- |
+| Screen opens / tab is entered | Initial Parameters — AZ1033 A025 |
+| Tab is left | Before Check Parameters — A026 |
+| Before Save writes | Before Write Parameters — A027 |
+| After Save commits | After Write Parameters — A028 |
+| Explicit Close / Abandon | Exit Parameters — A029 |
+
+Use the same `call("CLASS_ID", sqlObject)` notation. These controls are already available in screen properties/Java settings. The corresponding class-reference fields can remain populated for future Java work.
+
+Use **Before Write** to change values that must be included in that Save. Changes to the current record made by **After Write** remain unsaved and keep the form open; another Save persists them. If the routine produces no further changes, normal automatic close can proceed. An after-write error is reported separately because the record has already been saved. Close callbacks run before the edit is discarded; use before-write rather than close to persist changes to the current record.

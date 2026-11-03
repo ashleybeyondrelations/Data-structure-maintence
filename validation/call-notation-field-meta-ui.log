@@ -1,0 +1,4 @@
+PASS: real description blur calls the metadata backend class with azField and updates SQL Name in the unsaved form.
+PASS: immediate Save waits for a delayed focus call and persists its returned SQL Name through the standard metadata writer.
+PASS: editing an existing field description preserves its SQL Name.
+PASS: native SQL independently confirms the returned object field was saved.

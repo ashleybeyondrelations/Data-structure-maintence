@@ -15,7 +15,7 @@ def definition(screen,user,native=None,rows=None,standards=None,features=None,se
   s,n=row['strings'],row['numbers']
   if s[11].strip() not in ('TOOLBN','MENU_I','ACTION') or float(n[11] or 0) or float(n[44] or 0):continue
   standard=standards.get(s[13].strip());routine=s[14].strip() or (standard['strings'][13].strip() if standard else '')
-  if routine in NAVIGATION or not routine and not s[20].strip():continue
+  if routine in NAVIGATION or not routine and not s[20].strip() and not s[21].strip().startswith('call('):continue
   operation=OPERATIONS.get(routine,'custom');target=targets.get(row['key_text']);identity=operation if operation!='custom' and s[11].strip()!='ACTION' else row['key_text']
   login_action=False
   if routine=='LOGIN' and s[20].strip()=='USER_SEC LOGIN':
@@ -25,19 +25,23 @@ def definition(screen,user,native=None,rows=None,standards=None,features=None,se
     login_action=login_definition(frame=screen)['submit']['id']==row['key_text']
     if login_action:operation='login'
   if operation=='custom' and target and not s[21].strip() and target['id'][:6]==screen[:6]:operation='open'
+  from .backend_calls import hook_expression,registered
+  call_expression=s[21].strip() if s[21].strip().startswith('call(') else routine if routine.startswith('call(') else None
+  if not call_expression and s[20].strip() and registered(s[20].strip()):call_expression=hook_expression({'classId':s[20].strip(),'parameters':s[21].strip()})
+  if call_expression and operation=='custom':operation='backend'
   if identity in seen:continue
   seen.add(identity);reason=None
   if not allowed(user['group'],security_group):reason='Your group cannot use this frame.'
   elif float(n[10] or 0):reason='Disabled by the frame button metadata.'
   elif s[26].strip() and not features.get(s[26].strip(),False):reason='This button feature is not enabled.'
-  elif s[20].strip() and operation!='open' and not login_action:reason='This button also runs Java business logic that needs an action adapter.'
+  elif s[20].strip() and operation!='open' and not login_action and not call_expression:reason='This button also runs Java business logic that needs an action adapter.'
   elif operation=='custom':reason='This extra button routine needs an action adapter.'
   elif operation=='delete' and not native:reason='This container needs a configured delete lifecycle adapter.'
   elif operation=='delete' and not native.get('allowDelete'):reason='Deletion is not enabled for this metadata table.'
   elif operation=='new' and native and not native.get('allowCreate'):reason='Creation is not enabled for this metadata table.'
   label=(s[2].strip() or s[1].strip() or LABELS.get(operation,routine)).replace('&','')
   if operation=='save' and s[11].strip()!='ACTION':label='Save'
-  result.append({'id':row['key_text'],'routine':routine,'operation':operation,'label':label,'reason':reason,'source':'AZ1339','standardControl':s[13].strip(),'feature':s[26].strip() or None,'extraRoutine':s[20].strip() or None,'target':target,**({'position':{'x':float(n[0] or 0),'y':float(n[1] or 0),'width':float(n[2] or 100),'height':float(n[3] or 28)}} if s[11].strip()=='ACTION' else {})})
+  result.append({'id':row['key_text'],'routine':routine,'operation':operation,'label':label,'reason':reason,'source':'AZ1339','standardControl':s[13].strip(),'feature':s[26].strip() or None,'extraRoutine':s[20].strip() or None,'callExpression':call_expression,'target':target,**({'position':{'x':float(n[0] or 0),'y':float(n[1] or 0),'width':float(n[2] or 100),'height':float(n[3] or 28)}} if s[11].strip()=='ACTION' else {})})
  if not result:
   for operation in ['new','save','cancel','delete','close']:
    if operation=='delete' and not(native and native.get('allowDelete')):continue

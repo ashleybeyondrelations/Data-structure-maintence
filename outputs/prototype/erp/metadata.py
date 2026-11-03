@@ -108,7 +108,8 @@ def definition(screen):
   target=s[40].strip()+s[41].strip() if len(s)>42 and s[41].strip() not in ['','0000'] else ds[17].strip()+ds[18].strip() if ds[18].strip() not in ['','0000'] else None
   if target and not re.fullmatch('[A-Z]{2}[0-9]{4}',target):target=None
   f={'id':r['key_text'],'key':key,'table':key[:6],'label':s[8].strip() or s[1].strip() or ds[1].strip(),'name':ds[3].strip(),'type':ds[16].strip(),'hint':s[30].strip() or ds[29].strip(),'maxLength':int(float(dn[2] or 0)),'mask':s[7].strip() or ds[7].strip(),'x':float(n[1]),'y':float(n[2]),'displayLength':float(n[3]),'password':len(n)>66 and n[66]!='0','binding':slot(key,d),'resolved':bool(d),'interpretedFromData':interpreted(d) if d else False,'definitionOrigin':'interpreted_from_table_data' if d and interpreted(d) else 'explicit','lookup':{'table':target,'browser':target+(s[42].strip() or 'MASTER'),'provenance':'AZ1333[40:42]' if s[41].strip() not in ['','0000'] else 'AZ1002[17:18]'} if target else None,'hooksPresent':any(s[i].strip() for i in [43,44,45]),'span':1,'group':''}
-  f['afterCall']={'classId':s[44].strip(),'parameters':s[32].strip()} if s[44].strip() else None
+  f['beforeCall']={'classId':s[43].strip(),'parameters':s[31].strip()} if s[43].strip() or s[31].strip().startswith('call(') else None
+  f['afterCall']={'classId':s[44].strip(),'parameters':s[32].strip()} if s[44].strip() or s[32].strip().startswith('call(') else None
   if d and key[6:7]=='C':f['keyPolicy']=key_policy(d,key_counts.get(key[:6]),key_counts.get(''.join(v.strip() for v in ds[17:19])))
   from .migration_policy import related_read_binding
   f.update({'control':s[30].strip() or ds[29].strip(),'enabled':float(n[52])!=0,'ignored':float(n[55])!=0,'disableLookup':len(n)>67 and float(n[67])!=0,'default':{'expression':s[45].strip(),'legacy':s[25].strip(),'dictionary':ds[12].strip() if not float(dn[9] or 0) else '','force':float(n[57])!=0},'visibility':{'expression':s[48].strip(),'feature':s[64].strip()},'relatedRead':related_read_binding(screen,s[5],s[68] if len(s)>68 else '',s[69] if len(s)>69 else ''),'panelRefs':{'vertical':s[13].strip(),'horizontal':s[14].strip()},'keyParts':[v.strip() for v in ds[20:24] if v.strip()]})
@@ -153,6 +154,9 @@ def definition(screen):
  objects=records('AZ1633',prefix=screen)
  containers=[{'id':r['key_text'],'label':r['strings'][1].strip(),'geometry':r['numbers'][:4]} for r in objects]
  value={'id':screen,'kind':'bdk_content_frame','definitionTable':'AZ1033','title':override.get('title') or screens[0]['strings'][1].strip(),'table':screen[:6],'fields':fields,'rows':rows,'tabs':tabs,'legacyContainers':containers,'columns':override.get('columns',2),'overrideRevision':ovrev,'metadataVersion':version,'cacheToken':hashlib.sha256(json.dumps([version,screen,override],sort_keys=True).encode()).hexdigest(),'provenance':{'screen':'AZ1033','fields':'AZ1333','semantics':'AZ1002','tabs':'AZ1439','containers':'AZ1633'},'limitations':['Legacy hook expressions are never executed.','Cross-table fields require a verified relationship binding before record hydration.','Legacy dates remain unconverted; numeric values preserve decimal strings.']}
+ ss=screens[0]['strings']
+ from .backend_calls import registered
+ value['callHooks']={name:{'classId':ss[c].strip() if len(ss)>c else '', 'parameters':ss[p].strip() if len(ss)>p else '', 'backendAvailable':registered(ss[c].strip(),version) if len(ss)>c else False} for name,c,p in [('initial',77,25),('before-check',78,26),('before-write',79,27),('after-write',80,28),('close',81,29)]}
  from .native import decorate_model
  from .embedded import definitions as scroll_definitions
  value['embeddedBrowsers']=scroll_definitions(objects)

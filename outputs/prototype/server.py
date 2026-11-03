@@ -166,6 +166,9 @@ class Handler(SimpleHTTPRequestHandler):
     if not route or route['kind']!='browser':raise PermissionError('This browser is not available to your user.')
     if route.get('productionKey') or route.get('queryIndex'):production.require_members(route,d.get('keys',[]))
     result=toolbar.resolve_launch(route,d.get('action'),d.get('keys',[]),user)
+    if result['action'].get('kind')=='backend-call':
+     from erp.backend_calls import toolbar_call
+     return self.reply({**result,'backendResult':toolbar_call(route,result,user)})
     if result['action'].get('kind')=='browser':
      target=nav.graph(user)['routes'].get(result['routeId'])
      if not target:raise PermissionError('This production browser is unavailable or not authorized for your user.')
@@ -204,6 +207,20 @@ class Handler(SimpleHTTPRequestHandler):
     rows=m.lookup(link['table'],limit=201,browser=link['browser'])
     if rows.get('total',0)>200:return self.reply({'options':[],'reason':'This list has more than 200 records. Use … to search.'})
     return self.reply({'options':[{'value':row['key'],'label':row['description']} for row in rows['rows']]})
+   if path=='/api/frame/lifecycle':
+    nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
+    for sid in frame['screens']:nav.require_screen(user,sid)
+    if d.get('phase')!='close':raise PermissionError('This lifecycle phase is controlled by the server.')
+    frame_commands.require_operation(frame,user,'close')
+    from erp.backend_calls import run_call
+    return self.reply(run_call(frame,user,d,selected_records=embedded.selections(frame,user,d),phase='close'))
+   if path=='/api/frame/call-action':
+    nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
+    for sid in frame['screens']:nav.require_screen(user,sid)
+    action=frame_commands.authorize(frame,user,d.get('action'))
+    if not action.get('callExpression'):raise PermissionError('This action has no backend call.')
+    from erp.backend_calls import run_call
+    return self.reply(run_call(frame,user,d,action['callExpression'],embedded.selections(frame,user,d)))
    if path=='/api/frame/command':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)
@@ -213,7 +230,8 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/records/save':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)
-    return self.reply(beans.save_frame(frame,user,d,embedded.selections(frame,user,d)))
+    from erp.backend_calls import save_frame
+    return self.reply(save_frame(frame,user,d,embedded.selections(frame,user,d)))
    if path=='/api/native/save':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen']);spec=native.definition(frame['table'])
     if not spec:raise ValueError('This screen is not bound to native storage.')
@@ -222,7 +240,12 @@ class Handler(SimpleHTTPRequestHandler):
     if not isinstance(d.get('values',{}),dict) or set(d.get('values',{}))-permitted:raise ValueError('Unknown or unavailable screen field.')
     result=native.save(frame['table'],d.get('key',''),d.get('values',{}),d.get('recordVersion'),d.get('schemaToken'),user,d.get('operation','save'));return self.reply(result)
    if path=='/api/logout':
-    auth.logout(user);return self.reply({'authenticated':False},cookie=auth.cookie(''))
+    auth.logout(user)
+    from erp.call_context import discard_session
+    discard_session(user);return self.reply({'authenticated':False},cookie=auth.cookie(''))
+   if path=='/api/frame/calls/discard':
+    from erp.call_context import discard
+    discard(user,d.get('callContext'));return self.reply({'discarded':True})
    if path=='/api/frame/focus':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)
@@ -231,7 +254,8 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/frame/evaluate':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)
-    return self.reply(frames.run(frame,user,str(d.get('key','')),d.get('values'),d.get('event','open'),d.get('selectedPanel'),d.get('touched'),d.get('recordKeys'),_selected_records=embedded.selections(frame,user,d),_temporary_objects=d.get('temporaryObjects')))
+    from erp.backend_calls import evaluate_frame
+    return self.reply(evaluate_frame(frame,user,d,embedded.selections(frame,user,d)))
    if path=='/api/layout':
     nav.require_studio(user)
     screen=d['screen'];model,_=m.definition(screen);valid={f['id'] for f in model['fields']};definition=d['definition']

@@ -1,0 +1,18 @@
+test_array_arguments (outputs.prototype.test_call_notation.CallNotationTests.test_array_arguments) ... ok
+test_before_focus_actions_toolbar_and_missing_calls (outputs.prototype.test_call_notation.CallNotationTests.test_before_focus_actions_toolbar_and_missing_calls) ... ok
+test_call_default_can_populate_a_noneditable_screen_control (outputs.prototype.test_call_notation.CallNotationTests.test_call_default_can_populate_a_noneditable_screen_control) ... ok
+test_default_calls_and_missing_calls (outputs.prototype.test_call_notation.CallNotationTests.test_default_calls_and_missing_calls) ... ok
+test_forged_hidden_value_and_stale_record_are_rejected (outputs.prototype.test_call_notation.CallNotationTests.test_forged_hidden_value_and_stale_record_are_rejected) ... ok
+test_hidden_current_field_is_deferred_and_saved (outputs.prototype.test_call_notation.CallNotationTests.test_hidden_current_field_is_deferred_and_saved) ... ok
+test_hidden_patch_discard_and_context_identity (outputs.prototype.test_call_notation.CallNotationTests.test_hidden_patch_discard_and_context_identity) ... ok
+test_imported_hidden_property_uses_standard_writer (outputs.prototype.test_call_notation.CallNotationTests.test_imported_hidden_property_uses_standard_writer) ... ok
+test_new_record_dictionary_call_default_and_hidden_save (outputs.prototype.test_call_notation.CallNotationTests.test_new_record_dictionary_call_default_and_hidden_save) ... ok
+test_related_concurrency_rolls_back_pending_current_changes (outputs.prototype.test_call_notation.CallNotationTests.test_related_concurrency_rolls_back_pending_current_changes) ... ok
+test_related_record_is_written_before_return_current_waits (outputs.prototype.test_call_notation.CallNotationTests.test_related_record_is_written_before_return_current_waits) ... ok
+test_same_class_nested_calls_keep_distinct_arguments (outputs.prototype.test_call_notation.CallNotationTests.test_same_class_nested_calls_keep_distinct_arguments) ... ok
+test_scalar_arguments_returned_objects_and_protected_fields (outputs.prototype.test_call_notation.CallNotationTests.test_scalar_arguments_returned_objects_and_protected_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 23.291s
+
+OK

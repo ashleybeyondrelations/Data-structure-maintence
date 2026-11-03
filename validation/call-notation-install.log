@@ -1,0 +1,71 @@
+{
+  "widenedParameters": [
+    {
+      "field": "AZ1002A012",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1033A025",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1033A026",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1033A027",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1033A028",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1033A029",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1333A031",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1333A032",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1333A045",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1339A021",
+      "maximumLength": 1000
+    },
+    {
+      "field": "AZ1312A017",
+      "maximumLength": 1000
+    }
+  ],
+  "class": "VALIDATE_FIELD_META",
+  "path": "backend_methods.field_metadata.FieldMetadata",
+  "method": "validateFieldMeta",
+  "descriptionControls": [
+    "AZ1002ADMINS001300",
+    "AZ1002CLEARF001300",
+    "AZ1002CREATE001300",
+    "AZ1002FORMAT001300",
+    "AZ1002GUIDE1000400",
+    "AZ1002MASTER001300",
+    "AZ1002TABCTL001300",
+    "AZ1002UPDATE001300",
+    "AZ1333TABCTL002100"
+  ],
+  "sqlNameControlsEnabled": [
+    "AZ1002ADMINS001700",
+    "AZ1002CREATE001700",
+    "AZ1002FORMAT001400",
+    "AZ1002GUIDE1000500",
+    "AZ1002MASTER001700",
+    "AZ1002TABCTL001600",
+    "AZ1504TAB010001900"
+  ]
+}

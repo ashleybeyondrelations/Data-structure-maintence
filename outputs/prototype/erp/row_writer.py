@@ -13,7 +13,8 @@ def persist(q,table,values,key_values=None,operation='save'):
  else:q.execute('INSERT INTO '+ident(table)+' ('+','.join(ident(n) for n in values)+') VALUES ('+','.join(['%s']*len(values))+')',list(values.values()))
  return q.lastrowid
 
-def save_columns(table,key,values,expected_version,schema_token,user,operation='save'):
+def save_columns(table,key,values,expected_version,schema_token,user,operation='save',_transaction=None):
+ from contextlib import nullcontext
  from .native import invalidate,definition,require_access,Conflict,by_code,coerce,where_key,ident,version,key_columns,decode_key,record_key,columns_required,get
  import pymysql
  from .dictionary_schema import require_current
@@ -30,8 +31,8 @@ def save_columns(table,key,values,expected_version,schema_token,user,operation='
   column=cols[code]
   if column.get('readOnly') or column.get('sensitive') or 'auto_increment' in column.get('extra','').lower():continue
   translated[column['name']]=coerce(value,column)
- with connect() as db,db.cursor() as q:
-  db.begin()
+ with (nullcontext(_transaction[0]) if _transaction else connect()) as db,(nullcontext(_transaction[1]) if _transaction else db.cursor()) as q:
+  if not _transaction:db.begin()
   try:
    q.execute('SELECT revision FROM metadata_epoch WHERE id=1 FOR UPDATE')
    if q.fetchone()['revision']!=schema_revision:raise Conflict('Metadata changed before Save. Reload the screen.')
@@ -42,7 +43,7 @@ def save_columns(table,key,values,expected_version,schema_token,user,operation='
     if not expected_version or version(old)!=expected_version:raise Conflict('This record changed in another session. Reload before saving.')
    if operation=='delete':
     if not key or not spec.get('allowDelete'):raise PermissionError('Deletion is not available for this table.')
-    persist(q,spec['sqlName'],{},dict(zip([c['name'] for c in key_columns(spec)],decode_key(spec,key))),operation='delete');db.commit();return {'deleted':True,'key':key}
+    persist(q,spec['sqlName'],{},dict(zip([c['name'] for c in key_columns(spec)],decode_key(spec,key))),operation='delete');(db.commit() if not _transaction else None);return {'deleted':True,'key':key}
    if old:
     for c,v in zip(key_columns(spec),decode_key(spec,key)):
      if c['name'] in translated and translated[c['name']]!=v:raise ValueError('An existing record key cannot be changed.')
@@ -63,11 +64,13 @@ def save_columns(table,key,values,expected_version,schema_token,user,operation='
     for c in key_columns(spec):
      if 'auto_increment' in c.get('extra','') and c['name'] not in translated:translated[c['name']]=q.lastrowid
     newkey=record_key(spec,translated)
-   db.commit()
+   if not _transaction:db.commit()
   except pymysql.IntegrityError as e:
-   db.rollback()
+   if not _transaction:db.rollback()
    if e.args[0]==1062:raise Conflict('A record with this key already exists.') from None
    raise ValueError('A related record is missing, this record is still referenced, or a table constraint was violated.') from None
-  except BaseException:db.rollback();raise
+  except BaseException:
+   if not _transaction:db.rollback()
+   raise
  return {'saved':True,'key':newkey,'record':get(table,newkey,user),'storage':'native'}
 

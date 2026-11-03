@@ -23,7 +23,9 @@ function renderFrameCommands(){
  $('frameCommandNotice').textContent=blocked.length?blocked.length+' extra routines unavailable; hover over their buttons for details.':'';
 }
 function closeCurrentFrame(discard=false){
- if(returnToEmbeddedParent(discard))return;
+ const closing=activeFrame;
+ if(returnToEmbeddedParent(discard)){if(activeFrame!==closing)closing?.discardCalls();return;}
+ closing?.discardCalls();
  if(activeFrame&&discard)frameInstances.delete(activeFrame.definition.id+'\0'+activeFrame.key);
  activeFrame=null;model=null;
  if(currentRoute?.kind==='browser'){showPane('runtimeBrowser');renderBrowser();}
@@ -33,21 +35,24 @@ function closeCurrentFrame(discard=false){
 async function dispatchFrameCommand(id){
  if(frameCommandBusy||!activeFrame)return;const pendingOwner=activeFrame;if(pendingOwner.focusPending)await pendingOwner.focusPending;if(frameCommandBusy||activeFrame!==pendingOwner)return;const requested=activeFrame.definition.commands?.find(a=>a.id===id);if(['save','open','lookup','login'].includes(requested?.operation)){if(!captureFrame(true))return;}else captureFrame();const instance=activeFrame;
  try{
+  if(requested?.operation==='save'&&instance.focusFailures?.size)throw Error([...instance.focusFailures.values()][0]);
   frameCommandBusy=true;renderFrameCommands();
   const {action}=await post('/api/frame/command',{screen:instance.definition.id,action:id});
   if(activeFrame!==instance)return;
+  if(action.callExpression&&action.operation!=='backend'){await instance.runCallAction(action.id);if(activeFrame!==instance)return;}
   if(['new','close'].includes(action.operation)&&instance.dirty&&!window.confirm('Discard unsaved changes?'))return;
   if(action.operation==='login'){await loginFromFrame(instance);}
+  else if(action.operation==='backend'){await instance.runCallAction(action.id);}
   else if(action.operation==='save'){
    if(instance.definition.commandPolicy?.confirmSave&&!window.confirm('Save this record?'))return;
-   await saveFrameRecord(action.id);if(instance.definition.commandPolicy?.closeOnSave)closeCurrentFrame();
+   const saved=await saveFrameRecord(action.id);if(instance.definition.commandPolicy?.closeOnSave&&!instance.backendDirty&&!saved?.postSaveErrors?.length){await instance.runLifecycle('close');closeCurrentFrame(instance.dirty);}
   }else if(action.operation==='new'){
    if(instance.dirty)frameInstances.delete(instance.definition.id+'\0'+instance.key);
-   activeFrame=new FrameInstance(instance.definition);frameInstances.set(instance.definition.id+'\0',activeFrame);await activeFrame.evaluate('new');syncFrame();
+   instance.discardCalls();activeFrame=new FrameInstance(instance.definition);frameInstances.set(instance.definition.id+'\0',activeFrame);await activeFrame.evaluate('new');syncFrame();
   }else if(action.operation==='cancel'){
    if(!window.confirm('Abandon this record edit and close the screen?'))return;
-   closeCurrentFrame(true);
-  }else if(action.operation==='close')closeCurrentFrame(instance.dirty);
+   await instance.runLifecycle('close');closeCurrentFrame(true);
+  }else if(action.operation==='close'){await instance.runLifecycle('close');closeCurrentFrame(instance.dirty);}
   else if(action.operation==='delete'){
    if(window.confirm('Delete this record?'))await saveNativeRecord('delete',action.id);
   }else if(action.operation==='lookup')openLookup(instance.definition.table,'Open '+instance.definition.title,r=>load(instance.definition.id,false,r.key));

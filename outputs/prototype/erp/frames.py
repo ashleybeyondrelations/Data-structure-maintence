@@ -105,13 +105,19 @@ def related_description(field,beans,user,definitions=None):
  return str(rows[0]['strings'][1] or '').strip() if rows and len(rows[0]['strings'])>1 else ''
 
 def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None,previous_keys=None,_depth=0,_selected_records=None,_default_context=None,_temporary_objects=None):
- if event not in ['open','new','change','repaint']:raise ValueError('Invalid frame event')
- clock=_default_context or defaults.context(user)
+ if event not in ['open','new','change','repaint','saved']:raise ValueError('Invalid frame event')
+ from .call_context import ACTIVE
+ execution=ACTIVE.get()
+ accepted_submissions=set()
+ clock=_default_context or (execution.clock if execution else defaults.context(user))
  from .security import tabs as tab_policy
  panel_access=tab_policy(frame,user)
  viewable_screens={frame.get('header')}|{p['screen'] for p in frame['panels'] if panel_access[p['id']]['view']}
  hidden_screens=set(frame['screens'])-viewable_screens
  fields=[f for sid,screen in frame['screens'].items() if sid not in hidden_screens for f in screen['fields'] if not f.get('temporaryBinding')]
+ editable_controls={f['id'] for sid,sm in frame['screens'].items() if sid==frame.get('header') or any(p['screen']==sid and panel_access[p['id']]['view'] and panel_access[p['id']]['edit'] for p in frame['panels']) for f in sm['fields']}
+ variants={}
+ for f in fields:variants.setdefault(f['key'],[]).append(f)
  readable={f['key']:f for f in fields if not f['sensitive'] and not f['ignored']}
  allowed={k:f for k,f in readable.items() if f.get('ui',{}).get('kind') not in ['static','action','unsupported']}
  if len(key)>1024 or not isinstance(previous_keys or {},dict) or not isinstance(submitted or {},dict) or not isinstance(touched or [],list):raise ValueError('Invalid frame state')
@@ -119,6 +125,10 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
  def warn(code,field,detail):
   item={'code':code,'field':field,'detail':detail}
   if item not in warnings:warnings.append(item)
+ def callback_candidate(f,table):
+  if not f['enabled'] or f.get('readOnly') or f.get('keyPolicy',{}).get('autoIncrement') or f.get('ui',{}).get('dataType') in ['LA','JA','TA'] or (f['key'][6:7]=='C' and record_keys.get(table)):return False
+  return f['id'] in editable_controls
+ def callback_editable(f,table):return not execution or any(callback_candidate(ff,table) for ff in variants.get(f['key'],[]) if not ff['ignored'] and not ff['sensitive'])
  def load(table,rkey):
   if (table,rkey) in loaded:return
   loaded.add((table,rkey));defs=definitions.setdefault(table,m.records('AZ1002',prefix=table));src=m.source(table);rows=[]
@@ -137,12 +147,23 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
    binding={'kind':'native','column':native.by_code(spec)[code]['name']} if spec and code in native.by_code(spec) else m.slot(d['key_text'],d)
    bean[code]=field_value(record,binding) if record else bean.get(code,'')
    if record and d['strings'][16].strip()=='BOOLEAN':bean[code]=truth(bean[code])
-  beans[table]=bean;record_keys[table]=record['key_text'] if record else None
+  baseline=copy.deepcopy(bean);beans[table]=bean;record_keys[table]=record['key_text'] if record else None
   # Submitted state is restricted to declared, nonsensitive frame fields.
   for fk,f in allowed.items():
-   if f['table']==table and fk in submitted and (table==frame['table'] or (previous_keys or {}).get(table)==record_keys[table]) and (submitted[fk] is None or isinstance(submitted[fk],(str,bool,int,float))):
+   if f['table']==table and fk in submitted and callback_editable(f,table) and (table==frame['table'] or (previous_keys or {}).get(table)==record_keys[table]) and (submitted[fk] is None or isinstance(submitted[fk],(str,bool,int,float))):
     if submitted[fk]!=bean.get(fk[6:]):changed_keys.add(fk)
-    bean[fk[6:]]=controls.validate(f,submitted[fk]) if f.get('ui') and submitted[fk]!=bean.get(fk[6:]) else submitted[fk]
+    bean[fk[6:]]=controls.validate(f,submitted[fk]) if f.get('ui') and submitted[fk]!=bean.get(fk[6:]) else submitted[fk];accepted_submissions.add(fk)
+  if execution:
+   from .backend_calls import SkipCall
+   for fk in list(accepted_submissions):
+    if fk[:6]!=table:continue
+    permitted=False
+    for candidate in variants.get(fk,[]):
+     if not callback_candidate(candidate,table):continue
+     rule=candidate['visibility']
+     try:permitted=permitted or (not rule['feature'] and (not rule['expression'] or truth(evaluate(rule['expression'],beans,user))))
+     except (Unsupported,SkipCall):pass
+    if not permitted:bean[fk[6:]]=baseline.get(fk[6:],'');accepted_submissions.discard(fk)
  load(frame['table'],key)
  for table,rkey in (_selected_records or {}).items():load(table,rkey)
  if any('Global.settings.' in f['default'].get('expression','') for f in fields):
@@ -186,6 +207,10 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
    # Retain explicitly edited panel fields without fabricating a related record.
    beans.setdefault(f['table'],{})
    if not (previous_keys or {}).get(f['table']) and f['key'] in submitted and f['key'] in allowed:beans[f['table']][f['key'][6:]]=controls.validate(f,submitted[f['key']]) if f.get('ui') else submitted[f['key']]
+ from .call_context import ACTIVE
+ from .backend_calls import SkipCall
+ execution=ACTIVE.get()
+ if execution:execution.bind(beans,record_keys,record_versions,accepted_submissions)
  # Default assignment updates beans, so references in later controls see the assigned value.
  defaults_changed=False
  state={};descriptions={};active={frame['header']}
@@ -193,6 +218,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
  if panel and (panel['feature'] or not panel_access[panel['id']]['view']):panel=None
  if not panel:panel=next((p for p in frame['panels'] if not p['feature'] and panel_access[p['id']]['view']),None)
  if panel:active.add(panel['screen'])
+ if execution:execution.enter(event,panel,panel_access)
  for sid,screen in frame['screens'].items():
   for f in screen['fields']:
    if f.get('temporaryBinding'):continue
@@ -202,6 +228,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
    if rule['feature']:visible=False;warn('unsupported-feature',f['id'],'Feature evaluation needs a Java adapter')
    if rule['expression']:
     try:visible=visible and truth(evaluate(rule['expression'],beans,user))
+    except SkipCall:visible=False;warn('unsupported-condition',f['id'],'Backend calls belong in defaults or event/action hooks.')
     except Unsupported as e:visible=False;warn('unsupported-condition',f['id'],str(e))
    enabled=f['enabled'] and not f['sensitive'] and not f['ignored']
    if sid!=frame.get('header'):
@@ -218,14 +245,20 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
    explicit_default=bool(plan.get('expression') or plan.get('legacy'))
    permitted_default=explicit_default or bool(plan.get('dictionary') and not record_keys.get(f['table']))
    force_default=bool(plan['force'] and explicit_default)
-   if permitted_default and not generated_key and visible and sid in active and not f['sensitive'] and control in ['INPUTE','INPUTN','INPUTD','INPUTX','CHECKB','LISTBN','INPUTB','JTEXTA','RADIOB'] and any(plan.get(k) for k in ['expression','legacy','dictionary']) and (force_default or defaults.empty(f,value)):
+   if permitted_default and not (execution and execution.suppress_defaults) and not generated_key and visible and sid in active and not f['sensitive'] and control in ['INPUTE','INPUTN','INPUTD','INPUTX','CHECKB','LISTBN','INPUTB','JTEXTA','RADIOB'] and any(plan.get(k) for k in ['expression','legacy','dictionary']) and (force_default or defaults.empty(f,value)):
     try:
+     if execution:execution.current_field=('default',f['id'])
      val=defaults.value(f,beans,user,clock)
-     if val!=value:defaults_changed=True;clock['applied'].add(f['id'])
+     if val!=value:
+      if execution and any(re.search(r'\bcall\s*\(',str(v)) for v in plan.values()):execution.default_assignment(f,val)
+      defaults_changed=True;clock['applied'].add(f['id'])
      beans.setdefault(f['table'],{})[f['key'][6:]]=val
      state[f['id']]['default']={'source':defaults.source(plan),'status':'applied','force':force_default}
+    except SkipCall:pass
     except Unsupported as e:
      warn('unsupported-default',f['id'],str(e));state[f['id']]['default']={'source':defaults.source(plan),'status':'unsupported','force':force_default}
+    finally:
+     if execution:execution.current_field=None
    if f['lookup'] and f.get('nativeColumn'):
     descriptions[f['id']]=native.reference_description(f['table'],f['key'][6:],beans.get(f['table'],{}),user)
    elif f['lookup']:

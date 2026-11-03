@@ -3,7 +3,7 @@ import json,re
 from decimal import Decimal,InvalidOperation,localcontext
 from datetime import datetime,timedelta
 class Unsupported(ValueError):pass
-TOKEN=re.compile(r'\s*(?:("(?:\\.|[^"\\])*")|(\d+(?:\.\d+)?(?:[dDfFlL])?)|([A-Za-z_][A-Za-z_0-9]*)|(&&|\|\||==|!=|<=|>=|[.!(),<>+*/%?:-]))')
+TOKEN=re.compile(r'\s*(?:("(?:\\.|[^"\\])*")|(\d+(?:\.\d+)?(?:[dDfFlL])?)|([A-Za-z_][A-Za-z_0-9]*)|(&&|\|\||==|!=|<=|>=|[.!(),<>+*/%?:\[\]-]))')
 TABLE=re.compile(r'[A-Z][A-Z0-9][0-9]{4}')
 
 def decimal(value):
@@ -32,7 +32,7 @@ def parse(text):
   if not match:raise Unsupported('Unsupported expression syntax')
   tokens.append(next(g for g in match.groups() if g is not None));position=match.end()
   if len(tokens)>1000:raise Unsupported('Expression is too complex')
- i=0;depth=0
+ i=0;depth=0;call_depth=0
  def take(value=None):
   nonlocal i
   if i>=len(tokens) or value is not None and tokens[i]!=value:raise Unsupported('Incomplete expression')
@@ -47,7 +47,7 @@ def parse(text):
     take(',')
   take(')');return items
  def atom():
-  nonlocal depth
+  nonlocal depth,call_depth
   depth+=1
   if depth>50:raise Unsupported('Expression nesting is too deep')
   token=take()
@@ -58,12 +58,30 @@ def parse(text):
   elif token.startswith('"'):node=('literal',json.loads(token))
   elif re.fullmatch(r'\d+(?:\.\d+)?[dDfFlL]?',token):node=('literal',Decimal(token.rstrip('dDfFlL')))
   elif token in ['true','false','null']:node=('literal',{'true':True,'false':False,'null':None}[token])
+  elif token=='[' and call_depth:
+   items=[]
+   if peek()!=']':
+    while True:
+     items.append(expr())
+     if peek()!=',':break
+     take(',')
+   take(']');node=('array',items)
+  elif token=='call':
+   call_depth+=1
+   try:node=('backend-call',args())
+   finally:call_depth-=1
   elif token=='Global' or token in ['Math','String','Integer','Long','Double']:
    take('.');name=take()
    if token=='Global' and name=='settings':take('.');node=('settings',take())
    elif peek()=='(':node=('call',token+'.'+name,args())
    else:node=('session',token+'.'+name)
-  elif TABLE.fullmatch(token):take('.');node=('field',token,take())
+  elif TABLE.fullmatch(token):
+   if peek()=='.':take('.');node=('field',token,take())
+   elif call_depth:node=('backend-object',token)
+   else:raise Unsupported('Java symbol needs an adapter')
+  elif call_depth and re.fullmatch('[A-Za-z_][A-Za-z_0-9]*',token):
+   if peek()=='.':take('.');node=('backend-property',token,take())
+   else:node=('backend-object',token)
   else:raise Unsupported('Java symbol needs an adapter')
   while peek()=='.':take('.');method=take();node=('method',node,method,args())
   depth-=1;return node
@@ -83,6 +101,22 @@ def evaluate(text,beans,user,context=None):
  context=context or {};tree=parse(text)
  def run(node):
   kind=node[0]
+  if kind.startswith('backend-'):
+   from .call_context import ACTIVE
+   from .backend_calls import SkipCall
+   execution=ACTIVE.get()
+   if execution is None or execution.current_field is None:raise SkipCall()
+   if kind=='backend-object':return execution.object(node[1])
+   if kind=='backend-property':return execution.property(node[1],node[2])
+   if not node[1]:raise ValueError('call needs a class ID.')
+   class_id=run(node[1][0])
+   from .backend_calls import resolve
+   if not isinstance(class_id,str):raise ValueError('call needs a class record ID.')
+   if not resolve(class_id):raise SkipCall()
+   values=[class_id]+[run(arg) for arg in node[1][1:]]
+   if not values:raise ValueError('call needs a class ID.')
+   return execution.invoke(values[0],values[1:])
+  if kind=='array':return [run(item) for item in node[1]]
   if kind=='literal':return node[1]
   if kind=='settings':
    if not context.get('settingsLoaded'):raise Unsupported('The session settings record is not loaded')
@@ -158,6 +192,7 @@ def default_value(plan,beans,user,context=None):
  if plan.get('expression'):return evaluate(plan['expression'],beans,user,context)
  text=plan.get('legacy') or plan.get('dictionary') or ''
  if not text:raise Unsupported('No default')
+ if text.strip().startswith('call('):return evaluate(text,beans,user,context)
  if text.upper() in ['TRUE','FALSE']:return text.upper()=='TRUE'
  if text.upper()=='TODAY':
   if not context or not context.get('now'):raise Unsupported('A request clock is required')

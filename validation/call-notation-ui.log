@@ -1,0 +1,7 @@
+PASS: metadata call(...) default passes an object and scalar and displays the returned value.
+PASS: focus-gained call updates a bound field without regenerating the screen.
+PASS: focus-lost call applies returned object changes and retains an off-screen property only on the server.
+PASS: metadata action button dispatches call(...) and returns bound changes.
+PASS: standard Save accepts the server-held hidden patch and saves the current record.
+PASS: Cancel discards pending hidden and visible changes.
+PASS: SQL confirms hidden and visible values saved together; cancelled later changes were discarded.

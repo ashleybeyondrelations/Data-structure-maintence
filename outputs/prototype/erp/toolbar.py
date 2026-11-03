@@ -28,7 +28,7 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
  header=rows[0]['strings'];prefix=browser[:6]+(toolbar or header[27].strip() or 'MASTER').ljust(6)
  features=features or {}
  if targets is None:targets={r['toolbar_key']:r for r in query('SELECT toolbar_key,frame_id,tab_id,container_key,legacy_program FROM '+toolbar_links()+' WHERE toolbar_key LIKE %s',(prefix+'%',))}
- result=[]
+ result=[];version=version or m.epoch()
  for r in (tools if tools is not None else m.records('AZ1312',prefix=prefix)):
   from .toolbar_tabs import category
   if category(r)!=tool_tab:continue
@@ -37,6 +37,11 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
   create=bool(float(n[8] or 0));independent=bool(float(n[9] or 0));copy=False
   number=int(key[12:]) if key[12:].isdigit() else 0
   base={'id':key,'label':s[2].strip() or s[1].strip() or 'Open','create':create,'copyOnCreate':copy,'requiresSelection':not(create or independent),'selection':'none' if create or independent else 'single','defaultOnly':number==99,'shortcut':('F'+str(number)) if 1<=number<=12 else ('Alt+'+'1234567890-='[number-13]) if 13<=number<=24 else None,'position':float(n[0] or 0),'viewOnly':bool(float(n[3] or 0))}
+  from .backend_calls import hook_expression,registered as resolve_backend
+  call_expression=next((v.strip() for v in [s[17],s[9],s[3]] if v.strip().startswith('call(')),None)
+  if not create and not call_expression and s[9].strip() and resolve_backend(s[9].strip(),version=version):call_expression=hook_expression({'classId':s[9].strip(),'parameters':s[17].strip()})
+  if call_expression:
+   result.append({**base,'kind':'backend-call','callExpression':call_expression,'reason':None});continue
   from .record_creation import action as create_action
   registered_create=create_action(browser,r,user,version=version) if create else None
   if registered_create:

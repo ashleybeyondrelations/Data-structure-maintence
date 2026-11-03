@@ -1,0 +1,11 @@
+PASS: screen initial call runs when the screen opens.
+PASS: metadata call(...) default passes an object and scalar and displays the returned value.
+PASS: focus-gained call updates a bound field without regenerating the screen.
+PASS: focus-lost call applies returned object changes and retains an off-screen property only on the server.
+PASS: metadata action button dispatches call(...) and returns bound changes.
+PASS: before-save changes commit; after-save hidden changes stay pending and prevent automatic close.
+PASS: a second Save persists the after-save patch and closes only once no changes remain.
+PASS: a failed focus request blocks Save; a successful retry clears the failure.
+PASS: close hook runs before cancellation discards pending current-record changes.
+PASS: Cancel discards pending hidden and visible changes.
+PASS: SQL confirms hidden and visible values saved together; cancelled later changes were discarded.
