@@ -14,7 +14,7 @@ function createEmbeddedBrowser(object,instance){
  function selectionUI(){
   for(const row of table.querySelectorAll('tbody tr[data-key]')){const on=state.selected.has(row.dataset.key);row.classList.toggle('selected-record',on);row.setAttribute('aria-selected',String(on));row.querySelector('input').checked=on;}
   for(const button of table.querySelectorAll('[data-embedded-edit]'))button.disabled=state.busy||button.dataset.editAvailable!=='true';
-  for(const button of bar.querySelectorAll('button')){const action=state.route?.frameActions.find(a=>a.id===button.dataset.action);button.disabled=state.busy||!!action?.reason||(action?.requiresSelection?state.selected.size!==1:state.selected.size>1);}
+  for(const button of bar.querySelectorAll('button')){const action=state.route?.frameActions.find(a=>a.id===button.dataset.action);button.disabled=state.busy||!!action?.reason||(action?.create?false:action?.requiresSelection?state.selected.size!==1:state.selected.size>1);}
  }
  state.selectionUI=()=>{if(live())selectionUI();};
  async function selectRow(index,event={}){

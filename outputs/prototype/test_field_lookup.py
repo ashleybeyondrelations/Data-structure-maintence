@@ -35,4 +35,11 @@ class FieldLookupTests(unittest.TestCase):
    for code in ['A017','A018','A015','A020','A021','A022','A023']:
     controls=[f for s in frame['screens'].values() for f in s['fields'] if f['key']=='AZ1002'+code and not f['ignored']]
     self.assertEqual(len(controls),1);self.assertTrue(controls[0]['id'].startswith('AZ1002SFORGN'))
+ def test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank(self):
+  from erp import backend_calls,call_context
+  result=lookup.create(USER,self.body);frame=frames.definition(result['action']['containerKey'])
+  try:
+   state=backend_calls.evaluate_frame(frame,USER,{'key':'','event':'new','values':{},'callContext':result['action']['callContext']})
+   self.assertEqual(state['values']['AZ1004C000'],'AZ');self.assertEqual(state['values']['AZ1004C001'],'1018');self.assertFalse(state['values']['AZ1004C002'])
+  finally:call_context.discard(USER,result['action']['callContext'])
 if __name__=='__main__':unittest.main()

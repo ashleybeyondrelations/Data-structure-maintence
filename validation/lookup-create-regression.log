@@ -1,0 +1,66 @@
+test_browser_only_child_tab_gets_layout (test_native_embedded.NativeEmbeddedCreateTests.test_browser_only_child_tab_gets_layout) ... ok
+test_cross_parent_selection_is_rejected (test_native_embedded.NativeEmbeddedCreateTests.test_cross_parent_selection_is_rejected) ... ok
+test_native_child_create_prefills_parent (test_native_embedded.NativeEmbeddedCreateTests.test_native_child_create_prefills_parent) ... ok
+test_parent_scope_and_metadata_columns (test_native_embedded.NativeEmbeddedCreateTests.test_parent_scope_and_metadata_columns) ... ok
+test_search_and_pagination_keep_parent_scope (test_native_embedded.NativeEmbeddedCreateTests.test_search_and_pagination_keep_parent_scope) ... ok
+test_unsaved_parent_and_forged_key_are_rejected (test_native_embedded.NativeEmbeddedCreateTests.test_unsaved_parent_and_forged_key_are_rejected) ... ok
+test_browser_only_child_tab_gets_layout (test_native_embedded.NativeEmbeddedTests.test_browser_only_child_tab_gets_layout) ... ok
+test_cross_parent_selection_is_rejected (test_native_embedded.NativeEmbeddedTests.test_cross_parent_selection_is_rejected) ... ok
+test_parent_scope_and_metadata_columns (test_native_embedded.NativeEmbeddedTests.test_parent_scope_and_metadata_columns) ... ok
+test_search_and_pagination_keep_parent_scope (test_native_embedded.NativeEmbeddedTests.test_search_and_pagination_keep_parent_scope) ... ok
+test_unsaved_parent_and_forged_key_are_rejected (test_native_embedded.NativeEmbeddedTests.test_unsaved_parent_and_forged_key_are_rejected) ... ok
+test_declared_child_editor_expands_legacy_suffix (test_embedded.EmbeddedTests.test_declared_child_editor_expands_legacy_suffix) ... ok
+test_forged_object_is_denied_before_query (test_embedded.EmbeddedTests.test_forged_object_is_denied_before_query) ... ok
+test_index_predicate_is_bound_and_scope_safe (test_embedded.EmbeddedTests.test_index_predicate_is_bound_and_scope_safe) ... ok
+test_java_lookup_columns_use_az1303_not_standalone_browser_columns (test_embedded.EmbeddedTests.test_java_lookup_columns_use_az1303_not_standalone_browser_columns) ... ok
+test_metadata_child_preserves_all_parent_components (test_embedded.EmbeddedTests.test_metadata_child_preserves_all_parent_components) ... ok
+test_numeric_keys_compare_semantically_without_padding (test_embedded.EmbeddedTests.test_numeric_keys_compare_semantically_without_padding) ... ok
+test_parent_prefix_requires_declared_relation_and_complete_key (test_embedded.EmbeddedTests.test_parent_prefix_requires_declared_relation_and_complete_key) ... ok
+test_scroll_definition_uses_existing_metadata (test_embedded.EmbeddedTests.test_scroll_definition_uses_existing_metadata) ... ok
+test_selection_is_rechecked_against_scoped_query (test_embedded.EmbeddedTests.test_selection_is_rechecked_against_scoped_query) ... ok
+test_existing_permissions_and_save_capability_gate_target (test_lookup_edit.LookupEditTests.test_existing_permissions_and_save_capability_gate_target) ... ok
+test_invalid_table_rejected_before_resolution (test_lookup_edit.LookupEditTests.test_invalid_table_rejected_before_resolution) ... ok
+test_launch_keeps_composite_key_and_uses_server_resolved_editor (test_lookup_edit.LookupEditTests.test_launch_keeps_composite_key_and_uses_server_resolved_editor) ... ok
+test_missing_record_cannot_open_as_new (test_lookup_edit.LookupEditTests.test_missing_record_cannot_open_as_new) ... ok
+test_unauthorized_editor_cannot_be_forged (test_lookup_edit.LookupEditTests.test_unauthorized_editor_cannot_be_forged) ... ok
+test_cross_parent_edit_rejected (test_field_lookup.FieldLookupTests.test_cross_parent_edit_rejected) ... ok
+test_foreign_settings_have_one_active_control (test_field_lookup.FieldLookupTests.test_foreign_settings_have_one_active_control) ... ok
+test_incomplete_mapping_fails_closed (test_field_lookup.FieldLookupTests.test_incomplete_mapping_fails_closed) ... ok
+test_missing_parent_fails_closed (test_field_lookup.FieldLookupTests.test_missing_parent_fails_closed) ... ok
+test_search_pagination_and_protected_parent_values (test_field_lookup.FieldLookupTests.test_search_pagination_and_protected_parent_values) ... ok
+test_stale_metadata_and_unrelated_field_rejected (test_field_lookup.FieldLookupTests.test_stale_metadata_and_unrelated_field_rejected) ... ok
+test_cancel_only_discards_context_without_inserting (test_lookup_create.LookupCreateTests.test_cancel_only_discards_context_without_inserting) ... ok
+test_create_capability_is_required (test_lookup_create.LookupCreateTests.test_create_capability_is_required) ... ok
+test_empty_browser_first_column_create_save_and_refresh (test_lookup_create.LookupCreateTests.test_empty_browser_first_column_create_save_and_refresh) ... ok
+test_invalid_action_input_does_not_allocate_a_context (test_backend_calls.BackendCallTests.test_invalid_action_input_does_not_allocate_a_context) ... ok
+test_missing_method_does_not_evaluate_or_change_state (test_backend_calls.BackendCallTests.test_missing_method_does_not_evaluate_or_change_state) ... ok
+test_missing_or_outside_code_is_ignored (test_backend_calls.BackendCallTests.test_missing_or_outside_code_is_ignored) ... ok
+test_new_camel_case_and_existing_preserved (test_backend_calls.BackendCallTests.test_new_camel_case_and_existing_preserved) ... ok
+test_new_code_file_and_class_are_discovered_without_generation (test_backend_calls.BackendCallTests.test_new_code_file_and_class_are_discovered_without_generation) ... ok
+test_real_metadata_dispatch_and_generic_return (test_backend_calls.BackendCallTests.test_real_metadata_dispatch_and_generic_return) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 78.052s
+
+OK
+
+Additional scoped creation checks:
+test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank (test_field_lookup.FieldLookupTests.test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank) ... ok
+test_native_child_create_prefills_parent (test_native_embedded.NativeEmbeddedTests.test_native_child_create_prefills_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 18.689s
+
+OK
+
+Final current-source checks:
+test_cancel_only_discards_context_without_inserting (test_lookup_create.LookupCreateTests.test_cancel_only_discards_context_without_inserting) ... ok
+test_create_capability_is_required (test_lookup_create.LookupCreateTests.test_create_capability_is_required) ... ok
+test_empty_browser_first_column_create_save_and_refresh (test_lookup_create.LookupCreateTests.test_empty_browser_first_column_create_save_and_refresh) ... ok
+test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank (test_field_lookup.FieldLookupTests.test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank) ... ok
+test_native_child_create_prefills_parent (test_native_embedded.NativeEmbeddedTests.test_native_child_create_prefills_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 40.600s
+
+OK

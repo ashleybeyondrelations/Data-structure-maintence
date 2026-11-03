@@ -17,6 +17,6 @@ class LookupEditTests(unittest.TestCase):
   with patch.object(e,'target',return_value={'containerKey':'AA9001MASTER','reason':None}),patch.object(e.native,'table_definition',return_value=None),patch.object(e.m,'records',return_value=[]),self.assertRaisesRegex(ValueError,'no longer exists'):e.launch(USER,{'table':'AA9001','key':'gone'})
  def test_existing_permissions_and_save_capability_gate_target(self):
   row={'strings':['']*40,'numbers':['0']*93}
-  with patch.object(e.nav,'require_table'),patch.object(e.nav,'require_screen'),patch.object(e.native,'require_access'),patch.object(e.native,'table_definition',return_value=None),patch.object(e.m,'records',return_value=[row]),patch.object(e.frames,'definition',return_value={'screens':{}}),patch.object(e.frames,'launch_problem',return_value=None),patch.object(e.frame_commands,'require_operation',side_effect=ValueError('Save requires an adapter')):
+  with patch.object(e.nav,'require_table'),patch.object(e.nav,'require_screen'),patch.object(e.native,'require_access'),patch.object(e.native,'table_definition',return_value=None),patch.object(e.m,'records',return_value=[row]),patch.object(e.frames,'definition',return_value={'screens':{},'table':'AA9001'}),patch.object(e.frames,'launch_problem',return_value=None),patch.object(e.frame_commands,'require_operation',side_effect=ValueError('Save requires an adapter')):
    result=e.target(USER,'AA9001');self.assertIsNone(result['containerKey']);self.assertIn('adapter',result['reason'])
 if __name__=='__main__':unittest.main(verbosity=2)

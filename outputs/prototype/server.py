@@ -102,7 +102,8 @@ class Handler(SimpleHTTPRequestHandler):
      if arg('table')!='MF4317' or arg('context')!='lookup' or route:raise ValueError('Invalid production-item lookup context.')
      query_plan=menu_designer.production_lookup_plan(user,arg('destinationBrowser'))
     data=m.lookup(arg('table'),arg('q'),max(0,int(arg('offset','0'))),25,arg('browser') or None,query_plan=query_plan,context=arg('context','browser'),user=user)
-    if arg('context')=='lookup':data['editAction']=lookup_edit.target(user,arg('table'))
+    if arg('context')=='lookup':
+     data['editAction']=lookup_edit.target(user,arg('table'));data['createAction']=lookup_edit.create_target(user,arg('table'))
     return self.reply(data)
    if path.path=='/api/record':
     nav.require_screen(user,arg('screen'));native.require_access(arg('screen')[:6],user);return self.reply(m.values(arg('screen'),arg('key')))
@@ -148,6 +149,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/columns':
     nav.require_studio(user);nav.require_table(user,d.get('table'));native.require_access(d.get('table'),user)
     return self.reply(column_appearance.save(d['table'],d['browser'],d.get('context','browser'),d.get('changes',[]),user,order=d.get('order'),additions=d.get('additions'),revisions=d.get('revisions')))
+   if path=='/api/lookup/create':return self.reply(lookup_edit.create(user,d.get('table')))
    if path=='/api/lookup/edit':return self.reply(lookup_edit.launch(user,d))
    if path=='/api/record-preview':return self.reply(record_preview.preview(user,d))
    if path=='/api/browser/query':
@@ -193,6 +195,9 @@ class Handler(SimpleHTTPRequestHandler):
     if not auth.allowed(user['group'],target_frame.get('securityGroup','')):raise PermissionError('Your group cannot use this child frame.')
     from erp.security import tabs as tab_rights
     if any(p['screen']==plan['item']['screen'] and not tab_rights(frame,user)[p['id']]['edit'] for p in frame['panels']):raise PermissionError('This tab does not permit editing child records.')
+    if action.get('create'):
+     if target_frame['table']!=plan['item']['table']:raise ValueError('The Create editor must edit this child table.')
+     created=lookup_edit.create(user,plan['item']['table'],plan['scope'],action['containerKey']);result={**result,**created}
     return self.reply(result)
    if path=='/api/control/options':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
@@ -251,9 +256,9 @@ class Handler(SimpleHTTPRequestHandler):
     for sid in frame['screens']:nav.require_screen(user,sid)
     from erp.backend_calls import focus
     return self.reply(focus(frame,user,d,embedded.selections(frame,user,d)))
-   if path in ['/api/frame/lookup','/api/frame/lookup/edit']:
+   if path in ['/api/frame/lookup','/api/frame/lookup/edit','/api/frame/lookup/create']:
     from erp import field_lookup
-    return self.reply(field_lookup.edit(user,d) if path.endswith('/edit') else field_lookup.rows(user,d))
+    return self.reply(field_lookup.edit(user,d) if path.endswith('/edit') else field_lookup.create(user,d) if path.endswith('/create') else field_lookup.rows(user,d))
    if path=='/api/frame/evaluate':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)

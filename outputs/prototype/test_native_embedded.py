@@ -46,4 +46,16 @@ class NativeEmbeddedTests(unittest.TestCase):
   with self.assertRaises(embedded.Unavailable):embedded.prepare(self.frame,USER,self.body(key=''))
   with self.assertRaises(embedded.Unavailable):embedded.prepare(self.frame,USER,self.body(values={'AZ1791C000':self.parents[1]}))
 
+
+ def test_native_child_create_prefills_parent(self):
+  from erp import lookup_edit,backend_calls,call_context
+  body=self.body();plan=embedded.prepare(self.frame,USER,body)
+  action=next(a for a in plan['route']['frameActions'] if a.get('create'))
+  self.assertIsNone(action['reason'])
+  result=lookup_edit.create(USER,'AZ1792',plan['scope'],action['containerKey']);frame=frames.definition(action['containerKey'])
+  try:
+   data=backend_calls.evaluate_frame(frame,USER,{'key':'','values':{},'event':'new','callContext':result['action']['callContext']})
+   self.assertEqual(str(data['values']['AZ1792N001']),self.parents[0])
+  finally:call_context.discard(USER,result['action']['callContext'])
+
 if __name__=='__main__':unittest.main()

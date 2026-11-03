@@ -151,7 +151,7 @@ def prepare(frame,user,body):
  editable=all(runtime.get('panelAccess',{}).get(p['id'],{}).get('edit',True) for p in frame['panels'] if p['screen']==item['screen'])
  for action in actions:
   if not editable:action['reason']=action.get('reason') or 'This tab is read-only.'
-  if action['create']:action['reason']=action.get('reason') or 'Creating a child needs a parent-key initialization adapter.'
+  if action.get('create') and not str(action.get('containerKey') or '').startswith(table):action['reason']=action.get('reason') or 'This Create action targets another table.'
   if action.get('kind')=='browser':action['reason']=action.get('reason') or 'Opening another browser from this child needs a context adapter.'
  if item.get('editScreen'):
   from . import navigation,frame_commands,native
@@ -170,6 +170,7 @@ def prepare(frame,user,body):
   except (PermissionError,ValueError,KeyError) as error:reason=str(error)
   declared={'id':item['id']+':edit','kind':'frame','label':'Edit','screen':screen,'containerKey':screen,'tab':None,'create':False,'requiresSelection':True,'selection':'single','reason':reason or (None if editable else 'This tab is read-only.')}
   actions.insert(0,declared)
+ add_create_action(actions,item,user,editable)
  default=declared if item.get('editScreen') else toolbar.default_action(actions)
  route={'id':'EMBEDDED:'+frame['id']+':'+item['id'],'table':table,'browser':item['browser'],'kind':'browser','frameActions':actions,'defaultAction':default['id'] if default else None}
  token=hashlib.sha256(json.dumps([frame['cacheToken'],item['id'],parent_key,scope,conditions,args,source.get('revision')],sort_keys=True,default=str).encode()).hexdigest()
@@ -201,7 +202,8 @@ def prepare_native(frame,user,body,item,header,lookup):
  except PermissionError:reason='This child table is read-only.'
  if any(p['screen']==item['screen'] and not runtime.get('panelAccess',{}).get(p['id'],{}).get('edit',True) for p in frame['panels']):reason='This tab is read-only.'
  action={'id':table+':edit','kind':'frame','label':'Edit','screen':spec['editor'],'containerKey':spec['editor'],'tab':None,'create':False,'requiresSelection':True,'selection':'single','reason':reason}
- route={'id':'EMBEDDED:'+frame['id']+':'+item['id'],'table':table,'browser':item['browser'],'kind':'browser','frameActions':[action],'defaultAction':action['id']}
+ actions=[action];add_create_action(actions,item,user,reason is None)
+ route={'id':'EMBEDDED:'+frame['id']+':'+item['id'],'table':table,'browser':item['browser'],'kind':'browser','frameActions':actions,'defaultAction':action['id']}
  token=hashlib.sha256(json.dumps([frame['cacheToken'],item['id'],parent_key,parent['version'],spec['token'],scope,conditions,args],sort_keys=True,default=str).encode()).hexdigest()
  return {'item':item,'native':spec,'fields':fields,'keys':keys(table),'where':' AND '.join(conditions),'args':args,'order':','.join(order+['r.'+native.ident(c['name']) for c in native.key_columns(spec)]),'scope':scope,'route':route,'token':token,'runtime':runtime,'features':menu_permissions.state(user)[0]}
 
@@ -276,3 +278,13 @@ def display_cell(record,column):
   try:return identity(value,column['dictionary'])
   except Unavailable:pass
  return value
+
+
+def add_create_action(actions,item,user,editable):
+ from . import lookup_edit
+ table=item['table'];target=lookup_edit.create_target(user,table,item.get('editScreen') or None)
+ # Keep an already declared Java Create action; supply the generic lookup
+ # action when the lookup has no usable Create tool of its own.
+ if any(a.get('create') and a.get('kind')=='frame' and not a.get('reason') and str(a.get('containerKey','')).startswith(table) for a in actions):return
+ reason=target['reason'] or (None if editable else 'This tab is read-only.')
+ actions.append({**toolbar.new_record_action({'id':item['id']+':create','label':'Create record','reason':reason},target['containerKey'])})

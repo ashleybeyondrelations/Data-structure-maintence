@@ -12,6 +12,7 @@ def acquire(frame,user,body,fresh=False):
   for token,state in list(STATES.items()):
    if state['expires']<=now:STATES.pop(token,None)
   token=body.get('callContext')
+  if token and fresh and token in STATES and STATES[token]['owner']==identity and STATES[token].get('seededCreate'):fresh=False
   if token and fresh and token in STATES and STATES[token]['owner']==identity:STATES.pop(token,None)
   if token and not fresh:
    state=STATES.get(token)

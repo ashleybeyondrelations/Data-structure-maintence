@@ -289,3 +289,9 @@ Java reference: `rise/editAZ1018MASTER.java`, Index lookup handler around lines 
 `test_field_lookup.py` covers scoped search/pagination, protected-key spoofing, out-of-scope Edit, stale metadata, incomplete mappings, missing parents and unique active foreign controls. `work/test_lookup_selection.cjs` covers client selection safety, unchanged parent values, exact numeric normalization and stale owner handling. No Java sources were modified.
 
 Result: 34 focused Python regressions passed, client selection checks passed, and live HTTP checks returned 48 scoped indexes while rejecting cross-parent Edit with HTTP 403. The relationship-tab installer was repeated successfully without duplicating active controls.
+
+### Creating records from lookups (2026-11-03)
+
+`test_lookup_create.py` creates a disposable Browser without columns, opens its first new Column with all three parent segments, verifies related parent beans and protected controls, rejects parent tampering at evaluation and Save, writes through the normal frame writer and verifies the refreshed scoped lookup. Cancellation inserts nothing; creation requires the table's create capability, and contexts belong to the initiating session. `test_native_embedded.py` covers the same parent initialization for native child records. Java reference: `rise/lookupAll.java` `editAction` (MASTER frame construction/init), and `rise/editAZ1318MASTER.java` constructors plus parent-key field enablement.
+
+Live browser validation: opened disposable Browser AZ1018CRTEST with zero columns, chose Create record without a selection, confirmed protected parent values, entered Column 990200 with its field binding, and saved. Save returned automatically to the parent Columns tab, which displayed the new row and a count of one. The disposable Browser, Column, accounts and test traces were removed afterward. Focused regression suite: 40 passing checks; additional contextual popup/native creation checks also passed.

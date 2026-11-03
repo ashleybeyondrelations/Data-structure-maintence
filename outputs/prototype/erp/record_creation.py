@@ -46,3 +46,11 @@ def action(browser,tool,user,version=None):
  from .toolbar import new_record_action
  descriptor=new_record_action({'classId':class_id,'source':'AZ1312 / AZ1036','reason':reason,'offerCopyLookupInJava':not bool(float(tool['numbers'][10] or 0))},target)
  return descriptor
+
+
+def validate_scope(state,submitted):
+ from .embedded import identity
+ for key,value in state.get('createScope',{}).items():
+  if key in (submitted or {}):
+   dictionary=m.records('AZ1002',keys=[key])[0]
+   if identity(submitted[key],dictionary)!=identity(value,dictionary):raise PermissionError('The parent context cannot be changed while creating this related record.')

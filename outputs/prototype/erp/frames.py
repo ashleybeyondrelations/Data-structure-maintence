@@ -147,6 +147,10 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
    binding={'kind':'native','column':native.by_code(spec)[code]['name']} if spec and code in native.by_code(spec) else m.slot(d['key_text'],d)
    bean[code]=field_value(record,binding) if record else bean.get(code,'')
    if record and d['strings'][16].strip()=='BOOLEAN':bean[code]=truth(bean[code])
+  if execution and execution.state.get('seededCreate'):
+   from .record_creation import validate_scope
+   validate_scope(execution.state,submitted)
+   bean.update({fk[6:]:v for fk,v in execution.state.get('createScope',{}).items() if fk[:6]==table})
   baseline=copy.deepcopy(bean);beans[table]=bean;record_keys[table]=record['key_text'] if record else None
   # Submitted state is restricted to declared, nonsensitive frame fields.
   for fk,f in allowed.items():
@@ -236,6 +240,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
     if not rights:enabled=False
    if f.get('ui',{}).get('dataType') in ['LA','JA','TA']:enabled=False
    if f['table']!=frame['table'] and not record_keys.get(f['table']):enabled=False
+   if execution and f['key'] in execution.state.get('createScope',{}):enabled=False
    generated_key=bool(f.get('keyPolicy',{}).get('autoIncrement'))
    if generated_key or f['key'][6:7]=='C' and key:enabled=False
    if f.get('nativeColumn') and (f.get('readOnly') or generated_key or f['key'][6:7]=='C' and key):enabled=False
