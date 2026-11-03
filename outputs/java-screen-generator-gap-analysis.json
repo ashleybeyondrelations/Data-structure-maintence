@@ -384,6 +384,26 @@
       "current": "Metadata command bar and supported record operations are implemented; arbitrary extra Java routines remain explicit unavailable actions.",
       "acceptance": "Port composed routines with correct context, validation, before/after execution, failure and close/refresh behavior; retain no record-navigation buttons.",
       "implementationReport": "frame-record-command-implementation.txt"
+    },
+    {
+      "id": "G24",
+      "area": "Java call handler and default-call conversion",
+      "status": "pending",
+      "priority": "P1",
+      "metadata": "Shared AZ1036 class records: Java target A015/A016 and static-method flag; backend target A090/A091. Screen/dictionary defaults AZ1333 A045/A025 and AZ1002 A012.",
+      "current": "App-side call notation and lifecycle dispatch are implemented. Java handler, default conversion and corresponding call-record population are deferred; no Java conversion has been performed.",
+      "tasks": [
+        "Wire a Java call handler and generator support for call(\"CLASS_ID\", ...) across the corresponding default, focus, action and screen-lifecycle entry points.",
+        "Convert applicable existing default method calls to call notation, preserving literal/default precedence, scalar return types, bean mutations, argument context and failure behavior.",
+        "Create or reuse deduplicated AZ1036 call records for converted class/method/signature targets; populate Java class/method details alongside backend mappings where implemented, rather than creating one record per field."
+      ],
+      "acceptance": "Review a dry-run mapping before conversion; verify representative scalar defaults and mutating calls in both runtimes; regenerate/compile affected Java frames and run regression checks before rollout. Missing implementation must skip the call/assignment without overwriting an existing value.",
+      "evidence": [
+        "validation/shared-call-inventory.json",
+        "docs/DEVELOPMENT.md: Shared Java/backend calls feasibility audit",
+        "erp/backend_calls.py",
+        "references/bdk-generators/AZJCALLS.BBR"
+      ]
     }
   ],
   "inventory": "java-screen-gap-inventory.json",
@@ -544,6 +564,12 @@
         "AZ1312STUDIO01",
         "AZ1312STUDIO02"
       ]
+    },
+    {
+      "date": "2026-11-02",
+      "gap": "G24",
+      "status": "pending",
+      "note": "User-requested follow-up: Java call handler, default-call conversion and corresponding shared call records. Planning only; Java conversion remains deferred."
     }
   ]
 }
