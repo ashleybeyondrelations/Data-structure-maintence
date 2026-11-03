@@ -1,0 +1,1 @@
+PASS: keyboard focus gained/lost across text, decimal, checkbox, select, textarea; matching frame and DOM hooks; related field; no dirty changes; numeric formatting preserved; no field values in events.

@@ -82,3 +82,5 @@ Run `python outputs/prototype/install_toolbar_tabs.py` after the browser-tool cl
 
 
 After older class cleanup, Studio-action and toolbar-tab installers, run `outputs/prototype/install_create_tools.py --apply` with the configured Python environment/database. It restores Java-compatible frame classes and fills missing Create tools; reruns add no duplicates. Apply it last so older cleanup does not remove restored frame references. Current native-table registration also installs these tools automatically.
+
+Run `install_backend_calls.py` after restoring older metadata. It registers the AZ1036 backend path/method dictionary fields, applies their native SQL columns, registers VALIDATE_FIELD_META, exposes the class properties and wires description after-call metadata. It is repeatable and refuses occupied dictionary identities or an existing different after class. Deploy `backend_methods/` with the application source.

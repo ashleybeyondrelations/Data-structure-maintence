@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('/home/devuser/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 (async()=>{const browser=await chromium.launch({executablePath:'/snap/bin/chromium',headless:true,args:['--no-sandbox']});try{
- const page=await browser.newPage();await page.goto('http://127.0.0.1:8766/');await page.waitForFunction(()=>typeof createTypedInput==='function');
+ const page=await browser.newPage();await page.goto('http://127.0.0.1:8766/');await page.waitForFunction(()=>typeof createTypedInput==='function');await page.locator('#appSplash').waitFor({state:'hidden'});
  await page.evaluate(()=>{
   window.focusTest={events:[],instanceEvents:[]};
   activeFrame=new FrameInstance({id:'FOCUS_TEST',screens:{}},'record-1');

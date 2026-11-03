@@ -223,6 +223,11 @@ class Handler(SimpleHTTPRequestHandler):
     result=native.save(frame['table'],d.get('key',''),d.get('values',{}),d.get('recordVersion'),d.get('schemaToken'),user,d.get('operation','save'));return self.reply(result)
    if path=='/api/logout':
     auth.logout(user);return self.reply({'authenticated':False},cookie=auth.cookie(''))
+   if path=='/api/frame/focus':
+    nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
+    for sid in frame['screens']:nav.require_screen(user,sid)
+    from erp.backend_calls import focus
+    return self.reply(focus(frame,user,d,embedded.selections(frame,user,d)))
    if path=='/api/frame/evaluate':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)

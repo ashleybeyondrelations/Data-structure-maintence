@@ -31,7 +31,7 @@ function closeCurrentFrame(discard=false){
  else showMenu(currentPage||menuGraph.root);
 }
 async function dispatchFrameCommand(id){
- if(frameCommandBusy||!activeFrame)return;const requested=activeFrame.definition.commands?.find(a=>a.id===id);if(['save','open','lookup','login'].includes(requested?.operation)){if(!captureFrame(true))return;}else captureFrame();const instance=activeFrame;
+ if(frameCommandBusy||!activeFrame)return;const pendingOwner=activeFrame;if(pendingOwner.focusPending)await pendingOwner.focusPending;if(frameCommandBusy||activeFrame!==pendingOwner)return;const requested=activeFrame.definition.commands?.find(a=>a.id===id);if(['save','open','lookup','login'].includes(requested?.operation)){if(!captureFrame(true))return;}else captureFrame();const instance=activeFrame;
  try{
   frameCommandBusy=true;renderFrameCommands();
   const {action}=await post('/api/frame/command',{screen:instance.definition.id,action:id});

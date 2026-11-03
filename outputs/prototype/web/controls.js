@@ -66,6 +66,7 @@ function createTypedInput(f,box,owner=activeFrame){
    const related=event.relatedTarget?.closest?.('[data-field]');
    const detail=owner.notifyFocus(type,f,related?.id||null);
    input.dispatchEvent(new CustomEvent('bdk:'+type,{detail,bubbles:true}));
+   if(type==='focus-lost'&&input.isConnected)owner.focusLost(f);
   });
  }
  return input;

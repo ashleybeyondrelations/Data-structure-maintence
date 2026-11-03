@@ -1,0 +1,11 @@
+test_custom_browser_and_registered_web_handlers_remain (outputs.prototype.test_screen_class_retirement_db.ScreenClassRetirementTests.test_custom_browser_and_registered_web_handlers_remain) ... ok
+test_custom_toolbar_java_class_is_not_truncated_by_retired_tab_fk (outputs.prototype.test_screen_class_retirement_db.ScreenClassRetirementTests.test_custom_toolbar_java_class_is_not_truncated_by_retired_tab_fk) ... ok
+test_impl_aliases_are_native_container_ids_and_legacy_column_is_derived (outputs.prototype.test_screen_class_retirement_db.ScreenClassRetirementTests.test_impl_aliases_are_native_container_ids_and_legacy_column_is_derived) ... ok
+test_native_toolbar_targets_do_not_depend_on_class_records (outputs.prototype.test_screen_class_retirement_db.ScreenClassRetirementTests.test_native_toolbar_targets_do_not_depend_on_class_records) ... ok
+test_other_consumers_keep_typed_targets_and_clear_old_class_pointers (outputs.prototype.test_screen_class_retirement_db.ScreenClassRetirementTests.test_other_consumers_keep_typed_targets_and_clear_old_class_pointers) ... ok
+test_rebuildable_compatibility_expression_matches_live_view (outputs.prototype.test_screen_class_retirement_db.ScreenClassRetirementTests.test_rebuildable_compatibility_expression_matches_live_view) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.684s
+
+OK

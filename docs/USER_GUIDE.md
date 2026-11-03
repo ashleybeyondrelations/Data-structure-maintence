@@ -219,3 +219,9 @@ In Menu page designer, add a control or choose **Change destination…**, then s
 ### Hover help on application screens
 
 Set a screen field's **Help content** in the GUI inspector or Details field properties (AZ1333 A090). Save the definition. On rendered application screens, **Field help: On/Off** in the sidebar controls whether hovering or focusing a field shows its help. The preference is remembered in this browser. Escape dismisses the help. The text is plain text, not HTML. The GUI canvas does not show hover help. The Details property tabs use rendered metadata screens and provide help explaining their generator settings.
+
+## Field-description defaults and backend calls
+
+On a new field definition, leave Description to suggest its **SQL Name** in camel case. The value remains unsaved until Save. An existing field's SQL name, or a name you have supplied yourself, is preserved.
+
+A screen-field's **Java After Class** reference also identifies a registered web backend call; **After Parameters** names its passed SQL objects (currently `azField`). The class record's **Backend code path** and **Backend method** select the trusted implementation. For the supplied example they are `backend_methods.field_metadata.FieldMetadata` and `validateFieldMeta`. These properties are ordinary metadata backed by native SQL. Unsupported/missing backend methods do nothing. The Java method properties remain separate.
