@@ -33,5 +33,6 @@ class ChildBrowserDesignerTests(unittest.TestCase):
    for table in reversed(sd.TABLES):
     spec=sql_storage.definition(m.source(table)['id'])
     q.execute('DELETE FROM '+native.ident(spec['sqlName'])+' WHERE __legacy_key LIKE %s OR __legacy_key LIKE %s',[CID+'%',CONTENT+'%'])
+   q.execute('DELETE FROM azJavaClass WHERE TRIM(__legacy_key)=%s',['EDIT'+CID])
   m.CACHE.clear();frames.CACHE.clear();native.invalidate()
 if __name__=='__main__':unittest.main()

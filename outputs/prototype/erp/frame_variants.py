@@ -164,7 +164,9 @@ def create(user,body):
      if f and f.get('temporaryBinding'):
       from .temporary_objects import bind
       bind(q,r['key_text'],f['temporaryBinding'])
-   mobile=clone(source,cid);mobile['strings'][1]=(text(source,1)+' · Mobile')[:90];mobile['strings'][ALTERNATE]=source_id[6:];mobile['numbers'][MOBILE]='1'
+   mobile=clone(source,cid)
+   if mobile['strings'][6].strip()=='EDIT'+source_id:mobile['strings'][6]=''
+   mobile['strings'][1]=(text(source,1)+' · Mobile')[:90];mobile['strings'][ALTERNATE]=source_id[6:];mobile['numbers'][MOBILE]='1'
    header=source_id[:6]+text(source,15) if text(source,15) else None
    mobile['strings'][15]=new_ids[header][6:] if header in new_ids else ''
    actions=m.records('AZ1339',prefix=source_id.ljust(12));visible_tabs=[t for t in tabs if not number(t,44)]

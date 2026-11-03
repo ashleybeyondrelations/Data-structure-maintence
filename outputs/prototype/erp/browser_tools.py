@@ -174,7 +174,10 @@ class Impact:
     rows=self.select(fk['childSql'],' AND '.join(native.ident(c)+'=%s' for c in fk['local']),vals)
     targets=[]
     for child in rows:
-     if fk['owned']:
+     from .frame_classes import owned_registration
+     cs=self.specs.get(fk['child'])
+     registration=self.operation=='delete' and node['spec']['table']=='AZ1039' and cs and owned_registration(cs,child,node['key'])
+     if fk['owned'] or registration:
       cs=self.specs[fk['child']]
       try:allowed(cs,user,self.operation)
       except (ValueError,PermissionError) as error:self.blocked.append(str(error));continue
@@ -288,6 +291,7 @@ def audit(user,node,event,new_key,q):
  for name,value in data.items():
   if name in names:
    field=trace['fields'][names[name]]
+   if isinstance(value,str) and field.get('maxLength') and field.get('ui',{}).get('kind') in ['text','textarea']:value=value[:int(field['maxLength'])]
    if name=='revisedby':value=value[:int(field.get('maxLength') or 64)]
    values[names[name]]=value
  beans.write(trace,'',values,None,q,system_fields=lifecycle.managed(trace))
@@ -354,7 +358,8 @@ def execute(user,body):
      for phase in ['insertDefaults','onWrite']:
       for code,value in spec.get(phase,{}).items():row[column(spec,code)]=native.coerce(value,next(c for c in spec['columns'] if c['code']==code))
      mirror(spec,row) if not any('auto_increment' in c.get('extra','') for c in spec['columns']) else None
-     values={name:value for name,value in row.items() if name not in cols or not cols[name].get('extra')}
+     generated={c['column_name'] for c in spec.get('technicalColumns',[]) if c.get('generation_expression') or 'generated' in c.get('extra','').lower()}
+     values={name:value for name,value in row.items() if name not in generated and (name not in cols or not cols[name].get('extra'))}
      restore={}
      for foreign in [fk for links in impact.inbound.values() for fk in links if fk['childSql']==spec['sqlName']]:
       anchor=next((name for name in reversed(foreign['local']) if name in cols and cols[name]['nullable'] and name not in [column(spec,c) for c in spec['primaryKey']]),None)
@@ -383,6 +388,16 @@ def execute(user,body):
       if changes and not pending:persist(q,spec['sqlName'],changes,identity(spec,row))
       row.update(changes)
     for spec,row,restore in staged:persist(q,spec['sqlName'],restore,identity(spec,row))
+    # Raw SQL cloning still participates in the frame on-save registration.
+    from . import frame_classes
+    for nid,row in newrows.items():
+     spec=impact.nodes[nid]['spec'];table=spec['table']
+     if table=='AZ1039':
+      name=column(spec,'A006');old=impact.nodes[nid]['row'];original=key(spec,old)
+      if row.get(name)==old.get(name) and str(row.get(name) or '').strip()=='EDIT'+original.strip() and not (nid==impact.roots[0] and name in impact.overrides):
+       persist(q,spec['sqlName'],{name:''},identity(spec,row));row[name]=''
+      frame_classes.ensure(q,key(spec,row))
+     elif table in frame_classes.TABLES:frame_classes.after_save(q,table,{'key_text':key(spec,row)})
     for nid in impact.roots:audit(user,impact.nodes[nid],'Cloned',key(impact.nodes[nid]['spec'],newrows[nid]),q)
     result={'cloned':key(impact.spec,newrows[impact.roots[0]]),'total':len(newrows)}
    metadata_changed=any(n['spec'].get('hooks',{}).get('metadataEpoch') or n['spec'].get('affectsMenus') or (n['spec']['adapter']=='record' and (m.source(n['spec']['table']).get('metadata_file') or n['spec']['table'] in m.RUNTIME_METADATA_TABLES)) for n in [*impact.nodes.values(),*impact.detachments])

@@ -157,6 +157,9 @@ def source_sql(source,alias=''):
 def put(q,source,record,physical=None,changed=None):
  spec=definition(source)
  if not spec:raise ValueError('SQL table has not been published')
+ if spec.get('table')=='AZ1039':
+  from .frame_classes import before_save
+  before_save(q,record,changed)
  key=record['key_text'];digest=record.get('key_hash') or hashlib.sha256(key.encode('latin1')).digest()
  values={};snap={}
  for code,f in spec['fields'].items():
@@ -192,6 +195,9 @@ def put(q,source,record,physical=None,changed=None):
   values.update(__legacy_hash=digest,__legacy_key=key)
   from .row_writer import persist
   persist(q,spec['sqlName'],values)
+ if spec.get('table') in {'AZ1033','AZ1333','AZ1439','AZ1339','AZ1633'}:
+  from .frame_classes import after_save
+  after_save(q,spec['table'],record)
 
 def schema_plan(table,source):
  from . import dictionary_schema as dictionary

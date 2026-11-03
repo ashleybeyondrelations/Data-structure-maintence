@@ -1,0 +1,11 @@
+test_conflicting_canonical_class_rolls_back_frame_save (test_frame_class_registration.FrameClassRegistrationTests.test_conflicting_canonical_class_rolls_back_frame_save) ... ok
+test_content_child_save_repairs_missing_registration (test_frame_class_registration.FrameClassRegistrationTests.test_content_child_save_repairs_missing_registration) ... ok
+test_custom_class_and_implementation_are_preserved (test_frame_class_registration.FrameClassRegistrationTests.test_custom_class_and_implementation_are_preserved) ... ok
+test_edit_and_field_link_resolve_from_class_without_legacy_map (test_frame_class_registration.FrameClassRegistrationTests.test_edit_and_field_link_resolve_from_class_without_legacy_map) ... ok
+test_generic_frame_save_updates_registration_description (test_frame_class_registration.FrameClassRegistrationTests.test_generic_frame_save_updates_registration_description) ... ok
+test_gui_creation_and_noop_save_register_class (test_frame_class_registration.FrameClassRegistrationTests.test_gui_creation_and_noop_save_register_class) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 57.425s
+
+OK

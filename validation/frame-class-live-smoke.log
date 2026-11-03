@@ -1,0 +1,7 @@
+test_cookie_logout_and_expiry (test_sessions.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_menu_route_and_csrf (test_sessions.SessionTests.test_menu_route_and_csrf) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 30.034s
+
+OK

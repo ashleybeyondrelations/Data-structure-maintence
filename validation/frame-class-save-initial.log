@@ -1,0 +1,56 @@
+test_conflicting_canonical_class_rolls_back_frame_save (test_frame_class_registration.FrameClassRegistrationTests.test_conflicting_canonical_class_rolls_back_frame_save) ... ok
+test_content_child_save_repairs_missing_registration (test_frame_class_registration.FrameClassRegistrationTests.test_content_child_save_repairs_missing_registration) ... ok
+test_custom_class_and_implementation_are_preserved (test_frame_class_registration.FrameClassRegistrationTests.test_custom_class_and_implementation_are_preserved) ... ok
+test_edit_and_field_link_resolve_from_class_without_legacy_map (test_frame_class_registration.FrameClassRegistrationTests.test_edit_and_field_link_resolve_from_class_without_legacy_map) ... ok
+test_generic_frame_save_updates_registration_description (test_frame_class_registration.FrameClassRegistrationTests.test_generic_frame_save_updates_registration_description) ... ok
+test_gui_creation_and_noop_save_register_class (test_frame_class_registration.FrameClassRegistrationTests.test_gui_creation_and_noop_save_register_class) ... ok
+test_editor_requires_studio (test_screen_designer.ScreenDesignerTests.test_editor_requires_studio) ... ok
+test_existing_disabled_and_hidden_parts_are_preserved_in_document (test_screen_designer.ScreenDesignerTests.test_existing_disabled_and_hidden_parts_are_preserved_in_document) ... ok
+test_positioned_buttons_keep_existing_authorization (test_screen_designer.ScreenDesignerTests.test_positioned_buttons_keep_existing_authorization) ... ok
+test_positions_are_bounded_and_finite (test_screen_designer.ScreenDesignerTests.test_positions_are_bounded_and_finite) ... ok
+test_valid_metadata_id_only (test_screen_designer.ScreenDesignerTests.test_valid_metadata_id_only) ... ok
+test_version_normalizes_unused_native_numeric_slots (test_screen_designer.ScreenDesignerTests.test_version_normalizes_unused_native_numeric_slots) ... ok
+test_create_edit_preserve_and_hide_child_list (test_child_browser_designer.ChildBrowserDesignerTests.test_create_edit_preserve_and_hide_child_list) ... FAIL
+test_absent_object_ids_are_copied_as_null_references (test_frame_variants.FrameVariantTests.test_absent_object_ids_are_copied_as_null_references) ... ok
+test_backlink_requires_unique_flagged_mobile (test_frame_variants.FrameVariantTests.test_backlink_requires_unique_flagged_mobile) ... ok
+test_deep_nesting_does_not_push_date_controls_off_canvas (test_frame_variants.FrameVariantTests.test_deep_nesting_does_not_push_date_controls_off_canvas) ... ok
+test_embedded_browser_gets_its_own_vertical_slot (test_frame_variants.FrameVariantTests.test_embedded_browser_gets_its_own_vertical_slot) ... ok
+test_explicit_mobile_and_desktop_selection (test_frame_variants.FrameVariantTests.test_explicit_mobile_and_desktop_selection) ... ok
+test_generation_offer_requires_studio_and_absent_variant (test_frame_variants.FrameVariantTests.test_generation_offer_requires_studio_and_absent_variant) ... ok
+test_missing_wrong_flag_cross_table_hidden_or_denied_falls_back (test_frame_variants.FrameVariantTests.test_missing_wrong_flag_cross_table_hidden_or_denied_falls_back) ... ok
+test_mobile_tabs_inherit_desktop_permission_identity (test_frame_variants.FrameVariantTests.test_mobile_tabs_inherit_desktop_permission_identity) ... ok
+test_navigation_inherits_only_authorized_mobile_links (test_frame_variants.FrameVariantTests.test_navigation_inherits_only_authorized_mobile_links) ... ok
+test_no_recursive_cycles_or_unknown_modes (test_frame_variants.FrameVariantTests.test_no_recursive_cycles_or_unknown_modes) ... ok
+test_pair_validation (test_frame_variants.FrameVariantTests.test_pair_validation) ... ok
+test_side_by_side_panels_stack_and_wide_fields_collapse (test_frame_variants.FrameVariantTests.test_side_by_side_panels_stack_and_wide_fields_collapse) ... ok
+test_vertical_reflow_preserves_nested_groups_order_and_bindings (test_frame_variants.FrameVariantTests.test_vertical_reflow_preserves_nested_groups_order_and_bindings) ... ok
+test_archived_targets_are_not_authorable (test_foreign_fields.ForeignCompatibilityTests.test_archived_targets_are_not_authorable) ... ok
+test_mapping_preserves_java_data_family_and_sql_width (test_foreign_fields.ForeignCompatibilityTests.test_mapping_preserves_java_data_family_and_sql_width) ... ok
+test_complete_reference_authoring_and_generated_runtime (test_foreign_fields.ForeignFieldTests.test_complete_reference_authoring_and_generated_runtime) ... ok
+test_native_beans_are_cached_across_requests_and_invalidated_by_metadata (test_sql_beans.CompiledFrameTests.test_native_beans_are_cached_across_requests_and_invalidated_by_metadata) ... ok
+test_unchanged_metadata_skips_container_assembly (test_sql_beans.CompiledFrameTests.test_unchanged_metadata_skips_container_assembly) ... ok
+test_auto_increment_allocates_only_at_save_and_syncs_projection (test_sql_beans.SQLBeanTests.test_auto_increment_allocates_only_at_save_and_syncs_projection) ... ok
+test_cached_plan_rebuilds_only_on_metadata_change (test_sql_beans.SQLBeanTests.test_cached_plan_rebuilds_only_on_metadata_change) ... ok
+test_create_update_conflict_and_untouched_slots (test_sql_beans.SQLBeanTests.test_create_update_conflict_and_untouched_slots) ... ok
+test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata (test_sql_beans.SQLBeanTests.test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata) ... ok
+test_invalid_value_and_transaction_failure_preserve_row (test_sql_beans.SQLBeanTests.test_invalid_value_and_transaction_failure_preserve_row) ... ok
+test_java_save_hook_blocks_partial_write (test_sql_beans.SQLBeanTests.test_java_save_hook_blocks_partial_write) ... ok
+test_multipart_numeric_component_is_not_an_allocator (test_sql_beans.SQLBeanTests.test_multipart_numeric_component_is_not_an_allocator) ... ok
+test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction (test_sql_beans.SQLBeanTests.test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction) ... ok
+test_self_reference_maps_identity_and_keeps_physical_constraint (test_sql_beans.SQLBeanTests.test_self_reference_maps_identity_and_keeps_physical_constraint) ... ok
+test_unresolved_numeric_reference_preserves_sql_value_without_constraint (test_sql_beans.SQLBeanTests.test_unresolved_numeric_reference_preserves_sql_value_without_constraint) ... ok
+test_unresolved_text_reference_is_saved_without_global_validation (test_sql_beans.SQLBeanTests.test_unresolved_text_reference_is_saved_without_global_validation) ... ok
+
+======================================================================
+FAIL: test_create_edit_preserve_and_hide_child_list (test_child_browser_designer.ChildBrowserDesignerTests.test_create_edit_preserve_and_hide_child_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_child_browser_designer.py", line 15, in test_create_edit_preserve_and_hide_child_list
+    self.assertFalse(sd.save(USER,{'document':copy.deepcopy(doc),'base':doc['base']})['sources'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'table': 'AZ1039', 'sourceId': 41, 'operation': 'explicit_native_metadata_registration', 'before': {'revision': 418, 'sha': 'd02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844', 'rows': 3286}, 'after': {'revision': 419, 'sha': 'd02b17f173eb8e040f8cd8311439c189a03886ce5a552fcf3b2e4cbae0276844', 'rows': 3286}, 'addedRecords': 0}] is not false
+
+----------------------------------------------------------------------
+Ran 42 tests in 127.563s
+
+FAILED (failures=1)

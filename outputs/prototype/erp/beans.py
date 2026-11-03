@@ -228,6 +228,9 @@ def write(plan,key,values,expected,q,context=None,system_fields=(),child_key=Non
    persist(q,reg['backing_table'],physical,{'__legacy_hash':record['key_hash']})
  description=record['strings'][1][:512] if len(record['strings'])>1 else key
  if current and 'A001' not in changed:description=current.get('description',description)
+ if plan['table']=='AZ1039' and current and not changed:
+  from .frame_classes import before_save
+  before_save(q,record,changed)
  if sql_storage.definition(plan['source']['id']):
   if changed or not current:sql_storage.put(q,plan['source']['id'],{**record,'description':description},changed=changed if current else None)
  else:raise ValueError('No native SQL record storage is configured.')

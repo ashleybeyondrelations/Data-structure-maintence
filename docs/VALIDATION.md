@@ -311,3 +311,14 @@ Verification: 12 SQL writer tests passed, including unresolved text/numeric refe
 Java reference: `rise/editAZ1318MASTER.java` ADD_RECORD calls `getKey.get` with every parent segment; `rise/handcode/getKey.java` uses the highest sibling ID plus table Sequence Interval, falling back to 1. User chose this exact Java rule over the initial rounding example. Checks cover scoped maximums (other parents do not affect allocation), empty lists, zero/negative intervals, complete composite C5 eligibility, known SQL identity conversion, simultaneous native saves, two bean editors sharing a suggestion, manual ID overrides, key-width exhaustion, and no insert on Cancel. Existing embedded Create, native child and backend-call regressions remain applicable.
 
 Results: 33 focused regressions passed; after adding legacy parent-identity translation, 22 child-create/SQL-writer checks passed. The automatic first-column Save passed with no manually supplied ID. A live authenticated /api/embedded/launch → /api/frame/evaluate check preserved parent segments and returned Column ID 1900 using interval 100; the check created no business record.
+
+
+## Frame save registration and class-backed Edit (2026-11-03)
+
+`validation/frame-class-live-smoke.log` passes two HTTP checks against the restarted local application: login/logout/session expiry and authenticated menu/route/CSRF behavior. `frame-class-copy-fixes.log` passes the three targeted clone, mobile-delete and optional-reference-clearing checks.
+
+The initial 42-test save regression had one failure: an unnecessary no-op AZ1039 rewrite. It was corrected; both focused no-op checks passed in `frame-class-noop.log`. The original log remains in `frame-class-save-initial.log` so it is not mistaken for a clean run. The earlier six registration tests passed in `frame-class-registration-initial.log`; the final run includes eight tests, adding mobile and browser cloning.
+
+The separate legacy catalog audit in `frame-class-catalog-audit.log` has two errors in `test_create_tools` from an existing class mismatch: EDITAA9001MASTER (Site) points to AA1001MASTER with filename editAA1001MASTER.java. The implementation preserves that data pending an explicit choice about the redirect. This is not a clean full-catalog audit, and the on-save conflict guard intentionally refuses to overwrite a conflicting canonical class.
+
+Final focused regression: `validation/frame-class-final.log` passes all 37 tests across automatic registration, browser clone/delete/reference clearing, toolbar actions and container links, and the child-browser GUI designer. Runtime files were deployed and the local application restarted successfully.

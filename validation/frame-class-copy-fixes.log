@@ -1,0 +1,8 @@
+test_browser_clone_registers_the_new_container (test_frame_class_registration.FrameClassRegistrationTests.test_browser_clone_registers_the_new_container) ... ok
+test_delete_mobile_detaches_counterpart_and_checks_its_version (test_browser_tools.BrowserToolTests.test_delete_mobile_detaches_counterpart_and_checks_its_version) ... ok
+test_opt_in_reference_clearing_preserves_referring_record (test_browser_tools.BrowserToolTests.test_opt_in_reference_clearing_preserves_referring_record) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 117.693s
+
+OK

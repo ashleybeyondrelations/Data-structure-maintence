@@ -1,0 +1,52 @@
+test_custom_argument_and_related_key_actions_are_guarded (test_toolbar.ToolbarTests.test_custom_argument_and_related_key_actions_are_guarded) ... ok
+test_default_99_overrides_01_even_if_create (test_toolbar.ToolbarTests.test_default_99_overrides_01_even_if_create) ... ok
+test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection (test_toolbar.ToolbarTests.test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection) ... ok
+test_hidden_tools_not_exposed (test_toolbar.ToolbarTests.test_hidden_tools_not_exposed) ... ok
+test_import_frame_only_and_preserve_tab (test_toolbar.ToolbarTests.test_import_frame_only_and_preserve_tab) ... ok
+test_java_clone_class_uses_shared_studio_adapter (test_toolbar.ToolbarTests.test_java_clone_class_uses_shared_studio_adapter) ... ok
+test_java_copy_lookup_flag_does_not_turn_create_into_clone (test_toolbar.ToolbarTests.test_java_copy_lookup_flag_does_not_turn_create_into_clone) ... ok
+test_primary_edit_does_not_choose_create_action (test_toolbar.ToolbarTests.test_primary_edit_does_not_choose_create_action) ... ok
+test_runtime_direct_target_needs_no_class_record (test_toolbar.ToolbarTests.test_runtime_direct_target_needs_no_class_record) ... ok
+test_unmapped_actions_visible_and_features_checked (test_toolbar.ToolbarTests.test_unmapped_actions_visible_and_features_checked) ... ok
+test_all_active_bdk_toolbars_have_real_create_metadata (test_create_tools.CreateToolsTests.test_all_active_bdk_toolbars_have_real_create_metadata) ... ERROR
+test_missing_class_or_editor_is_disabled (test_create_tools.CreateToolsTests.test_missing_class_or_editor_is_disabled) ... ok
+test_real_class_launch_is_blank_and_does_not_insert (test_create_tools.CreateToolsTests.test_real_class_launch_is_blank_and_does_not_insert) ... ok
+test_specialized_java_creation_commands_are_preserved (test_create_tools.CreateToolsTests.test_specialized_java_creation_commands_are_preserved) ... ERROR
+test_direct_relation_uses_native_container_key (test_toolbar_container_links.ToolbarContainerTests.test_direct_relation_uses_native_container_key) ... ok
+test_fk_rejects_nonexistent_container (test_toolbar_container_links.ToolbarContainerTests.test_fk_rejects_nonexistent_container) ... ok
+test_missing_container_warns_before_launch (test_toolbar_container_links.ToolbarContainerTests.test_missing_container_warns_before_launch) ... ok
+test_toolbar_migration_preserves_recorded_wrapper (test_toolbar_container_links.ToolbarContainerTests.test_toolbar_migration_preserves_recorded_wrapper) ... ok
+
+======================================================================
+ERROR: test_all_active_bdk_toolbars_have_real_create_metadata (test_create_tools.CreateToolsTests.test_all_active_bdk_toolbars_have_real_create_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_create_tools.py", line 9, in test_all_active_bdk_toolbars_have_real_create_metadata
+    report=plan();self.assertGreater(report['toolbarCount'],1000);self.assertFalse(any(r['added'] for r in report['toolChanges']))
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/install_create_tools.py", line 53, in plan
+    update(fake,target_for(prefix),True)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/install_create_tools.py", line 31, in update
+    if old and old['strings'][4].strip() and ''.join(v.strip() for v in old['strings'][2:5])!=target.strip():raise ValueError('Conflicting Java frame class: '+class_id)
+                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Conflicting Java frame class: EDITAA9001MASTER
+
+======================================================================
+ERROR: test_specialized_java_creation_commands_are_preserved (test_create_tools.CreateToolsTests.test_specialized_java_creation_commands_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_create_tools.py", line 28, in test_specialized_java_creation_commands_are_preserved
+    for item in plan()['specializedJavaActions']:
+                ~~~~^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/install_create_tools.py", line 53, in plan
+    update(fake,target_for(prefix),True)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/install_create_tools.py", line 31, in update
+    if old and old['strings'][4].strip() and ''.join(v.strip() for v in old['strings'][2:5])!=target.strip():raise ValueError('Conflicting Java frame class: '+class_id)
+                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Conflicting Java frame class: EDITAA9001MASTER
+
+----------------------------------------------------------------------
+Ran 18 tests in 22.982s
+
+FAILED (errors=2)

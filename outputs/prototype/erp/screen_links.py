@@ -30,11 +30,18 @@ def implementation_target(container_key,symbol):
  return {**target,'kind':'java_container_implementation','symbol':symbol,'derivedJavaClass':'rise.edit'+target['id']}
 
 def resolve(field_id,record_key,source_id=None):
- """Resolve direct metadata only; never query Java Class records."""
+ """Resolve live class-backed toolbar links and legacy direct references."""
  from .db import query
  from . import metadata as m
  table=field_id[:6]
  if field_id=='AZ1312A009':
+  from .record_creation import registry
+  tools=m.records('AZ1312',keys=[record_key])
+  if tools:
+   class_id=tools[0]['strings'][9].strip();classes,containers=registry(m.epoch());entry=classes.get(class_id)
+   if entry and entry.get('target'):
+    target=entry['target'];return from_id(containers.get(target,{}).get('key',target),entry.get('tab'))
+   if class_id.startswith('EDIT'):return None
   rows=query('SELECT container_key,tab_id FROM '+toolbar_links()+' WHERE toolbar_key=%s',(record_key.strip(),))
   return from_id(rows[0]['container_key'],rows[0]['tab_id']) if rows and rows[0]['container_key'] else None
  if field_id=='AZ1039A006':

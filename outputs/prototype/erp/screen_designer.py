@@ -143,6 +143,9 @@ def save(user,body):
      for array in ['strings','numbers']:
       for i in range(len(r[array])):
        if i not in only.get(array,set()):r[array][i]=original[array][i]
+    if table=='AZ1039' and version(r)==before:
+     from .frame_classes import before_save
+     before_save(q,r)
     if version(r)!=before:registrar.put(table,r,replace=before is not None)
    allocated={};identities=[]
    def child_id(table,owner,temporary):

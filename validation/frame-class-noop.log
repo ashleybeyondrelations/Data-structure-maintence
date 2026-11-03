@@ -1,0 +1,7 @@
+test_create_edit_preserve_and_hide_child_list (test_child_browser_designer.ChildBrowserDesignerTests.test_create_edit_preserve_and_hide_child_list) ... ok
+test_gui_creation_and_noop_save_register_class (test_frame_class_registration.FrameClassRegistrationTests.test_gui_creation_and_noop_save_register_class) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 45.532s
+
+OK

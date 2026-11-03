@@ -14,6 +14,7 @@ class BrowserToolTests(unittest.TestCase):
    for table in tables:
     spec=sql_storage.definition(m.source(table)['id'])
     for prefix in self.meta:q.execute('DELETE FROM '+native.ident(spec['sqlName'])+' WHERE __legacy_key LIKE %s',[prefix+'%'])
+   for prefix in self.meta:q.execute('DELETE FROM azJavaClass WHERE TRIM(__legacy_key) LIKE %s',['EDIT'+prefix+'%'])
    q.execute('DELETE FROM aaApplicationTrace WHERE revisedBy=%s',[USER['username']])
   m.CACHE.clear();native.invalidate();frames.CACHE.clear()
  def create(self,table,**values):
@@ -101,7 +102,7 @@ class BrowserToolTests(unittest.TestCase):
    q.execute('UPDATE azJavaFrame SET alternateFrameId=%s WHERE __legacy_key=%s',[desktop[6:],mobile])
   with self.context('AZ1039'):
    together=tools.preview(USER,self.body('AZ1039',[desktop,mobile]));self.assertTrue(together['canExecute']);self.assertFalse(together['detachedLinks'])
-   body=self.body('AZ1039',[mobile]);preview=tools.preview(USER,body);self.assertTrue(preview['canExecute']);self.assertEqual(preview['total'],1);self.assertEqual(preview['detachedLinks'][0]['key'],desktop)
+   body=self.body('AZ1039',[mobile]);preview=tools.preview(USER,body);self.assertTrue(preview['canExecute']);self.assertEqual(preview['total'],2);self.assertEqual(preview['detachedLinks'][0]['key'],desktop)
    self.assertTrue(m.records('AZ1039',keys=[mobile]))
    with connect() as db,db.cursor() as q:q.execute('UPDATE azJavaFrame SET javaFrameDesc=%s WHERE __legacy_key=%s',['Changed counterpart',desktop])
    with self.assertRaises(native.Conflict):tools.execute(USER,{**body,'token':preview['token']})

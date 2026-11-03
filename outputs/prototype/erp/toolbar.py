@@ -43,8 +43,10 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
   if call_expression:
    result.append({**base,'kind':'backend-call','callExpression':call_expression,'reason':None});continue
   from .record_creation import action as create_action
-  registered_create=create_action(browser,r,user,version=version) if create else None
+  registered_create=create_action(browser,r,user,version=version)
   if registered_create:
+   if not create and ref and ref.get('legacy_program'):
+    registered_create={**registered_create,'legacyProgram':ref['legacy_program'],'behaviorNotice':'This action currently opens a preview. Its processing steps are not available yet.'}
    result.append({**base,**registered_create});continue
   from .studio_actions import action as studio_action
   registered=studio_action(browser,r,user)

@@ -45,7 +45,7 @@ def generate(table):
      next_column+=1000
    # Java-compatible frame class and shared Create/Edit toolbar metadata.
    cls='EDIT'+cid
-   put('AZ1036',cls.ljust(60),{1:'Create / edit '+title,2:table[:2],3:table[2:],4:'MASTER',15:'edit'+cid+'.java'})
+   # The shared AZ1039 on-save hook registers this class transactionally.
    for number,label,create in [(1,'Edit record',False),(2,'Create record',True),(99,'Edit record',False)]:
     tool=put('AZ1312',cid+str(number).zfill(2),{1:label,2:label,9:cls,90:'TOOLBAR'},{0:number,8:int(create),9:int(create),10:1})
     if not create and tool['strings'][9].strip()==cls and not any(tool['strings'][i].strip() for i in [3,16,17]) and not float(tool['numbers'][8] or 0):
