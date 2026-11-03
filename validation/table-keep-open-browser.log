@@ -1,0 +1,5 @@
+PASS: UI Create record, enter AZ1797 identity/description/SQL name and Save.
+PASS: same Table form remains open with Record: AZ1797 and successful save status.
+PASS: Add Field enabled and opened directly, without returning to browser; Cancel kept Table form open.
+PASS: SQL independently verified saved SQL name; no field or physical table created.
+PASS: owned metadata fixture, trace and disposable accounts removed.

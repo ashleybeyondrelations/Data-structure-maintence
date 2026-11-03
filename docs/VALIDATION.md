@@ -267,3 +267,8 @@ After deployment/restart, `validation/metadata-return-live.log` passes the real 
 `validation/table-header-install.json` records the metadata-only layout update across MASTER/JAVAED/CREATE/ADMINS/W00001. `table-header-tests.log` passes 26 focused header/schema/call/command tests; `table-header-final-tests.log` rechecks the layout against retained AZ1791 rather than depending on a user's temporary table. All eight Definition properties are active in the header, their prior controls are inactive, and Columns is the first/default visible tab.
 
 `table-tool-context-live.log` reproduces the launch failure caused by an expired in-memory call context and verifies that a fresh context launches Add Field and Setup keys without creating fields. `table-tool-context-client.log` checks the new clean-record reset and preservation of dirty/unrelated caller contexts. Manual browser inspection confirmed the header/Columns layout and Add Field opening on AA1001; no changes were saved to that table.
+
+
+## Table Save stays open
+
+AZ1039 N003 / isCloseOnSave was already compiled into commandPolicy.closeOnSave and honored by the standard command dispatcher. The Table header installer now sets it off on all five authoring variants. `table-keep-open-tests.log` passes ten metadata/command tests; `table-keep-open-client.log` verifies both close-policy values and the existing pending-change/post-save-error protections. `table-keep-open-browser.log` records a real UI Create/SQL-name/Save/Add Field flow without returning to the browser. Independent SQL confirmed the saved name; the disposable table definition, trace and accounts were removed, and no physical table or field was created.

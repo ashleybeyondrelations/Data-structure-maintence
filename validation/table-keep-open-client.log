@@ -1,0 +1,1 @@
+PASS: closeOnSave=false saves without closing; true closes normally; pending changes/post-save errors keep the frame open.

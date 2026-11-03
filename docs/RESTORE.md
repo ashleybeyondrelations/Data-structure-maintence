@@ -111,3 +111,5 @@ After the schema-authoring and Setup keys installers, deploy the current source 
 Run `install_field_type_preview.py` after schema-authoring installation to register the temporary SQL preview control in the Field header. Deploy its matching renderer/schema-default code and restart.
 
 Run `install_table_editor_header.py` after an older schema-authoring layout to move the eight Table Definition controls into the shared header and put Columns first. The current `install_schema_authoring.py` invokes this step automatically. Prior Definition controls/tabs remain inactive for recovery; table records are unchanged. Deploy the matching `web/frame_commands.js` for fresh clean-record Table tool contexts.
+
+The current `install_table_editor_header.py` also sets AZ1039 N003 (Is Close on Save) off on the five Table authoring variants, preserving the save-and-continue workflow after restoring an older snapshot.

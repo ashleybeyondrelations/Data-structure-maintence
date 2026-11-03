@@ -5,7 +5,7 @@ class TableHeaderTests(unittest.TestCase):
   expected={'A001','A003','N027','N052','N002','A019','A090','A091'}
   user={'username':'HEADER_TEST','group':'Z','studio':True}
   for suffix in ['MASTER','JAVAED','CREATE','ADMINS','W00001']:
-   frame=frames.definition('AZ1001'+suffix);header=frame['screens'][frame['header']]
+   frame=frames.definition('AZ1001'+suffix);self.assertFalse(frame['commandPolicy']['closeOnSave']);header=frame['screens'][frame['header']]
    self.assertTrue(expected<={f['key'][6:] for f in header['fields'] if not f['ignored']})
    self.assertEqual(frame['panels'][0]['screen'],'AZ1002TABMEN');self.assertFalse(any(p['screen']=='AZ1001SDEFIN' for p in frame['panels']))
    result=frames.run(frame,user,'AZ1791',event='open');self.assertEqual(result['selectedPanel'],frame['panels'][0]['id']);self.assertEqual(result['values']['AZ1001A003'],'interface_test_parents')

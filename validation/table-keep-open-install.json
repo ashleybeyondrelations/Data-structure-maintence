@@ -1,0 +1,22 @@
+{
+  "header": "AZ1001SIDENT",
+  "controls": [
+    "AZ1001SIDENT010000",
+    "AZ1001SIDENT011000",
+    "AZ1001SIDENT012000",
+    "AZ1001SIDENT013000",
+    "AZ1001SIDENT014000",
+    "AZ1001SIDENT015000",
+    "AZ1001SIDENT016000",
+    "AZ1001SIDENT017000"
+  ],
+  "containers": [
+    "AZ1001ADMINS",
+    "AZ1001CREATE",
+    "AZ1001JAVAED",
+    "AZ1001MASTER",
+    "AZ1001W00001"
+  ],
+  "firstTab": "Columns",
+  "closeOnSave": false
+}

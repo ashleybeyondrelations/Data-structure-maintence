@@ -33,7 +33,8 @@ def install():
     if tab is columns:tab['strings'][1]='Columns';tab['strings'][2]='Columns';tab['numbers'][44]='0';tab['numbers'][0]='0'
     elif not float(tab['numbers'][44] or 0):tab['numbers'][0]=str(max(1,float(tab['numbers'][0] or 0)))
     reg.put('AZ1439',tab,replace=tab is not columns or m.records('AZ1439',keys=[tab['key_text']])!=[])
+   container['numbers'][3]='0' # AZ1039 Is Close on Save: keep table setup open.
    container['numbers'][1]=str(sum(not float(r['numbers'][44] or 0) for r in tabs));reg.put('AZ1039',container,replace=True)
   reg.finish();q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1');db.commit()
- schema_authoring.invalidate();return {'header':header,'controls':moved,'containers':[r['key_text'] for r in containers],'firstTab':'Columns'}
+ schema_authoring.invalidate();return {'header':header,'controls':moved,'containers':[r['key_text'] for r in containers],'firstTab':'Columns','closeOnSave':False}
 if __name__=='__main__':print(json.dumps(install(),indent=2))
