@@ -256,3 +256,10 @@ Shared schema defaults supply SQL type, numeric precision, controls and compatib
 ## Focused metadata integration — proposed, not implemented
 
 The next integration scope is limited to authorable temporary-object definitions, screen configuration, layout overrides and caller architecture. Prefer extending class calls and existing screen records, with conversion hooks for current editors and an optional Java snapshot emitter. See [the detailed scope and storage alternatives](METADATA_INTEGRATION_SCOPE.md), including the additional adapter work needed for metadata read views with converter-backed writes. Accounts/sessions, source tracking and a wholesale dictionary rewrite are outside this proposal.
+
+
+## Metadata rebuild performance and further cache work
+
+The runtime already caches database dictionary rows and compiled definitions by metadata revision. The save-return optimization removes unnecessary legacy-array reconstruction, compiles storage adapters on demand, reads narrow class registries and reuses cached native dictionary columns for production-query compilation. Metadata refresh requests after Save are concurrent, with explicit saving/refreshed status. The read-only SQL-type preview does not need a persisted session object; it is derived per evaluation.
+
+Further candidate: invalidate by affected definition and dependency rather than discarding the entire dictionary/menu cache after every metadata change. Prefer monotonic revisions over modification timestamps (rapid changes and timestamp precision must not hide an update). This requires dependable change tracking across UI saves, backend methods, direct SQL triggers and schema actions; affected owners/targets on rename/delete; dependency traversal for fields, types, calls, menus and screen variants; multi-process observation; and stale-write protection. Keep the current global revision as a safe fallback for unknown changes. This finer-grained invalidation is proposed, not implemented in this pass.

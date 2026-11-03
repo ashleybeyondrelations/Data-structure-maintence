@@ -1,0 +1,1 @@
+PASS: metadata refresh requests start together, saved evaluation waits for refresh, progress reports persistence separately.

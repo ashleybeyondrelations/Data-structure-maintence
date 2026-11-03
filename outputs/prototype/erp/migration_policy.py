@@ -20,8 +20,10 @@ def archived_note_log_tables():
 @lru_cache(maxsize=2)
 def _archived_note_log_tables(version):
  from . import dictionary_schema as d
- d.refresh();published=d.data()['tableRows']
- return frozenset(r['key_text'] for r in m.records('AZ1001') if r['key_text'] not in published and retired_kind(r) in {'inline_notes','application_trace'})
+ d.refresh();state=d.data();published=state['tableRows']
+ # Only two native header columns determine archive status. Reconstructing every
+ # legacy array here used to compile all storage adapters after each metadata save.
+ return frozenset(table for table,r in state['headers'].items() if table not in published and table not in LEGACY_TABLES and (str(r['screenFormLabel'] or '').strip().casefold()=='note' or str(r['screenFormLabel'] or '').strip().casefold()=='log' and 'not an sql table' in str(r['qualifiedName'] or '').strip().casefold()))
 
 def exclusions():
  return {r['key_text']:{'kind':kind,'label':r['strings'][1].strip(),'replacement':'notes text field on the owning record' if kind=='inline_notes' else LEGACY_TABLES[r['key_text']][1] if r['key_text'] in LEGACY_TABLES else 'application-wide trace (AA9088)'} for r in m.records('AZ1001') if (kind:=retired_kind(r))}

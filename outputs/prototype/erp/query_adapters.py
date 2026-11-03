@@ -5,7 +5,7 @@ explicitly supported SQL functions can enter a generated query.
 """
 import re
 from functools import lru_cache
-from . import metadata as m
+from . import metadata as m,dictionary_schema as ds
 from .controls import text
 from .embedded import expression,rule_predicate
 
@@ -25,10 +25,10 @@ def tokens(value):
 @lru_cache(maxsize=3)
 def catalog(version):
  tables={}
- for row in m.records('AZ1001'):
-  name=text(row,3)
+ for table,row in ds.data()['headers'].items():
+  name=row['sqlName'].strip()
   if name:
-   for alias in [name,'ap'+name]:tables.setdefault(alias.casefold(),[]).append(row['key_text'])
+   for alias in [name,'ap'+name]:tables.setdefault(alias.casefold(),[]).append(table)
  indexes={row['key_text'].strip():row for row in m.records('AZ1004')};rules={}
  for row in m.records('AZ1504'):rules.setdefault(row['key_text'][:12].strip(),[]).append(row)
  return {'tables':tables,'fields':{},'sources':{},'indexes':indexes,'rules':rules}
@@ -42,7 +42,16 @@ class Query:
    if ids==[table]:self.aliases[name+'_0']=(table,'r')
  def add_table(self,table,alias):
   if table not in self.context['fields']:
-   self.context['fields'][table]=m.records('AZ1002',prefix=table)
+   # Query compilation consumes only field identity, SQL name/type and key
+   # geometry. These native dictionary columns are already loaded for this
+   # revision; reconstructing every other AZ1002 slot per table is unnecessary.
+   fields=[]
+   for fid,row in ds.data()['fieldsByTable'].get(table,{}).items():
+    strings=['']*17;strings[0]=fid;strings[2]=row['fieldTypeId'];strings[3]=row['sqlName'];strings[16]=row['sQLDataType']
+    numbers=['0']*6
+    for i,name in [(2,'maximumLength'),(3,'beginSubstring'),(4,'fieldLength'),(5,'dataPrecision')]:numbers[i]=str(row[name] or 0)
+    fields.append({'key_text':fid,'strings':strings,'numbers':numbers})
+   self.context['fields'][table]=fields
   if table not in self.context['sources']:self.context['sources'][table]=m.source(table)
   if not self.context['sources'][table]:raise Unsupported('No imported source is available for '+table+'.')
   # A source with missing decoded arrays requires a verified layout overlay.

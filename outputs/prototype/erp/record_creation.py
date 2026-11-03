@@ -35,7 +35,8 @@ def action(browser,tool,user,version=None):
   elif not allowed(user['group'],frame['group']):reason='Your group cannot use this Create editor.'
   elif frame['hidden']:reason='This Create editor is hidden by its metadata.'
   if not reason:
-   spec=ds.definition(target[:6])
+   row=ds.data()['tableRows'].get(target[:6])
+   spec={'role':row['role'],'adapter':row['adapter'],'allowCreate':bool(row['allow_create']),'access':{'write':row['write_policy']}} if row else None
    if not spec or spec['role']=='platform':reason='Creation is not available for this storage.'
    elif spec['adapter']=='columns':
     try:

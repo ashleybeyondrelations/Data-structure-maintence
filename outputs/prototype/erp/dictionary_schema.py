@@ -27,7 +27,7 @@ def data():
   revision=query('SELECT revision FROM metadata_epoch WHERE id=1')[0]['revision']
   if not available():return None
   result={name:query('SELECT * FROM '+name) for name in TABLES}
-  result['headers']={r['tableKey'].strip():r for r in query('SELECT tableKey,sqlName,tableDesc FROM azTable')}
+  result['headers']={r['tableKey'].strip():r for r in query('SELECT tableKey,sqlName,tableDesc,screenFormLabel,qualifiedName FROM azTable')}
   result['fields']={r['fieldKey'].strip():r for r in query('SELECT fieldKey,sqlName,fieldDesc,fieldTypeId,sQLDataType,maximumLength,dataPrecision,beginSubstring,fieldLength,relatedModule,relatedTableId FROM azField')}
   result['fieldTypes']={r['fieldTypeKey'].strip():r['sqlDataTypeId'].strip() for r in query('SELECT fieldTypeKey,sqlDataTypeId FROM azFieldType')}
   result['sqlTypes']={r['sqlDataTypeKey'].strip():r['sqlDataTypeDesc'].strip() for r in query('SELECT sqlDataTypeKey,sqlDataTypeDesc FROM azSqlDataType')}
@@ -146,15 +146,22 @@ def column(record):
  return c
 
 
+def _storage_entry(spec):
+ fields={c['code']:{'column':c['name'],'binding':c['binding'],'sqlType':c['sqlType'],**({'codec':c['codec']} if c.get('codec') else {}),**({'reverse':c['reverse']} if c.get('reverse') else {}),**({'preserveNumericEncoding':True} if c.get('preserveNumericEncoding') else {})} for c in spec['columns']}
+ return {'source':spec['source'],'table':spec['table'],'sqlName':spec['sqlName'],'fields':fields,'converted':[c['code'] for c in spec['columns'] if c['converted']],'sqlLifecycleInstalled':True,'nativeAutoKey':any('auto_increment' in c.get('extra','') for c in spec['columns']),'schemaToken':spec['token']}
+
+def storage_definition(source):
+ state=data()
+ if state is None:raise ValueError('The native SQL dictionary is not initialized; archival storage is never a runtime fallback.')
+ table=state['sourceTables'].get(int(source))
+ if not table or state['tableRows'][table]['adapter']!='record':return None
+ return _storage_entry(definition(table,_refresh=False))
+
 def storage_catalog():
  state=data()
  if state is None:return None
- result={}
- for table,row in state['tableRows'].items():
-  if row['adapter']!='record':continue
-  spec=definition(table,_refresh=False);fields={c['code']:{'column':c['name'],'binding':c['binding'],'sqlType':c['sqlType'],**({'codec':c['codec']} if c.get('codec') else {}),**({'reverse':c['reverse']} if c.get('reverse') else {}),**({'preserveNumericEncoding':True} if c.get('preserveNumericEncoding') else {})} for c in spec['columns']}
-  result[row['source_id']]={'source':row['source_id'],'table':table,'sqlName':spec['sqlName'],'fields':fields,'converted':[c['code'] for c in spec['columns'] if c['converted']],'sqlLifecycleInstalled':True,'nativeAutoKey':any('auto_increment' in c.get('extra','') for c in spec['columns']),'schemaToken':spec['token']}
- return result
+ return {row['source_id']:_storage_entry(definition(table,_refresh=False)) for table,row in state['tableRows'].items() if row['adapter']=='record'}
+
 
 def _part_name(spec,code):
  if code.startswith('@'):return code[1:]

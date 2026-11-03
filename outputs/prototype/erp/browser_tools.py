@@ -49,7 +49,15 @@ def capabilities(table,user):
  return result
 
 @lru_cache(maxsize=2)
-def class_registry(version):return {r['key_text'].strip():r for r in m.records('AZ1036')}
+def class_registry(version):
+ # Clone recognition only consumes class module/method. Avoid reconstructing
+ # every Java class's complete legacy arrays for this two-column check.
+ spec=ds.definition('AZ1036');cols={c['code']:c['name'] for c in spec['columns']}
+ result={}
+ for row in m.query('SELECT __legacy_key,'+native.ident(cols['A015'])+' module_name,'+native.ident(cols['A016'])+' method_name FROM '+native.ident(spec['sqlName'])):
+  strings=['']*17;strings[15]=row['module_name'] or '';strings[16]=row['method_name'] or ''
+  result[row['__legacy_key'].strip()]={'strings':strings}
+ return result
 
 def toolbar_action(browser,tool,user,version=None):
  class_id=tool['strings'][9].strip()

@@ -176,8 +176,17 @@ def evaluate_fields(frame,owner,submitted,references,hidden_screens,panel_access
  slots={f['temporaryBinding']['object'] for _,f in fields};references=references or {}
  if not isinstance(references,dict) or set(references)-slots:raise ValueError('Unknown temporary-object slot for this screen.')
  refs={};result={};states={}
+ # A derived read-only preview is an ephemeral screen value, not a session
+ # object mutation. It must not create SQL rows or participate in call patches.
+ derived=[(sid,f) for sid,f in fields if f['temporaryBinding']['object']=='fieldSchemaPreview' and f['temporaryBinding']['property']=='sqlType' and str(frame.get('id','')).startswith('AZ1002')]
+ fields=[(sid,f) for sid,f in fields if (sid,f) not in derived]
+ slots={f['temporaryBinding']['object'] for _,f in fields}
  from .menu_permissions import state
  features=state(owner)[0]
+ for sid,f in derived:
+  from .schema_defaults import preview_type
+  result[f['key']]=preview_type(record_values or {})
+  states[f['id']]={'visible':sid not in hidden_screens and (not f['visibility']['feature'] or features.get(f['visibility']['feature'],False)),'enabled':False,'lookupEnabled':False}
  for slot in sorted(slots):
   obj=read(owner,references[slot],internal=True) if references.get(slot) else create(owner,slot)
   patch={}
@@ -192,10 +201,7 @@ def evaluate_fields(frame,owner,submitted,references,hidden_screens,panel_access
    if current and current['sensitive'] and not b['sensitive']:raise ValueError('This property requires a sensitive screen binding.')
    default=b['default'] if b['default'] is not None else {'string':'','integer':0,'number':0,'boolean':False,'object':{},'array':[],'null':None}[b['type']]
    value=current['data'] if current and current['available'] else default
-   if b['object']=='fieldSchemaPreview' and b['property']=='sqlType' and str(frame.get('id','')).startswith('AZ1002'):
-    from .schema_defaults import preview_type
-    value=preview_type(record_values or {})
-   elif f['key'] in (submitted or {}) and editable:value=coerce_screen(b['type'],submitted[f['key']])
+   if f['key'] in (submitted or {}) and editable:value=coerce_screen(b['type'],submitted[f['key']])
    if (not current or value!=current['data'] or b['sensitive']!=current['sensitive']) and (not b['sensitive'] or f['key'] in (submitted or {}) or current and not current['sensitive']):
     patch[b['property']]={'type':b['type'],'data':value,'sensitive':b['sensitive']}
    if not b['sensitive']:result[f['key']]=value

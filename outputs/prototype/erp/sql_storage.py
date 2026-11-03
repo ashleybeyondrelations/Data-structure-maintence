@@ -11,6 +11,7 @@ from collections import OrderedDict
 from .db import query
 
 _STATE=None
+_DEFINITIONS={}
 _REVISION=None
 _LOCK=threading.RLock()
 _SQL_CACHE=OrderedDict()
@@ -20,7 +21,7 @@ def ident(name):
 def decode(value):return json.loads(value) if isinstance(value,str) else value
 def invalidate():
  global _STATE
- with _LOCK:_STATE=None;_SQL_CACHE.clear()
+ with _LOCK:_STATE=None;_DEFINITIONS.clear();_SQL_CACHE.clear()
 def refresh():
  """Check publication once per HTTP request without recursive metadata reads."""
  global _REVISION,_STATE
@@ -28,7 +29,7 @@ def refresh():
  refresh_dictionary()
  revision=query('SELECT revision FROM metadata_epoch WHERE id=1')[0]['revision']
  with _LOCK:
-  if revision!=_REVISION:_STATE=None;_REVISION=revision;_SQL_CACHE.clear()
+  if revision!=_REVISION:_STATE=None;_REVISION=revision;_DEFINITIONS.clear();_SQL_CACHE.clear()
 def catalog():
  global _STATE
  with _LOCK:
@@ -38,7 +39,14 @@ def catalog():
    if compiled is not None:_STATE=compiled;return _STATE
    raise ValueError('The native SQL dictionary is not initialized; archival storage is never a runtime fallback.')
   return _STATE
-def definition(source):return catalog().get(int(source))
+def definition(source):
+ source=int(source)
+ with _LOCK:
+  if _STATE is not None:return _STATE.get(source)
+  if source not in _DEFINITIONS:
+   from .dictionary_schema import storage_definition
+   _DEFINITIONS[source]=storage_definition(source)
+  return _DEFINITIONS[source]
 
 def key_expression(spec,alias,derive=False):
  prefix=alias+'.' if alias else ''
@@ -90,7 +98,7 @@ def _field_expression(spec,code,field,alias):
   same='('+column+' <=> CAST(JSON_UNQUOTE('+snapshot+') AS '+('UNSIGNED' if 'unsigned' in field['sqlType'] else 'SIGNED')+'))' if field['sqlType'].startswith(('bigint','int','smallint','tinyint','mediumint')) else '('+column+' <=> JSON_UNQUOTE('+snapshot+'))'
   reverse=field.get('reverse')
   if reverse:
-   target=catalog().get(reverse['source'])
+   target=definition(reverse['source'])
    if target:
     clauses=['p.'+ident(remote)+' <=> '+alias+'.'+ident(local) for local,remote in reverse['columns']]
     key=key_expression(target,'p');b=reverse['binding']

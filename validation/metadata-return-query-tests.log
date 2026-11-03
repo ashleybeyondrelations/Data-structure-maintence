@@ -1,0 +1,24 @@
+test_archive_status_matches_existing_dictionary_classification (test_storage_lazy.LazyStorageTests.test_archive_status_matches_existing_dictionary_classification) ... ok
+test_missing_adapter_is_cached (test_storage_lazy.LazyStorageTests.test_missing_adapter_is_cached) ... ok
+test_only_requested_adapter_is_compiled_and_cached (test_storage_lazy.LazyStorageTests.test_only_requested_adapter_is_compiled_and_cached) ... ok
+test_query_projection_preserves_consumed_dictionary_slots (test_storage_lazy.LazyStorageTests.test_query_projection_preserves_consumed_dictionary_slots) ... ok
+test_record_adapter_probe_does_not_compile_full_schema (test_storage_lazy.LazyStorageTests.test_record_adapter_probe_does_not_compile_full_schema) ... ok
+test_revision_change_discards_lazily_compiled_entries (test_storage_lazy.LazyStorageTests.test_revision_change_discards_lazily_compiled_entries) ... ok
+test_filter_literals_are_bound_and_legacy_trailing_and_is_supported (test_query_adapters.QueryAdapterTests.test_filter_literals_are_bound_and_legacy_trailing_and_is_supported) ... ok
+test_forged_selection_cannot_escape_production_scope (test_query_adapters.QueryAdapterTests.test_forged_selection_cannot_escape_production_scope) ... ok
+test_grouped_boolean_precedence (test_query_adapters.QueryAdapterTests.test_grouped_boolean_precedence) ... ok
+test_index_inclusion_and_exclusion_literals (test_query_adapters.QueryAdapterTests.test_index_inclusion_and_exclusion_literals) ... ok
+test_join_aliases_and_qualified_names (test_query_adapters.QueryAdapterTests.test_join_aliases_and_qualified_names) ... ok
+test_join_binds_come_before_where_and_order_binds (test_query_adapters.QueryAdapterTests.test_join_binds_come_before_where_and_order_binds) ... ok
+test_lookup_uses_same_scope_for_count_search_and_paging (test_query_adapters.QueryAdapterTests.test_lookup_uses_same_scope_for_count_search_and_paging) ... ok
+test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved (test_query_adapters.QueryAdapterTests.test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved) ... ok
+test_null_not_in_order_and_limit (test_query_adapters.QueryAdapterTests.test_null_not_in_order_and_limit) ... ok
+test_sql_statements_functions_and_unknown_fields_rejected (test_query_adapters.QueryAdapterTests.test_sql_statements_functions_and_unknown_fields_rejected) ... ok
+test_unknown_route_definition_is_not_silently_unfiltered (test_query_adapters.QueryAdapterTests.test_unknown_route_definition_is_not_silently_unfiltered) ... ok
+test_declarations (test_field_type_preview.PreviewTests.test_declarations) ... ok
+test_readonly_server_value_overrides_submission (test_field_type_preview.PreviewTests.test_readonly_server_value_overrides_submission) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.429s
+
+OK

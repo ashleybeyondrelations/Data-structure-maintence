@@ -1,0 +1,10 @@
+test_http_native_save_requires_permission_csrf_and_current_versions (test_native_backend.NativeBackendTests.test_http_native_save_requires_permission_csrf_and_current_versions) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 11.047s
+
+OK

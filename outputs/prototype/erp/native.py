@@ -34,9 +34,14 @@ def decode(value):return json.loads(value) if isinstance(value,str) else value
 
 def table_definition(table):return _cached('tables',table,lambda:_table_definition(table))
 def _table_definition(table):
- from .dictionary_schema import definition as compile_schema
- spec=compile_schema(table)
- return spec if spec and spec['adapter']=='columns' else None
+ from . import dictionary_schema as dictionary
+ # Most ERP tables use the record adapter. Reading their full schema merely to
+ # discover that they are not column-backed rebuilt hundreds of unused schemas.
+ # begin_request()/invalidate() already refresh publication for request callers.
+ if _REQUEST_CACHE.get() is None:dictionary.refresh()
+ state=dictionary.data();row=state['tableRows'].get(table) if state else None
+ if not row or row['adapter']!='columns':return None
+ return dictionary.definition(table,_refresh=False)
 
 def column_definition(record):
  from .dictionary_schema import column

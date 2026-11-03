@@ -14,7 +14,7 @@ ACTIONS={
 
 @lru_cache(maxsize=3)
 def registry(version):
- return {r['key_text'].strip():r for r in m.records('AZ1036') if r['key_text'].strip() in ACTIONS}
+ return {r['key_text'].strip():r for r in m.records('AZ1036',keys=[key.ljust(60) for key in ACTIONS])}
 
 def action(browser,tool,user,classes=None):
  key=tool['strings'][9].strip()

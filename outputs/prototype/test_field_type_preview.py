@@ -20,4 +20,4 @@ class PreviewTests(unittest.TestCase):
   frame={'id':'AZ1002MASTER','header':'header','screens':{'header':{'fields':[field]}},'panels':[]}
   with patch('erp.menu_permissions.state',return_value=({},{})),patch.object(t,'create',return_value={'id':'temp','properties':{},'version':0}),patch.object(t,'write') as write,patch('erp.schema_defaults.preview_type',return_value='VARCHAR(40)'):
    values,states,refs=t.evaluate_fields(frame,{}, {field['key']:'forged'}, {},set(),{}, {})
-   self.assertEqual(values[field['key']],'VARCHAR(40)');self.assertFalse(states['control']['enabled']);self.assertEqual(write.call_args.args[2]['sqlType']['data'],'VARCHAR(40)')
+   self.assertEqual(values[field['key']],'VARCHAR(40)');self.assertFalse(states['control']['enabled']);write.assert_not_called();self.assertEqual(refs,{})

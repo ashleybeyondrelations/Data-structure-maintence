@@ -61,10 +61,14 @@ $('generatedForm').addEventListener('input',()=>{if(!captureFrame()){renderFrame
 $('generatedForm').onsubmit=async e=>{e.preventDefault();const action=activeFrame?.definition.commands?.find(a=>a.operation==='save'&&!a.reason);if(action)await dispatchFrameCommand(action.id);};
 async function saveFrameRecord(command){
  if(!captureFrame(true))throw Error('Correct the invalid field before saving.');
- const instance=activeFrame;await instance.evaluate('repaint');syncFrame();
+ const instance=activeFrame;status('Saving record…');await instance.evaluate('repaint');syncFrame();
  const result=await post('/api/records/save',{screen:instance.definition.id,command,key:instance.key,values:instance.recordValues(),temporaryObjects:instance.temporaryObjects,recordKeys:instance.recordKeys,recordVersions:instance.recordVersions,metadataToken:instance.definition.cacheToken,callContext:instance.callContext,selectedPanel:instance.selectedPanel,embeddedSelections:instance.embeddedSelections});
  frameInstances.delete(instance.definition.id+'\0'+instance.key);instance.callContext=result.afterCall?.callContext||null;instance.backendDirty=!!result.afterCall?.backendDirty;instance.key=result.key;instance.values={};instance.touched.clear();
- if(result.metadataChanged){instance.definition=await fetchFrameDefinition(instance.definition.id);if(!inDetailsEditor()){menuGraph=await api('/api/menu');allScreens=await api('/api/screens');applicationNav();listScreens();}}
+ status('Record saved. Refreshing the screen and browser…');
+ if(result.metadataChanged){
+  if(inDetailsEditor())instance.definition=await fetchFrameDefinition(instance.definition.id);
+  else{const [definition,menus,screens]=await Promise.all([fetchFrameDefinition(instance.definition.id),api('/api/menu'),api('/api/screens')]);instance.definition=definition;menuGraph=menus;allScreens=screens;applicationNav();listScreens();}
+ }
  frameInstances.set(instance.definition.id+'\0'+instance.key,instance);await instance.evaluate('saved');syncFrame();status(result.postSaveErrors?.length?'Record saved; after-save call failed: '+result.postSaveErrors.join('; '):instance.backendDirty?'Record saved; after-save changes remain unsaved.':'Record saved to the database.');return result;
 }
 async function saveNativeRecord(operation='save',command){
