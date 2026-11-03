@@ -170,7 +170,7 @@ def coerce_screen(kind,value):
   except ValueError:raise ValueError('Enter a valid '+kind+' temporary value.')
  validate(kind,value);return value
 
-def evaluate_fields(frame,owner,submitted,references,hidden_screens,panel_access):
+def evaluate_fields(frame,owner,submitted,references,hidden_screens,panel_access,record_values=None):
  fields=[(sid,f) for sid,s in frame['screens'].items() for f in s['fields'] if f.get('temporaryBinding') and not f['ignored']]
  if not fields:return {},{},{}
  slots={f['temporaryBinding']['object'] for _,f in fields};references=references or {}
@@ -192,7 +192,10 @@ def evaluate_fields(frame,owner,submitted,references,hidden_screens,panel_access
    if current and current['sensitive'] and not b['sensitive']:raise ValueError('This property requires a sensitive screen binding.')
    default=b['default'] if b['default'] is not None else {'string':'','integer':0,'number':0,'boolean':False,'object':{},'array':[],'null':None}[b['type']]
    value=current['data'] if current and current['available'] else default
-   if f['key'] in (submitted or {}) and editable:value=coerce_screen(b['type'],submitted[f['key']])
+   if b['object']=='fieldSchemaPreview' and b['property']=='sqlType' and str(frame.get('id','')).startswith('AZ1002'):
+    from .schema_defaults import preview_type
+    value=preview_type(record_values or {})
+   elif f['key'] in (submitted or {}) and editable:value=coerce_screen(b['type'],submitted[f['key']])
    if (not current or value!=current['data'] or b['sensitive']!=current['sensitive']) and (not b['sensitive'] or f['key'] in (submitted or {}) or current and not current['sensitive']):
     patch[b['property']]={'type':b['type'],'data':value,'sensitive':b['sensitive']}
    if not b['sensitive']:result[f['key']]=value

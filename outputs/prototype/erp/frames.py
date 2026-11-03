@@ -295,7 +295,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
   warn('unstable-defaults',frame['id'],'Defaults did not settle after twelve passes')
  dirty=sorted(fk for fk in touched if fk in allowed)
  from .temporary_objects import evaluate_fields
- temp_values,temp_states,temp_refs=evaluate_fields(frame,user,submitted,_temporary_objects,hidden_screens,panel_access);result.update(temp_values);state.update(temp_states)
+ temp_values,temp_states,temp_refs=evaluate_fields(frame,user,submitted,_temporary_objects,hidden_screens,panel_access,result);result.update(temp_values);state.update(temp_states)
  return {'values':result,'controls':state,'temporaryObjects':temp_refs,'descriptions':descriptions,'recordKeys':record_keys,'recordKey':key,'missing':missing,'selectedPanel':panel['id'] if panel else None,'panelAccess':panel_access,'warnings':warnings,'dirtyFields':dirty,'metadataToken':frame['cacheToken'],'recordVersions':record_versions,'defaultsApplied':sorted(clock['applied']),'defaultTimezone':clock['timezone']}
 
 def launch_problem(frame):

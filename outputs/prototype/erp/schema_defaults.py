@@ -72,3 +72,19 @@ def validate_field(obj):
  if getattr(obj,'is_new',False) and obj.get('fieldId','').startswith('C') and not typ.startswith(('char(','varchar(')):raise ValueError('New Java-compatible key fields must use CHAR/VARCHAR. Numeric surrogate keys need a separate declaration.')
  if truth(obj.get('deriveSqlDefault')):column_default({**obj,'fieldKey':field['fieldKey']},typ,truth(obj.get('sqlRequired')))
  return typ
+
+
+def preview_type(values):
+ """Read-only SQL declaration from current AZ1002 form values, never saved."""
+ try:
+  columns=ds.definition('AZ1002')['columns']
+  field={c['name']:values.get(c['field']) for c in columns}
+  for name in ['maximumLength','dataPrecision']:
+   value=Decimal(str(field.get(name) or 0))
+   if not value.is_finite() or value!=value.to_integral_value():return 'invalid'
+   field[name]=int(value)
+  if not truth(field.get('sqlTypeOverride')):
+   field['sQLDataType']=type_default(str(field.get('fieldTypeId') or '').strip())
+  field['fieldKey']='preview'
+  return ds.sql_type(field,{}).upper()
+ except (ValueError,TypeError,KeyError,InvalidOperation,OverflowError):return 'invalid'

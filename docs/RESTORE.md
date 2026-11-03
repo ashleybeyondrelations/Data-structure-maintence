@@ -107,3 +107,5 @@ Deploy the current source, then run `PYTHONPATH=outputs/prototype work/venv/bin/
 ## Add Field upgrade after the snapshot
 
 After the schema-authoring and Setup keys installers, deploy the current source and run `PYTHONPATH=outputs/prototype work/venv/bin/python outputs/prototype/install_add_field.py` with the intended ERP_DB_CONFIG, then restart. It idempotently registers the backend class and replaces the Table Print Preview tools. No additional core dictionary columns are needed; the existing snapshot plus installers reproduces this change.
+
+Run `install_field_type_preview.py` after schema-authoring installation to register the temporary SQL preview control in the Field header. Deploy its matching renderer/schema-default code and restart.
