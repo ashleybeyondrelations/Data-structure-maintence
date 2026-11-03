@@ -7,7 +7,7 @@ from . import metadata as m,native,query_adapters
 from .auth import allowed
 from .controls import text
 TABLE=re.compile(r'[A-Z][A-Z0-9][0-9]{4}')
-CODE=re.compile(r'[ACN][0-9]{3}')
+CODE=re.compile(r'(?:[ACN][0-9]{3}|MD[0-9]{2})')
 OPS={'eq':'Equals','ne':'Not equal','gt':'Greater than','ge':'At least','lt':'Less than','le':'At most','contains':'Contains','starts':'Starts with','ends':'Ends with','between':'Between','empty':'Is empty','not_empty':'Is not empty'}
 
 def kind(dictionary,column=None):
@@ -67,7 +67,7 @@ class Schema:
    result.append({'id':rid,'label':current['fields'][rid]['label'],'table':target,'tableLabel':other['label'],'local':local,'remote':remote})
   return result
  def resolve(self,root,path):
-  if not isinstance(path,list) or any(not isinstance(p,str) or not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}[ACN][0-9]{3}',p) for p in path):raise ValueError('Choose a valid relationship path.')
+  if not isinstance(path,list) or any(not isinstance(p,str) or not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}(?:[ACN][0-9]{3}|MD[0-9]{2})',p) for p in path):raise ValueError('Choose a valid relationship path.')
   if len(json.dumps(path))>8192:raise ValueError('This relationship path is too large.')
   table=root;links=[]
   for rid in path:

@@ -17,13 +17,14 @@ def source(table):
 def unpack(r,source_id=None):
  for k in ['strings','numbers']:
   if isinstance(r.get(k),str):r[k]=json.loads(r[k])
+ if 'native_values' in r:r['native']=json.loads(r['native_values']) if isinstance(r['native_values'],str) else (r['native_values'] or {})
  return r
 
 def records(table,prefix=None,keys=None):
  s=source(table)
  if not s:return []
  from .sql_storage import definition as stored_definition
- sql='SELECT key_hash,key_text,strings,numbers'+(',interpretedRecordLayout' if stored_definition(s['id']) else '')+' FROM '+record_sql(s['id'])+' WHERE source_id=%s';args=[s['id']]
+ sql='SELECT key_hash,key_text,strings,numbers,native_values'+(',interpretedRecordLayout' if stored_definition(s['id']) else '')+' FROM '+record_sql(s['id'])+' WHERE source_id=%s';args=[s['id']]
  if prefix is not None:sql+=' AND key_text LIKE %s';args.append(prefix.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%')
  if keys is not None:
   if not keys:return []
@@ -190,7 +191,7 @@ def lookup(table,search='',offset=0,limit=25,browser=None,query_plan=None,contex
  total=query('SELECT COUNT(*) n FROM '+from_sql+' WHERE '+condition,args)[0]['n']
  if cap is not None:total=min(total,cap)
  page_limit=min(limit,max(0,total-offset))
- rs=query('SELECT r.key_hash,r.key_text AS `key`,r.description,r.strings,r.numbers FROM '+from_sql+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',args+(list(query_plan['orderArgs']) if query_plan else [])+[page_limit,offset])
+ rs=query('SELECT r.key_hash,r.key_text AS `key`,r.description,r.strings,r.numbers,r.native_values FROM '+from_sql+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',args+(list(query_plan['orderArgs']) if query_plan else [])+[page_limit,offset])
  browser=browser or table+'MASTER'
  if not re.fullmatch('[A-Z0-9_-]{6,128}',browser) or not browser.startswith(table):raise ValueError('Invalid browser')
  from . import column_appearance
@@ -204,7 +205,8 @@ def lookup(table,search='',offset=0,limit=25,browser=None,query_plan=None,contex
   for col in cols:
    b=col['binding'];v=''
    if b:
-    if b['kind']=='key':v=r['key'][b['start']:b['start']+b['length']] if b['length'] else r['key']
+    if b['kind']=='native':v=r.get('native',{}).get(b['column'])
+    elif b['kind']=='key':v=r['key'][b['start']:b['start']+b['length']] if b['length'] else r['key']
     else:
      array=r[b['kind']] or [];v=array[b['index']] if b['index']<len(array) else ''
    cells.append(v.strip() if isinstance(v,str) else v)
@@ -223,16 +225,17 @@ def values(screen,key):
   return {'values':{f['id']:row['native'].get(f['binding']['column']) for f in model['fields'] if f.get('binding',{}).get('kind')=='native' and not f['sensitive']},'recordKey':row['key_text'],'recordVersion':row['version'],'storage':'native'}
  s=source(model['table'])
  if not s:return {'values':{},'unavailable':True}
- rs=query('SELECT key_hash,key_text,strings,numbers FROM '+record_sql(s['id'])+' WHERE source_id=%s AND key_text=%s LIMIT 1',(s['id'],key))
+ rs=query('SELECT key_hash,key_text,strings,numbers,native_values FROM '+record_sql(s['id'])+' WHERE source_id=%s AND key_text=%s LIMIT 1',(s['id'],key))
  if not rs:return {'values':{},'missing':True}
  r=unpack(rs[0],source_id=s['id']);result={}
  for f in model['fields']:
   if f['sensitive'] or f['table']!=model['table'] or not f['binding']:continue
   b=f['binding']
-  if b['kind']=='key':v=r['key_text'][b['start']:b['start']+b['length']] if b['length'] else r['key_text']
+  if b['kind']=='native':v=r.get('native',{}).get(b['column'])
+  elif b['kind']=='key':v=r['key_text'][b['start']:b['start']+b['length']] if b['length'] else r['key_text']
   else:
    arr=r[b['kind']] or [];v=arr[b['index']] if b['index']<len(arr) else ''
-  result[f['id']]=v.strip() if isinstance(v,str) else v
+  result[f['id']]=v if b['kind']=='native' else v.strip() if isinstance(v,str) else v
  return {'values':result,'source':s['path'],'recordKey':r['key_text']}
 
 def sql_table_name(table):

@@ -83,7 +83,7 @@ def definition(table,_refresh=True):
  spec={'version':2,'storage':'native','table':table,'sqlName':name,'title':h['tableDesc'].strip(),'adapter':row['adapter'],'source':row['source_id'],'role':row['role'],'engine':row['engine'],'charset':row['charset'],'collation':row['collation'],'descriptionField':row['description_field'],'access':{'read':row['read_policy'],'write':row['write_policy']},'allowCreate':bool(row['allow_create']),'allowDelete':bool(row['allow_delete']),'affectsMenus':bool(row['affects_menus']),'editor':row['editor'],'hooks':{'metadataEpoch':bool(row['metadata_hook'])},'columns':[],'foreignKeys':[],'indexes':[],'checks':[],'physicalKeys':[],'technicalColumns':[],'insertDefaults':{},'onWrite':{}}
  attrs=list(state['sql_dictionary_fieldsByTable'][table])
  # Added and removed dictionary fields must be visible to reconciliation.
- declared={k:v for k,v in state['fieldsByTable'][table].items() if re.fullmatch('[ACN][0-9]{3}',k[6:])}
+ declared={k:v for k,v in state['fieldsByTable'][table].items() if re.fullmatch('(?:[ACN][0-9]{3}|MD[0-9]{2})',k[6:])}
  missing=set(declared)-{r['field_id'] for r in attrs}
  for offset,fid in enumerate(sorted(missing),1):
   if fid[6]=='C':spec.setdefault('unboundFields',[]).append(fid);continue
@@ -99,7 +99,7 @@ def definition(table,_refresh=True):
   code=a['field_id'][6:];column=f['sqlName'].strip();ident(column)
   default={'kind':a['default_kind']}
   if a['default_kind'] in ['literal','expression']:default['value']=a['default_value']
-  binding={'kind':'native','column':column} if row['adapter']=='columns' else {'kind':'key','start':max(0,int(f['beginSubstring'] or 1)-1),'length':int(f['fieldLength'] or 0)} if code.startswith('C') else {'kind':'strings' if code.startswith('A') else 'numbers','index':int(code[1:])}
+  binding={'kind':'native','column':column} if row['adapter']=='columns' or code.startswith('MD') else {'kind':'key','start':max(0,int(f['beginSubstring'] or 1)-1),'length':int(f['fieldLength'] or 0)} if code.startswith('C') else {'kind':'strings' if code.startswith('A') else 'numbers','index':int(code[1:])}
   c={'version':2,'code':code,'field':a['field_id'],'name':column,'label':f['fieldDesc'].strip() or code,'position':a['ordinal_position'],'sqlType':sql_type(f,a),'nullable':bool(a['nullable']),'default':default,'extra':a['extra'],'charset':a['charset'],'collation':a['collation'],'readOnly':bool(a['read_only']),'sensitive':bool(a['sensitive']),'browse':bool(a['browse']),'blankIsNull':bool(a['blank_is_null']),'binding':binding,'converted':bool(a['converted']),'encoding':a['encoding']}
   if a['json_type']:c['jsonType']=a['json_type']
   if a['encoding']=='datetime':c['codec']={'kind':'datetime','precision':int(f['dataPrecision'] or 0)}
@@ -134,9 +134,9 @@ def definition(table,_refresh=True):
 def column(record):
  state=data()
  row=state['tableRows'].get(record['key_text'][:6]) if state else None
- if not row or row['adapter']!='columns':return None
+ if not row or row['adapter']!='columns' and not record['key_text'][6:].startswith('MD'):return None
  spec=definition(record['key_text'][:6],_refresh=False)
- if not spec or spec['adapter']!='columns':return None
+ if not spec:return None
  c=next((c for c in spec['columns'] if c['field']==record['key_text']),None)
  if c:
   # Callers which already loaded a newer/mocked dictionary use that definition.
@@ -190,7 +190,7 @@ def plan(table,spec=None):
  elif tables[0]['TABLE_TYPE']!='BASE TABLE':blocked.append('The declared SQL object is not a base table.')
  for name_,c in wanted.items():
   if name_ not in existing:
-   if spec['adapter']=='record' and c.get('field') in spec.get('newFields',[]):
+   if spec['adapter']=='record' and c['binding']['kind']!='native' and c.get('field') in spec.get('newFields',[]):
     binding=c['binding'];snapshot='_bdk_'+binding['kind'];path='$['+str(binding['index'])+']'
     populated=query('SELECT 1 FROM '+ident(name)+' WHERE JSON_UNQUOTE(JSON_EXTRACT('+ident(snapshot)+',%s)) NOT IN (%s,%s,%s) LIMIT 1',[path,'','0','null']) if tables and snapshot in existing else []
     if populated:blocked.append('New field '+name_+' overlaps preserved record data; explicit backfill required.');continue

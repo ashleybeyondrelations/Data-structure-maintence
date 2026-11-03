@@ -241,9 +241,13 @@ def focus(frame,user,body,selected_records=None):
 
 def run_call(frame,user,body,expression=None,selected_records=None,field_id=None,phase=None):
  from . import call_context
+ call_input=body.get('callInput')
+ if call_input is None:call_input={}
+ if not isinstance(call_input,dict):raise ValueError('Backend action input must be an object.')
  token,state=call_context.acquire(frame,user,body)
  with state['lock']:
   snapshot=copy.deepcopy(state['patch']);execution=Execution(frame,user,state,suppress_entry=bool(phase))
+  execution.input=call_input
   try:
    with call_context.activate(execution):
     evaluated=frames.run(frame,user,str(body.get('key','')),body.get('values'),event='change',selected=body.get('selectedPanel'),previous_keys=body.get('recordKeys'),_selected_records=selected_records,_temporary_objects=body.get('temporaryObjects'))

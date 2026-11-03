@@ -22,7 +22,7 @@ def synchronize(table):
  if before and before['role']=='platform':raise PermissionError('Platform storage requires a bootstrap migration.')
  if not before and query('SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s',[name]):raise ValueError('That SQL table already exists without a declaration. Adopt it explicitly; it will not be attached automatically.')
  fields=query("SELECT * FROM azField WHERE moduleId=%s AND tableId=%s AND fieldId<>'A000' ORDER BY fieldId",[table[:2],table[2:]])
- fields=[f for f in fields if re.fullmatch('[ACN][0-9]{3}',f['fieldId'].strip())]
+ fields=[f for f in fields if re.fullmatch('(?:[ACN][0-9]{3}|MD[0-9]{2})',f['fieldId'].strip())]
  if not fields:raise ValueError('Add and save fields before updating the schema.')
  keys=[f for f in fields if f['fieldId'].startswith('C')]
  if not keys:raise ValueError('Add a C000 key field before updating the schema.')

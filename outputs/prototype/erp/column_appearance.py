@@ -45,7 +45,7 @@ def catalog(table,browser,context='browser',user=None):
    key=ref['table']+ref['field'];label=text(row,8) or text(row,1)
   else:
    code=text(row,2);target=(text(row,8) or table[:2])+(text(row,9) or table[2:])
-   if target!=table or not re.fullmatch('[ACN][0-9]{3}',code) or any(text(row,i) for i in [10,24,25,33]):omitted+=1;continue
+   if target!=table or not re.fullmatch('(?:[ACN][0-9]{3}|MD[0-9]{2})',code) or any(text(row,i) for i in [10,24,25,33]):omitted+=1;continue
    key=table+code;label=text(row,3) or text(row,1)
   d=definitions.get(key)
   if not d or key in masked or text(d,2)=='C9' or m.sensitive({'name':text(d,3),'label':label}):continue
@@ -62,7 +62,7 @@ def settings(table,browser,context,user):
  native.require_access(table,user)
  columns,source,omitted=catalog(table,browser,context,user)
  present={c['key'] for c in columns};masked=m.masked_fields(table)
- available=[{'key':d['key_text'],'label':text(d,10) or text(d,1),'width':min(60,max(6,int(number(d,22) or number(d,2) or 18))),'format':cell_spec(d,{'precision':int(number(d,5)),'mask':text(d,35)})} for d in m.records('AZ1002',prefix=table) if d['key_text'] not in present and d['key_text'] not in masked and re.fullmatch(r'[ACN][0-9]{3}',d['key_text'][6:]) and text(d,2)!='C9' and not m.sensitive({'name':text(d,3),'label':text(d,1)})] if source!='AZ1002' else []
+ available=[{'key':d['key_text'],'label':text(d,10) or text(d,1),'width':min(60,max(6,int(number(d,22) or number(d,2) or 18))),'format':cell_spec(d,{'precision':int(number(d,5)),'mask':text(d,35)})} for d in m.records('AZ1002',prefix=table) if d['key_text'] not in present and d['key_text'] not in masked and re.fullmatch(r'(?:[ACN][0-9]{3}|MD[0-9]{2})',d['key_text'][6:]) and text(d,2)!='C9' and not m.sensitive({'name':text(d,3),'label':text(d,1)})] if source!='AZ1002' else []
  return {'labelMaxLength':30 if source!='AZ1002' else 90,'table':table,'browser':browser,'context':context,'source':source,'columns':[public(c) for c in columns],'availableFields':available,'omitted':omitted,'editable':bool(user.get('studio'))}
 
 def validate(a):

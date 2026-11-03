@@ -49,15 +49,17 @@ class FrameInstance {
  }
  hasLifecycle(name){const ids=[this.definition.header,this.definition.panels.find(p=>p.id===this.selectedPanel)?.screen].filter(Boolean);return ids.some(id=>{const hook=this.definition.screens[id]?.callHooks?.[name];return hook&&(hook.backendAvailable||hook.parameters?.trim().startsWith('call(')||hook.classId?.trim().startsWith('call('));});}
  async runLifecycle(name){if(this.hasLifecycle(name))return this.runCallAction(null,name);}
- async runCallAction(action,phase=null){
+ async runCallAction(action,phase=null,callInput=null){
   if(this.focusPending)await this.focusPending;
   if(!captureFrame(true))return;
-  const data=await post(phase?'/api/frame/lifecycle':'/api/frame/call-action',{screen:this.definition.id,action,phase,key:this.key,values:this.values,callContext:this.callContext,recordKeys:this.recordKeys,recordVersions:this.recordVersions,selectedPanel:this.selectedPanel,embeddedSelections:this.embeddedSelections,temporaryObjects:this.temporaryObjects});
+  const data=await post(phase?'/api/frame/lifecycle':'/api/frame/call-action',{screen:this.definition.id,action,phase,callInput,key:this.key,values:this.values,callContext:this.callContext,recordKeys:this.recordKeys,recordVersions:this.recordVersions,selectedPanel:this.selectedPanel,embeddedSelections:this.embeddedSelections,temporaryObjects:this.temporaryObjects});
   if(activeFrame!==this)return;
   this.callContext=data.callContext||this.callContext;if(Object.hasOwn(data,'backendDirty'))this.backendDirty=!!data.backendDirty;for(const table of data.relatedSaved||[])if(data.recordVersions?.[table])this.recordVersions[table]=data.recordVersions[table];
   for(const [key,value] of Object.entries(data.changes||{})){this.values[key]=value;this.touched.add(key);if((data.relatedSaved||[]).includes(key.slice(0,6)))this.original[key]=value;}
   if(data.refresh)await this._evaluate('repaint');
   if(activeFrame===this)syncFrame();
+  if(!phase&&!callInput&&data.value?.interaction&&typeof handleBackendInteraction==='function')await handleBackendInteraction(this,action,data.value);
+  return data;
  }
  discardCalls(){if(this.callContext){post('/api/frame/calls/discard',{callContext:this.callContext}).catch(()=>{});this.callContext=null;this.backendDirty=false;}this.focusFailures.clear();}
  screenModel() {const d=this.definition,p=d.panels.find(p=>p.id===this.selectedPanel),screens=[d.header,p?.screen].filter((id,index,all)=>id&&all.indexOf(id)===index).map(id=>d.screens[id]);return {...d.screens[d.header||p?.screen],id:d.id,title:d.title,table:d.table,fields:screens.flatMap(s=>s.fields),rows:screens.flatMap(s=>s.rows),cacheHit:d.cacheHit,regions:screens,tabs:d.panels.filter(p=>!p.feature&&this.panelAccess[p.id]?.view!==false),cacheToken:d.cacheToken,frame:d,columns:Math.max(1,...screens.map(s=>s.columns))};}

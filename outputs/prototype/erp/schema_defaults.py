@@ -62,7 +62,7 @@ def column_default(field,typ,required=False):
  return {'kind':'null' if not required else 'none'}
 
 def validate_field(obj):
- if not re.fullmatch('[ACN][0-9]{3}',str(obj.get('fieldId') or '')) or getattr(obj,'is_new',False) and obj.get('fieldId')=='A000':raise ValueError('Use C000… for keys, A001… for text, or N001… for numeric fields; A000 is the full-key mirror.')
+ if not re.fullmatch('(?:[ACN][0-9]{3}|MD[0-9]{2})',str(obj.get('fieldId') or '')) or getattr(obj,'is_new',False) and obj.get('fieldId')=='A000':raise ValueError('Use C000… for keys, A001… for text, N001… for numeric fields, or MD01… for app-only fields; A000 is the full-key mirror.')
  if not str(obj.get('fieldDesc') or '').strip():raise ValueError('Enter a field description.')
  if not getattr(obj,'is_new',False) and not str(obj.get('sqlName') or '').strip():return None
  native.ident(str(obj.get('sqlName') or ''))

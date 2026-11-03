@@ -107,6 +107,10 @@ def _field_expression(spec,code,field,alias):
   return "IF(("+column+" IS NULL AND ("+original+" IS NULL OR "+original+"='')) OR ("+original+" REGEXP '^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([Ee][+-]?[0-9]+)?$' AND (CAST("+original+' AS DECIMAL(65,30)) <=> '+numeric+')),'+baseline+',JSON_EXTRACT(JSON_ARRAY('+formatted+"),'$[0]'))"
  return 'CAST('+column+' AS CHAR)'
 
+def native_alias(code):
+ if not re.fullmatch(r'MD[0-9]{2}',code):raise ValueError('Invalid app-only field ID.')
+ return '_native_'+code
+
 def source_sql(source,alias=''):
  spec=definition(source)
  if not spec:raise ValueError('No metadata-derived native SQL table is mapped to source '+str(source))
@@ -129,8 +133,13 @@ def source_sql(source,alias=''):
  if 'A001' in spec['fields'] and 'A001' not in spec['converted']:
   column='t.'+ident(spec['fields']['A001']['column'])
   desc="IF(JSON_UNQUOTE(JSON_EXTRACT(t._bdk_strings,'$[1]')) <=> "+column+',t._bdk_description,LEFT(COALESCE('+column+",''),512))"
+ native_parts=[];native_columns=[]
+ for code,field in spec['fields'].items():
+  if field['binding']['kind']=='native':
+   native_parts.extend(["'"+field['column']+"'",'t.'+ident(field['column'])]);native_columns.append('t.'+ident(field['column'])+' '+ident(native_alias(code)))
+ native_values='JSON_OBJECT('+','.join(native_parts)+')'
  key=key_expression(spec,'t')
- result='(SELECT '+str(int(source))+' source_id,t.__legacy_hash key_hash,'+key+' key_text,COALESCE(UNHEX(t._legacy_key_hex),CONVERT('+key+' USING binary)) key_bytes,'+arrays['strings']+' strings,'+arrays['numbers']+' numbers,'+desc+" description,CAST('' AS BINARY) raw_record,t._bdk_interpreted interpretedRecordLayout FROM "+ident(spec['sqlName'])+' t)'
+ result='(SELECT '+str(int(source))+' source_id,t.__legacy_hash key_hash,'+key+' key_text,COALESCE(UNHEX(t._legacy_key_hex),CONVERT('+key+' USING binary)) key_bytes,'+arrays['strings']+' strings,'+arrays['numbers']+' numbers,'+native_values+' native_values,'+desc+" description,CAST('' AS BINARY) raw_record,t._bdk_interpreted interpretedRecordLayout"+(','+','.join(native_columns) if native_columns else '')+" FROM "+ident(spec['sqlName'])+' t)'
  result+=' '+(alias or 'stored_records')
  with _LOCK:
   _SQL_CACHE[cache_key]=result
@@ -147,6 +156,7 @@ def put(q,source,record,physical=None,changed=None):
   if code in spec['converted']:continue
   if changed is not None and code not in changed:continue
   if b['kind']=='key':value=key[b['start']:b['start']+b['length']].strip() if b['length'] else key
+  elif b['kind']=='native':value=record.get('native',{}).get(b['column'])
   else:
    arr=record[b['kind']];value=arr[b['index']] if b['index']<len(arr) else None
   if f.get('codec',{}).get('kind')=='datetime':

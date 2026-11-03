@@ -97,3 +97,8 @@ Deploy `backend_methods/data_maintenance.py` and `erp/schema_maintenance.py`, th
 ## Schema-authoring upgrade after an older snapshot
 
 With the app idle and a fresh backup, run `PYTHONPATH=outputs/prototype work/venv/bin/python outputs/prototype/install_schema_authoring.py` against the intended ERP_DB_CONFIG. It registers the five new dictionary-backed properties, reconciles their native columns, preserves existing policies, installs class calls and groups Table/Field forms. Restart the app so the updated Python modules and metadata are loaded. It is additive and rerunnable; existing metadata layouts are retained but superseded by the new groups. This source upgrade is not a substitute for restoring the database snapshot listed in backups/manifest.json. The latest snapshot includes the demonstration records documented under validation/; older snapshots can recreate them through the UI tools. The migration archive is not needed.
+
+
+## Setup keys upgrade after the snapshot
+
+Deploy the current source, then run `PYTHONPATH=outputs/prototype work/venv/bin/python outputs/prototype/install_table_keys.py` against the intended ERP_DB_CONFIG and restart. The installer updates the existing Table Trace button in place and registers its backend class. The current database snapshot predates that button change; no new core dictionary columns are required. MD01 Notes definitions are created on demand by Setup keys, then reconciled through Update schema. For an older generated browser whose Edit action is unavailable, rerun Build interface; it now fills missing ordinary Edit/default links while preserving existing controls and Create class handling. This repair was applied to AZ1794/AZ1795/AZ1796 in the live checkpoint.

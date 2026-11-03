@@ -132,7 +132,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
  def load(table,rkey):
   if (table,rkey) in loaded:return
   loaded.add((table,rkey));defs=definitions.setdefault(table,m.records('AZ1002',prefix=table));src=m.source(table);rows=[]
-  if src and rkey:rows=m.query('SELECT key_hash,key_text,strings,numbers FROM '+m.record_sql(src['id'])+' WHERE source_id=%s AND key_text=%s LIMIT 1',(src['id'],rkey))
+  if src and rkey:rows=m.query('SELECT key_hash,key_text,strings,numbers,native_values FROM '+m.record_sql(src['id'])+' WHERE source_id=%s AND key_text=%s LIMIT 1',(src['id'],rkey))
   spec=native.definition(table)
   if spec:native.require_access(spec,user)
   record=native.get(table,rkey,user) if spec and rkey else m.unpack(rows[0],source_id=src['id']) if rows else None;bean=native.initial_values(spec) if spec and not rkey else {}
@@ -143,7 +143,7 @@ def run(frame,user,key='',submitted=None,event='open',selected=None,touched=None
   for d in defs:
    code=d['key_text'][6:]
    if m.sensitive({'name':d['strings'][3],'label':d['strings'][1]}):continue
-   if not re.fullmatch('[ANC][0-9]{3}',code):continue
+   if not re.fullmatch('(?:[ANC][0-9]{3}|MD[0-9]{2})',code):continue
    binding={'kind':'native','column':native.by_code(spec)[code]['name']} if spec and code in native.by_code(spec) else m.slot(d['key_text'],d)
    bean[code]=field_value(record,binding) if record else bean.get(code,'')
    if record and d['strings'][16].strip()=='BOOLEAN':bean[code]=truth(bean[code])

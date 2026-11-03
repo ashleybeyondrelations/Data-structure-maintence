@@ -49,6 +49,7 @@ finally:
   # Only the initially absent, fixture-owned IDs are eligible for cleanup.
   with connect() as db,db.cursor() as q:
    for table,source,reference,title,codes,sample in reversed(CASES):
+    q.execute('DELETE FROM toolbar_target_provenance WHERE toolbar_key LIKE %s',[table+'%']);q.execute('DELETE FROM toolbar_frame_targets WHERE toolbar_key LIKE %s',[table+'%'])
     q.execute('DELETE FROM app_menu_nodes WHERE node_id=%s',['APP:TABLE:'+table])
     for name in ds.TABLES:
      cols={r['COLUMN_NAME'] for r in query('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s',[name])}

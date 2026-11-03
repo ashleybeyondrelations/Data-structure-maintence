@@ -1,0 +1,18 @@
+UI: saved and reopened table with SQL name AZ1797
+PASS: cancelling setup creates no fields AZ1797
+PASS: Setup keys saved C segments, Description and CT Notes AZ1797
+PASS: repeated setup preserves keys and existing standard fields
+UI: applied SQL schema AZ1797
+UI: built browser/editor AZ1797
+UI: saved generated record AZ1797
+PASS: generated native schema/browser/editor saves and reloads MD01 TEXT AZ1797
+UI: saved and reopened table with SQL name AZ1798
+PASS: cancelling setup creates no fields AZ1798
+PASS: Setup keys saved C segments, Description and CT Notes AZ1798
+UI: applied SQL schema AZ1798
+UI: built browser/editor AZ1798
+UI: saved generated record AZ1798
+PASS: generated native schema/browser/editor saves and reloads MD01 TEXT AZ1798
+PASS: SQL independently confirms generated primary key, description, MD01 TEXT and saved multiline data: AZ1797
+PASS: SQL independently confirms generated primary key, description, MD01 TEXT and saved multiline data: AZ1798
+Owned UI fixtures and disposable account removed.

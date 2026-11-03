@@ -25,3 +25,21 @@ class dataMaintenance:
   if not isinstance(azTable,RecordObject) or azTable.table!='AZ1001' or azTable.is_new:raise ValueError('Select a saved table definition first.')
   from erp.table_interface import generate
   return CallResult(value=generate(str(execution.keys.get('AZ1001') or '').strip()))
+
+
+ @staticmethod
+ def setupKeys(azTable):
+  execution=ACTIVE.get()
+  if execution is None:raise PermissionError('A server-authorized call context is required.')
+  nav.require_studio(execution.user)
+  if not isinstance(azTable,RecordObject) or azTable.table!='AZ1001' or azTable.is_new:raise ValueError('Set and save the table SQL name before running Setup keys.')
+  from erp import table_keys
+  table=str(execution.keys.get('AZ1001') or '').strip();saved=table_keys.header(table)
+  if str(azTable.get('sqlName') or '').strip()!=saved['strings'][3].strip():raise ValueError('Save the SQL name before running Setup keys.')
+  request=getattr(execution,'input',{})
+  if not request:return CallResult(value=table_keys.prepare(table))
+  if request.get('kind')!='tableKeys' or request.get('stage') not in ['preview','create']:raise ValueError('Invalid Setup keys request.')
+  if request['stage']=='preview':
+   result=table_keys.plan(table,request.get('size'),request.get('parent'));result={k:v for k,v in result.items() if k not in ['records','revision']}
+  else:result=table_keys.create(table,request.get('size'),request.get('parent'),request.get('token'))
+  return CallResult(value=result)

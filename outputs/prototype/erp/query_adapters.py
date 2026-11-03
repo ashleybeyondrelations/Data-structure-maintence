@@ -55,7 +55,11 @@ class Query:
   fields=[d for d in self.context['fields'][table] if text(d,3).casefold()==name.casefold() or d['key_text'][6:].casefold()==name.casefold()]
   if len(fields)!=1:raise Unsupported('Unknown or ambiguous query field: '+table+'.'+name)
   dictionary=fields[0];binding=m.slot(dictionary['key_text'],dictionary)
-  if not binding or binding['kind']=='native':raise Unsupported('This query field needs a storage adapter.')
+  if not binding:raise Unsupported('This query field needs a storage adapter.')
+  if binding['kind']=='native':
+   if not re.fullmatch(r'MD[0-9]{2}',dictionary['key_text'][6:]):raise Unsupported('This query field needs a storage adapter.')
+   from .sql_storage import native_alias,ident
+   return alias+'.'+ident(native_alias(dictionary['key_text'][6:]))
   # Dates in imported numeric slots are ISO strings; preserve their SQL meaning.
   datatype=text(dictionary,16).upper()
   raw=None;original=None

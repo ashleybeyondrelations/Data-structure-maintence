@@ -14,7 +14,9 @@ from .migration_policy import retired_kind,TRANSIENT_OBJECTS,retired_relationshi
 
 CACHE={};LOCK=RLock()
 def version(row):
- return hashlib.sha256(json.dumps([row['key_text'],native.decode(row['strings']),native.decode(row['numbers'])],ensure_ascii=True,sort_keys=True).encode()).hexdigest()
+ parts=[row['key_text'],native.decode(row['strings']),native.decode(row['numbers'])]
+ if row.get('native'):parts.append(row['native'])
+ return hashlib.sha256(json.dumps(parts,ensure_ascii=True,sort_keys=True,default=str).encode()).hexdigest()
 
 def definition(table):
  epoch=m.epoch();key=(table,epoch)
@@ -31,7 +33,7 @@ def definition(table):
  raw={'strings':['']*90,'numbers':['0']*100}
  for d in dictionaries:
   code=d['key_text'][6:];binding=m.slot(d['key_text'],d)
-  if not re.fullmatch(r'[ACN]\d{3}',code) or not binding:continue
+  if not re.fullmatch(r'(?:[ACN]\d{3}|MD[0-9]{2})',code) or not binding:continue
   ds=d['strings'];ui=controls.definition(raw,d,types.get(ds[2].strip(),{}))
   fields[code]={'key':d['key_text'],'label':ds[1].strip() or code,'name':ds[3].strip() or code,'binding':binding,'dictionary':d,'ui':ui,'maxLength':int(float(d['numbers'][2] or 0)),'sensitive':m.sensitive({'name':ds[3],'label':ds[1]}),'keyPolicy':policy(d,len(keys)) if code.startswith('C') else None}
  if any(d['key_text'][6:] not in fields for d in keys):raise ValueError('Unresolved key fields.')
@@ -58,6 +60,8 @@ def definition(table):
 
 def value(record,field):
  b=field['binding']
+ if b['kind']=='native':
+  value=record.get('native',{}).get(b['column']);return '' if value is None else value
  if b['kind']=='key':return record['key_text'][b['start']:b['start']+b['length']].strip() if b['length'] else record['key_text'].strip()
  arr=record.get(b['kind']) or [];v=arr[b['index']] if b['index']<len(arr) else ''
  return v.strip() if isinstance(v,str) else v
@@ -67,7 +71,7 @@ def read(plan,key,q=None,lock=False):
   q.execute('SELECT __legacy_hash FROM '+native.ident(plan['sqlName'])+' WHERE __legacy_key=%s FOR UPDATE',[key]);locked=q.fetchone()
   if not locked:
    q.execute('SELECT __legacy_hash FROM '+native.ident(plan['sqlName'])+" WHERE __legacy_key='' AND "+sql_storage.key_expression(sql_storage.definition(plan['source']['id']),'')+'=%s FOR UPDATE',[key]);q.fetchone()
- sql='SELECT key_hash,key_text,strings,numbers,raw_record,description FROM '+m.record_sql(plan['source']['id'])+' WHERE source_id=%s AND key_text=%s'+(' FOR UPDATE' if lock else '')
+ sql='SELECT key_hash,key_text,strings,numbers,native_values,raw_record,description FROM '+m.record_sql(plan['source']['id'])+' WHERE source_id=%s AND key_text=%s'+(' FOR UPDATE' if lock else '')
  if q:q.execute(sql,(plan['source']['id'],key));row=q.fetchone()
  else:
   rows=query(sql,(plan['source']['id'],key));row=rows[0] if rows else None
@@ -75,11 +79,11 @@ def read(plan,key,q=None,lock=False):
 
 def blank(plan):
  sizes={a:max([int(plan['schema'].get('string_upper' if a=='strings' else 'numeric_upper',0))]+[f['binding']['index'] for f in plan['fields'].values() if f['binding']['kind']==a])+1 for a in ['strings','numbers']}
- return {'key_text':'','strings':['']*sizes['strings'],'numbers':['0']*sizes['numbers']}
+ return {'key_text':'','strings':['']*sizes['strings'],'numbers':['0']*sizes['numbers'],'native':{f['binding']['column']:None for f in plan['fields'].values() if f['binding']['kind']=='native'}}
 
 def normalize(field,v):
  v=controls.validate(field,v)
- if v is None:return '' if field['binding']['kind']=='strings' else '0'
+ if v is None:return '' if field['binding']['kind'] in ['strings','native'] else '0'
  if v=='' and field['binding']['kind']=='numbers':return '0'
  if isinstance(v,bool):return '1' if v else '0'
  if field['ui']['kind'] in ['date','datetime'] and v!='':
@@ -196,7 +200,9 @@ def write(plan,key,values,expected,q,context=None,system_fields=()):
   except ValueError as e:
    from .lifecycle import ValidationError
    raise ValidationError(str(e),{field['key']:str(e)}) from e
-  b=field['binding'];arr=record[b['kind']]
+  b=field['binding']
+  if b['kind']=='native':record.setdefault('native',{})[b['column']]=v;changed.add(code);continue
+  arr=record[b['kind']]
   if len(arr)<=b['index']:arr.extend(['' if b['kind']=='strings' else '0']*(b['index']+1-len(arr)))
   arr[b['index']]=v;changed.add(code)
  from .positioning import reconcile

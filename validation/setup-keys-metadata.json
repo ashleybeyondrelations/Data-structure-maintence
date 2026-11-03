@@ -1,0 +1,47 @@
+{
+  "class": {
+    "id": "DATA_MAINTENANCE:SETUP_KEYS",
+    "path": "backend_methods.data_maintenance.dataMaintenance",
+    "method": "setupKeys"
+  },
+  "buttons": [
+    {
+      "id": "AZ1001MASTER002400",
+      "caption": "Setup keys",
+      "class": "DATA_MAINTENANCE:SETUP_KEYS",
+      "expression": "call(\"DATA_MAINTENANCE:SETUP_KEYS\", azTable)"
+    }
+  ],
+  "generatedEdits": [
+    {
+      "toolbar_key": "AZ1794MASTER01",
+      "frame_id": "AZ1794MASTER",
+      "origin": "native_generator"
+    },
+    {
+      "toolbar_key": "AZ1794MASTER99",
+      "frame_id": "AZ1794MASTER",
+      "origin": "native_generator"
+    },
+    {
+      "toolbar_key": "AZ1795MASTER01",
+      "frame_id": "AZ1795MASTER",
+      "origin": "native_generator"
+    },
+    {
+      "toolbar_key": "AZ1795MASTER99",
+      "frame_id": "AZ1795MASTER",
+      "origin": "native_generator"
+    },
+    {
+      "toolbar_key": "AZ1796MASTER01",
+      "frame_id": "AZ1796MASTER",
+      "origin": "native_generator"
+    },
+    {
+      "toolbar_key": "AZ1796MASTER99",
+      "frame_id": "AZ1796MASTER",
+      "origin": "native_generator"
+    }
+  ]
+}

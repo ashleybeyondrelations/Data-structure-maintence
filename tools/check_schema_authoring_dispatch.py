@@ -20,10 +20,13 @@ try:
  result=call('DATA_MAINTENANCE:UPDATE_TABLE_SCHEMA');assert result['value']['updated'],result;assert result['value']['changes']==1;assert ds.plan(TABLE)['matches']
  assert int(query('SELECT keySegments FROM azTable WHERE tableKey=%s',[TABLE])[0]['keySegments'])==1
  result=call('DATA_MAINTENANCE:GENERATE_INTERFACE');assert result['value']['editor']==TABLE+'MASTER';assert len(m.records('AZ1318',prefix=TABLE+'MASTER'))==4
+ from erp import toolbar
+ actions=toolbar.frame_actions(TABLE+'MASTER',USER);assert all(next(a for a in actions if a['id']==TABLE+'MASTER'+n)['kind']=='frame' for n in ['01','99']);assert toolbar.default_action(actions)['reason'] is None
  assert call('DATA_MAINTENANCE:UPDATE_TABLE_SCHEMA')['value']['changes']==0
  print('PASS: registered toolbar dispatcher creates native declaration/table, verifies decimal default 5.00, saves inferred table key values, builds browser/editor, and repeats the schema check without stale-related-write errors.')
 finally:
  with connect() as db,db.cursor() as q:
+  q.execute('DELETE FROM toolbar_target_provenance WHERE toolbar_key LIKE %s',[TABLE+'%']);q.execute('DELETE FROM toolbar_frame_targets WHERE toolbar_key LIKE %s',[TABLE+'%'])
   q.execute('DELETE FROM app_menu_nodes WHERE node_id=%s',['APP:TABLE:'+TABLE])
   for name in ds.TABLES:
    cols={r['COLUMN_NAME'] for r in query('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s',[name])}

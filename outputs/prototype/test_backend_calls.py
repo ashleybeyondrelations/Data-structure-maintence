@@ -4,6 +4,12 @@ from backend_methods.field_metadata import validateFieldMeta
 from erp import backend_calls as calls,frames,metadata as m
 USER={'username':'BACKEND_TEST','studio':True,'group':'Z','menuAccess':True,'menuFlags':{}}
 class BackendCallTests(unittest.TestCase):
+ def test_invalid_action_input_does_not_allocate_a_context(self):
+  from erp import call_context
+  with patch.object(call_context,'acquire') as acquire:
+   for value in [[],['bad'],'',0,False]:
+    with self.assertRaisesRegex(ValueError,'must be an object'):calls.run_call({},USER,{'callInput':value})
+   acquire.assert_not_called()
  def test_new_camel_case_and_existing_preserved(self):
   for desc,expected in [('Customer shipping address','customerShippingAddress'),('SQL Name','sqlName'),('AlreadyCamelCase','alreadyCamelCase'),('123 example','field123Example')]:
    obj=calls.RecordObject({'fieldDesc':desc,'sqlName':''},True);validateFieldMeta(obj);self.assertEqual(obj['sqlName'],expected)

@@ -228,3 +228,12 @@ Final results: `validation/schema-maintenance-tests.log` records 35 passing focu
 ## Details content-frame navigation
 
 `validation/details-content-selector.log` passes the extended Chromium editor regression: header/tab choices come from the container metadata, switching re-scopes child fields, unsaved edits block switching without losing values, saved grid/pixel positions survive refresh, nested child saves retain GUI return, and returning to GUI uses the frame selected in Details. The isolated two-screen fixture and disposable account were removed. The updated help screenshot shows the new selector. JavaScript syntax checks and source diff checks passed.
+
+
+## Setup keys / MD01 Notes
+
+`validation/setup-keys-ui.log` passes the UI-only parent/child flow: saved SQL name is required, cancelling adds no fields, review precedes creation, parent segments are copied with the requested child size, A001 and MD01 are created, repeated setup preserves existing fields, and Update schema/Build interface produce working editors and browsers. Both records were reopened after a full page reload, and independent SQL reads confirmed primary keys and multiline TEXT values. All owned fixtures/accounts were removed.
+
+`validation/setup-keys-regression.log` passes 120 targeted tests spanning schema compilation, both SQL writers, native MD binding, backend calls, browser queries/columns, save lifecycles, authentication, permissions and toolbar links. `validation/setup-keys-final-recheck.log` passes all nine focused tests after the final input-shape and key-plan refinements. The MD SQL test checks whitespace, optimistic version conflicts and unchanged legacy snapshot arrays. `validation/setup-keys-editor-links.log` verifies generated Edit/default actions; the generator now fills their missing direct links while Create remains class-based. The three retained earlier examples were repaired without changing their business rows or layouts. Java source was not changed; MD-prefix exclusion is gap G25.
+
+`validation/setup-keys-md-query.log` additionally passes 28 MD/query-adapter/browser-filter tests. Native MD query projections preserve SQL NULL behavior and work with text filters on record-backed tables; non-MD native query bindings retain their existing adapter requirement.

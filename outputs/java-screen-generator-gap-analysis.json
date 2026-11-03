@@ -404,6 +404,21 @@
         "erp/backend_calls.py",
         "references/bdk-generators/AZJCALLS.BBR"
       ]
+    },
+    {
+      "id": "G25",
+      "area": "App-only MD field namespace",
+      "status": "planned",
+      "priority": "P1",
+      "java": "Existing Java ERP and generators do not yet explicitly exclude MD-prefixed fields.",
+      "current": "Setup keys creates MD01, SQL notes, semantic CT / native TEXT for the web app. No Java source conversion performed.",
+      "metadata": "AZ1002 field IDs beginning MD; native SQL columns remain app-owned.",
+      "acceptance": "Update Java ERP dictionary readers, DbFixFields and bean/screen/browser/lookup emitters to ignore all fields whose field ID starts with MD. Do not create Java fields, controls or DDL from them. Preserve the native app columns and data. Add regressions before deploying Java changes.",
+      "evidence": [
+        "erp/table_keys.py",
+        "erp/schema_authoring.py",
+        "erp/dictionary_schema.py"
+      ]
     }
   ],
   "inventory": "java-screen-gap-inventory.json",

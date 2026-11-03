@@ -143,6 +143,16 @@ The [narrated UI walkthrough](videos/create-native-table.mp4) creates the retain
 
 The reduced [Customer/Bill-to examples](CUSTOMER_BILLTO_SCHEMA_VALIDATION.md) also remain available as **Validation customer** and **Validation customer billto** under Design and administration.
 
+### Set up standard keys and fields
+
+On a saved Table form, **Setup keys** replaces **Trace**. It requires a saved SQL name and Studio access. Save your table edits first.
+
+For a table without keys, enter the **new key segment size** (a whole number from 1 to 255) and choose **Top-level** or **Child**. For a child, use **Choose parent…** to select its parent from the standard table lookup. The tool copies the parent’s C segments, then adds one child segment of the size entered. Key starts are cumulative, beginning at 1. Parent segments must be character fields with matching SQL and Java key widths.
+
+Choose **Review keys**, inspect the proposed fields, then **Create fields**. Cancel writes nothing. Setup adds `C000` onward, **A001 Description** (90-character VARCHAR, semantic type CA) when missing, and **MD01 Notes** (`notes`, semantic type CT, SQL TEXT) when missing. New key/description SQL names are based on the saved table SQL name. Existing C keys and standard fields are preserved; already-keyed tables offer only missing standard fields. Occupied/conflicting field IDs or SQL names require explicit correction rather than replacement. System metadata tables use their explicit schema migrations.
+
+This saves AZ1002 field metadata and the new table’s key count/length. Use **Update schema** afterward to apply the native SQL columns/key, then **Build interface** to include the fields in the generated browser/editor. Notes is a multiline control and is stored directly in its native TEXT column. MD01 is marked non-Java; the broader Java ERP exclusion for all `MD*` fields is tracked as gap G25 and has not been converted in Java source.
+
 To add a field to an existing registered table, create and save its dictionary field, select the table and run **Update schema**, then add the control using the GUI editor's **Fields** palette or run **Build interface** to append missing controls. Safe non-key widening and default-only changes are supported. Renames, narrowing, key/constraint changes, existing-table character-set changes, arbitrary foreign keys and required-column backfills require an explicit migration. Related-table fields still need valid read-chain metadata.
 
 Java DbFixFields uses the same effective widths and numeric precision rule, including CT/TEXT. The web SQL name omits Java's `ap` prefix. The included Java output is an isolated feasibility probe, not a replacement for the production BrBean/BrFrame generator. See [validation](VALIDATION.md) for the measured comparison.

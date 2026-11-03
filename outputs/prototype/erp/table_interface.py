@@ -46,7 +46,10 @@ def generate(table):
    # Java-compatible frame class and shared Create/Edit toolbar metadata.
    cls='EDIT'+cid
    put('AZ1036',cls.ljust(60),{1:'Create / edit '+title,2:table[:2],3:table[2:],4:'MASTER',15:'edit'+cid+'.java'})
-   for number,label,create in [(1,'Edit record',False),(2,'Create record',True),(99,'Edit record',False)]:put('AZ1312',cid+str(number).zfill(2),{1:label,2:label,9:cls,90:'TOOLBAR'},{0:number,8:int(create),9:int(create),10:1})
+   for number,label,create in [(1,'Edit record',False),(2,'Create record',True),(99,'Edit record',False)]:
+    tool=put('AZ1312',cid+str(number).zfill(2),{1:label,2:label,9:cls,90:'TOOLBAR'},{0:number,8:int(create),9:int(create),10:1})
+    if not create and tool['strings'][9].strip()==cls and not any(tool['strings'][i].strip() for i in [3,16,17]) and not float(tool['numbers'][8] or 0):
+     q.execute('INSERT IGNORE INTO toolbar_frame_targets(toolbar_key,frame_id,tab_id,legacy_class,origin,container_module,container_table,container_id) VALUES(%s,%s,NULL,%s,%s,%s,%s,%s)',[tool['key_text'],cid,cls,'native_generator',table[:2],int(table[2:]),'MASTER'])
    standards={r['strings'][13].strip():r['key_text'].strip() for r in m.records('AZ1063')}
    for i,(label,routine) in enumerate([('New','ADD_RECORD'),('Save','SAVE_RECORD'),('Abandon changes','ABORT_EDIT')],1):put('AZ1339',cid+str(i*1000).zfill(6),{1:label,2:label,11:'TOOLBN',13:standards.get(routine,''),14:routine},{0:(i-1)*130,2:120,3:28})
    q.execute('UPDATE sql_dictionary_tables SET editor=%s WHERE table_id=%s',[cid,table])

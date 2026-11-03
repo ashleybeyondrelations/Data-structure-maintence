@@ -1,0 +1,14 @@
+test_setup_review_parent_child_preservation_and_native_notes (test_table_keys.SetupKeysTests.test_setup_review_parent_child_preservation_and_native_notes) ... ok
+test_sql_name_must_be_saved_and_nonblank (test_table_keys.SetupKeysTests.test_sql_name_must_be_saved_and_nonblank) ... ok
+test_real_sql_notes_write_read_version_and_legacy_snapshot_preservation (test_md_native_binding.MdNativeBindingTests.test_real_sql_notes_write_read_version_and_legacy_snapshot_preservation) ... ok
+test_invalid_action_input_does_not_allocate_a_context (test_backend_calls.BackendCallTests.test_invalid_action_input_does_not_allocate_a_context) ... ok
+test_missing_method_does_not_evaluate_or_change_state (test_backend_calls.BackendCallTests.test_missing_method_does_not_evaluate_or_change_state) ... ok
+test_missing_or_outside_code_is_ignored (test_backend_calls.BackendCallTests.test_missing_or_outside_code_is_ignored) ... ok
+test_new_camel_case_and_existing_preserved (test_backend_calls.BackendCallTests.test_new_camel_case_and_existing_preserved) ... ok
+test_new_code_file_and_class_are_discovered_without_generation (test_backend_calls.BackendCallTests.test_new_code_file_and_class_are_discovered_without_generation) ... ok
+test_real_metadata_dispatch_and_generic_return (test_backend_calls.BackendCallTests.test_real_metadata_dispatch_and_generic_return) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 20.901s
+
+OK

@@ -84,7 +84,7 @@ def library():
 
 def dictionary(table):
  if not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}',table):raise ValueError('Invalid table.')
- return [{'id':r['key_text'],'label':text(r,10) or text(r,1),'control':text(r,29),'type':text(r,16),'datatype':text(r,2),'lookup':{'table':text(r,17)+text(r,18)} if text(r,18) not in ['','0000'] else None,'width':min(60,max(6,number(r,25) or number(r,22) or number(r,2) or 18)),'default':text(r,12)} for r in m.records('AZ1002',prefix=table) if re.fullmatch(r'[ACN][0-9]{3}',r['key_text'][6:])]
+ return [{'id':r['key_text'],'label':text(r,10) or text(r,1),'control':text(r,29),'type':text(r,16),'datatype':text(r,2),'lookup':{'table':text(r,17)+text(r,18)} if text(r,18) not in ['','0000'] else None,'width':min(60,max(6,number(r,25) or number(r,22) or number(r,2) or 18)),'default':text(r,12)} for r in m.records('AZ1002',prefix=table) if re.fullmatch(r'(?:[ACN][0-9]{3}|MD[0-9]{2})',r['key_text'][6:])]
 
 def num(value,low=0,high=5000):
  if type(value) not in [int,float] or not low<=value<=high:raise ValueError('Control positions and sizes must be within the design canvas limits.')

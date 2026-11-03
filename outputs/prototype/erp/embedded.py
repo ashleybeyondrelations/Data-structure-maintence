@@ -9,7 +9,7 @@ from .positioning import object_position
 
 class Unavailable(ValueError):pass
 TABLE=re.compile(r'[A-Z][A-Z0-9][0-9]{4}')
-FIELD=re.compile(r'[ACN][0-9]{3}')
+FIELD=re.compile(r'(?:[ACN][0-9]{3}|MD[0-9]{2})')
 
 def definitions(objects):
  return [{'id':r['key_text'],'screen':r['key_text'][:12],'table':text(r,10)+text(r,11),'browser':text(r,10)+text(r,11)+(text(r,12) or 'MASTER'),'title':text(r,3) or text(r,1) or 'Related records','defaultCommand':text(r,13),'editScreen':((text(r,10)+text(r,11)+text(r,14)) if text(r,14) and len(text(r,14))<=6 else text(r,14)),'hidden':bool(number(r,20)),'geometry':{**object_position(r),'width':max(320,number(r,1)*8),'height':max(240,number(r,3)*19)},'provenance':'AZ1633'} for r in objects if number(r,5)]

@@ -30,6 +30,7 @@ finally:
  if not success:
   # Cleanup is limited to this run's initially absent demo IDs. No creation bypasses the UI.
   with connect() as db,db.cursor() as q:
+   q.execute('DELETE FROM toolbar_target_provenance WHERE toolbar_key LIKE %s',[TABLE+'%']);q.execute('DELETE FROM toolbar_frame_targets WHERE toolbar_key LIKE %s',[TABLE+'%'])
    q.execute('DELETE FROM app_menu_nodes WHERE node_id=%s',['APP:TABLE:'+TABLE])
    for name in ['sql_dictionary_reference_parts','sql_dictionary_choices','sql_dictionary_rules','sql_dictionary_key_parts','sql_dictionary_keys','sql_dictionary_fields','sql_dictionary_technical_columns','sql_dictionary_tables']:
     cols={r['COLUMN_NAME'] for r in query('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s',[name])}
