@@ -1,0 +1,107 @@
+{
+  "scopeNotes": [
+    "Active means nonignored controls referenced by visible container headers or nonignored tab definitions; not a proof of menu reachability or feature/security access.",
+    "Parser acceptance is syntax coverage only, not proof that every expression/method executes in web.",
+    "Reference production metadata is read-only; current app reflects previous migrations."
+  ],
+  "currentAll": {
+    "fields": 52100,
+    "hookParameterShapes": {
+      "beans only": 417,
+      "UI/frame/event context": 162,
+      "expressions/scalars/arrays": 304,
+      "no arguments": 172
+    },
+    "defaultOccurrences": 3931,
+    "uniqueDefaults": 857,
+    "defaultsWithCallSyntax": 1172,
+    "uniqueDefaultsWithCallSyntax": 284,
+    "defaultsOutsideWebParser": 933,
+    "uniqueDefaultsOutsideWebParser": 248,
+    "hookOccurrences": 1055,
+    "uniqueHookClasses": 94,
+    "unresolvedHookClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ",
+      "SCREEN_CODE MF4302A003OF"
+    ],
+    "unresolvedInProductionClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ",
+      "VALIDATE_FIELD_META",
+      "SCREEN_CODE MF4302A003OF"
+    ]
+  },
+  "currentReferencedNonignored": {
+    "fields": 51235,
+    "hookParameterShapes": {
+      "beans only": 417,
+      "UI/frame/event context": 162,
+      "expressions/scalars/arrays": 304,
+      "no arguments": 171
+    },
+    "defaultOccurrences": 3931,
+    "uniqueDefaults": 857,
+    "defaultsWithCallSyntax": 1172,
+    "uniqueDefaultsWithCallSyntax": 284,
+    "defaultsOutsideWebParser": 933,
+    "uniqueDefaultsOutsideWebParser": 248,
+    "hookOccurrences": 1054,
+    "uniqueHookClasses": 94,
+    "unresolvedHookClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ",
+      "SCREEN_CODE MF4302A003OF"
+    ],
+    "unresolvedInProductionClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ",
+      "VALIDATE_FIELD_META",
+      "SCREEN_CODE MF4302A003OF"
+    ]
+  },
+  "productionAll": {
+    "fields": 29922,
+    "hookParameterShapes": {
+      "beans only": 122,
+      "UI/frame/event context": 25,
+      "expressions/scalars/arrays": 72,
+      "no arguments": 59
+    },
+    "defaultOccurrences": 1229,
+    "uniqueDefaults": 432,
+    "defaultsWithCallSyntax": 253,
+    "uniqueDefaultsWithCallSyntax": 111,
+    "defaultsOutsideWebParser": 230,
+    "uniqueDefaultsOutsideWebParser": 96,
+    "hookOccurrences": 278,
+    "uniqueHookClasses": 52,
+    "unresolvedHookClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ"
+    ],
+    "unresolvedInProductionClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ"
+    ]
+  },
+  "productionNonignored": {
+    "fields": 29853,
+    "hookParameterShapes": {
+      "beans only": 122,
+      "UI/frame/event context": 25,
+      "expressions/scalars/arrays": 72,
+      "no arguments": 59
+    },
+    "defaultOccurrences": 1229,
+    "uniqueDefaults": 432,
+    "defaultsWithCallSyntax": 253,
+    "uniqueDefaultsWithCallSyntax": 111,
+    "defaultsOutsideWebParser": 230,
+    "uniqueDefaultsOutsideWebParser": 96,
+    "hookOccurrences": 278,
+    "uniqueHookClasses": 52,
+    "unresolvedHookClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ"
+    ],
+    "unresolvedInProductionClasses": [
+      "AP_UTILITIES COMBINE_AS_CSZ"
+    ]
+  },
+  "existingClasses": 1974,
+  "productionClasses": 2842
+}

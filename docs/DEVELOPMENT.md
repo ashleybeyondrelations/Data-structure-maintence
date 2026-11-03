@@ -149,3 +149,29 @@ Methods receive mutable dictionary objects keyed by SQL column name, with server
 The browser queues focus calls, waits for evaluation first, merges only fields unchanged since dispatch, and makes record commands wait for pending calls. It updates controls in place to retain focus. No hook runs in the unauthenticated login renderer.
 
 To add a call: (1) add a module under `backend_methods/` with a public function or class/static method; (2) create an AZ1036 class record and set Backend code path and Backend method; (3) set the screen-field's Java After Class reference to that record and After Parameters to the required SQL object names; (4) reopen the screen and blur the control. The dispatcher derives the objects from the authorized record context, not from arbitrary JSON supplied by the client.
+
+## Shared Java/backend calls: feasibility audit
+
+Read-only audit against current native metadata and `beycube_reference_20261102`, plus the BDK generators and supplied Java source. Reproduce with `tools/audit_shared_calls.py`; full inventory is `validation/shared-call-inventory.json`. No calls/defaults were converted during this assessment.
+
+| Inventory | Current nonignored controls referenced by container headers/tabs | Production reference, nonignored controls |
+| --- | ---: | ---: |
+| Controls | 51,235 | 29,853 |
+| Fields with Java defaults | 3,931 | 1,229 |
+| Distinct default expressions | 857 | 432 |
+| Default occurrences with call syntax | 1,172 | 253 |
+| Distinct defaults with call syntax | 284 | 111 |
+| Before/after hook uses | 1,054 | 278 |
+| Distinct hook class references | 94 | 52 |
+
+The current metadata is a broader collection than the production snapshot, not a like-for-like version difference. Container references do not prove menu reachability or user/feature visibility. Call syntax includes ordinary Java helpers/getters, nested calls and constructors: these figures are not counts of new class records or Python implementations. Syntax parsing alone is not a behavioral compatibility test.
+
+Existing hooks already resolve AZ1036: AZJFRM4C passes class IDs and parameters to AZJCALLS; that generator emits Java class/method calls, respecting static methods and defaulting missing method names to `main`. Keep those records and add backend implementations to the same identities. One registration is reusable across fields; do not create one class per field. Resolve aliases/overloads before generating new registrations. Production has one dangling hook class reference, AP_UTILITIES COMBINE_AS_CSZ, used four times.
+
+Defaults differ: AZJAVA46 reads AZ1333 A045 and rewrites the `nrhs` shorthand; AZJFRM30 emits the expression directly as `TABLE.FIELD = expression`. Supporting a new `call(...)` form requires generator/runtime handling, type-safe return assignment and regeneration/compilation of affected Java frames. Existing valid Java expressions need not be rewritten: extend the web's bounded expression interpreter to resolve registered Java method targets to their backend equivalents, while retaining legacy syntax. Keep `call(...)` optional for newly authored metadata. Translate SQL object names to Java bean variables through the dictionary, rather than rewriting every parameter string by hand.
+
+The main work is semantic compatibility, not record creation. Current hook uses include 417 bean-only parameter lists, 171 empty lists, 304 scalar/expression/array lists and 162 frame/event/feature-cache lists. The production subset has 122, 59, 72 and 25 respectively. Current web dispatch supports whole SQL objects only. Further phases need typed scalar/field arguments, result types, overloads and adapters for session/features, old/new bean values and UI dependencies. For example, Java getShipMethodFromNewCustomer reads ship-to data, compares saved bean values and mutates several properties; OrderRelatedUpdates.dfq reads and updates a feature cache. These are not direct text substitutions.
+
+Defaults returning a value and routines mutating objects must be separate invocation contracts. The current validateFieldMeta mutates azField; it is not a scalar-returning default suitable for direct assignment. Default reevaluation must also preserve overwrite/empty-value rules and avoid repeated side effects or loops. Web outputs currently require editable screen bindings; wider object mutation needs an explicit save/context design.
+
+Recommended sequence: retain current Java syntax and class IDs; produce deduplicated proposed registrations without mutation; extend typed parameter/result support; pilot one scalar default and one mutating hook in both runtimes; then add backend logic by workflow. Registry population and straightforward substitutions are automatable. Full pricing/order/process behavior is a substantial staged port, not a bulk metadata conversion. Effort estimates should follow the dual-runtime pilot rather than assume every call is equivalent.
