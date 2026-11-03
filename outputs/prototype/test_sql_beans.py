@@ -94,7 +94,7 @@ class SQLBeanTests(unittest.TestCase):
   p=beans.definition(self.table);self.assertIsNone(p['auto'])
   a=self.save('',{'C000':'P1','C001':'1','A001':'Child one'});b=self.save('',{'C000':'P2','C001':'1','A001':'Other parent'})
   self.assertNotEqual(a['key'],b['key']);self.assertEqual(beans.value(beans.read(p,a['key']),p['fields']['C001']),'1')
- def test_self_reference_uses_converted_sql_identity_and_rejects_missing_parent(self):
+ def test_self_reference_maps_identity_and_keeps_physical_constraint(self):
   self.fields[0]=dictionary(self.table,'C000','id','C5',width=20)
   self.fields[2]['strings'][17:19]=['ZZ','9901']
 
@@ -106,8 +106,20 @@ class SQLBeanTests(unittest.TestCase):
   child=self.save('',{'A001':'Child','A002':'0000010'})
   self.assertEqual(query('SELECT parentId FROM '+native.ident(self.name)+' WHERE id=%s',(child['key'],))[0]['parentId'],1)
   before=query('SELECT COUNT(*) n FROM '+native.ident(self.name))[0]['n']
-  with self.assertRaises(ValueError):self.save('',{'A001':'Invalid','A002':'999999'})
+  with self.assertRaises(beans.pymysql.IntegrityError):self.save('',{'A001':'Unresolved parent','A002':'999999'})
   self.assertEqual(query('SELECT COUNT(*) n FROM '+native.ident(self.name))[0]['n'],before)
+ def test_unresolved_text_reference_is_saved_without_global_validation(self):
+  self.fields[2]['strings'][17:19]=['ZZ','9902']
+  with patch.object(beans,'find_reference',side_effect=AssertionError('Shared writer must not validate text references.')):
+   saved=self.save('',{'C000':'ORPHAN','A001':'Unresolved reference','A002':'MASTER'})
+  row=beans.read(beans.definition(self.table),saved['key'])
+  self.assertEqual(beans.value(row,beans.definition(self.table)['fields']['A002']),'MASTER')
+ def test_unresolved_numeric_reference_preserves_sql_value_without_constraint(self):
+  self.fields[2]=dictionary(self.table,'A002','referenceId','C5',width=20)
+  self.fields[2]['strings'][17:19]=['ZZ','9902']
+  with patch.object(beans,'find_reference',side_effect=ValueError('No matching parent')):
+   saved=self.save('',{'C000':'NUMERIC','A001':'Unresolved numeric reference','A002':'999999'})
+  self.assertEqual(query('SELECT referenceId FROM '+native.ident(self.name)+' WHERE __legacy_key=%s',[saved['key']])[0]['referenceId'],999999)
  def frame_fixture(self):
   from test_frames import field
   plan=beans.definition(self.table);fields=[]

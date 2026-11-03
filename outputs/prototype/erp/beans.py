@@ -145,31 +145,20 @@ def physical_values(plan,record,changed,q):
    if any(v=='' for v in vals):
     if code in mapping and code not in plan['keys']:result[mapping[code]]=None
     continue
-   target_plan,target_row=find_reference(target,vals,q)
-   tm=target_plan['migration']
+   # Resolve known legacy-to-SQL identities when available. Missing foreign
+   # records are allowed here; only explicit table Save code validates them.
+   try:target_plan,target_row=find_reference(target,vals,q)
+   except native.Conflict:raise
+   except ValueError:target_plan=None
+   tm=target_plan['migration'] if target_plan else None
    if tm:
     q.execute('SELECT * FROM '+native.ident(tm['backing_table'])+' WHERE __legacy_hash=%s',(target_row['key_hash'],));converted=q.fetchone()
-    if not converted:raise ValueError('The referenced SQL key mapping is missing.')
-    for src,keycode in zip(codes,target_plan['keys']):
-     if src in mapping:result[mapping[src]]=converted[tm['column_map'][keycode]]
-    continue
+    if converted:
+     for src,keycode in zip(codes,target_plan['keys']):
+      if src in mapping:result[mapping[src]]=converted[tm['column_map'][keycode]]
+     continue
   if name not in result:result[name]=int(v) if typ in ['bigint','int','smallint','tinyint','mediumint'] else v
  return result
-
-def validate_references(plan,record,changed,q,system_fields=()):
- for code,f in plan['fields'].items():
-  if code in system_fields:continue
-  ds=f['dictionary']['strings'];target=''.join(s.strip() for s in ds[17:19])
-  if not re.fullmatch(r'[A-Z][A-Z0-9]\d{4}',target) or target==plan['table'] and code in plan['keys'] or retired_relationship(f['key']):continue
-  codes=[s.strip() for s in ds[20:24] if s.strip()]+[code]
-  if not set(codes)&changed:continue
-  if any(c not in plan['fields'] for c in codes):raise ValueError('Reference key metadata is incomplete for '+f['label'])
-  vals=[value(record,plan['fields'][c]) for c in codes]
-  if any(v=='' for v in vals):continue
-  if native.table_definition(target):
-   rkey=vals[0] if len(vals)==1 else json.dumps(vals,separators=(',',':'))
-   if not native.get(target,rkey):raise ValueError('The referenced '+target+' record does not exist.')
-  else:find_reference(target,vals,q)
 
 def write(plan,key,values,expected,q,context=None,system_fields=()):
  """Write a bean inside the caller's transaction; changed columns only."""
@@ -221,7 +210,6 @@ def write(plan,key,values,expected,q,context=None,system_fields=()):
   if q.fetchone():raise native.Conflict('A record with this key already exists.')
  # Keep A000's full-key mirror coherent if the dictionary declares one.
  if 'A000' in plan['fields'] and not current:record['strings'][0]=key
- validate_references(plan,record,changed,q,system_fields)
  physical=physical_values(plan,record,changed,q);reg=plan['migration']
  if reg:
   if not current:

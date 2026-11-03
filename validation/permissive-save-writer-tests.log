@@ -1,0 +1,29 @@
+test_native_beans_are_cached_across_requests_and_invalidated_by_metadata (test_sql_beans.CompiledFrameTests.test_native_beans_are_cached_across_requests_and_invalidated_by_metadata) ... ok
+test_unchanged_metadata_skips_container_assembly (test_sql_beans.CompiledFrameTests.test_unchanged_metadata_skips_container_assembly) ... ok
+test_auto_increment_allocates_only_at_save_and_syncs_projection (test_sql_beans.SQLBeanTests.test_auto_increment_allocates_only_at_save_and_syncs_projection) ... ok
+test_cached_plan_rebuilds_only_on_metadata_change (test_sql_beans.SQLBeanTests.test_cached_plan_rebuilds_only_on_metadata_change) ... ok
+test_create_update_conflict_and_untouched_slots (test_sql_beans.SQLBeanTests.test_create_update_conflict_and_untouched_slots) ... ok
+test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata (test_sql_beans.SQLBeanTests.test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata) ... ok
+test_invalid_value_and_transaction_failure_preserve_row (test_sql_beans.SQLBeanTests.test_invalid_value_and_transaction_failure_preserve_row) ... ok
+test_java_save_hook_blocks_partial_write (test_sql_beans.SQLBeanTests.test_java_save_hook_blocks_partial_write) ... ok
+test_multipart_numeric_component_is_not_an_allocator (test_sql_beans.SQLBeanTests.test_multipart_numeric_component_is_not_an_allocator) ... ok
+test_self_reference_maps_identity_and_keeps_physical_constraint (test_sql_beans.SQLBeanTests.test_self_reference_maps_identity_and_keeps_physical_constraint) ... ok
+test_unresolved_numeric_reference_preserves_sql_value_without_constraint (test_sql_beans.SQLBeanTests.test_unresolved_numeric_reference_preserves_sql_value_without_constraint) ... ok
+test_unresolved_text_reference_is_saved_without_global_validation (test_sql_beans.SQLBeanTests.test_unresolved_text_reference_is_saved_without_global_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.263s
+
+OK
+
+Incomplete-key/codec checks:
+test_bean_keeps_identity_when_scrollbox_is_absent (test_incomplete_keys.IncompleteKeyTests.test_bean_keeps_identity_when_scrollbox_is_absent) ... ok
+test_direct_sql_insert_derives_opaque_key_and_rolls_back (test_incomplete_keys.IncompleteKeyTests.test_direct_sql_insert_derives_opaque_key_and_rolls_back) ... ok
+test_opaque_id_and_dictionary_are_restored (test_incomplete_keys.IncompleteKeyTests.test_opaque_id_and_dictionary_are_restored) ... ok
+test_registrar_keeps_screen_identity_on_blank_optional_reference (test_incomplete_keys.IncompleteKeyTests.test_registrar_keeps_screen_identity_on_blank_optional_reference) ... ok
+test_storage_rejects_explicit_null_identity_before_writing (test_incomplete_keys.IncompleteKeyTests.test_storage_rejects_explicit_null_identity_before_writing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.742s
+
+OK
