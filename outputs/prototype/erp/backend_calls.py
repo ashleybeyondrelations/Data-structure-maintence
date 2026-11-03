@@ -317,11 +317,11 @@ def toolbar_call(route,launch,user):
  try:
   with call_context.activate(execution):
    frames.run(frame,user,key,event='open')
-   try:execution.expression(launch['action']['callExpression'],'toolbar')
-   except SkipCall:pass
+   try:value=execution.expression(launch['action']['callExpression'],'toolbar')
+   except SkipCall:value=MISSING
   # A browser action has no unsaved editor: its explicit invocation persists the selected row.
   if state['patch']:
    if not key:raise ValueError('Select an existing record before applying this action.')
    execution.related[table]={fk[6:]:v for fk,v in state['patch'].items()}
-  execution.flush_related();return {'called':execution.called,'saved':bool(execution.changes),'metadataChanged':m.epoch()!=frame['metadataVersion']}
+  execution.flush_related();return {'called':execution.called,'saved':bool(execution.changes),'metadataChanged':m.epoch()!=frame['metadataVersion'],**({'value':value} if value is not MISSING else {})}
  finally:call_context.discard(user,token)

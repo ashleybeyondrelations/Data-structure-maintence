@@ -183,7 +183,7 @@ def plan(table,spec=None):
   if name_ not in existing:
    if spec['adapter']=='record' and c.get('field') in spec.get('newFields',[]):
     binding=c['binding'];snapshot='_bdk_'+binding['kind'];path='$['+str(binding['index'])+']'
-    populated=query('SELECT 1 FROM '+ident(name)+' WHERE JSON_UNQUOTE(JSON_EXTRACT('+ident(snapshot)+',%s)) NOT IN (%s,%s,%s) LIMIT 1',[path,'','0','null']) if tables else []
+    populated=query('SELECT 1 FROM '+ident(name)+' WHERE JSON_UNQUOTE(JSON_EXTRACT('+ident(snapshot)+',%s)) NOT IN (%s,%s,%s) LIMIT 1',[path,'','0','null']) if tables and snapshot in existing else []
     if populated:blocked.append('New field '+name_+' overlaps preserved record data; explicit backfill required.');continue
    if c.get('generation'):blocked.append('Generated column migration required: '+name_)
    elif c['nullable'] or c.get('default',{}).get('kind') not in ['none',None]:steps.append('ALTER TABLE '+ident(name)+' ADD COLUMN '+ddl.column_sql(c))

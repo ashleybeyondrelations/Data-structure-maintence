@@ -1,0 +1,2 @@
+PASS: no-op, widening preserves data, narrowing blocked, missing optional column added, plain declared table created, registered method report verified.
+Disposable schema fixture removed.

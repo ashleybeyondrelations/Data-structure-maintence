@@ -1,0 +1,4 @@
+Login/menu ready.
+Tables browser ready.
+Table selected.
+PASS: real Table toolbar selected-record call runs the registered method, verifies native SQL, displays its result, and stays in the browser.
