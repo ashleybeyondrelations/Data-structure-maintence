@@ -24,9 +24,9 @@ class LookupCreateTests(unittest.TestCase):
   frame=frames.definition('AZ1018MASTER');obj=next(o for s in frame['screens'].values() for o in s['embeddedBrowsers'] if o['table']=='AZ1318')
   body={'key':PARENT,'object':obj['id']};rows=embedded.rows(frame,USER,body);self.assertEqual(rows['total'],0)
   action=next(a for a in rows['route']['frameActions'] if a.get('create') and not a.get('reason'));self.assertFalse(action['requiresSelection'])
-  plan=embedded.prepare(frame,USER,body);opened=lookup_edit.create(USER,'AZ1318',plan['scope'],action['containerKey']);target=frames.definition(opened['action']['containerKey'])
+  plan=embedded.prepare(frame,USER,body);opened=lookup_edit.create(USER,'AZ1318',plan['scope'],action['containerKey'],allocate_child=True);target=frames.definition(opened['action']['containerKey'])
   data=backend_calls.evaluate_frame(target,USER,{'key':'','values':{},'event':'new','callContext':opened['action']['callContext']})
-  self.assertEqual({k:data['values'][k] for k in plan['scope']},plan['scope']);self.assertEqual(data['recordKeys']['AZ1018'],PARENT)
+  self.assertEqual({k:data['values'][k] for k in plan['scope']},plan['scope']);self.assertEqual(data['recordKeys']['AZ1018'],PARENT);self.assertEqual(data['values']['AZ1318C003'],'100')
   for s in target['screens'].values():
    for f in s['fields']:
     if f['key'] in plan['scope']:self.assertFalse(data['controls'][f['id']]['enabled'])
@@ -34,12 +34,12 @@ class LookupCreateTests(unittest.TestCase):
   bad={**data['values'],'AZ1318C002':'MASTER'}
   with self.assertRaises(PermissionError):backend_calls.evaluate_frame(target,USER,{'key':'','values':bad,'event':'repaint','callContext':data['callContext']})
   with self.assertRaises(PermissionError):backend_calls.save_frame(target,USER,{'key':'','values':bad,'metadataToken':target['cacheToken'],'callContext':data['callContext'],'recordVersions':data['recordVersions']})
-  values={**data['values'],'AZ1318C003':'990100','AZ1318A001':'First test column','AZ1318A002':'AZ','AZ1318A003':'1018','AZ1318A004':'A001'}
+  values={**data['values'],'AZ1318A001':'First test column','AZ1318A002':'AZ','AZ1318A003':'1018','AZ1318A004':'A001'}
   saved=backend_calls.save_frame(target,USER,{'key':'','values':values,'metadataToken':target['cacheToken'],'callContext':data['callContext'],'recordVersions':data['recordVersions'],'recordKeys':data['recordKeys'],'selectedPanel':data['selectedPanel']})
   refreshed=embedded.rows(frames.definition('AZ1018MASTER'),USER,body)
   self.assertEqual(refreshed['total'],1);self.assertEqual(refreshed['rows'][0]['key'],saved['key']);self.assertTrue(saved['key'].startswith(PARENT))
  def test_cancel_only_discards_context_without_inserting(self):
-  result=lookup_edit.create(USER,'AZ1318',{'AZ1318C000':'AZ','AZ1318C001':'1018','AZ1318C002':'CRTEST'})
+  result=lookup_edit.create(USER,'AZ1318',{'AZ1318C000':'AZ','AZ1318C001':'1018','AZ1318C002':'CRTEST'},allocate_child=True)
   with self.assertRaises(PermissionError):call_context.acquire(frames.definition('AZ1318MASTER'),{**USER,'username':'OTHER_USER'},{'key':'','callContext':result['action']['callContext']})
   before=len(m.records('AZ1318',prefix=PARENT));call_context.discard(USER,result['action']['callContext']);self.assertEqual(len(m.records('AZ1318',prefix=PARENT)),before)
  def test_browser_tool_buttons_and_actions_use_shared_creation(self):
@@ -50,7 +50,7 @@ class LookupCreateTests(unittest.TestCase):
    plan=embedded.prepare(frame,USER,{'key':PARENT,'object':obj['id'],'selectedPanel':panel})
    action=next(a for a in plan['route']['frameActions'] if a.get('create') and not a.get('reason'))
    self.assertEqual(plan['scope'][table+'C002'],expected_parent)
-   result=lookup_edit.create(USER,table,plan['scope'],action['containerKey']);target=frames.definition(action['containerKey'])
+   result=lookup_edit.create(USER,table,plan['scope'],action['containerKey'],allocate_child=True);target=frames.definition(action['containerKey'])
    try:
     state=backend_calls.evaluate_frame(target,USER,{'key':'','event':'new','values':{},'callContext':result['action']['callContext']})
     self.assertEqual({k:str(state['values'][k]) for k in plan['scope']},plan['scope'])

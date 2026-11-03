@@ -197,7 +197,7 @@ class Handler(SimpleHTTPRequestHandler):
     if any(p['screen']==plan['item']['screen'] and not tab_rights(frame,user)[p['id']]['edit'] for p in frame['panels']):raise PermissionError('This tab does not permit editing child records.')
     if action.get('create'):
      if target_frame['table']!=plan['item']['table']:raise ValueError('The Create editor must edit this child table.')
-     created=lookup_edit.create(user,plan['item']['table'],plan['scope'],action['containerKey']);result={**result,**created}
+     created=lookup_edit.create(user,plan['item']['table'],plan['scope'],action['containerKey'],allocate_child=True);result={**result,**created}
     return self.reply(result)
    if path=='/api/control/options':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])

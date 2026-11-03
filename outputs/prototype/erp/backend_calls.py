@@ -274,7 +274,7 @@ def _save_current(frame,user,body,selected_records=None):
   if state['patch'] and state['key'] and state['versions'].get(frame['table'])!=(body.get('recordVersions') or {}).get(frame['table']):raise native.Conflict('The record changed since its backend call. Reopen it.')
   from .record_creation import validate_scope
   validate_scope(state,body.get('values'))
-  result=writer.save_frame(frame,user,body,selected_records,_backend_changes={**state['patch'],**state.get('createScope',{})})
+  result=writer.save_frame(frame,user,body,selected_records,_backend_changes={**state['patch'],**state.get('createScope',{})},_child_key=state.get('childKey'))
   call_context.discard(user,token);return result
 
 def save_frame(frame,user,body,selected_records=None):

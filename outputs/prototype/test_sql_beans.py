@@ -48,11 +48,11 @@ class SQLBeanTests(unittest.TestCase):
    # The related column rename is part of the fixture's declared physical schema.
    self.storage_signature=[(d['key_text'],d['strings'][2],d['strings'][3],d['strings'][17:19],d['numbers'][2:5]) for d in self.fields]
   return {'source':self.sid,'table':self.table,'sqlName':self.name,'fields':columns,'converted':converted,'nativeAutoKey':auto,'sqlLifecycleInstalled':False}
- def save(self,key,values,version=None):
+ def save(self,key,values,version=None,child_key=None):
   plan=beans.definition(self.table)
   with connect() as db,db.cursor() as q:
    db.begin()
-   try:r=beans.write(plan,key,values,version,q);db.commit();return r
+   try:r=beans.write(plan,key,values,version,q,child_key=child_key);db.commit();return r
    except BaseException:db.rollback();raise
  def test_create_update_conflict_and_untouched_slots(self):
   p=beans.definition(self.table);r=self.save('',{'C000':'NEW','A001':'First','A002':'Keep'})
@@ -120,6 +120,21 @@ class SQLBeanTests(unittest.TestCase):
   with patch.object(beans,'find_reference',side_effect=ValueError('No matching parent')):
    saved=self.save('',{'C000':'NUMERIC','A001':'Unresolved numeric reference','A002':'999999'})
   self.assertEqual(query('SELECT referenceId FROM '+native.ident(self.name)+' WHERE __legacy_key=%s',[saved['key']])[0]['referenceId'],999999)
+ def test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction(self):
+  from erp import child_keys
+  self.fields=[dictionary(self.table,'C000','parent',start=1,width=6),dictionary(self.table,'C001','item','C5',start=7,width=3),dictionary(self.table,'A001','title',width=80)]
+  self.header['numbers'][39]='10'
+  plan=beans.definition(self.table);stored=self.storage(self.sid)
+  spec={'sqlName':self.name,'columns':[{'code':code,'name':c['column'],'sqlType':c['sqlType'],'nullable':True,'label':code} for code,c in stored['fields'].items()]}
+  self.save('',{'C000':'P1','C001':'5','A001':'Existing'})
+  self.save('',{'C000':'P2','C001':'900','A001':'Other parent'})
+  with patch.object(child_keys.ds,'definition',return_value=spec):
+   a=child_keys.prepare(self.table,{self.table+'C000':'P1'});b=child_keys.prepare(self.table,{self.table+'C000':'P1'})
+   self.assertEqual(a['suggested'],'15')
+   first=self.save('',{'C000':'P1','C001':'15','A001':'First'},child_key=a)
+   second=self.save('',{'C000':'P1','C001':'15','A001':'Second'},child_key=b)
+  self.assertNotEqual(first['key'],second['key'])
+  self.assertEqual(beans.value(beans.read(plan,second['key']),plan['fields']['C001']),'25')
  def frame_fixture(self):
   from test_frames import field
   plan=beans.definition(self.table);fields=[]

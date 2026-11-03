@@ -160,7 +160,7 @@ def physical_values(plan,record,changed,q):
   if name not in result:result[name]=int(v) if typ in ['bigint','int','smallint','tinyint','mediumint'] else v
  return result
 
-def write(plan,key,values,expected,q,context=None,system_fields=()):
+def write(plan,key,values,expected,q,context=None,system_fields=(),child_key=None):
  """Write a bean inside the caller's transaction; changed columns only."""
  from .dictionary_schema import require_current,refresh
  refresh();require_current(plan['table'])
@@ -169,6 +169,9 @@ def write(plan,key,values,expected,q,context=None,system_fields=()):
  if current and (not expected or expected!=version(current)):raise native.Conflict('This record changed in another session. Reload before saving.')
  if not key and expected:raise native.Conflict('A new record cannot carry an existing version.')
  if set(values)-set(plan['fields']):raise ValueError('Unknown dictionary field.')
+ if not current and child_key:
+  from .child_keys import allocate
+  values=allocate(plan['table'],values,child_key,q)
  if context:
   values,trusted=context.before(plan,key,current,values,q);system_fields=set(system_fields)|trusted
  record=copy.deepcopy(current) if current else blank(plan);changed=set();keyvalues={}
@@ -234,7 +237,7 @@ def write(plan,key,values,expected,q,context=None,system_fields=()):
   result=context.after(plan,key,result,q)
  return result
 
-def save_frame(frame,user,body,selected_records=None,_backend_changes=None):
+def save_frame(frame,user,body,selected_records=None,_backend_changes=None,_child_key=None):
  backend_changes=_backend_changes or {}
  from . import frames,frame_commands,navigation as nav
  from . import lifecycle
@@ -265,7 +268,7 @@ def save_frame(frame,user,body,selected_records=None,_backend_changes=None):
     states=[evaluated['controls'][ff['id']] for sm in frame['screens'].values() for ff in sm['fields'] if ff['key']==fk]
     if not any(s['visible'] and s['enabled'] for s in states) and not (fk in backend_changes and v==backend_changes[fk]):raise PermissionError(f['label']+' is not editable.')
   from .row_writer import save_columns
-  result=save_columns(frame['table'],key,{**backend_changes,**{k:v for k,v in submitted.items() if bykey[k]['table']==frame['table'] and (k not in backend_changes or any(evaluated['controls'].get(f['id'],{}).get('visible') and evaluated['controls'].get(f['id'],{}).get('enabled') for f in fields if f['key']==k))}},versions.get(frame['table']),column_spec['token'],user,operation)
+  result=save_columns(frame['table'],key,{**backend_changes,**{k:v for k,v in submitted.items() if bykey[k]['table']==frame['table'] and (k not in backend_changes or any(evaluated['controls'].get(f['id'],{}).get('visible') and evaluated['controls'].get(f['id'],{}).get('enabled') for f in fields if f['key']==k))}},versions.get(frame['table']),column_spec['token'],user,operation,_child_key=_child_key)
   result.update(storage='sql',metadataChanged=column_spec.get('affectsMenus',False),records={frame['table']:{'key':result['key'],'version':result.get('record',{}).get('version')}})
   return result
  if operation!='save':raise ValueError('This table needs a configured delete lifecycle adapter.')
@@ -307,7 +310,7 @@ def save_frame(frame,user,body,selected_records=None,_backend_changes=None):
     if m.epoch()!=frame['metadataVersion']:raise native.Conflict('Metadata changed before Save. Reload the screen.')
     for table in sorted(grouped):
      plan=plans[table];rkey=key if table==frame['table'] else evaluated['recordKeys'][table]
-     results[table]=write(plan,rkey,grouped[table],versions.get(table),q,context=context)
+     results[table]=write(plan,rkey,grouped[table],versions.get(table),q,context=context,child_key=_child_key if table==frame['table'] else None)
     trace_keys=context.traceKeys
     if any(r['metadataChanged'] for r in results.values()):q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1')
     db.commit()

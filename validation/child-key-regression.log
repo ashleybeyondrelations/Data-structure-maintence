@@ -1,0 +1,75 @@
+test_concurrent_saves_recheck_suggestions_without_overwriting (test_child_keys.ChildKeyTests.test_concurrent_saves_recheck_suggestions_without_overwriting) ... ok
+test_java_interval_is_parent_scoped_without_rounding (test_child_keys.ChildKeyTests.test_java_interval_is_parent_scoped_without_rounding) ... ok
+test_only_complete_composite_c5_keys_are_eligible (test_child_keys.ChildKeyTests.test_only_complete_composite_c5_keys_are_eligible) ... ok
+test_overflow_is_reported_without_inserting_a_row (test_child_keys.ChildKeyTests.test_overflow_is_reported_without_inserting_a_row) ... ok
+test_browser_tool_buttons_and_actions_use_shared_creation (test_lookup_create.LookupCreateTests.test_browser_tool_buttons_and_actions_use_shared_creation) ... ok
+test_cancel_only_discards_context_without_inserting (test_lookup_create.LookupCreateTests.test_cancel_only_discards_context_without_inserting) ... ok
+test_create_capability_is_required (test_lookup_create.LookupCreateTests.test_create_capability_is_required) ... ok
+test_empty_browser_first_column_create_save_and_refresh (test_lookup_create.LookupCreateTests.test_empty_browser_first_column_create_save_and_refresh) ... ok
+test_native_beans_are_cached_across_requests_and_invalidated_by_metadata (test_sql_beans.CompiledFrameTests.test_native_beans_are_cached_across_requests_and_invalidated_by_metadata) ... ok
+test_unchanged_metadata_skips_container_assembly (test_sql_beans.CompiledFrameTests.test_unchanged_metadata_skips_container_assembly) ... ok
+test_auto_increment_allocates_only_at_save_and_syncs_projection (test_sql_beans.SQLBeanTests.test_auto_increment_allocates_only_at_save_and_syncs_projection) ... ok
+test_cached_plan_rebuilds_only_on_metadata_change (test_sql_beans.SQLBeanTests.test_cached_plan_rebuilds_only_on_metadata_change) ... ok
+test_create_update_conflict_and_untouched_slots (test_sql_beans.SQLBeanTests.test_create_update_conflict_and_untouched_slots) ... ok
+test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata (test_sql_beans.SQLBeanTests.test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata) ... ok
+test_invalid_value_and_transaction_failure_preserve_row (test_sql_beans.SQLBeanTests.test_invalid_value_and_transaction_failure_preserve_row) ... ok
+test_java_save_hook_blocks_partial_write (test_sql_beans.SQLBeanTests.test_java_save_hook_blocks_partial_write) ... ok
+test_multipart_numeric_component_is_not_an_allocator (test_sql_beans.SQLBeanTests.test_multipart_numeric_component_is_not_an_allocator) ... ok
+test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction (test_sql_beans.SQLBeanTests.test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction) ... ok
+test_self_reference_maps_identity_and_keeps_physical_constraint (test_sql_beans.SQLBeanTests.test_self_reference_maps_identity_and_keeps_physical_constraint) ... ok
+test_unresolved_numeric_reference_preserves_sql_value_without_constraint (test_sql_beans.SQLBeanTests.test_unresolved_numeric_reference_preserves_sql_value_without_constraint) ... ok
+test_unresolved_text_reference_is_saved_without_global_validation (test_sql_beans.SQLBeanTests.test_unresolved_text_reference_is_saved_without_global_validation) ... ok
+test_invalid_action_input_does_not_allocate_a_context (test_backend_calls.BackendCallTests.test_invalid_action_input_does_not_allocate_a_context) ... ok
+test_missing_method_does_not_evaluate_or_change_state (test_backend_calls.BackendCallTests.test_missing_method_does_not_evaluate_or_change_state) ... ok
+test_missing_or_outside_code_is_ignored (test_backend_calls.BackendCallTests.test_missing_or_outside_code_is_ignored) ... ok
+test_new_camel_case_and_existing_preserved (test_backend_calls.BackendCallTests.test_new_camel_case_and_existing_preserved) ... ok
+test_new_code_file_and_class_are_discovered_without_generation (test_backend_calls.BackendCallTests.test_new_code_file_and_class_are_discovered_without_generation) ... ok
+test_real_metadata_dispatch_and_generic_return (test_backend_calls.BackendCallTests.test_real_metadata_dispatch_and_generic_return) ... ok
+test_browser_only_child_tab_gets_layout (test_native_embedded.NativeEmbeddedTests.test_browser_only_child_tab_gets_layout) ... ok
+test_cross_parent_selection_is_rejected (test_native_embedded.NativeEmbeddedTests.test_cross_parent_selection_is_rejected) ... ok
+test_native_child_create_prefills_parent (test_native_embedded.NativeEmbeddedTests.test_native_child_create_prefills_parent) ... ok
+test_parent_scope_and_metadata_columns (test_native_embedded.NativeEmbeddedTests.test_parent_scope_and_metadata_columns) ... ok
+test_search_and_pagination_keep_parent_scope (test_native_embedded.NativeEmbeddedTests.test_search_and_pagination_keep_parent_scope) ... ok
+test_unsaved_parent_and_forged_key_are_rejected (test_native_embedded.NativeEmbeddedTests.test_unsaved_parent_and_forged_key_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 47.194s
+
+OK
+
+Final child-create/codec checks:
+test_concurrent_saves_recheck_suggestions_without_overwriting (test_child_keys.ChildKeyTests.test_concurrent_saves_recheck_suggestions_without_overwriting) ... ok
+test_java_interval_is_parent_scoped_without_rounding (test_child_keys.ChildKeyTests.test_java_interval_is_parent_scoped_without_rounding) ... ok
+test_only_complete_composite_c5_keys_are_eligible (test_child_keys.ChildKeyTests.test_only_complete_composite_c5_keys_are_eligible) ... ok
+test_overflow_is_reported_without_inserting_a_row (test_child_keys.ChildKeyTests.test_overflow_is_reported_without_inserting_a_row) ... ok
+test_parent_sql_identity_translation_is_used_for_the_scope (test_child_keys.ChildKeyTests.test_parent_sql_identity_translation_is_used_for_the_scope) ... ok
+test_browser_tool_buttons_and_actions_use_shared_creation (test_lookup_create.LookupCreateTests.test_browser_tool_buttons_and_actions_use_shared_creation) ... ok
+test_cancel_only_discards_context_without_inserting (test_lookup_create.LookupCreateTests.test_cancel_only_discards_context_without_inserting) ... ok
+test_create_capability_is_required (test_lookup_create.LookupCreateTests.test_create_capability_is_required) ... ok
+test_empty_browser_first_column_create_save_and_refresh (test_lookup_create.LookupCreateTests.test_empty_browser_first_column_create_save_and_refresh) ... ok
+test_native_beans_are_cached_across_requests_and_invalidated_by_metadata (test_sql_beans.CompiledFrameTests.test_native_beans_are_cached_across_requests_and_invalidated_by_metadata) ... ok
+test_unchanged_metadata_skips_container_assembly (test_sql_beans.CompiledFrameTests.test_unchanged_metadata_skips_container_assembly) ... ok
+test_auto_increment_allocates_only_at_save_and_syncs_projection (test_sql_beans.SQLBeanTests.test_auto_increment_allocates_only_at_save_and_syncs_projection) ... ok
+test_cached_plan_rebuilds_only_on_metadata_change (test_sql_beans.SQLBeanTests.test_cached_plan_rebuilds_only_on_metadata_change) ... ok
+test_create_update_conflict_and_untouched_slots (test_sql_beans.SQLBeanTests.test_create_update_conflict_and_untouched_slots) ... ok
+test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata (test_sql_beans.SQLBeanTests.test_frame_save_is_live_and_rejects_forged_disabled_and_stale_metadata) ... ok
+test_invalid_value_and_transaction_failure_preserve_row (test_sql_beans.SQLBeanTests.test_invalid_value_and_transaction_failure_preserve_row) ... ok
+test_java_save_hook_blocks_partial_write (test_sql_beans.SQLBeanTests.test_java_save_hook_blocks_partial_write) ... ok
+test_multipart_numeric_component_is_not_an_allocator (test_sql_beans.SQLBeanTests.test_multipart_numeric_component_is_not_an_allocator) ... ok
+test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction (test_sql_beans.SQLBeanTests.test_scoped_child_key_suggestion_is_rechecked_in_bean_transaction) ... ok
+test_self_reference_maps_identity_and_keeps_physical_constraint (test_sql_beans.SQLBeanTests.test_self_reference_maps_identity_and_keeps_physical_constraint) ... ok
+test_unresolved_numeric_reference_preserves_sql_value_without_constraint (test_sql_beans.SQLBeanTests.test_unresolved_numeric_reference_preserves_sql_value_without_constraint) ... ok
+test_unresolved_text_reference_is_saved_without_global_validation (test_sql_beans.SQLBeanTests.test_unresolved_text_reference_is_saved_without_global_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 33.854s
+
+OK
+
+Automatic first-column Save:
+test_empty_browser_first_column_create_save_and_refresh (test_lookup_create.LookupCreateTests.test_empty_browser_first_column_create_save_and_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 20.815s
+
+OK

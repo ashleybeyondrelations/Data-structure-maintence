@@ -46,7 +46,7 @@ def create_target(user,table,screen=None):
  except PermissionError as error:return {'containerKey':None,'reason':str(error)}
  return action
 
-def create(user,table,scope=None,screen=None):
+def create(user,table,scope=None,screen=None,allocate_child=False):
  """Open a blank editor; trusted preceding keys stay fixed until Save/Cancel."""
  from . import call_context
  action=create_target(user,table,screen)
@@ -54,8 +54,12 @@ def create(user,table,scope=None,screen=None):
  frame=frames.definition(action['containerKey']);scope=dict(scope or {})
  fields={f['key'] for sm in frame['screens'].values() for f in sm['fields'] if not f['ignored'] and not f['sensitive']}
  if set(scope)-fields:raise ValueError('The child editor does not expose all parent fields.')
+ from . import child_keys
+ allocation=child_keys.prepare(table,scope) if allocate_child else None
+ pending=dict(scope)
+ if allocation:pending[table+allocation['code']]=allocation['suggested']
  token,state=call_context.acquire(frame,user,{'key':''})
- state.update(createScope=scope,seededCreate=True,patch=dict(scope))
+ state.update(createScope=scope,seededCreate=True,patch=pending,childKey=allocation)
  return {'action':{**record_creation_descriptor(action), 'callContext':token},'key':''}
 
 def record_creation_descriptor(action):

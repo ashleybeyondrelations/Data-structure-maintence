@@ -13,7 +13,7 @@ def persist(q,table,values,key_values=None,operation='save'):
  else:q.execute('INSERT INTO '+ident(table)+' ('+','.join(ident(n) for n in values)+') VALUES ('+','.join(['%s']*len(values))+')',list(values.values()))
  return q.lastrowid
 
-def save_columns(table,key,values,expected_version,schema_token,user,operation='save',_transaction=None):
+def save_columns(table,key,values,expected_version,schema_token,user,operation='save',_transaction=None,_child_key=None):
  from contextlib import nullcontext
  from .native import invalidate,definition,require_access,Conflict,by_code,coerce,where_key,ident,version,key_columns,decode_key,record_key,columns_required,get
  import pymysql
@@ -51,6 +51,11 @@ def save_columns(table,key,values,expected_version,schema_token,user,operation='
     if translated:persist(q,spec['sqlName'],translated,dict(zip([c['name'] for c in key_columns(spec)],decode_key(spec,key))))
     newkey=key
    else:
+    if _child_key:
+     from .child_keys import allocate
+     values_by_code={c:translated[col['name']] for c,col in cols.items() if col['name'] in translated}
+     assigned=allocate(table,values_by_code,_child_key,q)
+     for code,value in assigned.items():translated[cols[code]['name']]=coerce(value,cols[code])
     if not spec.get('allowCreate'):raise PermissionError('Creation is not available for this table.')
     translated.update({cols[c]['name']:coerce(v,cols[c]) for c,v in spec.get('insertDefaults',{}).items()})
     translated.update({cols[c]['name']:coerce(v,cols[c]) for c,v in spec.get('onWrite',{}).items()})
