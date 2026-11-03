@@ -5,6 +5,7 @@ SQL properties have normalized rows, never a JSON schema or migration descriptor
 The metadata kernel reads its own named columns to avoid recursive compilation.
 """
 import copy,hashlib,json,re,threading
+from decimal import Decimal,InvalidOperation
 from .db import query
 LOCK=threading.RLock();STATE=None;REVISION=None;CACHE={}
 TABLES=('sql_dictionary_tables','sql_dictionary_fields','sql_dictionary_keys','sql_dictionary_key_parts','sql_dictionary_rules','sql_dictionary_choices','sql_dictionary_technical_columns','sql_dictionary_reference_parts')
@@ -161,6 +162,14 @@ def _part_name(spec,code):
  if not column:raise ValueError('SQL key references an undeclared field: '+spec['table']+code)
  return column['name']
 
+def canonical_default(sql_type,value,kind):
+ if value is None:return None
+ if kind=='literal' and re.match(r'^(?:tinyint|smallint|mediumint|int|bigint|decimal|float|double)\b',sql_type.lower()):
+  try:return Decimal(int(value) if isinstance(value,bool) else str(value))
+  except (InvalidOperation,ValueError):pass
+ return str(value)
+
+
 def plan(table,spec=None):
  """Compare every declared SQL property; never infer agreement from a journal."""
  from .native import ident,Conflict
@@ -191,7 +200,7 @@ def plan(table,spec=None):
    continue
   actual=existing[name_];default=actual['COLUMN_DEFAULT'];default_kind='expression' if default is not None and 'DEFAULT_GENERATED' in actual['EXTRA'] else 'literal' if default is not None else 'null' if actual['IS_NULLABLE']=='YES' else 'none'
   expected_default=c.get('default',{'kind':'none'})
-  if (actual['COLUMN_TYPE'].lower(),actual['IS_NULLABLE']=='YES',default_kind,str(default) if default is not None else None,ddl.extra(actual['EXTRA']),actual['CHARACTER_SET_NAME'],actual['COLLATION_NAME'],actual['GENERATION_EXPRESSION'] or '')!=(c['sqlType'].lower(),c['nullable'],expected_default['kind'],str(expected_default.get('value')) if expected_default.get('value') is not None else None,ddl.extra(c.get('extra','')),c.get('charset'),c.get('collation'),c.get('generation') or ''):blocked.append('SQL column definition changed: '+name_+'. Review a data-preserving migration.')
+  if (actual['COLUMN_TYPE'].lower(),actual['IS_NULLABLE']=='YES',default_kind,canonical_default(c['sqlType'],default,default_kind),ddl.extra(actual['EXTRA']),actual['CHARACTER_SET_NAME'],actual['COLLATION_NAME'],actual['GENERATION_EXPRESSION'] or '')!=(c['sqlType'].lower(),c['nullable'],expected_default['kind'],canonical_default(c['sqlType'],expected_default.get('value'),expected_default['kind']),ddl.extra(c.get('extra','')),c.get('charset'),c.get('collation'),c.get('generation') or ''):blocked.append('SQL column definition changed: '+name_+'. Review a data-preserving migration.')
  if set(existing)-set(wanted):blocked.append('Live columns missing from dictionary: '+', '.join(sorted(set(existing)-set(wanted))))
  actual_indexes=query('SELECT INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX,SUB_PART FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s ORDER BY INDEX_NAME,SEQ_IN_INDEX',[name]);index_groups={}
  for i in actual_indexes:index_groups.setdefault(i['INDEX_NAME'],[]).append(i)

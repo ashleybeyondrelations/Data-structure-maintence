@@ -1,0 +1,54 @@
+{
+  "dictionaryFields": [
+    [
+      "N034",
+      "sqlTypeOverride",
+      "Explicit SQL type"
+    ],
+    [
+      "N035",
+      "sqlRequired",
+      "SQL required"
+    ],
+    [
+      "N036",
+      "deriveSqlDefault",
+      "Infer SQL default"
+    ]
+  ],
+  "classes": [
+    "SCHEMA:FIELD_DEFAULTS",
+    "SCHEMA:FIELD_TYPE_OVERRIDE",
+    "SCHEMA:FIELD_VALIDATE",
+    "SCHEMA:TABLE_DEFAULTS",
+    "SCHEMA:TABLE_VALIDATE",
+    "DATA_MAINTENANCE:GENERATE_INTERFACE"
+  ],
+  "groups": {
+    "AZ1001": [
+      "SDEFIN",
+      "SBEHAV",
+      "SSTYLE"
+    ],
+    "AZ1002": [
+      "SDEFIN",
+      "SBEHAV",
+      "SSTYLE"
+    ]
+  },
+  "schemaDDL": [],
+  "tableDictionaryFields": [
+    [
+      "A090",
+      "sqlCharacterSet",
+      "SQL character set",
+      32
+    ],
+    [
+      "A091",
+      "sqlCollation",
+      "SQL collation",
+      64
+    ]
+  ]
+}

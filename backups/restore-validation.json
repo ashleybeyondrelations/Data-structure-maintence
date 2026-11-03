@@ -1,9 +1,9 @@
 {
   "passed": true,
-  "snapshot": "bdk-20261102T115655Z.sql.gz",
-  "sha256": "69f2ee841336a770b50f3587a5b69c423eff850a64560f20ebdfa25ad3bf3cbb",
-  "tables": 991,
-  "totalRows": 375788,
+  "snapshot": "bdk-20261103T060547Z.sql.gz",
+  "sha256": "423df2e6ab0c9c02fa0ed8b3a6de6946b71a7969a059c94625e361817be5919e",
+  "tables": 994,
+  "totalRows": 377866,
   "views": 0,
   "databases": [
     "bdk",
@@ -19,8 +19,8 @@
       "rows": 19
     },
     "aaApplicationTrace": {
-      "checksum": 2620352554,
-      "rows": 1
+      "checksum": 1823025723,
+      "rows": 156
     },
     "aaAssociationType": {
       "checksum": 0,
@@ -535,8 +535,8 @@
       "rows": 0
     },
     "app_menu_nodes": {
-      "checksum": 2456147472,
-      "rows": 2165
+      "checksum": 325859174,
+      "rows": 2168
     },
     "arAppliedTechniqueChanges": {
       "checksum": 0,
@@ -879,8 +879,8 @@
       "rows": 8
     },
     "azBrowser": {
-      "checksum": 3266034569,
-      "rows": 1766
+      "checksum": 1516551983,
+      "rows": 1769
     },
     "azBrowserAction": {
       "checksum": 1068328666,
@@ -895,8 +895,8 @@
       "rows": 13
     },
     "azBrowserColumn": {
-      "checksum": 3058324556,
-      "rows": 18532
+      "checksum": 1519172709,
+      "rows": 18549
     },
     "azBrowserFooter": {
       "checksum": 3484612417,
@@ -951,8 +951,8 @@
       "rows": 0
     },
     "azField": {
-      "checksum": 2887854136,
-      "rows": 50171
+      "checksum": 1630884602,
+      "rows": 50208
     },
     "azFieldCode": {
       "checksum": 3567058050,
@@ -1023,8 +1023,8 @@
       "rows": 136
     },
     "azIndex": {
-      "checksum": 1051024888,
-      "rows": 6234
+      "checksum": 2736652495,
+      "rows": 6236
     },
     "azIndexRule": {
       "checksum": 745807003,
@@ -1051,8 +1051,8 @@
       "rows": 22
     },
     "azJavaClass": {
-      "checksum": 175282640,
-      "rows": 1107
+      "checksum": 504848954,
+      "rows": 1984
     },
     "azJavaClassFeatures": {
       "checksum": 0,
@@ -1067,8 +1067,8 @@
       "rows": 0
     },
     "azJavaFrame": {
-      "checksum": 1299514400,
-      "rows": 3279
+      "checksum": 531510771,
+      "rows": 3285
     },
     "azJavaMethod": {
       "checksum": 0,
@@ -1095,16 +1095,16 @@
       "rows": 3
     },
     "azLookup": {
-      "checksum": 1048944951,
-      "rows": 1438
+      "checksum": 3596820857,
+      "rows": 1440
     },
     "azLookupCode": {
       "checksum": 718436894,
       "rows": 27
     },
     "azLookupColumn": {
-      "checksum": 962255678,
-      "rows": 8481
+      "checksum": 2263859450,
+      "rows": 8487
     },
     "azMapDetail": {
       "checksum": 0,
@@ -1195,16 +1195,16 @@
       "rows": 608
     },
     "azScreenField": {
-      "checksum": 1718318955,
-      "rows": 51253
+      "checksum": 1277082942,
+      "rows": 52285
     },
     "azScreenForm": {
-      "checksum": 3884123043,
-      "rows": 4178
+      "checksum": 1820522478,
+      "rows": 4208
     },
     "azScreenObject": {
-      "checksum": 1290338030,
-      "rows": 16853
+      "checksum": 3395392008,
+      "rows": 16856
     },
     "azScreenStyle": {
       "checksum": 2485558473,
@@ -1275,12 +1275,12 @@
       "rows": 133
     },
     "azTabControl": {
-      "checksum": 3411237922,
-      "rows": 2801
+      "checksum": 642224134,
+      "rows": 2859
     },
     "azTable": {
-      "checksum": 2040652120,
-      "rows": 2085
+      "checksum": 1661292740,
+      "rows": 2088
     },
     "azTableAttachments": {
       "checksum": 3686060311,
@@ -1295,16 +1295,16 @@
       "rows": 60
     },
     "azToolButton": {
-      "checksum": 575322651,
-      "rows": 42500
+      "checksum": 3113174057,
+      "rows": 42509
     },
     "azToolbar": {
-      "checksum": 1816931916,
-      "rows": 1260
+      "checksum": 2049473172,
+      "rows": 1265
     },
     "azToolbarTool": {
-      "checksum": 1136124847,
-      "rows": 6463
+      "checksum": 1686609533,
+      "rows": 6744
     },
     "azTranslation": {
       "checksum": 3261667588,
@@ -1635,12 +1635,12 @@
       "rows": 7
     },
     "interface_test_children": {
-      "checksum": 1566707597,
-      "rows": 5
+      "checksum": 2569427060,
+      "rows": 7
     },
     "interface_test_parents": {
-      "checksum": 632655840,
-      "rows": 6
+      "checksum": 3919433814,
+      "rows": 8
     },
     "interpreted_aa9004": {
       "checksum": 282515626,
@@ -2135,7 +2135,7 @@
       "rows": 2
     },
     "layout_overrides": {
-      "checksum": 2576947496,
+      "checksum": 2008566479,
       "rows": 1
     },
     "m1AcceptanceCriteria": {
@@ -3255,7 +3255,7 @@
       "rows": 0
     },
     "metadata_epoch": {
-      "checksum": 3344079281,
+      "checksum": 3189631844,
       "rows": 1
     },
     "metadata_interpretations": {
@@ -3603,8 +3603,8 @@
       "rows": 17
     },
     "mfProBrowserItems": {
-      "checksum": 3119163844,
-      "rows": 1532
+      "checksum": 2306329116,
+      "rows": 1833
     },
     "mfProcessMaster": {
       "checksum": 0,
@@ -3643,7 +3643,7 @@
       "rows": 159
     },
     "mfProductionBrowser": {
-      "checksum": 1147135904,
+      "checksum": 1930977703,
       "rows": 111
     },
     "mfProductionGroup": {
@@ -3911,24 +3911,24 @@
       "rows": 1
     },
     "sources": {
-      "checksum": 2401998135,
+      "checksum": 4280604186,
       "rows": 2605
     },
     "sql_dictionary_choices": {
-      "checksum": 3022482445,
-      "rows": 6
+      "checksum": 1002914570,
+      "rows": 9
     },
     "sql_dictionary_fields": {
-      "checksum": 116605281,
-      "rows": 33876
+      "checksum": 866447839,
+      "rows": 33894
     },
     "sql_dictionary_key_parts": {
-      "checksum": 3596477902,
-      "rows": 5987
+      "checksum": 2717132200,
+      "rows": 5991
     },
     "sql_dictionary_keys": {
-      "checksum": 150137634,
-      "rows": 4716
+      "checksum": 3728983707,
+      "rows": 4719
     },
     "sql_dictionary_reference_parts": {
       "checksum": 3806066432,
@@ -3943,12 +3943,16 @@
       "rows": 1
     },
     "sql_dictionary_tables": {
-      "checksum": 804402956,
-      "rows": 991
+      "checksum": 94471016,
+      "rows": 994
     },
     "sql_dictionary_technical_columns": {
       "checksum": 3228727629,
       "rows": 8699
+    },
+    "studioStockDemo": {
+      "checksum": 3256630152,
+      "rows": 2
     },
     "temporary_control_bindings": {
       "checksum": 3970156399,
@@ -3963,12 +3967,20 @@
       "rows": 0
     },
     "toolbar_frame_targets": {
-      "checksum": 1749849229,
-      "rows": 3436
+      "checksum": 3807415700,
+      "rows": 2659
     },
     "toolbar_target_provenance": {
-      "checksum": 944774148,
-      "rows": 491
+      "checksum": 1413412917,
+      "rows": 477
+    },
+    "validationCustomer": {
+      "checksum": 2600783801,
+      "rows": 1
+    },
+    "validationCustomerBillto": {
+      "checksum": 964343268,
+      "rows": 1
     },
     "web_accounts": {
       "checksum": 859371073,

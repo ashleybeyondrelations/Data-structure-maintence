@@ -1,0 +1,4934 @@
+{
+  "baseline": "Original Java ERP read-only reference",
+  "dataPolicy": "All new table/field/schema/interface/record creation used UI controls. Original customer/bill-to business data was not read or copied.",
+  "tables": [
+    {
+      "table": "AZ1795",
+      "sqlName": "validationCustomer",
+      "baseline": "beycube_reference_20261102.aparCustomer",
+      "sourceMetadata": "AR2010",
+      "columnComparisons": [
+        {
+          "field": "C000",
+          "name": "customerId",
+          "old": {
+            "COLUMN_NAME": "customerId",
+            "COLUMN_TYPE": "varchar(8)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "customerId",
+            "COLUMN_TYPE": "varchar(8)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A001",
+          "name": "customerDesc",
+          "old": {
+            "COLUMN_NAME": "customerDesc",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "customerDesc",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A002",
+          "name": "nickname",
+          "old": {
+            "COLUMN_NAME": "nickname",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "nickname",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A003",
+          "name": "addressLine1",
+          "old": {
+            "COLUMN_NAME": "addressLine1",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "addressLine1",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A007",
+          "name": "city",
+          "old": {
+            "COLUMN_NAME": "city",
+            "COLUMN_TYPE": "varchar(50)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "city",
+            "COLUMN_TYPE": "varchar(50)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A011",
+          "name": "postalCode",
+          "old": {
+            "COLUMN_NAME": "postalCode",
+            "COLUMN_TYPE": "varchar(12)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "postalCode",
+            "COLUMN_TYPE": "varchar(12)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        }
+      ],
+      "primaryKeyAndSelectedIndexesMatch": true,
+      "tableProfileMatches": true,
+      "rowCount": 1,
+      "skippedColumns": [
+        {
+          "COLUMN_NAME": "addressLine2",
+          "COLUMN_TYPE": "varchar(90)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "addressLine3",
+          "COLUMN_TYPE": "varchar(90)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "alphaKey",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "countryId",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "countryStateId",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "citystateandzip",
+          "COLUMN_TYPE": "varchar(90)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "stateLong",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "commentBox",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "companyPhone",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactPhone",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "companyFax",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "certificationForm",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "sqlServerReportId",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "webAddress",
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "billtoAttention",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "billtoContact",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "attentionName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "manager",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "purchaseOrderMask",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "invoiceForm",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactEmail",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "salesGroupId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "salesPersonId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerGroupId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerClassId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerTypeId",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "partNotes",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerBillToId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerShipToId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "defaultLocation",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerTermsId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "quickbooksCustomerName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "preferredCustomerId",
+          "COLUMN_TYPE": "varchar(8)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "siteId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "revisedBy",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerSince",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstOrderDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstPaymentDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isUpdateQuickbooks",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isWaitingDefault",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isEmailOrderAttachments",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isVoid",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "active",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "inactive",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "customer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "prospect",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "formerCustomer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lattitude",
+          "COLUMN_TYPE": "decimal(17,5)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "longitude",
+          "COLUMN_TYPE": "decimal(17,5)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isNewCustomer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "reviewed",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "financeChargeDaysLimit",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "currentDue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance3160Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance6190Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance91120Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance121150Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance151180Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance181210Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance211240Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance241Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "newFinanceCharge",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "unpaidFinanceCharges",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "onAccount",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "ytdFinanceCharge",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lyFinanceCharge",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balanceDue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditLimit",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "highCreditBalance",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "backlogDollars",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "turnaroundDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDenyBolShipping",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDenyBolInvoice",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "over90Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "percentOver90",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "over120Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "over120Percent",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "rankThisYear",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesPtd",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesQtd",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesYtd",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesLy",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "rankLastYear",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "rankPreviousYear",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDuplicateCustomer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isHidden",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "revisedTime",
+          "COLUMN_TYPE": "decimal(10,0)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "revisedDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "notes",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isNadcap",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "packageTypeId",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerSite",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isLotControl",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "customerdatabase",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "ranking",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCertify",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "authority",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "need",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "requirement",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "ability",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOldishidden",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstContact",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastContact",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "nextContact",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstInstall",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastUpdate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "nextUpdate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "billingRate",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "smaPaidThrough",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "smaAnnualRate",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isMonthlySma",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "certNotes",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "leadTimeId",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "bdkSources",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "deliveriesFolder",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "money1",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "money2",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "money3",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "money4",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBoolean1",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBoolean2",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBoolean3",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBoolean4",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "supplierCode",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "number1",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "number2",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "number3",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "number4",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "workfloAspect",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customString1",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customString2",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customString3",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customString4",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customString5",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customString6",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "integer1",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "integer2",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBooleanA",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBooleanB",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBooleanC",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBooleanD",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBooleanE",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBooleanF",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "customerVm",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerNas",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "date1",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "date2",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "date3",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "date4",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "jSONTemplate",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isTechniquePriceDetailOnQuote",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSelectTick",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSelectFlag",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "currentErp",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "attentionTitle",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactTitle",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isCurrentCallList",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCustomerTypeUnSelected",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPersonalContact",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isLead",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPerfectWorkInstructions",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isWorkfloErp",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isWorkfloWorx",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "customerShippingInstructions",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerQualityRequirements",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerServiceComments",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "targetMargin",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "reviewQuotesOverThisAmount",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "commentsToACustomer",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "commentsAboutTheCustomer",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isCreditWatch",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        }
+      ],
+      "comparisonToCurrentApp": {
+        "table": "arCustomer",
+        "differences": [
+          {
+            "column": "postalCode",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "postalCode",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "customerDesc",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "customerDesc",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "addressLine1",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "addressLine1",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "nickname",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "nickname",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "customerId",
+            "property": "IS_NULLABLE",
+            "new": "NO",
+            "currentApp": "YES"
+          },
+          {
+            "column": "customerId",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "customerId",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "city",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "city",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          }
+        ],
+        "note": "The migrated app copies have technical hash primary keys and nullable business-key columns. Those are reported, not treated as matching the original Java ERP schema.",
+        "primaryKey": [
+          {
+            "COLUMN_NAME": "__legacy_hash"
+          }
+        ]
+      },
+      "allColumnPropertiesMatch": true,
+      "selectedColumnOrderMatches": true,
+      "rowFormatAndOptionsMatch": true,
+      "keyMetadata": {
+        "keySegments": 1,
+        "keyLength": 8
+      },
+      "sampleValuesMatch": true,
+      "tableProfile": {
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "utf8mb3_general_ci"
+      },
+      "foreignKeysMatch": true
+    },
+    {
+      "table": "AZ1796",
+      "sqlName": "validationCustomerBillto",
+      "baseline": "beycube_reference_20261102.aparCustomerBillto",
+      "sourceMetadata": "AR2011",
+      "columnComparisons": [
+        {
+          "field": "C000",
+          "name": "customerId",
+          "old": {
+            "COLUMN_NAME": "customerId",
+            "COLUMN_TYPE": "varchar(8)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "customerId",
+            "COLUMN_TYPE": "varchar(8)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "C001",
+          "name": "customerBilltoId",
+          "old": {
+            "COLUMN_NAME": "customerBilltoId",
+            "COLUMN_TYPE": "varchar(6)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "customerBilltoId",
+            "COLUMN_TYPE": "varchar(6)",
+            "IS_NULLABLE": "NO",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A001",
+          "name": "customerBilltoDesc",
+          "old": {
+            "COLUMN_NAME": "customerBilltoDesc",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "customerBilltoDesc",
+            "COLUMN_TYPE": "varchar(90)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A002",
+          "name": "nickname",
+          "old": {
+            "COLUMN_NAME": "nickname",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "nickname",
+            "COLUMN_TYPE": "varchar(20)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A003",
+          "name": "addressLine1",
+          "old": {
+            "COLUMN_NAME": "addressLine1",
+            "COLUMN_TYPE": "varchar(30)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "addressLine1",
+            "COLUMN_TYPE": "varchar(30)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A007",
+          "name": "city",
+          "old": {
+            "COLUMN_NAME": "city",
+            "COLUMN_TYPE": "varchar(30)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "city",
+            "COLUMN_TYPE": "varchar(30)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        },
+        {
+          "field": "A011",
+          "name": "postalCode",
+          "old": {
+            "COLUMN_NAME": "postalCode",
+            "COLUMN_TYPE": "varchar(12)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "new": {
+            "COLUMN_NAME": "postalCode",
+            "COLUMN_TYPE": "varchar(12)",
+            "IS_NULLABLE": "YES",
+            "COLUMN_DEFAULT": null,
+            "EXTRA": "",
+            "CHARACTER_SET_NAME": "utf8mb3",
+            "COLLATION_NAME": "utf8mb3_general_ci"
+          },
+          "matches": true
+        }
+      ],
+      "primaryKeyAndSelectedIndexesMatch": true,
+      "tableProfileMatches": true,
+      "rowCount": 1,
+      "skippedColumns": [
+        {
+          "COLUMN_NAME": "addressLine2",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "addressLine3",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "alphaKey",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "countryId",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "countryStateId",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "cityStateAndZip",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "imageId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "timeZone",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "companyPhone1",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "companyPhone2",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "companyFax",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "companyPhone3",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "currencyId",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "webAddress",
+          "COLUMN_TYPE": "varchar(80)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "attention",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contact",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "attentionName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "attentionEmail",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactEmail",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "contactPhone",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "certificationEmail",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "invoiceEmail",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "statementEmail",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "commentBox",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "unitOfPrice",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "productionSortOrder",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "paymentsAppliedBy",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "manager",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "ouraccount",
+          "COLUMN_TYPE": "varchar(25)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "priority",
+          "COLUMN_TYPE": "varchar(3)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "lastInvoice",
+          "COLUMN_TYPE": "varchar(8)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "lastWorkOrder",
+          "COLUMN_TYPE": "varchar(8)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "lastPaymentCheck",
+          "COLUMN_TYPE": "varchar(8)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "upsAccount",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "fedExAccount",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerShipToId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "defaultLocation",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "arTermsId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "creditLimitId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "financeChargeId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "salesGroup",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "shipZoneId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "shipMethodId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbCompanyName",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "quickbooksCustomerName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerGroupId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerLevelId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerClassId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "quickbooksCustomerClass",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "blanketPo",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "priceListId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "salesTerritoryId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "salesTax",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "taxExemptId",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "certificationChargeCode",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "packChargeCode",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "unpackChargeCode",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "wastetreatmentChargeCode",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "energychargecode",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "chargeCode1",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "chargeCode2",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "productCodeId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "nadcapcertCode",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "taxResalesNumber",
+          "COLUMN_TYPE": "varchar(16)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "salutationId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "firstName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "middleInitial",
+          "COLUMN_TYPE": "varchar(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "lastName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "priceChangedBy",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbSalutation",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbFirstName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbMiddleName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbLastName",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbCellPhone",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbEmail",
+          "COLUMN_TYPE": "varchar(50)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbClass",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "qbCustomerTitle",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "siteId",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "revisedBy",
+          "COLUMN_TYPE": "varchar(6)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "customerSince",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstOrderDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstPaymentDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstContactDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstStatementDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "historyStartDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastOrderDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastPaymentDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastContactDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastStatementDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "firstInvoiceDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lastInvoiceDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "arTicklerDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "agingDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentPromiseDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isTaxable",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isFinanceCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBillable",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentPromiseAmount",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "financeChargeDaysLimit",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "currentDue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance3160Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance6190Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance91120Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance121150Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance151180Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance181210Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance211240Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balance241Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "newFinanceCharge",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "unpaidFinanceCharges",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "onAccount",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "ytdFinanceCharge",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lyFinanceCharge",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "balanceDue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditLimit",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "highCreditBalance",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "oldInvoiceDaysAllow",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "backlogDollars",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "daysSinceLastWo",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDisplayBilltoNotes",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDoubleCover",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isReworkOk",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCertify",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "amountOfLastOrder",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "amountOfLastInvoice",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "amountOfLastPayment",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "amountOfLastStatement",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "amountOfLastContact",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "turnaroundDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "over90Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "percentOver90",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "over120Days",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "over120Percent",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "quotesGoodForDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "retentionYears",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "quantityThreshold",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPrintPriceOnPS",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPrintInvoiceDetail",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "freeExpedites",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesToday",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesPtd",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesQtd",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesYtd",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "salesLy",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "expeditesUsed",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBillForRework",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "prospect",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "customer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "formerCustomer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isContractReview",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPriceReview",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isInspectionSheet",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isFinalInspection",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isReceivingInspection",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDetailJobCard",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPrintResultsForm",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isActive",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isInActive",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isVoid",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isReview",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSchedule",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isNadcap",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isHandleWithCare",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isNoFod",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentsToday",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentsPeriodToDate",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentsQuarterToDate",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentsYearToDate",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "paymentsLastYear",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "wasteTreatmentPercent",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "priceChangedDate",
+          "COLUMN_TYPE": "datetime",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSendPartialCerts",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "certificationCopies",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOutsideVendorApprovalRequired",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isWorkOrdersForPoPricedSeparately",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSendPriceConfirmation",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditsToday",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditsPeriodToDate",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditsQuarterToDate",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditsYearToDate",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditsLastYear",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCreateOrderForEachOpItem",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "customerInvoiceMinimum",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isIgnoreMinimumsByDefault",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isItemizedQuote",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOneInvoiceForAWorkOrder",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOneInvoiceForAPurchaseOrder",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "quoteFollowUpDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isControlIdApplies",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isLotControl",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBatchInvoice",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCertificationSignOff",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isRequireThickness",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isHideWasteTreatment",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDisplayMrb",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSurchargeSet",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isNoPriceOk",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isAllowWoItemList",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isQualityHold",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCreditHold",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOrderEntryHold",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isShippingHold",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isAutoCreditHold",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSendTerms",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPoRequired",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isInvoice",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isStatements",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChargeForCerts",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "minimumBilling",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSalesCommission",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSalesTerritorySplit",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCountAtReceiving",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isCountAtShipping",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "htSampleSize",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "zincSampleSize",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSendSamples",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSendMounts",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDefaultDefectsAtOe",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "surchargeEffectiveDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "statementDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "holdDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPackCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isUnpackCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "boxesPerPallet",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "quantityPerBox",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "lbsPerPallet",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "priceVarianceAllowance",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "unpostedAppliedCredits",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isFuelSurcharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isEnergyCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isWasteTreatment",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isMetalSurcharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBoxCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPackageCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "minimumLot1",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "minimumLot2",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "minimumLot3",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOneInvoicePerEmail",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBillPartialShipments",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBillMultipleCerts",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isShowExpediteOnInvoice",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isIgnoreDuplicatePos",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isEmailCertifications",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isBluePrintsRequired",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "qtyDiscrepancyAllowance",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isInvoiceSubtotals",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isEmailInvoices",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isRollSurchargesForward",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPrintInvoices",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "invoicePercentAllow",
+          "COLUMN_TYPE": "decimal(8,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isOePriceCheck",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "totalPartPlans",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "activePartPlans",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "plansNeverRun",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "oldPartPlans",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "fuelCharge",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "boxCharge",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "certCharge",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "deliveryChargeAmount",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDeliveryCharge",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "openInvoiceDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "openInvoices",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "openInvoicesAverageAge",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "averagePayDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "invoicesYtdPlusLastyear",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "averageInvoiceAmount",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "highestInvoiceAmount",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "highestOpenBalance",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "highestOpenInvoice",
+          "COLUMN_TYPE": "decimal(11,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isHidden",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "revisedTime",
+          "COLUMN_TYPE": "decimal(10,0)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "revisedDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "notes",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "packageTypeId",
+          "COLUMN_TYPE": "varchar(12)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isDoNotEtch",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isReturnScrapToCustomer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isReturnScrapToManufacturer",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isDisposeOfScrap",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isPrintBarcodeOnInvoice",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "packagingTypeId",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isControlledUnclassifiedInformation",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isGroupedInvoice",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isQuoteShowsNonSurchargeSubtotal",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditHoldDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSkipQualityReview",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSkipContractReview",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "ignorePartsQuotedForDays",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isIncreasePrices",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "priceIncreaseEffectiveDate",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isExecutePriceIncrease",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isIncreaseForProductCode",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isRollBackThePrices",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "unitPriceChangeValue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "minimumPriceChangeValue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "poMinimumPriceChangeValue",
+          "COLUMN_TYPE": "decimal(13,2)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeUnitPricePercent",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeUnitPriceAdjust",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeMinimumPercent",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeMinimumAdjust",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangePoMinimumPercent",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangePoMinimumAdjust",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeUnitPriceSet",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeMinimumSet",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangePoMinimumSet",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isChangeTechniquePrices",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isAutoSendAsnEmail",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isIncludeAsnAttachment",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSelectTick",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "isSelectFlag",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "billtoBillingNotes",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "federalTaxId",
+          "COLUMN_TYPE": "varchar(30)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        },
+        {
+          "COLUMN_NAME": "isCreditApplicationSigned",
+          "COLUMN_TYPE": "bit(1)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null
+        },
+        {
+          "COLUMN_NAME": "creditStatus",
+          "COLUMN_TYPE": "varchar(10)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "",
+          "CHARACTER_SET_NAME": "utf8mb3",
+          "COLLATION_NAME": "utf8mb3_general_ci"
+        }
+      ],
+      "comparisonToCurrentApp": {
+        "table": "arCustomerBillto",
+        "differences": [
+          {
+            "column": "postalCode",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "postalCode",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "addressLine1",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "addressLine1",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "customerBilltoId",
+            "property": "IS_NULLABLE",
+            "new": "NO",
+            "currentApp": "YES"
+          },
+          {
+            "column": "customerBilltoId",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "customerBilltoId",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "nickname",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "nickname",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "customerId",
+            "property": "IS_NULLABLE",
+            "new": "NO",
+            "currentApp": "YES"
+          },
+          {
+            "column": "customerId",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "customerId",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "city",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "city",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          },
+          {
+            "column": "customerBilltoDesc",
+            "property": "CHARACTER_SET_NAME",
+            "new": "utf8mb3",
+            "currentApp": "utf8mb4"
+          },
+          {
+            "column": "customerBilltoDesc",
+            "property": "COLLATION_NAME",
+            "new": "utf8mb3_general_ci",
+            "currentApp": "utf8mb4_bin"
+          }
+        ],
+        "note": "The migrated app copies have technical hash primary keys and nullable business-key columns. Those are reported, not treated as matching the original Java ERP schema.",
+        "primaryKey": [
+          {
+            "COLUMN_NAME": "__legacy_hash"
+          }
+        ]
+      },
+      "allColumnPropertiesMatch": true,
+      "selectedColumnOrderMatches": true,
+      "rowFormatAndOptionsMatch": true,
+      "keyMetadata": {
+        "keySegments": 2,
+        "keyLength": 14
+      },
+      "sampleValuesMatch": true,
+      "tableProfile": {
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "utf8mb3_general_ci"
+      },
+      "foreignKeysMatch": true
+    }
+  ],
+  "comparisonPolicy": {
+    "structuralColumnProperties": "All information_schema.COLUMNS properties match after excluding TABLE_SCHEMA/TABLE_NAME (intentionally new tables), ORDINAL_POSITION (omitted columns) and PRIVILEGES (reference is deliberately read-only).",
+    "selectedColumnOrderMatches": true,
+    "rowFormatAndCreateOptionsMatch": true
+  }
+}

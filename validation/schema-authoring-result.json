@@ -1,0 +1,103 @@
+{
+  "table": "AZ1794",
+  "sqlName": "studioStockDemo",
+  "source": "UI only: all table/field/schema/interface/record creation used rendered controls",
+  "fields": [
+    {
+      "fieldId": "A001",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 80,
+      "dataPrecision": 0,
+      "fieldLength": 0,
+      "beginSubstring": 0,
+      "sqlRequired": 0,
+      "sqlTypeOverride": 0,
+      "deriveSqlDefault": 1
+    },
+    {
+      "fieldId": "A002",
+      "sQLDataType": "TEXT",
+      "maximumLength": 40,
+      "dataPrecision": 0,
+      "fieldLength": 0,
+      "beginSubstring": 0,
+      "sqlRequired": 0,
+      "sqlTypeOverride": 0,
+      "deriveSqlDefault": 1
+    },
+    {
+      "fieldId": "C000",
+      "sQLDataType": "VARCHAR",
+      "maximumLength": 12,
+      "dataPrecision": 0,
+      "fieldLength": 12,
+      "beginSubstring": 1,
+      "sqlRequired": 1,
+      "sqlTypeOverride": 0,
+      "deriveSqlDefault": 1
+    },
+    {
+      "fieldId": "N001",
+      "sQLDataType": "NUMBER",
+      "maximumLength": 9,
+      "dataPrecision": 2,
+      "fieldLength": 0,
+      "beginSubstring": 0,
+      "sqlRequired": 0,
+      "sqlTypeOverride": 0,
+      "deriveSqlDefault": 1
+    }
+  ],
+  "records": [
+    {
+      "stockCode": "STOCK-001",
+      "itemDescription": "Workshop bolts",
+      "quantity": "5.00",
+      "notes": "Created entirely through the metadata UI."
+    },
+    {
+      "stockCode": "STOCK-002",
+      "itemDescription": "Workshop washers",
+      "quantity": "12.50",
+      "notes": "A second persistent sample."
+    }
+  ],
+  "columns": [
+    {
+      "COLUMN_NAME": "stockCode",
+      "COLUMN_TYPE": "varchar(12)",
+      "IS_NULLABLE": "NO",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": "PRI"
+    },
+    {
+      "COLUMN_NAME": "itemDescription",
+      "COLUMN_TYPE": "varchar(80)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "",
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "notes",
+      "COLUMN_TYPE": "text",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": null,
+      "COLUMN_KEY": ""
+    },
+    {
+      "COLUMN_NAME": "quantity",
+      "COLUMN_TYPE": "decimal(10,2)",
+      "IS_NULLABLE": "YES",
+      "COLUMN_DEFAULT": "5.00",
+      "COLUMN_KEY": ""
+    }
+  ],
+  "metadata": [
+    {
+      "sqlName": "studioStockDemo",
+      "keySegments": 1,
+      "keyLength": 12
+    }
+  ],
+  "screen": "AZ1794MASTER"
+}

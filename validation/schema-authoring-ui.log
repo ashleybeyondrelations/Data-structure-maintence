@@ -1,0 +1,14 @@
+Logged in.
+STEP: Create the table definition
+STEP: Review the editor sections
+STEP: Add the primary key
+STEP: Add a description field
+STEP: Add quantity and its default
+STEP: Add a long text field
+STEP: Create the native SQL schema
+STEP: Build the browser and editor
+STEP: Open the generated browser
+STEP: Save the first stock record
+STEP: Add another record and check the browser
+PASS: table, four fields, SQL schema, browser/editor and two records created using visible UI controls only.
+PASS: independent SQL confirms metadata defaults, native columns, four browser columns and two persisted sample records. Demo retained for review.

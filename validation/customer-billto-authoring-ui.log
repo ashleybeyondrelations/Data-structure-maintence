@@ -1,0 +1,18 @@
+UI: create AZ1795 validationCustomer from aparCustomer
+UI: add AZ1795C000 customerId varchar(8)
+UI: add AZ1795A001 customerDesc varchar(90)
+UI: add AZ1795A002 nickname varchar(90)
+UI: add AZ1795A003 addressLine1 varchar(90)
+UI: add AZ1795A007 city varchar(50)
+UI: add AZ1795A011 postalCode varchar(12)
+PASS: visible UI created table/fields/schema/browser/editor and saved one sample for AZ1795
+UI: create AZ1796 validationCustomerBillto from aparCustomerBillto
+UI: add AZ1796C000 customerId varchar(8)
+UI: add AZ1796C001 customerBilltoId varchar(6)
+UI: add AZ1796A001 customerBilltoDesc varchar(90)
+UI: add AZ1796A002 nickname varchar(20)
+UI: add AZ1796A003 addressLine1 varchar(30)
+UI: add AZ1796A007 city varchar(30)
+UI: add AZ1796A011 postalCode varchar(12)
+PASS: visible UI created table/fields/schema/browser/editor and saved one sample for AZ1796
+PASS: both new SQL tables exactly match every selected original column property, charset/collation, table engine and primary key. Skipped fields are enumerated; current-app migration differences are reported separately.

@@ -36,9 +36,10 @@ def plan(table):
   incoming={r['REFERENCED_COLUMN_NAME'] for r in query('SELECT REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE REFERENCED_TABLE_SCHEMA=DATABASE() AND REFERENCED_TABLE_NAME=%s',[spec['sqlName']])}
   for c in spec['columns']:
    old=columns.get(c['name']);message='SQL column definition changed: '+c['name']+'. Review a data-preserving migration.'
-   if not old or message not in result['blocked'] or c['name'] in indexed|related|incoming or not widening(old['COLUMN_TYPE'],c['sqlType']):continue
+   if not old or message not in result['blocked'] or c['name'] in indexed|related|incoming or not (old['COLUMN_TYPE'].lower()==c['sqlType'].lower() or widening(old['COLUMN_TYPE'],c['sqlType'])):continue
    # Reconcile a type-only widening; all null/default/collation/key semantics must match.
    unchanged=copy.deepcopy(spec);next(x for x in unchanged['columns'] if x['name']==c['name'])['sqlType']=old['COLUMN_TYPE'].lower()
+   copy_column=next(x for x in unchanged['columns'] if x['name']==c['name']);copy_column['default']=old['default']
    if message in ds.plan(table,unchanged)['blocked']:continue
    if c['sqlType'].lower().endswith('text') and c.get('default',{}).get('kind')=='literal':continue
    result['blocked'].remove(message);result['steps'].append('ALTER TABLE '+native.ident(spec['sqlName'])+' MODIFY COLUMN '+ddl.column_sql(c))

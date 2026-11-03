@@ -1,0 +1,2 @@
+PASS: registered toolbar dispatcher creates native declaration/table, verifies decimal default 5.00, saves inferred table key values, builds browser/editor, and repeats the schema check without stale-related-write errors.
+Dispatcher fixture removed.

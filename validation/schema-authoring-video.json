@@ -1,0 +1,107 @@
+{
+  "file": "docs/videos/create-native-table.mp4",
+  "seconds": 223.847,
+  "narration": "local eSpeak NG en-us+m3",
+  "recording": "real Chromium UI; source waits shortened; paced to narration",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Create the table definition",
+      "start": 0,
+      "end": 20.957,
+      "sourceStart": 23.243,
+      "sourceEnd": 57.489,
+      "activeRecordingSeconds": 15.704
+    },
+    {
+      "chapter": 2,
+      "title": "Review the editor sections",
+      "start": 20.957,
+      "end": 37.9,
+      "sourceStart": 57.558,
+      "sourceEnd": 62.148,
+      "activeRecordingSeconds": 4.59
+    },
+    {
+      "chapter": 3,
+      "title": "Add the primary key",
+      "start": 37.9,
+      "end": 58.666,
+      "sourceStart": 62.193,
+      "sourceEnd": 98.14,
+      "activeRecordingSeconds": 17.02
+    },
+    {
+      "chapter": 4,
+      "title": "Add a description field",
+      "start": 58.666,
+      "end": 78.466,
+      "sourceStart": 98.196,
+      "sourceEnd": 146.384,
+      "activeRecordingSeconds": 28.284
+    },
+    {
+      "chapter": 5,
+      "title": "Add quantity and its default",
+      "start": 78.466,
+      "end": 102.005,
+      "sourceStart": 146.433,
+      "sourceEnd": 197.357,
+      "activeRecordingSeconds": 30.948
+    },
+    {
+      "chapter": 6,
+      "title": "Add a long text field",
+      "start": 102.005,
+      "end": 124.617,
+      "sourceStart": 197.407,
+      "sourceEnd": 247.152,
+      "activeRecordingSeconds": 30.017
+    },
+    {
+      "chapter": 7,
+      "title": "Create the native SQL schema",
+      "start": 124.617,
+      "end": 144.109,
+      "sourceStart": 247.207,
+      "sourceEnd": 281.158,
+      "activeRecordingSeconds": 33.951
+    },
+    {
+      "chapter": 8,
+      "title": "Build the browser and editor",
+      "start": 144.109,
+      "end": 163.541,
+      "sourceStart": 281.207,
+      "sourceEnd": 320.985,
+      "activeRecordingSeconds": 39.778
+    },
+    {
+      "chapter": 9,
+      "title": "Open the generated browser",
+      "start": 163.541,
+      "end": 181.83,
+      "sourceStart": 321.041,
+      "sourceEnd": 323.551,
+      "activeRecordingSeconds": 2.51
+    },
+    {
+      "chapter": 10,
+      "title": "Save the first stock record",
+      "start": 181.83,
+      "end": 197.813,
+      "sourceStart": 323.599,
+      "sourceEnd": 326.419,
+      "activeRecordingSeconds": 2.82
+    },
+    {
+      "chapter": 11,
+      "title": "Add another record and check the browser",
+      "start": 197.813,
+      "end": 223.847,
+      "sourceStart": 326.484,
+      "sourceEnd": 329.839,
+      "activeRecordingSeconds": 3.355
+    }
+  ]
+}

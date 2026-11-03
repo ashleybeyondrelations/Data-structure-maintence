@@ -11,6 +11,8 @@ This checkpoint preserves the web application developed October 30–November 2,
 - [User guide](docs/USER_GUIDE.md)
 - [Development plan and known bugs](docs/DEVELOPMENT.md)
 - [Validation evidence](docs/VALIDATION.md)
+- [Customer/Bill-to schema comparison](docs/CUSTOMER_BILLTO_SCHEMA_VALIDATION.md)
+- [Create a native table: narrated UI walkthrough](docs/videos/create-native-table.mp4)
 - [Backup scope](backups/README.md)
 
 ## Layout
@@ -26,3 +28,5 @@ AZ1001/AZ1002 and normalized `sql_dictionary_*` records define table names, fiel
 AZ1039 containers contain AZ1439 tabs and AZ1033 content frames. AZ1333 binds dictionary fields to controls; AZ1633 defines panels and embedded lists; AZ1339 defines commands. Definitions are cached and invalidated by metadata revision changes. Browsers, record forms and writers share the SQL dictionary and server permissions.
 
 Temporary typed objects are session-owned and can pass values between routines without normal business-table persistence. Dictionary-linked temporary controls preserve Java-compatible AZ1030 bindings while the web app uses session properties. Login uses the common screen renderer with a restricted preauthentication projection. The exploratory Java emitter produces compilable bean/Swing probes, not production replacements for the Java ERP runtime.
+
+Table and Field editors expose schema inputs, inferred defaults, presentation settings and legacy properties in separate tabs. Studio users can create a table through the UI, run **Update schema**, then **Build interface** to generate its ordinary browser/editor metadata and start entering native SQL records. Unsafe changes to existing storage still require explicit migrations.

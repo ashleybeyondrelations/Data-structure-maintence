@@ -1,0 +1,14 @@
+test_all_active_bdk_toolbars_have_real_create_metadata (test_create_tools.CreateToolsTests.test_all_active_bdk_toolbars_have_real_create_metadata) ... ok
+test_missing_class_or_editor_is_disabled (test_create_tools.CreateToolsTests.test_missing_class_or_editor_is_disabled) ... ok
+test_real_class_launch_is_blank_and_does_not_insert (test_create_tools.CreateToolsTests.test_real_class_launch_is_blank_and_does_not_insert) ... ok
+test_specialized_java_creation_commands_are_preserved (test_create_tools.CreateToolsTests.test_specialized_java_creation_commands_are_preserved) ... ok
+test_ambiguous_programs_are_not_assigned_arbitrarily (test_legacy_navigation.LegacyNavigationTests.test_ambiguous_programs_are_not_assigned_arbitrarily) ... ok
+test_bdk_and_workflow_share_routes_without_synthetic_frames (test_legacy_navigation.LegacyNavigationTests.test_bdk_and_workflow_share_routes_without_synthetic_frames) ... ok
+test_confirmed_legacy_programs_have_enforced_container_links (test_legacy_navigation.LegacyNavigationTests.test_confirmed_legacy_programs_have_enforced_container_links) ... ok
+test_workflow_import_does_not_run_custom_java_actions (test_legacy_navigation.LegacyNavigationTests.test_workflow_import_does_not_run_custom_java_actions) ... ok
+test_workflow_visibility_requires_features_and_permissions (test_legacy_navigation.LegacyNavigationTests.test_workflow_visibility_requires_features_and_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 52.206s
+
+OK

@@ -1,0 +1,15 @@
+test_catalog_precision_is_inferred_and_explicit_zero_survives (test_schema_authoring.SchemaAuthoringTests.test_catalog_precision_is_inferred_and_explicit_zero_survives) ... ok
+test_ct_conflict_and_reserved_full_key_rejected (test_schema_authoring.SchemaAuthoringTests.test_ct_conflict_and_reserved_full_key_rejected) ... ok
+test_existing_flags_and_sql_name_do_not_change_on_open (test_schema_authoring.SchemaAuthoringTests.test_existing_flags_and_sql_name_do_not_change_on_open) ... ok
+test_key_width_and_position_default_but_explicit_width_survives (test_schema_authoring.SchemaAuthoringTests.test_key_width_and_position_default_but_explicit_width_survives) ... ok
+test_literal_defaults_and_expression_boundary (test_schema_authoring.SchemaAuthoringTests.test_literal_defaults_and_expression_boundary) ... ok
+test_new_defaults_and_explicit_values_are_preserved (test_schema_authoring.SchemaAuthoringTests.test_new_defaults_and_explicit_values_are_preserved) ... ok
+test_semantic_type_changes_keep_an_inferred_type_synchronized (test_schema_authoring.SchemaAuthoringTests.test_semantic_type_changes_keep_an_inferred_type_synchronized) ... ok
+test_shared_decimal_convention (test_schema_authoring.SchemaAuthoringTests.test_shared_decimal_convention) ... ok
+test_backend_hook_is_not_processed_as_an_unported_java_hook (test_schema_authoring.SchemaBoundaryTests.test_backend_hook_is_not_processed_as_an_unported_java_hook) ... ok
+test_numeric_default_semantics_are_exact (test_schema_authoring.SchemaBoundaryTests.test_numeric_default_semantics_are_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK

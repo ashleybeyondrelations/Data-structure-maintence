@@ -57,7 +57,7 @@ def screen_source(f,schemas,raw):
   out += [f'  action(actions,{literal(r["key_text"])},{literal(label)},{str(not(bool(float(n[11] or 0)) or bool(float(n[44] or 0)))).lower()});']
  out+=['  top.add(actions,BorderLayout.SOUTH);add(top,BorderLayout.NORTH);add(tabs,BorderLayout.CENTER);']
  for p in f['panels']:out += [f'  if({literal(p["feature"])}.isEmpty()||bridge.feature({literal(p["feature"])}))tabs.addTab({literal(p["label"])},new JScrollPane(build_{p["screen"]}()));']
- out+=[' }',' private void action(JPanel parent,String id,String label,boolean enabled){JButton b=new JButton(label);b.setName(id);b.setEnabled(enabled);b.addActionListener(e->bridge.event(id,"action"));parent.add(b);controls.put(id,b);}']
+ out+=[' }',' private void action(JPanel parent,String id,String label,boolean enabled){JButton b=new JButton(label);b.setName(id);b.setEnabled(enabled);b.addActionListener(e->bridge.event(id,"action"));parent.add(b);controls.put("AZ1339:"+id,b);controls.putIfAbsent(id,b);}']
  for sid,screen in f['screens'].items():
   layout=screen['layout'];out += [f' private JPanel build_{sid}(){{',f'  JPanel p=new JPanel(null);p.setName({literal(sid)});screens.put({literal(sid)},p);p.setPreferredSize(new Dimension({int(layout["width"])},{int(layout["height"])}));','  Map<String,ButtonGroup> groups=new HashMap<>();']
   # Absolute metadata bounds intentionally keep exact field offsets; pane hierarchy is recorded in manifest.
@@ -73,7 +73,7 @@ def screen_source(f,schemas,raw):
    g=browser['geometry'];out += [f'  browser(p,{literal(browser["id"])},{literal(browser["browser"])},{int(g.get("javaX",g["x"]))},{int(g.get("javaY",g["y"]))},{int(g["width"])},{int(g["height"])});']
   out += ['  return p;',' }']
  out += [''' private void browser(JPanel p,String id,String browser,int x,int y,int w,int h){
-  JPanel holder=new JPanel(new BorderLayout());holder.setName(id);holder.add(new JLabel("Data supplied by Java bridge: "+browser),BorderLayout.NORTH);holder.add(new JScrollPane(new JTable()),BorderLayout.CENTER);JButton open=new JButton("Open related browser");open.addActionListener(e->bridge.event(id,"browser"));holder.add(open,BorderLayout.SOUTH);holder.setBounds(x,y,w,h);p.add(holder);p.setComponentZOrder(holder,0);controls.put(id,holder);
+  JPanel holder=new JPanel(new BorderLayout());holder.setName(id);holder.add(new JLabel("Data supplied by Java bridge: "+browser),BorderLayout.NORTH);holder.add(new JScrollPane(new JTable()),BorderLayout.CENTER);JButton open=new JButton("Open related browser");open.addActionListener(e->bridge.event(id,"browser"));holder.add(open,BorderLayout.SOUTH);holder.setBounds(x,y,w,h);p.add(holder);p.setComponentZOrder(holder,0);controls.put("AZ1633:"+id,holder);controls.putIfAbsent(id,holder);
  }
  private void panel(JPanel p,String id,String title,int x,int y,int w,int h){
   JPanel outline=new JPanel();outline.setName(id);outline.setOpaque(false);outline.setBorder(title.startsWith("Back Panel")||title.startsWith("Front Panel")?BorderFactory.createLineBorder(new Color(210,220,225)):BorderFactory.createTitledBorder(title));outline.setBounds(x,y,w,h);p.add(outline);

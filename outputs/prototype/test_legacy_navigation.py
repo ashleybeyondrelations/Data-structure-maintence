@@ -12,14 +12,18 @@ class LegacyNavigationTests(unittest.TestCase):
   recorded={r['toolbar']:r for r in report['resolved']};remaining={r['toolbar_key'] for r in rows};self.assertFalse(remaining-set(recorded))
   # Ordinary Create now uses its Java class as the single target authority.
   # Every historical resolution must still be represented by one of those paths.
-  class_targets=set()
+  class_targets=set();replaced_targets=set()
   for key in set(recorded)-remaining:
-   tool=m.records('AZ1312',keys=[key])[0];self.assertTrue(float(tool['numbers'][8] or 0));cid=tool['strings'][9].strip();self.assertTrue(cid.startswith('EDIT'))
+   tool=m.records('AZ1312',keys=[key])[0]
+   if key in {'AZ1001MASTER02','AZ1001JAVAED02'}:
+    from erp.backend_calls import resolve
+    self.assertEqual(tool['strings'][9].strip(),'DATA_MAINTENANCE:UPDATE_TABLE_SCHEMA');self.assertEqual(resolve(tool['strings'][9].strip()).__name__,'updateTableSchema');self.assertEqual(tool['strings'][17].strip(),'call("DATA_MAINTENANCE:UPDATE_TABLE_SCHEMA", azTable)');self.assertTrue(m.records('AZ1039',keys=[recorded[key]['target']]));replaced_targets.add(recorded[key]['target']);continue
+   self.assertTrue(float(tool['numbers'][8] or 0));cid=tool['strings'][9].strip();self.assertTrue(cid.startswith('EDIT'))
    cls=m.records('AZ1036',keys=[cid.ljust(60)])[0];target=''.join(v.strip() for v in cls['strings'][2:5]);self.assertEqual(cid,'EDIT'+target);self.assertTrue(m.records('AZ1039',keys=[target]));class_targets.add(target)
   self.assertTrue(all(r['container_key'] and r['legacy_program'] for r in rows))
   row=next(r for r in rows if r['toolbar_key']=='AA9050MASTER04');self.assertEqual(row['container_key'],'AA9050ALLEOP')
   frame=frames.definition(row['container_key']);self.assertEqual(frame['header'],'AA9050ALLEOP');self.assertEqual(frame['kind'],'java_container')
-  for key in report['createdContainers']:self.assertTrue(key in class_targets or any(r['container_key']==key for r in rows))
+  for key in report['createdContainers']:self.assertTrue(key in class_targets or key in replaced_targets or any(r['container_key']==key for r in rows))
  def test_ambiguous_programs_are_not_assigned_arbitrarily(self):
   report=json.loads((ROOT.parent/'bdk-launch-resolution.json').read_text());self.assertEqual(len(report['unresolved']),26)
   assigned={r['toolbar_key'] for r in query('SELECT toolbar_key FROM toolbar_frame_targets')};self.assertFalse(assigned&{r['toolbar'] for r in report['unresolved']})

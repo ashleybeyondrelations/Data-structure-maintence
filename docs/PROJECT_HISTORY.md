@@ -30,3 +30,10 @@ For a fresh conversion from different original ERP data:
 10. Maintain a versioned native database snapshot, source/tests and an explicit pending-work list together. Verify a restore before calling a checkpoint recoverable.
 
 The historical scripts remain available as evidence and specialized conversion tools. They are not a supported one-command fresh import pipeline. Several explicitly refuse to overwrite authoritative native tables. Fresh conversion needs a reviewed input-specific plan; the corrected sequence above is architectural guidance, not a claim that unattended replay has been implemented.
+
+
+## Native schema authoring follow-up
+
+The read-only table/field comparison led to metadata-defined editor tabs, safe defaults, explicit SQL flags and charset/collation controls. The selected-table schema action now registers a new native table from saved metadata, and a local builder creates its browser/editor. The clean route is: save Table → save Fields and review inferred values → Update schema → Build interface → enter/reopen a record. There is no need for the earlier temporary Guide field screen or manual registration for a straightforward character-key table. Existing hash-backed imported adapters are preserved; converting their physical keys remains a separate migration.
+
+Validation created AZ1794/studioStockDemo wholly through browser controls, compared its schema with the original DbFixFields method output in an isolated Java harness, compiled a Java UI/bean probe and recorded the workflow with local narration. Cold metadata rebuilds exposed a toolbar lock after route refresh and a stale returned table patch after DDL; both were fixed before the successful replay. Numeric SQL defaults compare as exact decimals, and Create tool metadata now matches the normal Java-compatible flags.

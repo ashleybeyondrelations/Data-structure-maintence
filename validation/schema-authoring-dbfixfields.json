@@ -1,0 +1,58 @@
+{
+  "table": "AZ1794",
+  "sqlName": "studioStockDemo",
+  "javaSource": "/home/devuser/beyondrelations-workflo/src/main/java/rise/jndi/DbFixFields.java",
+  "javaSHA256": "082e24f377a81bc3ab97186029a5c3706db6b3d682454d6b22d208756f9fcc0d",
+  "execution": "Unmodified upsertField and newColumnDefaultValue methods extracted and compiled; metadata/catalog access and SQL execution replaced by isolated stubs. Java never connected to the application DB.",
+  "prefixDifference": "Java adds ap; the app uses the saved native SQL name without that prefix.",
+  "normalization": "MySQL NUMERIC is DECIMAL; numeric defaults are compared as exact decimal values (5, 5.0 and 5.00).",
+  "columns": [
+    {
+      "column": "itemDescription",
+      "javaDDL": "ALTER TABLE apstudioStockDemo ADD itemDescription varchar(80) DEFAULT ''",
+      "actual": {
+        "COLUMN_NAME": "itemDescription",
+        "COLUMN_TYPE": "varchar(80)",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": ""
+      },
+      "matches": true
+    },
+    {
+      "column": "notes",
+      "javaDDL": "ALTER TABLE apstudioStockDemo ADD notes  TEXT ",
+      "actual": {
+        "COLUMN_NAME": "notes",
+        "COLUMN_TYPE": "text",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": null
+      },
+      "matches": true
+    },
+    {
+      "column": "stockCode",
+      "javaDDL": "ALTER TABLE apstudioStockDemo ADD stockCode varchar(12) NOT NULL DEFAULT ''",
+      "actual": {
+        "COLUMN_NAME": "stockCode",
+        "COLUMN_TYPE": "varchar(12)",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": ""
+      },
+      "matches": true
+    },
+    {
+      "column": "quantity",
+      "javaDDL": "ALTER TABLE apstudioStockDemo ADD quantity numeric(10,2) DEFAULT 5.0",
+      "actual": {
+        "COLUMN_NAME": "quantity",
+        "COLUMN_TYPE": "decimal(10,2)",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": "5.00"
+      },
+      "matches": true
+    }
+  ],
+  "primaryKeyMatches": true,
+  "allMatch": true,
+  "javaOutput": "ALTER TABLE apstudioStockDemo ADD itemDescription varchar(80) DEFAULT ''\nALTER TABLE apstudioStockDemo ADD notes  TEXT \nALTER TABLE apstudioStockDemo ADD stockCode varchar(12) NOT NULL DEFAULT ''\nALTER TABLE apstudioStockDemo ADD quantity numeric(10,2) DEFAULT 5.0\n"
+}

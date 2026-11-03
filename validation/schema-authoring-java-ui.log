@@ -1,0 +1,2 @@
+Generated outputs/java-schema-authoring-proof/src/probe from metadata epoch c142aa5f641ce132c8542d248675218a28463654900167b82192b2c8d1c88f4b
+PASS: isolated Java bean and Swing UI compile; four fields bind to the same SQL properties, row/column positions match, and CT emits a text area. This is a feasibility target, not a BrBean/BrFrame replacement.

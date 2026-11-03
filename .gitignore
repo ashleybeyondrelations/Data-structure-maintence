@@ -10,3 +10,7 @@ work/server.log
 *.pem
 *.key
 .env
+
+# Raw browser recordings and intermediate screenshots; the edited guide video is tracked.
+validation/schema-authoring-ui/
+outputs/java-schema-authoring-proof/classes/

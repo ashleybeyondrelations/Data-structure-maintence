@@ -1,5 +1,18 @@
 # Validation
 
+## Schema authoring validation (2026-11-02/03)
+
+- `validation/schema-authoring-ui.log` and `schema-authoring-result.json`: Chromium created AZ1794, four field definitions, its native schema, browser/editor and two persistent records entirely through UI controls. The verifier independently checked MySQL and dictionary/schema agreement. Disposable authentication records were removed; the demonstration remains available.
+- `validation/schema-authoring-dbfixfields.json`: all four selected columns match the unchanged original Java DbFixFields method output for SQL type, nullability and defaults; logical key definition matches. Java's `ap` prefix and NUMERIC/DECIMAL spelling are normalized. The disconnected harness does not execute Java DDL against either database.
+- `validation/schema-authoring-java-ui.log`, `outputs/java-schema-authoring-proof/` and `docs/images/schema-java-ui-proof.png`: isolated generated Java bean and Swing screen compile and render headlessly with all four bindings. This checks feasibility, not full Java ERP runtime equivalence.
+- `validation/schema-authoring-dispatch.log`: repeat schema dispatch and additive generation passed without stale metadata-write conflicts; fixture AZ1793 was removed.
+- `validation/schema-authoring-regression.log`: 509 tests ran, 507 passed and two failed. Both causes were corrected: generated Create-tool flags and the navigation assertion for the two intentionally replaced Table Wizard links. `validation/schema-authoring-regression-recheck.log` passes all nine tests in those two modules. Do not read the original full-run log as a clean run. The final focused run in `validation/schema-authoring-final-focused.log` passes all 56 schema, defaults, backend-call, save-lifecycle, Create, navigation and Java-layout tests.
+- `docs/videos/create-native-table.mp4`: actual UI recording, locally synthesized narration, captions and transcript. Save/menu waits are shortened. Video/audio streams decode and a rendered sample frame was visually checked. No external LLM generation was used.
+
+The reduced Customer/Bill-to repeat also passed entirely through the UI: AZ1795 has six selected columns and AZ1796 has seven, with one synthetic record each. All selected structural column properties, primary keys, character profiles, row formats and table options match the original ERP reference; key metadata and every saved value were independently checked. The 172/314 omitted columns and differences from the migrated app copies are recorded in [the comparison](CUSTOMER_BILLTO_SCHEMA_VALIDATION.md), with evidence in `validation/customer-billto-*`.
+
+The refreshed active-only snapshot `backups/bdk-20261103T060547Z.sql.gz` independently restored in an isolated MySQL 8.4 container: all 994 native tables, 377,866 rows and extended table checksums matched, with zero views and no archive database. See `validation/schema-authoring-restore.log` and `backups/restore-validation.json`.
+
 ## Current checkpoint checks
 
 `validation/regression-372.log`: **372 tests passed** in the full default discovery run against the running application and active native database. This includes the durable Chromium Parent/Child and touch regression, server permissions, login/session/temporary binding security, cache invalidation, SQL schema drift, save lifecycles, browser queries, menus, layouts, mobile conversion and designer checks.

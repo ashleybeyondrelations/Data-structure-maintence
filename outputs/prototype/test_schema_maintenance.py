@@ -19,7 +19,7 @@ class SchemaMaintenanceTests(unittest.TestCase):
   obj=calls.RecordObject({'sqlName':'test','tableKey':'FORGED'},False);obj.table='AZ1001'
   token=call_context.ACTIVE.set(SimpleNamespace(user={'studio':True},keys={'AZ1001':'AZ1793'}))
   try:
-   with patch('backend_methods.data_maintenance.ds.definition',return_value={'sqlName':'test'}),patch('backend_methods.data_maintenance.update',return_value={'message':'verified'}) as update:
+   with patch('erp.schema_authoring.synchronize',return_value={'keySegments':1,'keyLength':12}),patch('backend_methods.data_maintenance.ds.definition',return_value={'sqlName':'test'}),patch('backend_methods.data_maintenance.update',return_value={'message':'verified'}) as update:
     self.assertEqual(dataMaintenance.updateTableSchema(obj).value,{'message':'verified'});update.assert_called_once_with('AZ1793')
   finally:call_context.ACTIVE.reset(token)
  def test_ct_metadata_conflict_is_reported_without_overriding_dictionary(self):

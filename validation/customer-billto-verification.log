@@ -1,0 +1,2 @@
+PASS: validationCustomer 6 exact column matches; 172 omitted; key metadata, sample values, native base table and absence of source foreign keys confirmed.
+PASS: validationCustomerBillto 7 exact column matches; 314 omitted; key metadata, sample values, native base table and absence of source foreign keys confirmed.

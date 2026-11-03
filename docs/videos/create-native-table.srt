@@ -1,0 +1,211 @@
+1
+00:00:00,000 --> 00:00:04,054
+Start in the Tables browser and choose Create record.
+
+2
+00:00:04,054 --> 00:00:08,031
+The first tab contains the table title and SQL name.
+
+3
+00:00:08,031 --> 00:00:09,943
+Enter an unused table ID.
+
+4
+00:00:09,943 --> 00:00:16,291
+The description suggests a camel case SQL name, and Java participation defaults on.
+
+5
+00:00:16,291 --> 00:00:20,957
+Saving stores metadata; it does not create the SQL table yet.
+
+6
+00:00:20,957 --> 00:00:23,732
+Definition contains the schema inputs.
+
+7
+00:00:23,732 --> 00:00:27,895
+Behavior contains Java and application behavior settings.
+
+8
+00:00:27,895 --> 00:00:32,422
+Appearance holds presentation settings that do not affect SQL.
+
+9
+00:00:32,422 --> 00:00:35,051
+Older BDK settings remain on Legacy.
+
+10
+00:00:35,051 --> 00:00:37,900
+Their saved values have been preserved.
+
+11
+00:00:37,900 --> 00:00:40,699
+Create the first field with ID C000.
+
+12
+00:00:40,699 --> 00:00:43,655
+C fields form the ordered primary key.
+
+13
+00:00:43,655 --> 00:00:48,633
+Stock code is a character field with a maximum length of twelve.
+
+14
+00:00:48,633 --> 00:00:56,099
+The SQL name, SQL base type, required flag, Java key width, and first key position are
+inferred.
+
+15
+00:00:56,099 --> 00:00:58,666
+Explicit choices remain editable.
+
+16
+00:00:58,666 --> 00:01:00,727
+A001 is a normal text field.
+
+17
+00:01:00,727 --> 00:01:04,554
+Set the description and an eighty character maximum.
+
+18
+00:01:04,554 --> 00:01:11,106
+The semantic field type supplies VARCHAR, so there is no need to enter a second SQL
+type.
+
+19
+00:01:11,106 --> 00:01:13,387
+The default is an empty string.
+
+20
+00:01:13,387 --> 00:01:18,466
+Keep Explicit SQL type off unless you intentionally need an override.
+
+21
+00:01:18,466 --> 00:01:20,471
+N001 is the quantity field.
+
+22
+00:01:20,471 --> 00:01:27,006
+Choose semantic type N2, set length nine and precision two, and enter a default of five.
+
+23
+00:01:27,006 --> 00:01:35,174
+Both the app and DbFixFields use length plus one for decimal precision, so this becomes
+DECIMAL ten comma two.
+
+24
+00:01:35,174 --> 00:01:42,005
+Infer SQL default makes the literal five a physical SQL default as well as a screen
+default.
+
+25
+00:01:42,005 --> 00:01:45,201
+Add Notes as A002 with semantic type CT.
+
+26
+00:01:45,201 --> 00:01:48,157
+CT infers TEXT, matching DbFixFields.
+
+27
+00:01:48,157 --> 00:01:55,349
+TEXT does not use a character width in its SQL declaration and has no literal SQL
+default.
+
+28
+00:01:55,349 --> 00:01:58,305
+The help popup explains the settings.
+
+29
+00:01:58,305 --> 00:02:04,617
+Expressions and backend calls are never copied into SQL as executable defaults.
+
+30
+00:02:04,617 --> 00:02:09,290
+Return to Tables, select the new definition, and choose Update schema.
+
+31
+00:02:09,290 --> 00:02:15,031
+The backend reads the saved dictionary, declares native storage and creates the table.
+
+32
+00:02:15,031 --> 00:02:19,503
+Key count and total key width are inferred from the saved C fields.
+
+33
+00:02:19,503 --> 00:02:24,109
+Unsafe changes to an existing schema are reported rather than forced.
+
+34
+00:02:24,109 --> 00:02:25,722
+Choose Build interface.
+
+35
+00:02:25,722 --> 00:02:31,755
+This local generator creates ordinary BDK browser, column, screen and toolbar records.
+
+36
+00:02:31,755 --> 00:02:35,193
+The result uses the standard renderer and writer.
+
+37
+00:02:35,193 --> 00:02:37,438
+It also adds a Studio menu link.
+
+38
+00:02:37,438 --> 00:02:43,541
+Running the generator again preserves existing layout edits and appends missing fields.
+
+39
+00:02:43,541 --> 00:02:47,362
+The new browser appears under Design and administration.
+
+40
+00:02:47,362 --> 00:02:50,843
+It starts empty and displays the generated columns.
+
+41
+00:02:50,843 --> 00:02:53,641
+Create record opens its generated editor.
+
+42
+00:02:53,641 --> 00:03:01,830
+This uses the same metadata-based path as the other screens, with Java-compatible Create
+and Edit toolbar class records.
+
+43
+00:03:01,830 --> 00:03:05,274
+Enter a unique stock code and an item description.
+
+44
+00:03:05,274 --> 00:03:08,857
+Quantity already shows the inferred default of five.
+
+45
+00:03:08,857 --> 00:03:10,234
+Add a note and save.
+
+46
+00:03:10,234 --> 00:03:14,644
+This inserts a real native SQL row through the generated editor.
+
+47
+00:03:14,644 --> 00:03:17,813
+Reopening it verifies that the values persist.
+
+48
+00:03:17,813 --> 00:03:21,780
+Create a second record with a different key and quantity.
+
+49
+00:03:21,780 --> 00:03:25,470
+Then return to the browser to see both saved records.
+
+50
+00:03:25,470 --> 00:03:39,461
+The verification also reads SQL independently and compares the resulting column types,
+key requirements and defaults with the SQL emitted by the original DbFixFields method in
+an isolated Java harness.
+
+51
+00:03:39,461 --> 00:03:43,847
+Java adds an ap prefix; the app uses the saved native SQL name.

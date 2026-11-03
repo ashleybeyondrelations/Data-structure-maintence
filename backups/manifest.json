@@ -1,10 +1,10 @@
 {
-  "createdUTC": "20261102T115655Z",
+  "createdUTC": "20261103T060547Z",
   "database": "bdk",
   "archiveIncluded": false,
-  "file": "bdk-20261102T115655Z.sql.gz",
-  "bytes": 60238402,
-  "sha256": "69f2ee841336a770b50f3587a5b69c423eff850a64560f20ebdfa25ad3bf3cbb",
+  "file": "bdk-20261103T060547Z.sql.gz",
+  "bytes": 61379573,
+  "sha256": "423df2e6ab0c9c02fa0ed8b3a6de6946b71a7969a059c94625e361817be5919e",
   "options": [
     "--single-transaction",
     "--quick",
@@ -4940,6 +4940,11 @@
       "engine": "InnoDB"
     },
     {
+      "name": "studioStockDemo",
+      "type": "BASE TABLE",
+      "engine": "InnoDB"
+    },
+    {
       "name": "temporary_control_bindings",
       "type": "BASE TABLE",
       "engine": "InnoDB"
@@ -4961,6 +4966,16 @@
     },
     {
       "name": "toolbar_target_provenance",
+      "type": "BASE TABLE",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "validationCustomer",
+      "type": "BASE TABLE",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "validationCustomerBillto",
       "type": "BASE TABLE",
       "engine": "InnoDB"
     },

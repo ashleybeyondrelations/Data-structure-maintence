@@ -51,13 +51,15 @@ Use PROJECT_HISTORY.md for the corrected high-level sequence. The legacy import 
 
 On the original workstation the live app remains in `/home/devuser/Documents/Codex/2026-10-30/erp-web-migration`; this checkout is `/home/devuser/Data-structure-maintence`. They share no committed connection config. To run this checkout against the existing container, privately copy the existing `work/mysql-config.json` into this checkout's ignored `work/` directory before launch (or supply its path through `ERP_DB_CONFIG` to the server). Do not generate unrelated credentials for an already initialized container or restore the checkpoint over the live database.
 
-### Apply the metadata editor added after the checkpoint
+### Upgrade notes for older snapshots
 
-The checkpoint SQL dump predates the metadata-defined text editor. With the restored application's database configuration active, run `python outputs/prototype/install_screen_metadata_editor.py`. This adds ordinary AZ1039/AZ1033/AZ1439/AZ1333/AZ1633 and lookup definitions without replacing existing user edits. Run `python outputs/prototype/install_app_surfaces.py` first to register the editor switch buttons, then the metadata-editor installer. **Editor** opens the GUI editor; **Details editor** opens `AZ1033WEBMET`, initially on its Fields tab. The Java menu reference files needed by the menu-regeneration regression are included under `work/java-menus`.
+The latest snapshot in `backups/manifest.json` includes the metadata editor, positioning, help, tools, backend calls, schema-authoring screens and all three demonstration tables. The following installer notes apply when upgrading an older snapshot; they are not needed after restoring the latest one.
+
+Earlier snapshots predate the metadata-defined text editor. With the restored application's database configuration active, run `python outputs/prototype/install_screen_metadata_editor.py`. This adds ordinary AZ1039/AZ1033/AZ1439/AZ1333/AZ1633 and lookup definitions without replacing existing user edits. Run `python outputs/prototype/install_app_surfaces.py` first to register the editor switch buttons, then the metadata-editor installer. **Editor** opens the GUI editor; **Details editor** opens `AZ1033WEBMET`, initially on its Fields tab. The Java menu reference files needed by the menu-regeneration regression are included under `work/java-menus`.
 
 ### Apply absolute/integer positioning
 
-After restoring the checkpoint, run with the private app database configuration:
+For an older snapshot without absolute positioning, run with the private app database configuration:
 
 ```sh
 work/venv/bin/python outputs/prototype/install_absolute_positions.py
@@ -68,7 +70,7 @@ work/venv/bin/python outputs/prototype/install_screen_metadata_editor.py
 work/venv/bin/python outputs/prototype/backfill_absolute_positions.py
 ```
 
-The final backfill initializes any new metadata-editor controls. Absolute pixels are whole numbers; Details grid edits intentionally move them onto the Java grid. Existing initialized web coordinates are preserved on rerun. The earlier checkpoint dump is unchanged; these scripts apply the subsequent metadata/schema changes.
+The final backfill initializes any new metadata-editor controls. Absolute pixels are whole numbers; Details grid edits intentionally move them onto the Java grid. Existing initialized web coordinates are preserved on rerun. These scripts apply the subsequent metadata/schema changes to older dumps.
 
 ### LAN access
 
@@ -90,3 +92,8 @@ The app-side call-notation phase adds no persistent pending-change table: deploy
 The installer also runs `widen_call_parameters.py` to reconcile existing parameter/default columns with dictionary lengths of at least 1,000. Copy that installer helper with the app. Widening preserves existing values, never shrinks a column, and can be resumed after interruption. Screen lifecycle expressions use existing AZ1033 fields; no Java code or existing Java call expression is converted.
 
 Deploy `backend_methods/data_maintenance.py` and `erp/schema_maintenance.py`, then run `install_data_maintenance.py` after `install_backend_calls.py`. This registers `DATA_MAINTENANCE:UPDATE_TABLE_SCHEMA` with backend path `backend_methods.data_maintenance.dataMaintenance`, method `updateTableSchema`, and replaces both AZ1001 Table Wizard launches with `call("DATA_MAINTENANCE:UPDATE_TABLE_SCHEMA", azTable)`. It removes their obsolete direct-frame targets, preserves their toolbar grouping, and can be rerun. No Java sources are converted.
+
+
+## Schema-authoring upgrade after an older snapshot
+
+With the app idle and a fresh backup, run `PYTHONPATH=outputs/prototype work/venv/bin/python outputs/prototype/install_schema_authoring.py` against the intended ERP_DB_CONFIG. It registers the five new dictionary-backed properties, reconciles their native columns, preserves existing policies, installs class calls and groups Table/Field forms. Restart the app so the updated Python modules and metadata are loaded. It is additive and rerunnable; existing metadata layouts are retained but superseded by the new groups. This source upgrade is not a substitute for restoring the database snapshot listed in backups/manifest.json. The latest snapshot includes the demonstration records documented under validation/; older snapshots can recreate them through the UI tools. The migration archive is not needed.

@@ -33,7 +33,10 @@ def definition(frame):
   for phase,slot,arg in [('before',79,27),('after',80,28)]:
    routine=s[slot].strip() if len(s)>slot else ''
    if not routine:continue
-   arguments=s[arg].strip();table=screen['table'];identity=(phase,routine,arguments,table)
+   arguments=s[arg].strip()
+   from .backend_calls import registered
+   if routine.startswith('call(') or arguments.startswith('call(') or registered(routine,epoch):continue
+   table=screen['table'];identity=(phase,routine,arguments,table)
    if identity in seen:continue
    seen.add(identity);hooks.append({'screen':sid,'table':table,'phase':phase,'routine':routine,'arguments':arguments,'adapter':adapter(routine,arguments,table)})
  result={'hooks':hooks,'unsupported':[h for h in hooks if not h['adapter']]}

@@ -1,0 +1,1 @@
+PASS: compiled original Java DbFixFields emission matches all 4 native columns, defaults, nullability and the ordered character primary key (apart from Java ap prefix).

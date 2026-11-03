@@ -122,44 +122,30 @@ The saved example is selected here. **Save design** becomes available after a de
 
 ## Add a database field through the interface
 
-Adding a dictionary field, applying its SQL column and placing a control are three separate steps. Use an optional text field on the Parent interface test table for a first exercise. Do not use a retired table or change an existing key/type as this exercise.
+Use **BDK menus → Tables** and **Fields** with Studio access. Their normal editors now expose schema inputs directly; the older Guide field maintenance screen is no longer required. The forms use ordinary screen metadata, the standard renderer and the standard writer.
 
-The old Field forms disable SQL Name and omit SQL Type. The checkpoint guide example uses a small `AZ1002GUIDE1` **Guide field maintenance** screen built in the visual designer, so these values can be edited using application controls. Its eight controls bind to:
+The header contains the required record identity. **Definition** contains the schema inputs. **Behavior** (or **Relationships & behavior**) contains nonvisual behavior, **Appearance** contains presentation defaults, and **Legacy** retains the remaining compatibility properties. Enable **Field help** in the sidebar to read explanations by hover or keyboard focus.
 
-| Caption | Dictionary binding |
-| --- | --- |
-| Module | AZ1002C000 |
-| Table | AZ1002C001 |
-| Field | AZ1002C002 |
-| Description | AZ1002A001 |
-| SQL Name | AZ1002A003 |
-| SQL Type | AZ1002A016 |
-| Maximum length | AZ1002N002 |
-| Precision | AZ1002N005 |
+### Create a native table and its fields
 
-![Saved dictionary field with its SQL name, type, length and precision highlighted](images/09-field-definition.png)
+The [narrated UI walkthrough](videos/create-native-table.mp4) creates the retained **AZ1794 · Studio stock demo**, generates its browser/editor and saves two records. [Transcript](videos/create-native-table-transcript.md) and [captions](videos/create-native-table.vtt) are included. Use a different unused table ID and SQL name to repeat it.
 
-The screenshot shows the **existing saved example**, so its key inputs are disabled. Choose **New** before defining a different field.
+1. In **Tables**, choose **Create record**. Enter Module `AZ`, an unused four-character Table ID, and a Description. The new SQL name is suggested in camelCase; replace it if needed. Leave **Is Java** enabled for definitions intended for both emitters. New tables default to `utf8mb4` and its default collation; copying a reference schema may require a different character set and collation. Save the table definition.
+2. In **Fields**, choose **Create record** for each field. Supply the same Module/Table, a new Field ID and Description. Use consecutive `C000`, `C001`, etc. for business keys, `A001` onward for ordinary text and `N001` onward for numbers. Do not create `A000`; it is the legacy full-key mirror. Set **Field type**, then review the inferred SQL type, width, precision and SQL name before saving.
+3. For a simple key, use `C000`, Field type `C0`, Maximum length `12`. It infers required status, Java key width `12` and key start `1`. For text use `C0` with width `80`. For quantity use `N2`, Maximum length `9`, Precision `2`, Default value `5`: this creates `DECIMAL(10,2)`. For long notes use `CT`, which creates `TEXT`.
+4. **Explicit SQL type** preserves a deliberate base-type override; otherwise Field type supplies it. **SQL required** controls `NOT NULL` and keys are required. **Infer SQL default** is on for new fields: blank text becomes an empty-string SQL default and blank numbers become zero. Turn it off to preserve an existing SQL default or to create a new column without a literal default. `call(...)` screen defaults never become executable SQL. Explicit precision `0` stays zero.
+5. Save every field. Return to **Tables**, select the table and choose **Update schema**. This uses the saved metadata to register/reconcile the native table; it also updates the table's key count and total Java key width. Review the status before proceeding. It does not silently rename, narrow, alter an existing key or backfill required columns.
+6. With the table selected, choose **Build interface**. This creates ordinary browser, container, frame, field, class and toolbar metadata locally. A menu entry is added under **Design and administration**. Existing designs are retained; newly missing fields are appended. Open that browser, choose **Create record**, enter values and **Save**. Reopen the record to verify persistence.
 
-To build the same maintenance screen yourself, follow the previous screen-creation procedure using table **AZ1002 · Field**, with a new container and header content frame. Add those eight Fields controls and leave them enabled. Give each its caption and distinct vertical position. Save design, reload, then open its full ID from Studio search. This changes only metadata, not application code.
+![Update schema action and successful completion](images/schema-update-native-table.png)
 
-The example exercise uses `AZ1791A099`, SQL name `guide_note`, type `VARCHAR`, maximum length `80`, precision `0`. Once it exists in the checkpoint, use another unused `Axxx` ID and unique SQL name to repeat the exercise.
+![Generated stock browser with two saved records](images/schema-generated-records.png)
 
-1. Open **Guide field maintenance** and choose **New**. Enter Module `AZ`, Table `1791`, Field `A099`, Description `Guide note`, SQL Name `guide_note`, SQL Type `VARCHAR`, Maximum length `80`, Precision `0`. Save and verify a successful database-save message. If a lookup shows an existing field, do not reuse its ID.
-2. In Studio, open the Tables browser, select `AZ1791`, and choose **Update schema** (formerly Table Wizard). It reads the saved field/SQL dictionary, adds missing optional/defaulted columns, and verifies the native table. Type-only widening of a non-key field is supported; narrowing, key changes, renames and required-field backfills are reported without applying the plan. The result appears in the browser status. Save metadata changes before running it. CT fields must declare a TEXT SQL type, matching Java DbFixFields. A complete new native table declaration can create its missing SQL table; missing imported storage requires a restore/bootstrap.
+The reduced [Customer/Bill-to examples](CUSTOMER_BILLTO_SCHEMA_VALIDATION.md) also remain available as **Validation customer** and **Validation customer billto** under Design and administration.
 
-3. Open **Editor**, select the desired content frame and choose **Fields**, table `AZ1791`. Search `AZ1791A099` and add **Guide note**. Position it and Save design. Return to the normal form and choose **Refresh** to load the new control; the current return action can restore the prior form definition.
-4. Create/open a Parent test record, enter a value in Guide note and Save. Reopen the same record and verify the value remains. This is the check that proves both the screen binding and physical SQL persistence.
+To add a field to an existing registered table, create and save its dictionary field, select the table and run **Update schema**, then add the control using the GUI editor's **Fields** palette or run **Build interface** to append missing controls. Safe non-key widening and default-only changes are supported. Renames, narrowing, key/constraint changes, existing-table character-set changes, arbitrary foreign keys and required-column backfills require an explicit migration. Related-table fields still need valid read-chain metadata.
 
-The older screen-level **SQL projection** dialog remains an alternative. Its labels still say “view,” but it reconciles a native base table. **Apply generated view** adds supported missing columns and reports the number applied; if Update schema already applied them, it reports zero. It does not offer the new call’s automatic safe widening. The screenshot below shows this older dialog.
-
-![Native SQL table definition and schema action highlighted](images/10-native-schema.png)
-
-This schema screenshot was taken **after** the column was added; the dialog shows the current table definition.
-
-![Saved Guide note value, record Save and Children tab highlighted](images/13-running-form.png)
-
-This procedure extends an already registered table with an optional scalar field. It does not provide a complete UI for creating a brand-new physical table registration, SQL constraints, arbitrary foreign keys or required-column backfills. Those remain planned development work. Fields from other tables also need valid read-chain metadata; simply adding them from the palette is not enough.
+Java DbFixFields uses the same effective widths and numeric precision rule, including CT/TEXT. The web SQL name omits Java's `ap` prefix. The included Java output is an isolated feasibility probe, not a replacement for the production BrBean/BrFrame generator. See [validation](VALIDATION.md) for the measured comparison.
 
 ## Tabs, child lists and mobile layouts
 

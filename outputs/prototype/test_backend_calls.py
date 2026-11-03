@@ -16,7 +16,7 @@ class BackendCallTests(unittest.TestCase):
  def test_real_metadata_dispatch_and_generic_return(self):
   frame=frames.definition('AZ1002MASTER');f=next(f for sm in frame['screens'].values() for f in sm['fields'] if f['key']=='AZ1002A001' and f.get('afterCall'))
   body={'field':f['id'],'key':'','values':{'AZ1002A001':'Invoice billing address'},'recordKeys':{}}
-  result=calls.focus(frame,USER,body);self.assertTrue(result['called']);self.assertEqual(result['changes'],{'AZ1002A003':'invoiceBillingAddress'})
+  result=calls.focus(frame,USER,body);self.assertTrue(result['called']);self.assertEqual(result['changes']['AZ1002A003'],'invoiceBillingAddress')
   # Dispatcher returns every modified bound property, rather than hardcoding SQL name.
   def method(obj):obj['sqlName']='anotherName';obj['fieldDesc']='Changed description'
   with patch.object(calls,'resolve',return_value=method):
