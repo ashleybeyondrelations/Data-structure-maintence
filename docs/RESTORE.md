@@ -102,3 +102,8 @@ With the app idle and a fresh backup, run `PYTHONPATH=outputs/prototype work/ven
 ## Setup keys upgrade after the snapshot
 
 Deploy the current source, then run `PYTHONPATH=outputs/prototype work/venv/bin/python outputs/prototype/install_table_keys.py` against the intended ERP_DB_CONFIG and restart. The installer updates the existing Table Trace button in place and registers its backend class. The current database snapshot predates that button change; no new core dictionary columns are required. MD01 Notes definitions are created on demand by Setup keys, then reconciled through Update schema. For an older generated browser whose Edit action is unavailable, rerun Build interface; it now fills missing ordinary Edit/default links while preserving existing controls and Create class handling. This repair was applied to AZ1794/AZ1795/AZ1796 in the live checkpoint.
+
+
+## Add Field upgrade after the snapshot
+
+After the schema-authoring and Setup keys installers, deploy the current source and run `PYTHONPATH=outputs/prototype work/venv/bin/python outputs/prototype/install_add_field.py` with the intended ERP_DB_CONFIG, then restart. It idempotently registers the backend class and replaces the Table Print Preview tools. No additional core dictionary columns are needed; the existing snapshot plus installers reproduces this change.

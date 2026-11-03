@@ -1,0 +1,11 @@
+PASS: Add Field created A002 C0 and returned to saved Table record.
+PASS: Add Field created N001 N2 and returned to saved Table record.
+PASS: duplicate blocked, inputs preserved, no return/insert.
+PASS: Add Field created A003 C5 and returned to saved Table record.
+PASS: Add Field created N002 B0 and returned to saved Table record.
+PASS: Add Field created A004 CT and returned to saved Table record.
+UI: Update schema completed
+UI: Build interface completed
+PASS: native schema/browser/editor persists A/N, leading-zero C5, Boolean and long CT fields after full reload.
+PASS: SQL verifies exactly allocated IDs, Java flags, defaults, schema and persisted typed data.
+Owned Add Field fixture and temporary account removed.

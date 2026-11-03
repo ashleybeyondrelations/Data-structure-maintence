@@ -51,7 +51,7 @@ def sql_type(field,attributes):
   state=data();type_id=state['fieldTypes'].get(str(field.get('fieldTypeId') or '').strip()) if state else None
   kind=state['sqlTypes'].get(type_id,'').lower() if state else ''
  if not kind:raise ValueError('SQL data type is missing: '+field['fieldKey'])
- kind={'number':'decimal','numeric':'decimal','bool':'boolean','integer':'int','ct':'text','time':'decimal'}.get(kind,kind)
+ kind={'number':'decimal','numeric':'decimal','bool':'boolean','bit':'boolean','integer':'int','ct':'text','time':'decimal'}.get(kind,kind)
  if attributes.get('encoding')=='julian' and kind=='date':kind='decimal'
  if kind=='boolean':result='tinyint(1)'
  elif kind=='decimal':
@@ -190,7 +190,7 @@ def plan(table,spec=None):
  elif tables[0]['TABLE_TYPE']!='BASE TABLE':blocked.append('The declared SQL object is not a base table.')
  for name_,c in wanted.items():
   if name_ not in existing:
-   if spec['adapter']=='record' and c['binding']['kind']!='native' and c.get('field') in spec.get('newFields',[]):
+   if spec['adapter']=='record' and c['binding']['kind'] in ['strings','numbers']:
     binding=c['binding'];snapshot='_bdk_'+binding['kind'];path='$['+str(binding['index'])+']'
     populated=query('SELECT 1 FROM '+ident(name)+' WHERE JSON_UNQUOTE(JSON_EXTRACT('+ident(snapshot)+',%s)) NOT IN (%s,%s,%s) LIMIT 1',[path,'','0','null']) if tables and snapshot in existing else []
     if populated:blocked.append('New field '+name_+' overlaps preserved record data; explicit backfill required.');continue

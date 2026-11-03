@@ -18,7 +18,7 @@ def presentation(row,kind,dictionary=None):
 
 def cell_spec(dictionary,appearance):
  datatype=text(dictionary,16).upper();code=text(dictionary,2)
- kind='datetime' if 'TIME' in datatype else 'date' if 'DATE' in datatype else 'boolean' if datatype in ['BOOLEAN','BOOL'] else 'integer' if code=='C5' or 'INT' in datatype else 'decimal' if any(x in datatype for x in ['NUMBER','NUMERIC','DECIMAL','DOUBLE','FLOAT']) else 'text'
+ kind='datetime' if 'TIME' in datatype else 'date' if 'DATE' in datatype else 'boolean' if datatype in ['BOOLEAN','BOOL'] else 'integer' if 'INT' in datatype else 'decimal' if any(x in datatype for x in ['NUMBER','NUMERIC','DECIMAL','DOUBLE','FLOAT']) else 'text'
  return {'kind':kind,'scale':appearance['precision'],'mask':appearance['mask'] or text(dictionary,35),'storage':'legacy'}
 
 def catalog(table,browser,context='browser',user=None):

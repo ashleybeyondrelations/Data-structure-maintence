@@ -43,3 +43,20 @@ class dataMaintenance:
    result=table_keys.plan(table,request.get('size'),request.get('parent'));result={k:v for k,v in result.items() if k not in ['records','revision']}
   else:result=table_keys.create(table,request.get('size'),request.get('parent'),request.get('token'))
   return CallResult(value=result)
+
+
+ @staticmethod
+ def addField(azTable):
+  execution=ACTIVE.get()
+  if execution is None:raise PermissionError('A server-authorized call context is required.')
+  nav.require_studio(execution.user)
+  if not isinstance(azTable,RecordObject) or azTable.table!='AZ1001' or azTable.is_new:raise ValueError('Save the table and its SQL name before adding a field.')
+  from erp import add_field
+  table=str(execution.keys.get('AZ1001') or '').strip();info=add_field.prepare(table)
+  if str(azTable.get('sqlName') or '').strip()!=info['sqlName']:raise ValueError('Save the SQL name before adding a field.')
+  request=getattr(execution,'input',{})
+  if not request:return CallResult(value=info)
+  if request.get('kind')!='addField':raise ValueError('Invalid Add Field request.')
+  if request.get('stage')=='type':return CallResult(value={k:v for k,v in add_field.field_type(request.get('fieldType')).items() if k!='row'})
+  if request.get('stage')!='create':raise ValueError('Invalid Add Field stage.')
+  return CallResult(value=add_field.create(table,request.get('description'),request.get('length'),request.get('fieldType')))

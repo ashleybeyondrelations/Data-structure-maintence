@@ -12,7 +12,7 @@ def camel(value,prefix='field'):
 
 def type_default(type_id):
  state=ds.data();raw=state['sqlTypes'].get(state['fieldTypes'].get(type_id.strip()),'').strip().upper()
- return 'TEXT' if type_id=='CT' else {'BOOL':'BOOLEAN','NUMERIC':'NUMBER','TIME':'NUMBER'}.get(raw,raw)
+ return 'TEXT' if type_id=='CT' else {'BOOL':'BOOLEAN','BIT':'BOOLEAN','NUMERIC':'NUMBER','TIME':'NUMBER'}.get(raw,raw)
 
 def defaults_for_field(obj,state=None):
  state=state if state is not None else {};origins=state.setdefault('inferred',{})

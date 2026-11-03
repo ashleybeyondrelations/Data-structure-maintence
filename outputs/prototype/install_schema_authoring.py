@@ -80,7 +80,7 @@ def install():
   q.execute('''UPDATE azField f LEFT JOIN azFieldType t ON TRIM(t.fieldTypeKey)=TRIM(f.fieldTypeId)
    LEFT JOIN azSqlDataType s ON TRIM(s.sqlDataTypeKey)=TRIM(t.sqlDataTypeId)
    SET f.sqlTypeOverride=(TRIM(COALESCE(f.sQLDataType,''))<>'' AND UPPER(TRIM(f.sQLDataType))<>
-    CASE WHEN TRIM(f.fieldTypeId)='CT' THEN 'TEXT' WHEN UPPER(TRIM(s.sqlDataTypeDesc))='BOOL' THEN 'BOOLEAN'
+    CASE WHEN TRIM(f.fieldTypeId)='CT' THEN 'TEXT' WHEN UPPER(TRIM(s.sqlDataTypeDesc)) IN ('BOOL','BIT') THEN 'BOOLEAN'
      WHEN UPPER(TRIM(s.sqlDataTypeDesc)) IN ('NUMERIC','TIME') THEN 'NUMBER' ELSE UPPER(TRIM(COALESCE(s.sqlDataTypeDesc,''))) END)
    WHERE f.sqlTypeOverride IS NULL''')
  ds.invalidate();sql_storage.refresh();m.CACHE.clear()

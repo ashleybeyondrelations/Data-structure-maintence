@@ -244,3 +244,10 @@ Missing keys use Java-compatible C1 VARCHAR segments with cumulative positions a
 The app recognizes MDnn field IDs in dictionary compilation, schema planning, designer field libraries, rendering, filters and column settings. On record adapters MD fields have direct native-column bindings, with an SQL-computed map for hydration; they have no A/N slot and are not written into legacy snapshot arrays. Optimistic versions include their native values. The SQL-backed regression verifies multiline/whitespace persistence, stale-write rejection and unchanged legacy arrays. Java source remains unchanged: gap G25 covers unconditional MD-prefix exclusion across ERP readers, DbFixFields and bean/screen/browser/lookup generation while retaining the native app data.
 
 Follow-up: extend parent-key copying to native numeric/C5 keys only after validating signedness, allocation ownership and legacy/native reference mapping; the current Setup keys path deliberately requires character segments.
+
+
+## Table Add Field
+
+`install_add_field.py` replaces Table Print Preview tools in place with `call("DATA_MAINTENANCE:ADD_FIELD", azTable)`. The registered class resolves `backend_methods.data_maintenance.dataMaintenance.addField`; Studio, saved-record and SQL-name checks are server-side. The dialog uses the standard AZ1028 lookup and the backend validates its active String/Numeric flags against existing A/N metadata. Allocation, duplicate checks, AZ1002 registration and epoch update share a transaction; concurrent allocation is covered. Undeclared occupied legacy array slots are refused. System metadata tables retain explicit migrations.
+
+Shared schema defaults supply SQL type, numeric precision, controls and compatible type defaults; Java is enabled. Reserved Java names receive a field prefix. BIT/BOOL normalize to BOOLEAN, @TODAY resolves as a date default, and C5 display/filter behavior follows its actual SQL type so new character codes preserve leading zeroes while historical numeric columns remain numeric. Update schema remains a separate reviewed action. No Java source was converted.

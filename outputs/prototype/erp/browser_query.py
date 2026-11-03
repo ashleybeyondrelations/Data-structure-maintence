@@ -14,7 +14,7 @@ def kind(dictionary,column=None):
  datatype=(column.get('sqlType','') if column else text(dictionary,16)).upper()
  if 'DATE' in datatype or 'TIME' in datatype:return 'datetime' if 'TIME' in datatype else 'date'
  if datatype in ['BOOLEAN','BOOL','TINYINT(1)'] or text(dictionary,29)=='CHECKB':return 'boolean'
- if text(dictionary,2)=='C5' or any(x in datatype for x in ['INT','DECIMAL','NUMERIC','NUMBER','DOUBLE','FLOAT']):return 'number'
+ if any(x in datatype for x in ['INT','DECIMAL','NUMERIC','NUMBER','DOUBLE','FLOAT']):return 'number'
  return 'text'
 
 class Schema:

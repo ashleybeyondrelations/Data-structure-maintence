@@ -1,0 +1,25 @@
+test_catalog_today_default_is_portable_without_changing_metadata (test_add_field.AddFieldTests.test_catalog_today_default_is_portable_without_changing_metadata) ... ok
+test_number_range_and_missing_type (test_add_field.AddFieldTests.test_number_range_and_missing_type) ... ok
+test_numbering_defaults_duplicate_and_parallel_saves (test_add_field.AddFieldTests.test_numbering_defaults_duplicate_and_parallel_saves) ... ok
+test_type_flags_match_active_usage_including_c5_dates_and_bool (test_add_field.AddFieldTests.test_type_flags_match_active_usage_including_c5_dates_and_bool) ... ok
+test_catalog_precision_is_inferred_and_explicit_zero_survives (test_schema_authoring.SchemaAuthoringTests.test_catalog_precision_is_inferred_and_explicit_zero_survives) ... ok
+test_ct_conflict_and_reserved_full_key_rejected (test_schema_authoring.SchemaAuthoringTests.test_ct_conflict_and_reserved_full_key_rejected) ... ok
+test_existing_flags_and_sql_name_do_not_change_on_open (test_schema_authoring.SchemaAuthoringTests.test_existing_flags_and_sql_name_do_not_change_on_open) ... ok
+test_key_width_and_position_default_but_explicit_width_survives (test_schema_authoring.SchemaAuthoringTests.test_key_width_and_position_default_but_explicit_width_survives) ... ok
+test_literal_defaults_and_expression_boundary (test_schema_authoring.SchemaAuthoringTests.test_literal_defaults_and_expression_boundary) ... ok
+test_new_defaults_and_explicit_values_are_preserved (test_schema_authoring.SchemaAuthoringTests.test_new_defaults_and_explicit_values_are_preserved) ... ok
+test_semantic_type_changes_keep_an_inferred_type_synchronized (test_schema_authoring.SchemaAuthoringTests.test_semantic_type_changes_keep_an_inferred_type_synchronized) ... ok
+test_shared_decimal_convention (test_schema_authoring.SchemaAuthoringTests.test_shared_decimal_convention) ... ok
+test_backend_hook_is_not_processed_as_an_unported_java_hook (test_schema_authoring.SchemaBoundaryTests.test_backend_hook_is_not_processed_as_an_unported_java_hook) ... ok
+test_numeric_default_semantics_are_exact (test_schema_authoring.SchemaBoundaryTests.test_numeric_default_semantics_are_exact) ... ok
+test_invalid_action_input_does_not_allocate_a_context (test_backend_calls.BackendCallTests.test_invalid_action_input_does_not_allocate_a_context) ... ok
+test_missing_method_does_not_evaluate_or_change_state (test_backend_calls.BackendCallTests.test_missing_method_does_not_evaluate_or_change_state) ... ok
+test_missing_or_outside_code_is_ignored (test_backend_calls.BackendCallTests.test_missing_or_outside_code_is_ignored) ... ok
+test_new_camel_case_and_existing_preserved (test_backend_calls.BackendCallTests.test_new_camel_case_and_existing_preserved) ... ok
+test_new_code_file_and_class_are_discovered_without_generation (test_backend_calls.BackendCallTests.test_new_code_file_and_class_are_discovered_without_generation) ... ok
+test_real_metadata_dispatch_and_generic_return (test_backend_calls.BackendCallTests.test_real_metadata_dispatch_and_generic_return) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 25.152s
+
+OK

@@ -6,7 +6,7 @@ function createFrameCommandButton(action,instance,onCommand,node=null,busy=false
  button.dataset.frameCommand=action.id;button.dataset.operation=action.operation;
  button.title=action.reason||action.routine||'';button.classList.toggle('primary',['save','login'].includes(action.operation));
  button.disabled=busy||!!action.reason||(action.operation==='delete'&&!instance.key)||(action.operation==='cancel'&&!instance.dirty);
- if(action.extraRoutine==='DATA_MAINTENANCE:SETUP_KEYS'&&(!instance.key||!String(instance.values.AZ1001A003||'').trim()||instance.dirty)){button.disabled=true;button.title='Set and save the table SQL name before running Setup keys.';}
+ if(['DATA_MAINTENANCE:SETUP_KEYS','DATA_MAINTENANCE:ADD_FIELD'].includes(action.extraRoutine)&&(!instance.key||!String(instance.values.AZ1001A003||'').trim()||instance.dirty)){button.disabled=true;button.title='Set and save the table SQL name before using this table tool.';}
  button.onclick=()=>onCommand(action.id);
  if(action.position){const p=action.position;Object.assign(button.style,{left:p.x+'px',top:p.y+'px',width:p.width+'px',height:p.height+'px'});}
  return button;

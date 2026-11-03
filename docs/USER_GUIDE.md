@@ -250,3 +250,12 @@ Screen lifecycle calls use the existing screen metadata parameter fields:
 Use the same `call("CLASS_ID", sqlObject)` notation. These controls are already available in screen properties/Java settings. The corresponding class-reference fields can remain populated for future Java work.
 
 Use **Before Write** to change values that must be included in that Save. Changes to the current record made by **After Write** remain unsaved and keep the form open; another Save persists them. If the routine produces no further changes, normal automatic close can proceed. An after-write error is reported separately because the record has already been saved. Close callbacks run before the edit is discarded; use before-write rather than close to persist changes to the current record.
+
+
+## Add a field from its Table form
+
+Save the table with its SQL name first, then click **Add Field** (replaces Print Preview on Table forms). Enter a description and whole-number length, and use **Choose type…** to select from the field-type lookup. Save creates the field and returns to the saved Table record; Cancel creates nothing.
+
+The active type's String/Numeric data flags determine the next A001–A999 or N001–N999 identifier. Numbering follows the highest existing identifier in that family, preserving gaps. C5 is a character type; Boolean and date types use N identifiers. The new field has Java enabled and inferred SQL name, SQL type, precision, control and defaults. Duplicate descriptions or SQL names within the table are rejected without losing the dialog entries.
+
+Click **Update schema** afterward to add its physical column. Use **Build interface** for generated screens, or add the field to an existing screen through the editors. Add Field itself saves metadata; it does not silently change the physical table or existing screen layouts.

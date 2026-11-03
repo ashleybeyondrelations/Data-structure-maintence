@@ -1,5 +1,6 @@
 'use strict';
 async function handleBackendInteraction(instance,action,value){
+ if(value?.interaction==='addField')return handleAddFieldInteraction(instance,action,value);
  if(value?.interaction!=='tableKeys')return;
  if(instance.dirty)throw Error('Save the table before running Setup keys.');
  const dialog=el('dialog','wide-dialog');dialog.id='tableKeysDialog';dialog.setAttribute('aria-labelledby','tableKeysTitle');

@@ -7,14 +7,14 @@ from .interpretation import field_record
 def record_type(record):
  return ds.sql_type({'fieldKey':record['key_text'],'fieldTypeId':record['strings'][2].strip(),'sQLDataType':record['strings'][16].strip(),'maximumLength':int(float(record['numbers'][2] or 0)),'dataPrecision':int(float(record['numbers'][5] or 0))},{})
 
-def header(table):
+def header(table,tool='Setup keys'):
  if not re.fullmatch('[A-Z0-9]{2}[0-9]{4}',table):raise ValueError('Select a saved table.')
  rows=m.records('AZ1001',keys=[table])
  if not rows:raise ValueError('Save the table first.')
  row=rows[0];name=row['strings'][3].strip()
- if not name:raise ValueError('Set and save the table SQL name before running Setup keys.')
+ if not name:raise ValueError('Set and save the table SQL name before running '+tool+'.')
  native.ident(name)
- if name in native.PLATFORM_TABLES:raise PermissionError('Platform storage cannot use Setup keys.')
+ if name in native.PLATFORM_TABLES:raise PermissionError('Platform storage cannot use '+tool+'.')
  return row
 
 def prepare(table):

@@ -15,13 +15,17 @@ class MdNativeBindingTests(unittest.TestCase):
    fields[code]={'key':row['key_text'],'binding':binding,'dictionary':row,'label':code,'name':row['strings'][3],'ui':{'kind':'textarea' if code=='MD01' else 'text'},'maxLength':0 if code=='MD01' else 90,'sensitive':False,'keyPolicy':None}
   spec={'source':SOURCE,'table':'ZZ9999','sqlName':SQL,'fields':{c:{'column':f['name'],'binding':f['binding'],'sqlType':'text' if c=='MD01' else 'varchar(90)'} for c,f in fields.items()},'converted':[],'sqlLifecycleInstalled':True,'schemaToken':'fixture'}
   plan={'table':'ZZ9999','sqlName':SQL,'source':{'id':SOURCE,'metadata_file':False},'fields':fields,'keys':['C000'],'auto':None,'migration':None,'schema':{}}
-  key='MD-EXAMPLE';digest=hashlib.sha256(key.encode()).digest();original_strings=[key,'Original description']
+  key='MD-EXAMPLE';digest=hashlib.sha256(key.encode()).digest();original_strings=[key,'Original description','Reserved old slot']
   try:
    with connect() as db,db.cursor() as q:
     q.execute('CREATE TABLE '+native.ident(SQL)+' (__legacy_hash binary(32) PRIMARY KEY,__legacy_key varchar(12),code varchar(12),description varchar(90),notes TEXT,_bdk_strings JSON,_bdk_numbers JSON,_bdk_converted JSON,_bdk_description varchar(512),_bdk_interpreted tinyint DEFAULT 0,_legacy_key varchar(12),_legacy_key_hex TEXT)')
     q.execute('INSERT INTO '+native.ident(SQL)+'(__legacy_hash,__legacy_key,code,description,notes,_bdk_strings,_bdk_numbers,_bdk_converted,_bdk_description) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)',[digest,key,key,'Original description','Before',json.dumps(original_strings),'[]','{}','Original description'])
    with patch.object(sql_storage,'definition',return_value=spec),patch.object(ds,'refresh'),patch.object(ds,'require_current'):
     before=beans.read(plan,key);self.assertEqual(beans.value(before,fields['MD01']),'Before');version=beans.version(before)
+    from erp.add_field import ensure_available_slot
+    with patch.object(ds,'definition',return_value={'adapter':'record','sqlName':SQL}):
+     with self.assertRaisesRegex(ValueError,'undeclared record data'):ensure_available_slot('ZZ9999','A002')
+     ensure_available_slot('ZZ9999','N002')
     with connect() as db,db.cursor() as q:
      beans.write(plan,key,{'MD01':'  Notes keep whitespace\nand lines.  '},version,q)
      after=beans.read(plan,key,q);self.assertEqual(beans.value(after,fields['MD01']),'  Notes keep whitespace\nand lines.  ');self.assertNotEqual(version,beans.version(after))

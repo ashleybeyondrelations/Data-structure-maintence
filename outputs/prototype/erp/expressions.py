@@ -194,7 +194,7 @@ def default_value(plan,beans,user,context=None):
  if not text:raise Unsupported('No default')
  if text.strip().startswith('call('):return evaluate(text,beans,user,context)
  if text.upper() in ['TRUE','FALSE']:return text.upper()=='TRUE'
- if text.upper()=='TODAY':
+ if text.upper() in ['TODAY','@TODAY']:
   if not context or not context.get('now'):raise Unsupported('A request clock is required')
   return context['now'].date().isoformat()
  if text.startswith('{') and text.endswith('}'):
