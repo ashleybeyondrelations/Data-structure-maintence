@@ -86,7 +86,7 @@ def proposal(table,description,length,type_id,existing,precision=None):
  defaults.column_default({'fieldKey':row['key_text'],'defaultValue':s[12]},typ,False)
  return row,{'id':code,'sqlName':name,'description':description,'fieldType':info['id'],'sqlType':typ,'length':length,'precision':int(n[5]),'isJava':True,'control':s[29]}
 
-def create(table,description,length,type_id,precision=None):
+def create(table,description,length,type_id,precision=None,related_table=None,key_segments=None,reference_token=None):
  prepare(table)
  from register_native import Registrar
  with connect() as db,db.cursor() as q:
@@ -95,8 +95,21 @@ def create(table,description,length,type_id,precision=None):
    # The epoch lock serializes allocation and duplicate checks with metadata publication.
    q.execute('SELECT revision FROM metadata_epoch WHERE id=1 FOR UPDATE');q.fetchone()
    existing=m.records('AZ1002',prefix=table)
+   related=None
+   if related_table is not None:
+    from . import foreign_fields as foreign
+    if reference_token!=m.epoch():raise native.Conflict('Related key definitions changed. Cancel and reopen Add Field, then select the related table again.')
+    related,key,target_spec=foreign.inspect(table,related_table)
+    segments=foreign.validate_mapping(related,key_segments)
+    type_id=key['strings'][2].strip();length=int(float(key['numbers'][2] or 0));precision=int(float(key['numbers'][5] or 0))
+   elif key_segments is not None or reference_token is not None:raise ValueError('Choose a related table before mapping key segments.')
    record,info=proposal(table,description,length,type_id,existing,precision)
-   reg=Registrar(q,['AZ1002']);reg.put('AZ1002',record);reg.finish()
+   if related:
+    foreign.apply(record,key,related_table,segments,target_spec)
+    info.update(sqlType=foreign.sql_type(key,target_spec),length=int(record['numbers'][2]),precision=int(record['numbers'][5]),control=record['strings'][29],relatedTable=related_table,relatedKey=related['key'],keySegments=segments)
+   reg=Registrar(q,['AZ1002']);reg.put('AZ1002',record)
+   if related:foreign.attributes(q,record,target_spec,key)
+   reg.finish()
    q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1');db.commit()
   except BaseException:db.rollback();raise
  from .schema_authoring import invalidate

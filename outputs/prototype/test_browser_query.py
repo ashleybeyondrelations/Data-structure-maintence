@@ -16,6 +16,10 @@ def fixture():
  return records
 class BrowserQueryTests(unittest.TestCase):
  def setUp(self):self.patcher=patch.object(b.Schema,'table',lambda self,table:fixture()[table]);self.patcher.start();self.addCleanup(self.patcher.stop)
+ def test_physical_reference_takes_precedence_over_conflicting_metadata(self):
+  data=fixture();data['AA9001']['spec']={'foreignKeys':[{'fields':['A002'],'targetTable':'AA9020','targetFields':['C000']}]}
+  with patch.object(b.Schema,'table',lambda self,table:data[table]):
+   links=b.Schema(USER).relations('AA9001');self.assertEqual(len(links),1);self.assertEqual(links[0]['table'],'AA9020')
  def test_user_any_rules_are_grouped_beneath_production_scope(self):
   base={'from':'legacy_records r','where':'r.description=%s','args':['production'],'order':'r.key_text','orderArgs':[],'cap':1500}
   p=b.compose(ROUTE,USER,{'match':'any','rules':[{'field':'AA9001A001','op':'eq','value':"x' OR 1=1"},{'field':'AA9001N001','op':'gt','value':'999999999999999999.01'}]},base)

@@ -1,0 +1,17 @@
+{
+  "fieldKey": "AZ1797A003",
+  "sqlName": "billToId",
+  "fieldTypeId": "C1",
+  "sQLDataType": "VARCHAR",
+  "maximumLength": 6,
+  "dataPrecision": 0,
+  "isJava": 1,
+  "fieldRuleId": "COMPLT",
+  "lookupId": "MASTER",
+  "relatedModule": "AR",
+  "relatedTableId": 2011,
+  "keySegment1": "A002",
+  "keySegment2": "",
+  "keySegment3": "",
+  "keySegment4": ""
+}

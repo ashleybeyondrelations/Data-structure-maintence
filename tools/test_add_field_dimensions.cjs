@@ -3,9 +3,9 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const types=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 (async()=>{
  let dialog,choice,requests=[];
- const node=()=>({value:'',hidden:false,disabled:false,required:false,textContent:'',focus(){}});
+ const node=()=>({value:'',hidden:false,disabled:false,required:false,textContent:'',focus(){},replaceChildren(){},append(){}});
  const context={activeFrame:null,status(){},load:async()=>{},document:{body:{append(d){dialog=d;}}},
-  el(){const nodes={};for(const name of ['Target','Length','Precision','LengthRow','PrecisionRow','Status','Type','TypeInfo','Description','ChooseType','Form','Cancel','Save'])nodes[name]=node();return {nodes,setAttribute(){},querySelector(s){return nodes[s.replace('#addField','')];},querySelectorAll(){return ['Length','Precision','Type','Description','ChooseType','Cancel','Save'].map(k=>nodes[k]);},showModal(){},close(){this.onclose?.();},remove(){}};},
+  el(){const nodes={};for(const name of ['Target','Length','Precision','LengthRow','PrecisionRow','Status','Type','TypeInfo','Description','ChooseRelated','RelatedRow','RelatedTable','Prefixes','ChooseType','Form','Cancel','Save'])nodes[name]=node();return {nodes,setAttribute(){},querySelector(s){return nodes[s.replace('#addField','')];},querySelectorAll(){return ['Length','Precision','Type','Description','ChooseType','Cancel','Save'].map(k=>nodes[k]);},showModal(){},close(){this.onclose?.();},remove(){}};},
   openLookup:async(table,label,callback)=>{assert.equal(table,'AZ1028');return callback({key:choice});}};
  vm.createContext(context);vm.runInContext(fs.readFileSync('outputs/prototype/web/add_field.js','utf8'),context);
  const instance={dirty:false,discardCalls(){},async runCallAction(action,phase,input){requests.push(input);return {value:input.stage==='type'?types[input.fieldType]:{message:'Created'}};}};

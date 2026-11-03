@@ -1,0 +1,33 @@
+test_legacy_julian_date_rules_use_calendar_dates (test_browser_query.BrowserQueryTests.test_legacy_julian_date_rules_use_calendar_dates) ... ok
+test_like_treats_wildcards_literally (test_browser_query.BrowserQueryTests.test_like_treats_wildcards_literally) ... ok
+test_missing_composite_key_part_is_not_traversable (test_browser_query.BrowserQueryTests.test_missing_composite_key_part_is_not_traversable) ... ok
+test_mysql_numeric_comparison_remains_exact_above_float_integer_precision (test_browser_query.BrowserQueryTests.test_mysql_numeric_comparison_remains_exact_above_float_integer_precision) ... ok
+test_physical_reference_takes_precedence_over_conflicting_metadata (test_browser_query.BrowserQueryTests.test_physical_reference_takes_precedence_over_conflicting_metadata) ... ok
+test_query_complexity_guard_counts_total_joins_not_path_depth (test_browser_query.BrowserQueryTests.test_query_complexity_guard_counts_total_joins_not_path_depth) ... ok
+test_rejects_unknown_fields_unverified_paths_and_invalid_operators (test_browser_query.BrowserQueryTests.test_rejects_unknown_fields_unverified_paths_and_invalid_operators) ... ok
+test_repeated_path_reuses_join (test_browser_query.BrowserQueryTests.test_repeated_path_reuses_join) ... ok
+test_rules_and_sort_are_bounded (test_browser_query.BrowserQueryTests.test_rules_and_sort_are_bounded) ... ok
+test_three_hop_path_and_relationship_choices_remain_available (test_browser_query.BrowserQueryTests.test_three_hop_path_and_relationship_choices_remain_available) ... ok
+test_two_hop_foreign_key_sort_uses_left_joins_and_stable_order (test_browser_query.BrowserQueryTests.test_two_hop_foreign_key_sort_uses_left_joins_and_stable_order) ... ok
+test_type_validation_and_between (test_browser_query.BrowserQueryTests.test_type_validation_and_between) ... ok
+test_user_any_rules_are_grouped_beneath_production_scope (test_browser_query.BrowserQueryTests.test_user_any_rules_are_grouped_beneath_production_scope) ... ok
+test_platform_tables_are_not_exposed_even_to_studio (test_browser_query.FieldSecurityTests.test_platform_tables_are_not_exposed_even_to_studio) ... ok
+test_related_table_security_is_enforced (test_browser_query.FieldSecurityTests.test_related_table_security_is_enforced) ... ok
+test_sensitive_fields_are_excluded (test_browser_query.FieldSecurityTests.test_sensitive_fields_are_excluded) ... ok
+test_native_search_preserves_rules_and_sort (test_browser_query.NativeBrowserQueryTests.test_native_search_preserves_rules_and_sort) ... ok
+test_filter_literals_are_bound_and_legacy_trailing_and_is_supported (test_query_adapters.QueryAdapterTests.test_filter_literals_are_bound_and_legacy_trailing_and_is_supported) ... ok
+test_forged_selection_cannot_escape_production_scope (test_query_adapters.QueryAdapterTests.test_forged_selection_cannot_escape_production_scope) ... ok
+test_grouped_boolean_precedence (test_query_adapters.QueryAdapterTests.test_grouped_boolean_precedence) ... ok
+test_index_inclusion_and_exclusion_literals (test_query_adapters.QueryAdapterTests.test_index_inclusion_and_exclusion_literals) ... ok
+test_join_aliases_and_qualified_names (test_query_adapters.QueryAdapterTests.test_join_aliases_and_qualified_names) ... ok
+test_join_binds_come_before_where_and_order_binds (test_query_adapters.QueryAdapterTests.test_join_binds_come_before_where_and_order_binds) ... ok
+test_lookup_uses_same_scope_for_count_search_and_paging (test_query_adapters.QueryAdapterTests.test_lookup_uses_same_scope_for_count_search_and_paging) ... ok
+test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved (test_query_adapters.QueryAdapterTests.test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved) ... ok
+test_null_not_in_order_and_limit (test_query_adapters.QueryAdapterTests.test_null_not_in_order_and_limit) ... ok
+test_sql_statements_functions_and_unknown_fields_rejected (test_query_adapters.QueryAdapterTests.test_sql_statements_functions_and_unknown_fields_rejected) ... ok
+test_unknown_route_definition_is_not_silently_unfiltered (test_query_adapters.QueryAdapterTests.test_unknown_route_definition_is_not_silently_unfiltered) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 7.600s
+
+OK

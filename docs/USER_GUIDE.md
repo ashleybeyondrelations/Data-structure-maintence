@@ -267,3 +267,12 @@ Lookup quick search ignores case in both record-backed and native tables, while 
 Table edit forms keep the Definition properties in the header above the tabs. **Columns** is the first/default tab, showing the table’s field records. Behavior, Appearance, Legacy and related tabs remain available. Add Field and Setup keys require a saved SQL name and clean record; they start a fresh call context so an expired context from an earlier visit or server restart does not block opening their dialogs.
 
 The Table editor stays open after **Save**. Set the SQL name, save, then use **Setup keys** or **Add Field** directly. The frame setting is **Is Close on Save** (AZ1039 N003); it is disabled for the Table edit variants. Other frames retain their own setting.
+
+
+### Add a foreign field
+
+In **Add Field**, use **Choose related table…** instead of selecting a type. The field inherits the selected table’s final C-key type, SQL declaration, length and precision. Supply a description; the usual A/N allocation and Java flag apply.
+
+For a child/composite-key table, choose an existing local field for each earlier key segment. For example, add a Customer reference first; then add a Bill-to reference and map its Customer segment to that saved Customer field. Save remains disabled until all mappings are compatible and consistent. Cancel if a parent field is missing, add it, and return. Up to four preceding segments fit the existing AZ1002 model.
+
+Saving writes AZ1002 Related Module, Related Table ID, Lookup ID MASTER, the preceding Key Segment fields and the complete-record rule. These are Java-style application references, not automatically added SQL FOREIGN KEY constraints. Use Update schema to add the native column, then add it to a screen or Build interface. Its lookup and related-browser paths use the complete mapping. Choosing a type instead switches back to an ordinary field.

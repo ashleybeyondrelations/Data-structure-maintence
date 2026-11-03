@@ -266,3 +266,10 @@ Further candidate: invalidate by affected definition and dependency rather than 
 
 
 Add Field now publishes type-specific dimension requirements to the dialog and validates them again server-side. Character types require length; NUMBER/DECIMAL require length and precision, using the DbFixFields length+1 convention and MySQL digit/scale bounds. Dimensionless SQL types discard stale dimension inputs and keep catalog display width with zero SQL precision. The create call accepts an optional precision argument; omitted decimal precision retains the catalog default. The shared literal quick-search helper converts binary projections to UTF-8 before lowercase comparison, applying consistent case-insensitive lookup search without changing identity comparisons or explicit query predicates.
+
+
+## Foreign Add Field
+
+`erp.foreign_fields` resolves the target’s contiguous C-key sequence, offers compatible saved local fields for earlier segments, and checks existing parent-link ancestry. Add Field inherits the last key’s semantic type/A-N family plus effective native SQL type; this preserves C5 keys whose physical SQL is BIGINT instead of treating them as fresh VARCHAR fields. AZ1002 A004/A015/A017/A018/A020–A023 and the normal scalar properties carry the relationship. Java remains enabled; key generators and required-key/default semantics are not inherited.
+
+The existing backend class accepts a foreign-description stage and a create request containing relatedTable, keySegments and a metadata revision token. Save rereads the target/local definitions inside the metadata allocation transaction; missing mappings, incompatible types, inconsistent parent chains and changed metadata cannot create partial fields. SQL field attributes preserve native unsigned/character settings, nullable references and blank-as-NULL behavior through Update schema. Native browser relationship traversal now recognizes complete AZ1002 links alongside physical SQL constraints, as the record adapter and delete/reference analysis already do. No Java source or new dictionary columns are required.

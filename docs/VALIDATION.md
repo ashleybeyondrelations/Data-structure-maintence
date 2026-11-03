@@ -272,3 +272,12 @@ After deployment/restart, `validation/metadata-return-live.log` passes the real 
 ## Table Save stays open
 
 AZ1039 N003 / isCloseOnSave was already compiled into commandPolicy.closeOnSave and honored by the standard command dispatcher. The Table header installer now sets it off on all five authoring variants. `table-keep-open-tests.log` passes ten metadata/command tests; `table-keep-open-client.log` verifies both close-policy values and the existing pending-change/post-save-error protections. `table-keep-open-browser.log` records a real UI Create/SQL-name/Save/Add Field flow without returning to the browser. Independent SQL confirmed the saved name; the disposable table definition, trace and accounts were removed, and no physical table or field was created.
+
+
+## Add Field foreign references and composite keys
+
+`validation/add-field-foreign-regression.log` records 74 passing regressions across foreign and ordinary field creation, native SQL schema/writers, lookup/query bindings and backend calls. `add-field-foreign-final.log` passes the final three tests, including Java data-family compatibility and archived-target rejection. The full foreign integration creates Customer and Bill-to references, a native C5/BIGINT reference and a three-part Module/Table/Field reference; it rejects incomplete or inconsistent mappings and stale metadata, applies the schema, generates the interface, checks complete lookup components and native relationship traversal, and saves an optional-reference row. All owned SQL tables, metadata, generated menus/classes/screens and sample data are removed.
+
+`validation/add-field-foreign-client.log` verifies Save is disabled for missing/incomplete/inconsistent parent mappings, cancellation makes no field, and the complete mapping submits the target and metadata revision with inherited dimensions. The earlier dimension-switching test also passes. `add-field-foreign-ui.log` records the real browser Customer BillTo selection: inherited C1/VARCHAR(6), disabled Save until selecting A002 Customer ID, successful A003 creation and return to the same Table form. Independent native SQL evidence is in `add-field-foreign-ui-data.json`; all fixture records/accounts were removed. These are AZ1002 application links, matching Java beanAll.findLinks/key-segment conventions; SQL FOREIGN KEY constraints and Java source are not rewritten.
+
+`add-field-foreign-query-final.log` additionally passes 28 browser/query tests, including precedence of physical constraints over conflicting metadata links.

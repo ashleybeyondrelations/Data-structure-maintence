@@ -47,14 +47,15 @@ class Schema:
   self.tables[table]=result;return result
  def relations(self,table):
   current=self.table(table);result=[]
-  if current['spec']:
-   candidates=[(table+k['fields'][-1],k['targetTable'],[table+c for c in k['fields']],[k['targetTable']+c for c in k['targetFields']]) for k in current['spec'].get('foreignKeys',[]) if k.get('fields')]
-  else:
-   candidates=[]
-   for key,f in current['fields'].items():
-    d=f['definition'];target=text(d,17)+text(d,18)
-    if not TABLE.fullmatch(target) or target==table and (key[6]=='C' or key[6:]=='A000'):continue
-    candidates.append((key,target,[table+c.strip() for c in d['strings'][20:24] if c.strip()]+[key],None))
+  candidates=[(table+k['fields'][-1],k['targetTable'],[table+c for c in k['fields']],[k['targetTable']+c for c in k['targetFields']]) for k in (current['spec'] or {}).get('foreignKeys',[]) if k.get('fields') and k.get('targetTable')]
+  physical_ids={c[0] for c in candidates}
+  # Java-style AZ1002 links are application relationships even when no physical
+  # SQL FOREIGN KEY exists. Use the same declarations for native and imported rows.
+  for key,f in current['fields'].items():
+   d=f['definition'];target=text(d,17)+text(d,18)
+   if key in physical_ids or not TABLE.fullmatch(target) or target==table and (key[6]=='C' or key[6:]=='A000'):continue
+   candidates.append((key,target,[table+c.strip() for c in d['strings'][20:24] if c.strip()]+[key],None))
+  seen=set()
   for rid,target,local,remote in candidates:
    if rid not in current['fields'] or any(k not in current['fields'] for k in local):continue
    try:other=self.table(target)
@@ -64,6 +65,9 @@ class Schema:
    if not remote or len(local)!=len(remote) or set(remote)!=set(target_keys) or any(k not in other['fields'] for k in remote):continue
    # Only complete target primary keys are traversable; reverse one-to-many links are excluded.
    if any(current['fields'][a]['kind']!=other['fields'][b]['kind'] for a,b in zip(local,remote)):continue
+   signature=(rid,target,tuple(local),tuple(remote))
+   if signature in seen:continue
+   seen.add(signature)
    result.append({'id':rid,'label':current['fields'][rid]['label'],'table':target,'tableLabel':other['label'],'local':local,'remote':remote})
   return result
  def resolve(self,root,path):

@@ -1,0 +1,1 @@
+PASS: missing/incomplete/inconsistent parent mappings disable Save; Cancel makes no field; complete mapping submits target, all segments and revision with inherited dimensions.

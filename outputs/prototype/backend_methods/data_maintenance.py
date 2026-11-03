@@ -57,6 +57,9 @@ class dataMaintenance:
   request=getattr(execution,'input',{})
   if not request:return CallResult(value=info)
   if request.get('kind')!='addField':raise ValueError('Invalid Add Field request.')
+  if request.get('stage')=='foreign':
+   from erp.foreign_fields import describe
+   return CallResult(value=describe(table,request.get('relatedTable')))
   if request.get('stage')=='type':return CallResult(value={k:v for k,v in add_field.field_type(request.get('fieldType')).items() if k!='row'})
   if request.get('stage')!='create':raise ValueError('Invalid Add Field stage.')
-  return CallResult(value=add_field.create(table,request.get('description'),request.get('length'),request.get('fieldType'),request.get('precision')))
+  return CallResult(value=add_field.create(table,request.get('description'),request.get('length'),request.get('fieldType'),request.get('precision'),request.get('relatedTable'),request.get('keySegments'),request.get('referenceToken')))

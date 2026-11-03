@@ -1,0 +1,5 @@
+PASS: isolated Table form Add Field → Choose related table lookup → AR2011.
+PASS: inherited C1/VARCHAR(6), length 6/precision 0 shown; dimensions not editable.
+PASS: Save disabled before mapping C000; selecting existing A002 Customer ID enables Save.
+PASS: Save created A003 and returned to the same Table form; independent SQL verifies Java flag, COMPLT, MASTER, related AR/2011 and keySegment1 A002.
+PASS: owned metadata/SQL attribute fixture, accounts and test browser removed. No business table was created.

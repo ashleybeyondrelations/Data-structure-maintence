@@ -1,0 +1,8 @@
+test_archived_targets_are_not_authorable (test_foreign_fields.ForeignCompatibilityTests.test_archived_targets_are_not_authorable) ... ok
+test_mapping_preserves_java_data_family_and_sql_width (test_foreign_fields.ForeignCompatibilityTests.test_mapping_preserves_java_data_family_and_sql_width) ... ok
+test_complete_reference_authoring_and_generated_runtime (test_foreign_fields.ForeignFieldTests.test_complete_reference_authoring_and_generated_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 46.406s
+
+OK
