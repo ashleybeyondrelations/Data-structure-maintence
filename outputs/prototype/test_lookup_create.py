@@ -42,6 +42,19 @@ class LookupCreateTests(unittest.TestCase):
   result=lookup_edit.create(USER,'AZ1318',{'AZ1318C000':'AZ','AZ1318C001':'1018','AZ1318C002':'CRTEST'})
   with self.assertRaises(PermissionError):call_context.acquire(frames.definition('AZ1318MASTER'),{**USER,'username':'OTHER_USER'},{'key':'','callContext':result['action']['callContext']})
   before=len(m.records('AZ1318',prefix=PARENT));call_context.discard(USER,result['action']['callContext']);self.assertEqual(len(m.records('AZ1318',prefix=PARENT)),before)
+ def test_browser_tool_buttons_and_actions_use_shared_creation(self):
+  frame=frames.definition('AZ1018MASTER')
+  for table,expected_parent in [('AZ1312','MASTER'),('AZ1918','CRTEST')]:
+   obj=next(o for s in frame['screens'].values() for o in s['embeddedBrowsers'] if o['table']==table)
+   panel=next(p['id'] for p in frame['panels'] if p['screen']==obj['screen'])
+   plan=embedded.prepare(frame,USER,{'key':PARENT,'object':obj['id'],'selectedPanel':panel})
+   action=next(a for a in plan['route']['frameActions'] if a.get('create') and not a.get('reason'))
+   self.assertEqual(plan['scope'][table+'C002'],expected_parent)
+   result=lookup_edit.create(USER,table,plan['scope'],action['containerKey']);target=frames.definition(action['containerKey'])
+   try:
+    state=backend_calls.evaluate_frame(target,USER,{'key':'','event':'new','values':{},'callContext':result['action']['callContext']})
+    self.assertEqual({k:str(state['values'][k]) for k in plan['scope']},plan['scope'])
+   finally:call_context.discard(USER,result['action']['callContext'])
  def test_create_capability_is_required(self):
   from unittest.mock import patch
   with patch.object(lookup_edit,'target',return_value={'containerKey':'AZ1318MASTER','reason':None}),patch.object(ds,'data',return_value={'tableRows':{'AZ1318':{'allow_create':False}}}):self.assertIsNone(lookup_edit.create_target(USER,'AZ1318')['containerKey'])
