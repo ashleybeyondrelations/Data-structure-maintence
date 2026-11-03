@@ -80,12 +80,38 @@ $('nativeNewRecord').onclick=()=>load(currentRoute.native.editor,false,'',true,{
 $('clear').onclick=async()=>{try{const definition=activeFrame.definition;activeFrame=new FrameInstance(definition);frameInstances.set(definition.id+'\0',activeFrame);await activeFrame.evaluate('new');syncFrame();}catch(e){status(e.message);}};
 $('refresh').onclick=()=>load(activeFrame.definition.requestedFrameId||model.id,true,activeFrame.key);
 $('screenSearch').oninput=()=>{$('catalog').classList.add('visible');listScreens();};$('screensNav').onclick=()=>$('screenSearch').focus();
-let editorContext=null;
+let editorContext=null,detailsFrameBusy=false;
 function inDetailsEditor(){
  if(!editorContext)return false;
  const root=frame=>frame?.definition.id==='AZ1033WEBMET'&&String(frame.key||'').trim()===editorContext.screen.trim();
  return root(activeFrame)||embeddedOrigins.slice(editorContext.stackDepth||0).some(o=>root(o.instance));
 }
+function detailsFrameChoices(doc){
+ const choices=new Map();
+ const add=(id,label)=>{if(id&&doc.screens[id])choices.set(id,choices.has(id)?choices.get(id)+' / '+label:label);};
+ add(doc.header,'Header');for(const tab of doc.tabs.filter(t=>!t.removed))add(tab.screen,'Tab: '+tab.title);
+ for(const [id,screen] of Object.entries(doc.screens))if(!choices.has(id))add(id,screen.title||'Content');
+ return [...choices].map(([id,label])=>({id,label:label+' · '+id}));
+}
+async function switchDetailsFrame(screen){
+ const context=editorContext;
+ if(!context||!inDetailsEditor()||screen===context.screen)return;
+ if(frameCommandBusy){status('Wait for the Details save to finish.');return;}
+ if(!context.choices?.some(choice=>choice.id===screen))return;
+ if(!captureFrame(true))return;
+ const related=embeddedOrigins.slice(context.stackDepth||0).map(o=>o.instance).filter(Boolean);
+ if(activeFrame.dirty||related.some(frame=>frame.dirty)){status('Save or abandon your Details changes before choosing another content frame.');return;}
+ const previous=context.screen,tab=activeFrame.selectedPanel;
+ const category=activeFrame.definition.panels.find(p=>p.id===tab)?.screen;
+ context.screen=screen;
+ const selectedTab=category==='AZ1033WPROPS'?1000:category?.startsWith('AZ1033WO')?3000:2000;
+ const loaded=await load('AZ1033WEBMET',false,screen,true,{tab:selectedTab,fresh:true,skipCapture:true,onError:error=>status(error.message)});
+ if(!loaded){context.screen=previous;return;}
+ embeddedOrigins.splice(context.stackDepth||0);
+ context.guiView={...context.guiView,screen,selected:null};
+ updateStudioTools();
+}
+$('detailsFrame').onchange=async()=>{if(detailsFrameBusy)return;const screen=$('detailsFrame').value;detailsFrameBusy=true;updateStudioTools();try{await switchDetailsFrame(screen);}catch(error){status(error.message);}finally{detailsFrameBusy=false;updateStudioTools();}};
 async function switchToDetailsEditor(){
  if(!screenDesign||screenDesign.doc.new){sdMessage('Save the new container before opening the Details editor.');return;}
  if(screenDesign.saving){sdMessage('Wait for the GUI save to finish.');return;}
@@ -93,7 +119,7 @@ async function switchToDetailsEditor(){
  const doc=screenDesign.doc,screen=screenDesign.selected?.screen||screenDesign.targetScreen||doc.header||doc.tabs.find(t=>!t.removed)?.screen;
  if(!screen){sdMessage('Add a content screen before opening the Details editor.');return;}
  const previous=editorContext;
- editorContext={container:doc.id,screen,guiView:sdViewState(),stackDepth:embeddedOrigins.length,returnTo:screenDesignerReturn,origin:previous?.container===doc.id?previous.origin:(screenDesignerReturn?{instance:activeFrame,route:currentRoute}:null)};
+ editorContext={container:doc.id,screen,choices:detailsFrameChoices(doc),guiView:sdViewState(),stackDepth:embeddedOrigins.length,returnTo:screenDesignerReturn,origin:previous?.container===doc.id?previous.origin:(screenDesignerReturn?{instance:activeFrame,route:currentRoute}:null)};
  const selected=screenDesign.selected,object=selected&&['panel','browser'].includes(selected.kind),embeddedSelections=selected?.id&&['field','panel','browser'].includes(selected.kind)?{[object?'AZ1033WOBJS 001000':'AZ1033WFLDS 001000']:selected.id}:{};
  sd('Details').disabled=true;
  try{if(await load('AZ1033WEBMET',false,screen,true,{tab:object?3000:2000,embeddedSelections,fresh:true,skipCapture:true,onError:error=>sdMessage(error.message)})){$('backToBrowser').textContent='← Back from editor';updateStudioTools();}}finally{sd('Details').disabled=false;}
@@ -131,7 +157,9 @@ function updateStudioTools(){
  button.hidden=!sessionUser?.studio;button.setAttribute('aria-pressed',String(enabled));button.textContent='▦  Studio mode: '+(enabled?'On':'Off');button.title=enabled?'Turn off editor tools here':'Show editor tools here';
  const editor=$('editContainer'),id=activeFrame?.definition.id;
  const details=inDetailsEditor();
- $('detailsToGui').hidden=!(details&&sessionUser?.studio);$('detailsToGui').disabled=!!frameCommandBusy;$('backToBrowser').disabled=!!(details&&frameCommandBusy);
+ const frameSelect=$('detailsFrame');$('detailsFrameControl').hidden=!(details&&sessionUser?.studio&&editorContext?.choices?.length);
+ frameSelect.replaceChildren(...(editorContext?.choices||[]).map(choice=>new Option(choice.label,choice.id)));frameSelect.value=editorContext?.screen||'';frameSelect.disabled=!!frameCommandBusy||detailsFrameBusy;
+ $('detailsToGui').hidden=!(details&&sessionUser?.studio);$('detailsToGui').disabled=!!frameCommandBusy||detailsFrameBusy;$('backToBrowser').disabled=!!(details&&(frameCommandBusy||detailsFrameBusy));
  editor.disabled=!!frameCommandBusy;editor.hidden=details||!(enabled&&id)||!!appSurfaceDefinitions.screenStudio?.buttons?.editContainer?.hidden;
  editor.dataset.container=id||'';editor.title=id?'Open GUI editor for '+id:'Open GUI editor';
 }

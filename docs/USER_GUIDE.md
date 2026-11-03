@@ -173,6 +173,8 @@ Use **Save** before selecting a different child record. The standard writer chan
 
 ![Grouped Details property tabs with generator help for Data Column](images/details-position-help.png)
 
+In Details, use **Content frame** beside **GUI editor** to select the current container’s header or a tab’s content frame. The Fields and Objects lists follow that selection. Save or abandon unsaved edits before changing frames. Returning to GUI targets the chosen content frame; a prior frame’s object selection is cleared when you switch. The choices come from the existing container/tab metadata.
+
 ### Positioning in GUI and Details editors
 
 The GUI editor works in whole pixels. Select the **input**, **label**, or **description** separately, then drag it or edit its pixel coordinates. Mouse and touch use the same movement rules. With Snap to grid off, movement remains at whole-pixel precision even when zoomed. With snapping on, drag movement follows the existing 8 × 19 grid.

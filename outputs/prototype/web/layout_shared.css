@@ -154,3 +154,5 @@ main:has(#screenStudio:not([hidden])){padding:16px 8px;}
 .sd-child-columns{display:flex;overflow:hidden;white-space:nowrap;}
 .sd-child-columns span{flex-shrink:0;padding-inline:5px;border-right:1px solid #d9e4ec;}
 .sd-child-browser{user-select:none;}
+
+.details-frame-picker select{max-width:min(320px,60vw);}

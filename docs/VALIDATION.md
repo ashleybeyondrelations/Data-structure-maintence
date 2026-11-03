@@ -223,3 +223,8 @@ Selected-table schema maintenance checks: `test_schema_maintenance.py` covers St
 The active database was backed up before the installer at `/home/devuser/backups/schema-maintenance-20261102/bdk-20261103T032936Z.sql.gz` (SHA256 `37513b47854290c0a8a1edf0213408c680483e16fd4b3ad7f3e0a60e0c1d94bb`); no migration archive was included.
 
 Final results: `validation/schema-maintenance-tests.log` records 35 passing focused regressions. `validation/schema-maintenance-native.log` records the disposable SQL integration checks and cleanup. `validation/schema-maintenance-browser.log` records the passing real toolbar invocation and displayed no-op result. The installer was rerun successfully and the registered method resolves from its class record.
+
+
+## Details content-frame navigation
+
+`validation/details-content-selector.log` passes the extended Chromium editor regression: header/tab choices come from the container metadata, switching re-scopes child fields, unsaved edits block switching without losing values, saved grid/pixel positions survive refresh, nested child saves retain GUI return, and returning to GUI uses the frame selected in Details. The isolated two-screen fixture and disposable account were removed. The updated help screenshot shows the new selector. JavaScript syntax checks and source diff checks passed.
