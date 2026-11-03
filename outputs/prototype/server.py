@@ -251,6 +251,9 @@ class Handler(SimpleHTTPRequestHandler):
     for sid in frame['screens']:nav.require_screen(user,sid)
     from erp.backend_calls import focus
     return self.reply(focus(frame,user,d,embedded.selections(frame,user,d)))
+   if path in ['/api/frame/lookup','/api/frame/lookup/edit']:
+    from erp import field_lookup
+    return self.reply(field_lookup.edit(user,d) if path.endswith('/edit') else field_lookup.rows(user,d))
    if path=='/api/frame/evaluate':
     nav.require_screen(user,d['screen']);frame=frames.definition(d['screen'])
     for sid in frame['screens']:nav.require_screen(user,sid)

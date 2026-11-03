@@ -1,13 +1,13 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const code=fs.readFileSync('outputs/prototype/web/controls.js','utf8').split('function applyLookupSelection(')[1];
+const source=fs.readFileSync('outputs/prototype/web/controls.js','utf8'),code=source.slice(source.indexOf('function lookupParentEqual('));
 const country={id:'country',key:'AR2011A008'},state={id:'state',key:'AR2011A009',lookup:{components:[{sourceKey:'AR2011A008',targetField:'C000'},{sourceKey:'AR2011A009',targetField:'C001'}]}};
 const inputs={country:{value:'US'},state:{value:''}},owner={definition:{screens:{main:{fields:[country,state]}}},values:{AR2011A008:'US',AR2011A009:''},controls:{country:{enabled:true},state:{enabled:true}},touched:new Set()};let paints=0,writes=0;
 const ctx={activeFrame:owner,model:{fields:[country,state]},$:id=>inputs[id],writeTypedValue(f,input,value){input.value=value;writes++;},repaintFrame(){paints++;}};
-vm.createContext(ctx);vm.runInContext('function applyLookupSelection('+code,ctx);
+vm.createContext(ctx);vm.runInContext(code,ctx);
 ctx.applyLookupSelection(state,{keyParts:{C000:'US',C001:'IL'},description:'Illinois'},owner);
 assert.equal(inputs.state.value,'IL');assert.equal(owner.values.AR2011A009,'IL');assert.equal(paints,1);
 const replacement={value:''};inputs.state=replacement;ctx.applyLookupSelection(state,{keyParts:{C000:'US',C001:'NY'}},owner);assert.equal(replacement.value,'NY');
 const prior=writes;assert.throws(()=>ctx.applyLookupSelection(state,{keyParts:{C000:'US'}},owner),/incomplete/);assert.equal(writes,prior);
-owner.controls.country.enabled=false;assert.throws(()=>ctx.applyLookupSelection(state,{keyParts:{C000:'CA',C001:'ON'}},owner),/protected parent/);assert.equal(writes,prior);
+assert.equal(owner.touched.has(country.key),false);assert.equal(inputs.country.value,'US');assert.throws(()=>ctx.applyLookupSelection(state,{keyParts:{C000:'CA',C001:'ON'}},owner),/outside the current parent/);assert.equal(writes,prior);assert.equal(ctx.lookupParentEqual('00012','12',{type:'BIGINT'}),true);assert.equal(ctx.lookupParentEqual('00012','12',{type:'VARCHAR'}),false);owner.controls.country.enabled=false;assert.throws(()=>ctx.applyLookupSelection(state,{keyParts:{C000:'CA',C001:'ON'}},owner),/outside the current parent/);assert.equal(writes,prior);
 ctx.activeFrame={};assert.throws(()=>ctx.applyLookupSelection(state,{keyParts:{C000:'US',C001:'IL'}},owner),/context changed/);
 console.log('PASS: composite lookup splits keys, uses current controls after repaint, and rejects missing parts, protected parent changes and stale frame contexts.');

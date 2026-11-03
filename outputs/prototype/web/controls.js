@@ -43,7 +43,7 @@ function createTypedInput(f,box,owner=activeFrame){
   if(spec.kind==='list'&&!f.choices?.length)input.dataset.dynamicList='true';
   if(f.lookup&&!f.sensitive){
    const wrap=el('div','field-control'),b=el('button','','…');b.type='button';b.dataset.lookup='true';b.setAttribute('aria-label','Look up '+f.label);
-   b.onclick=()=>openLookup(f.lookup.table,f.label,selected=>applyLookupSelection(f,selected,owner),f.lookup.browser);
+   b.onclick=()=>openFieldLookup(f,owner).catch(error=>status(error.message));
    wrap.append(input,b);box.append(wrap);
   }else if(spec.kind==='datetime'){
    const wrap=el('div','field-control'),button=el('button','','▦'),picker=el('input','calendar-helper');button.type='button';button.dataset.calendar='true';button.setAttribute('aria-label','Choose date and time for '+f.label);picker.type='datetime-local';picker.step='0.001';picker.tabIndex=-1;picker.setAttribute('aria-hidden','true');button.onclick=()=>{picker.value=input.value.slice(0,23);if(picker.showPicker)picker.showPicker();else picker.focus();};picker.onchange=e=>{e.stopPropagation();input.value=picker.value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));};wrap.append(input,button,picker);box.append(wrap);
@@ -108,6 +108,17 @@ async function loadControlOptions(instance){
  });await Promise.allSettled(jobs);
 }
 
+function fieldLookupBody(context){const o=context.owner;return {screen:o.definition.id,field:context.fieldId,key:o.key,values:o.values,recordKeys:o.recordKeys,selectedPanel:o.selectedPanel,callContext:o.callContext,temporaryObjects:o.temporaryObjects,embeddedSelections:o.embeddedSelections,metadataToken:o.definition.cacheToken};}
+async function openFieldLookup(field,owner){
+ if(owner.focusPending)await owner.focusPending;
+ if(activeFrame!==owner||!captureFrame(true))return;
+ return openLookup(field.lookup.table,field.label,selected=>applyLookupSelection(field,selected,owner),field.lookup.browser,{fieldContext:{owner,fieldId:field.id}});
+}
+function lookupParentEqual(a,b,field){
+ const numeric=/^(?:TINYINT|SMALLINT|MEDIUMINT|INT|INTEGER|BIGINT|NUMBER|DECIMAL|NUMERIC|FLOAT|DOUBLE|BOOLEAN|BOOL)\b/i.test(field?.type||'');
+ const normal=value=>{let s=String(value??'').trim();if(!numeric)return s;if(typeof value==='boolean')return value?'1':'0';if(!/^[+-]?\d+(?:\.\d+)?$/.test(s))return s;let sign=s.startsWith('-')?'-':'';s=s.replace(/^[+-]/,'');let [whole,fraction='']=s.split('.');whole=whole.replace(/^0+(?=\d)/,'');fraction=fraction.replace(/0+$/,'');if(whole==='0'&&!fraction)sign='';return sign+whole+(fraction?'.'+fraction:'');};
+ return normal(a)===normal(b);
+}
 function applyLookupSelection(field,selected,owner){
  if(activeFrame!==owner)throw Error('The record context changed. Open the lookup again.');
  const assignments=[];
@@ -116,6 +127,11 @@ function applyLookupSelection(field,selected,owner){
    if(!Object.hasOwn(selected.keyParts||{},part.targetField))throw Error('The selected record has incomplete key components.');
    const bound=model.fields.find(f=>f.key===part.sourceKey&&$(f.id))||Object.values(owner.definition.screens).flatMap(s=>s.fields).find(f=>f.key===part.sourceKey);
    const value=selected.keyParts[part.targetField];
+   if(part.sourceKey!==field.key){
+    const snapshot=selected.parentScope?.find(p=>p.sourceKey===part.sourceKey&&p.targetField===part.targetField),current=Object.hasOwn(owner.values,part.sourceKey)?owner.values[part.sourceKey]:snapshot?.value;
+    if(current===undefined||current===null||String(current).trim()===''||!lookupParentEqual(current,value,bound||snapshot))throw Error('The selected record is outside the current parent keys. Open the lookup again.');
+    continue; // Java returns the final key only; never replace the parents.
+   }
    if(!bound){if(String(owner.values[part.sourceKey]??'')!==String(value))throw Error('This lookup requires a bound parent-key field.');continue;}
    if(owner.controls[bound.id]?.enabled===false&&String(owner.values[bound.key]??'')!==String(value))throw Error('The selected record would change a protected parent key.');
    assignments.push({field:bound,value});

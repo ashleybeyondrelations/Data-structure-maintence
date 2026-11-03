@@ -16,7 +16,7 @@ async function editLookupRecord(state,record,button){
  if(lookupState!==state||!$('lookup').open||state.editing||(!state.options?.returnPane&&!captureFrame(true)))return;
  state.editing=true;button.disabled=true;const parent=activeFrame;
  try{
-  const result=await post('/api/lookup/edit',{table:state.table,browser:state.browser,key:record.key});
+  const fieldContext=state.options?.fieldContext,result=fieldContext?await post('/api/frame/lookup/edit',{...fieldLookupBody(fieldContext),selectedKey:record.key}):await post('/api/lookup/edit',{table:state.table,browser:state.browser,key:record.key});
   if(lookupState!==state||!$('lookup').open||activeFrame!==parent)return;
   const origin={instance:parent,route:currentRoute,pane:state.options?.returnPane||'screenStudio',crumb:$('crumb').textContent,workspaceLabel:$('workspaceLabel').textContent,hash:location.hash,lookup:{state,search:$('lookupSearch').value}};
   embeddedOrigins.push(origin);$('lookup').close();

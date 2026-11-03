@@ -281,3 +281,11 @@ AZ1039 N003 / isCloseOnSave was already compiled into commandPolicy.closeOnSave 
 `validation/add-field-foreign-client.log` verifies Save is disabled for missing/incomplete/inconsistent parent mappings, cancellation makes no field, and the complete mapping submits the target and metadata revision with inherited dimensions. The earlier dimension-switching test also passes. `add-field-foreign-ui.log` records the real browser Customer BillTo selection: inherited C1/VARCHAR(6), disabled Save until selecting A002 Customer ID, successful A003 creation and return to the same Table form. Independent native SQL evidence is in `add-field-foreign-ui-data.json`; all fixture records/accounts were removed. These are AZ1002 application links, matching Java beanAll.findLinks/key-segment conventions; SQL FOREIGN KEY constraints and Java source are not rewritten.
 
 `add-field-foreign-query-final.log` additionally passes 28 browser/query tests, including precedence of physical constraints over conflicting metadata links.
+
+### Contextual foreign-key lookups (2026-11-03)
+
+Java reference: `rise/editAZ1018MASTER.java`, Index lookup handler around lines 3310–3329, passes the current module/table as conditions and assigns only the returned index ID. The app now derives the same preceding-key restrictions from the field's metadata components. Search, pagination and lookup Edit use the same server-derived scope; incomplete mappings and missing parent values fail closed. Existing protected keys are reloaded rather than accepted from submitted values. Selecting a child never overwrites its parent fields.
+
+`test_field_lookup.py` covers scoped search/pagination, protected-key spoofing, out-of-scope Edit, stale metadata, incomplete mappings, missing parents and unique active foreign controls. `work/test_lookup_selection.cjs` covers client selection safety, unchanged parent values, exact numeric normalization and stale owner handling. No Java sources were modified.
+
+Result: 34 focused Python regressions passed, client selection checks passed, and live HTTP checks returned 48 scoped indexes while rejecting cross-parent Edit with HTTP 403. The relationship-tab installer was repeated successfully without duplicating active controls.

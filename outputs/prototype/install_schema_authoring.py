@@ -134,5 +134,7 @@ def install():
  ds.invalidate();native.invalidate();sql_storage.refresh();m.CACHE.clear();frames.COMPILED.clear()
  from install_table_editor_header import install as install_header
  install_header()
+ from install_field_relationship_tab import install as install_relationships
+ install_relationships()
  return {'dictionaryFields':EXTENSIONS,'classes':list(CLASSES),'groups':{t:list(g) for t,g in GROUPS.items()},'schemaDDL':plan['steps']+table_plan['steps'],'tableDictionaryFields':TABLE_EXTENSIONS}
 if __name__=='__main__':print(json.dumps(install(),indent=2))
