@@ -10,6 +10,7 @@ This checkpoint preserves the web application developed October 30–November 2,
 - [History and corrected route to this state](docs/PROJECT_HISTORY.md)
 - [User guide](docs/USER_GUIDE.md)
 - [Development plan and known bugs](docs/DEVELOPMENT.md)
+- [Focused metadata integration scope: temporary objects, screens, layouts and callers](docs/METADATA_INTEGRATION_SCOPE.md)
 - [Validation evidence](docs/VALIDATION.md)
 - [Customer/Bill-to schema comparison](docs/CUSTOMER_BILLTO_SCHEMA_VALIDATION.md)
 - [Create a native table: narrated UI walkthrough](docs/videos/create-native-table.mp4)
