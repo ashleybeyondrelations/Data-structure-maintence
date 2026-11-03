@@ -166,7 +166,8 @@ def lookup(table,search='',offset=0,limit=25,query_plan=None,browser=None,contex
  source=query_plan['from'] if query_plan else ident(spec['sqlName'])+' r'
  order=query_plan['order'] if query_plan else ','.join('r.'+ident(c['name']) for c in key_columns(spec))
  if search:
-  escaped='%'+search.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%';condition='('+condition+') AND ('+' OR '.join('CAST(r.'+ident(c['name'])+' AS CHAR) LIKE %s' for c in [*key_columns(spec),description])+')';args.extend([escaped]*(len(key_columns(spec))+1))
+  from .search import contains,pattern
+  escaped=pattern(search);condition='('+condition+') AND ('+' OR '.join(contains('r.'+ident(c['name'])) for c in [*key_columns(spec),description])+')';args.extend([escaped]*(len(key_columns(spec))+1))
  total=query('SELECT COUNT(*) n FROM '+source+' WHERE '+condition,args)[0]['n']
  if query_plan and query_plan.get('cap') is not None:total=min(total,query_plan['cap'])
  rows=query('SELECT r.* FROM '+source+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',[*args,*(query_plan.get('orderArgs',[]) if query_plan else []),min(limit,max(0,total-offset)),offset])

@@ -253,3 +253,10 @@ Final results: `validation/schema-maintenance-tests.log` records 35 passing focu
 `validation/metadata-return-tests.log` records 154 passing regressions covering SQL writers/schema validation, backend calls and save lifecycle, creation, clone/delete, menu permissions, native access and temporary objects. `metadata-return-query-tests.log` records 19 focused tests after the final query projection change, including equivalence of consumed field slots, revision invalidation, archive exclusion equivalence and lazy compilation. `metadata-return-client.log` verifies concurrent refresh requests and distinct saving/committed status. The SQL preview now derives its ephemeral value without writing session-object rows. No schema migration or application definition changes are part of this optimization.
 
 After deployment/restart, `validation/metadata-return-live.log` passes the real HTTP native save check: create, stale-version rejection, CSRF rejection, lower-privilege rejection and deletion of the disposable fixture.
+
+
+## Add Field dimensions and lookup search
+
+`validation/add-field-dimensions-tests.log` records 63 passing regressions: type-specific length/precision, zero precision, invalid dimensions, A/N allocation, duplicates, schema compilation/maintenance, native and record-backed lookup search, browser queries and production scope. SQL checks include binary Unicode lowercase conversion and literal wildcard escaping; all owned fixtures were removed. `validation/add-field-dimensions-client.log` tests type switching, hidden/disabled irrelevant inputs, required decimal precision and omission of hidden values using active type-policy fixtures. DbFixFields.upsertField uses maximumLength for character types, maximumLength+1/dataPrecision for numeric/decimal, and omits dimensions for DATE. No Java code or metadata records were changed. The existing full browser test helper was updated to choose type before filling relevant dimensions; this pass did not rerun that full UI script.
+
+`validation/lookup-search-live.log` verifies the deployed authenticated AZ1028 lookup returns identical results for C0 and c0; disposable accounts were removed.

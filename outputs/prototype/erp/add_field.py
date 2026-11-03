@@ -29,7 +29,27 @@ def field_type(code):
  if any(r['prefix']!=prefix for r in usage):raise ValueError('The field type flags conflict with existing A/N field metadata. Correct the type before adding fields.')
  kind=defaults.type_default(code)
  if not kind:raise ValueError('The type has no SQL data type.')
- return {'id':code,'description':s[1].strip(),'prefix':prefix,'sqlType':kind,'length':int(float(n[2] or 0)) or (12 if numeric else 40),'precision':int(float(n[5] or 0)),'row':row}
+ return {'id':code,'description':s[1].strip(),'prefix':prefix,'sqlType':kind,'length':int(float(n[2] or 0)) or (1 if kind=='BOOLEAN' else 12 if numeric else 40),'precision':int(float(n[5] or 0)),**dimensions(kind,int(float(n[1] or 0))),'row':row}
+
+def dimensions(kind,minimum=0):
+ kind=kind.upper()
+ decimal=kind in {'NUMBER','NUMERIC','DECIMAL'}
+ character=kind in {'CHAR','VARCHAR','BINARY','VARBINARY'}
+ return {'requiresLength':decimal or character,'requiresPrecision':decimal,
+         'lengthMin':max(1,minimum) if decimal or character else 0,
+         'lengthMax':64 if decimal else 255 if kind in {'CHAR','BINARY'} else 65535,
+         'precisionMin':0,'precisionMax':30,
+         'dimensionHelp':'Length follows DbFixFields: SQL digit count is length + 1; precision is decimal places (0 allowed).' if decimal else 'Length is the maximum character/byte count.' if character else 'SQL length and precision are not needed for this type; Java display defaults come from the type metadata.'}
+
+def resolve_dimensions(info,length,precision):
+ if info['requiresLength']:
+  if type(length) is not int or not info['lengthMin']<=length<=info['lengthMax']:raise ValueError('Length must be a whole number from '+str(info['lengthMin'])+' to '+str(info['lengthMax'])+'.')
+ else:length=1 if info['sqlType']=='BOOLEAN' else info['length']
+ if info['requiresPrecision']:
+  precision=info['precision'] if precision is None else precision
+  if type(precision) is not int or not 0<=precision<=min(length+1,30):raise ValueError('Precision must be a whole number from 0 to '+str(min(length+1,30))+' decimal places.')
+ else:precision=0
+ return length,precision
 
 def ensure_available_slot(table,code):
  spec=ds.definition(table)
@@ -38,11 +58,10 @@ def ensure_available_slot(table,code):
  occupied=query('SELECT 1 FROM '+native.ident(spec['sqlName'])+' WHERE JSON_UNQUOTE(JSON_EXTRACT('+native.ident(snapshot)+',%s)) NOT IN (%s,%s,%s) LIMIT 1',['$['+str(int(code[1:]))+']','','0','null'])
  if occupied:raise ValueError(code+' contains undeclared record data. Review an explicit migration before assigning this field.')
 
-def proposal(table,description,length,type_id,existing):
+def proposal(table,description,length,type_id,existing,precision=None):
  if not isinstance(description,str) or not description.strip() or len(description.strip())>90:raise ValueError('Enter a description of 1 to 90 characters.')
  description=description.strip()
- if type(length) is not int or not 1<=length<=65535:raise ValueError('Length must be a whole number from 1 to 65535.')
- info=field_type(type_id);prefix=info['prefix'];catalog=info['row'];name=defaults.camel(description)
+ info=field_type(type_id);length,precision=resolve_dimensions(info,length,precision);prefix=info['prefix'];catalog=info['row'];name=defaults.camel(description)
  if name in JAVA_RESERVED:name='field'+name[:1].upper()+name[1:]
  native.ident(name)
  for row in existing:
@@ -51,10 +70,10 @@ def proposal(table,description,length,type_id,existing):
  if last>=999:raise ValueError('The '+prefix+' field number range is full (999).')
  code=prefix+str(last+1).zfill(3)
  ensure_available_slot(table,code)
- obj=RecordObject({'moduleId':table[:2],'tableId':table[2:],'fieldId':code,'fieldDesc':description,'fieldTypeId':info['id'],'sqlName':name,'maximumLength':length,'sqlTypeOverride':False},True)
+ obj=RecordObject({'moduleId':table[:2],'tableId':table[2:],'fieldId':code,'fieldDesc':description,'fieldTypeId':info['id'],'sqlName':name,'maximumLength':length,'dataPrecision':precision,'sqlTypeOverride':False},True)
  defaults.defaults_for_field(obj)
- if int(float(catalog['numbers'][1] or 0))>length:raise ValueError('Length must be at least the type minimum of '+str(catalog['numbers'][1])+'.')
- if obj['sQLDataType']=='BOOLEAN' and length!=1:raise ValueError('Boolean fields use length 1.')
+ # Dimensionless SQL types retain inferred display width, never stale dialog input.
+ obj['dataPrecision']=precision
  typ=defaults.validate_field(obj)
  if typ.startswith('char(') and length>255:raise ValueError('CHAR fields allow at most 255 characters.')
  row=field_record(table,code,name,description,length,obj['sQLDataType'],flag=False);s=row['strings'];n=row['numbers'];n.extend(['0']*max(0,37-len(n)))
@@ -67,7 +86,7 @@ def proposal(table,description,length,type_id,existing):
  defaults.column_default({'fieldKey':row['key_text'],'defaultValue':s[12]},typ,False)
  return row,{'id':code,'sqlName':name,'description':description,'fieldType':info['id'],'sqlType':typ,'length':length,'precision':int(n[5]),'isJava':True,'control':s[29]}
 
-def create(table,description,length,type_id):
+def create(table,description,length,type_id,precision=None):
  prepare(table)
  from register_native import Registrar
  with connect() as db,db.cursor() as q:
@@ -76,7 +95,7 @@ def create(table,description,length,type_id):
    # The epoch lock serializes allocation and duplicate checks with metadata publication.
    q.execute('SELECT revision FROM metadata_epoch WHERE id=1 FOR UPDATE');q.fetchone()
    existing=m.records('AZ1002',prefix=table)
-   record,info=proposal(table,description,length,type_id,existing)
+   record,info=proposal(table,description,length,type_id,existing,precision)
    reg=Registrar(q,['AZ1002']);reg.put('AZ1002',record);reg.finish()
    q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1');db.commit()
   except BaseException:db.rollback();raise

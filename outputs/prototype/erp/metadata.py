@@ -186,8 +186,8 @@ def lookup(table,search='',offset=0,limit=25,browser=None,query_plan=None,contex
  order=query_plan['order'] if query_plan else 'r.key_text'
  cap=query_plan.get('cap') if query_plan else None
  if search:
-  # Treat wildcard characters literally; search uses MySQL key/description projections.
-  text='%'+search.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%';condition='('+condition+') AND (r.key_text LIKE %s OR r.description LIKE %s)';args.extend([text,text])
+  from .search import contains,pattern
+  text=pattern(search);condition='('+condition+') AND ('+contains('r.key_text')+' OR '+contains('r.description')+')';args.extend([text,text])
  total=query('SELECT COUNT(*) n FROM '+from_sql+' WHERE '+condition,args)[0]['n']
  if cap is not None:total=min(total,cap)
  page_limit=min(limit,max(0,total-offset))

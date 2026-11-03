@@ -55,4 +55,21 @@ class AddFieldTests(unittest.TestCase):
   import datetime
   from erp.expressions import default_value
   self.assertEqual(default_value({'dictionary':'@TODAY'},{},{},{'now':datetime.datetime(2026,11,3)}),'2026-11-03')
+ def test_type_specific_dimensions_and_explicit_precision(self):
+  for code in ['J0','J2','B0','CT','I0']:
+   info=add.field_type(code);self.assertFalse(info['requiresLength']);self.assertFalse(info['requiresPrecision'])
+   row,field=add.proposal(TABLE,'Dimensionless '+code,None,code,[],precision=99)
+   self.assertEqual(field['precision'],0);self.assertTrue(field['isJava']);self.assertGreater(field['length'],0)
+  self.assertEqual(add.proposal(TABLE,'Promise date',None,'J0',[])[1]['sqlType'],'date')
+  self.assertEqual(add.proposal(TABLE,'Notes',None,'CT',[])[1]['sqlType'],'text')
+  self.assertEqual(add.proposal(TABLE,'Boolean',None,'B0',[])[1]['sqlType'],'tinyint(1)')
+  self.assertTrue(add.field_type('C0')['requiresLength']);self.assertFalse(add.field_type('C0')['requiresPrecision'])
+  self.assertTrue(add.field_type('N2')['requiresPrecision'])
+  for precision in [0,2]:
+   row,field=add.proposal(TABLE,'Quantity '+str(precision),8,'N2',[],precision)
+   self.assertEqual(field['sqlType'],'decimal(9,'+str(precision)+')');self.assertEqual(int(row['numbers'][5]),precision)
+  for precision in [-1,10,31,True,'2']:
+   with self.assertRaises(ValueError):add.proposal(TABLE,'Invalid scale',8,'N2',[],precision)
+  with self.assertRaises(ValueError):add.proposal(TABLE,'Too many digits',65,'N2',[],2)
+  with self.assertRaises(ValueError):add.proposal(TABLE,'Missing width',None,'C0',[])
 if __name__=='__main__':unittest.main()

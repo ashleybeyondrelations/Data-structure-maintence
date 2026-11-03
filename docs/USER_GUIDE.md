@@ -254,10 +254,12 @@ Use **Before Write** to change values that must be included in that Save. Change
 
 ## Add a field from its Table form
 
-Save the table with its SQL name first, then click **Add Field** (replaces Print Preview on Table forms). Enter a description and whole-number length, and use **Choose type…** to select from the field-type lookup. Save creates the field and returns to the saved Table record; Cancel creates nothing.
+Save the table with its SQL name first, then click **Add Field** (replaces Print Preview on Table forms). Enter a description and use **Choose type…** to select from the field-type lookup. Length appears for character and decimal types; decimals also expose **Precision (decimal places)**, including zero. Dates, Boolean, integer and TEXT fields omit these SQL dimensions and retain inferred Java display defaults. The decimal SQL digit count is Length + 1, matching DbFixFields; for example length 8 and precision 2 produces DECIMAL(9,2). Save creates the field and returns to the saved Table record; Cancel creates nothing.
 
 The active type's String/Numeric data flags determine the next A001–A999 or N001–N999 identifier. Numbering follows the highest existing identifier in that family, preserving gaps. C5 is a character type; Boolean and date types use N identifiers. The new field has Java enabled and inferred SQL name, SQL type, precision, control and defaults. Duplicate descriptions or SQL names within the table are rejected without losing the dialog entries.
 
 Click **Update schema** afterward to add its physical column. Use **Build interface** for generated screens, or add the field to an existing screen through the editors. Add Field itself saves metadata; it does not silently change the physical table or existing screen layouts.
 
 The Field editor header shows **Inferred SQL type**, a read-only temporary value recalculated from current type, length, precision and explicit-override settings on evaluation. `invalid` means those settings cannot produce a supported SQL type. It is not a saved field property.
+
+Lookup quick search ignores case in both record-backed and native tables, while treating `%` and `_` as literal characters. Record-key identity and production filters are unchanged.
