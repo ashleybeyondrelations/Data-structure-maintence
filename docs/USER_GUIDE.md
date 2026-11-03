@@ -263,3 +263,5 @@ Click **Update schema** afterward to add its physical column. Use **Build interf
 The Field editor header shows **Inferred SQL type**, a read-only temporary value recalculated from current type, length, precision and explicit-override settings on evaluation. `invalid` means those settings cannot produce a supported SQL type. It is not a saved field property.
 
 Lookup quick search ignores case in both record-backed and native tables, while treating `%` and `_` as literal characters. Record-key identity and production filters are unchanged.
+
+Table edit forms keep the Definition properties in the header above the tabs. **Columns** is the first/default tab, showing the table’s field records. Behavior, Appearance, Legacy and related tabs remain available. Add Field and Setup keys require a saved SQL name and clean record; they start a fresh call context so an expired context from an earlier visit or server restart does not block opening their dialogs.

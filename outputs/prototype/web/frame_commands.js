@@ -43,7 +43,12 @@ async function dispatchFrameCommand(id){
   if(action.callExpression&&action.operation!=='backend'){await instance.runCallAction(action.id);if(activeFrame!==instance)return;}
   if(['new','close'].includes(action.operation)&&instance.dirty&&!window.confirm('Discard unsaved changes?'))return;
   if(action.operation==='login'){await loginFromFrame(instance);}
-  else if(action.operation==='backend'){await instance.runCallAction(action.id);}
+  else if(action.operation==='backend'){
+   // These dialogs start from a saved Table record, with no pending patch to
+   // preserve. A restart/expiry must not strand their old in-memory context.
+   if(['DATA_MAINTENANCE:SETUP_KEYS','DATA_MAINTENANCE:ADD_FIELD'].includes(action.extraRoutine)&&!instance.dirty)instance.discardCalls();
+   await instance.runCallAction(action.id);
+  }
   else if(action.operation==='save'){
    if(instance.definition.commandPolicy?.confirmSave&&!window.confirm('Save this record?'))return;
    const saved=await saveFrameRecord(action.id);if(instance.definition.commandPolicy?.closeOnSave&&!instance.backendDirty&&!saved?.postSaveErrors?.length){await instance.runLifecycle('close');closeCurrentFrame(instance.dirty);}

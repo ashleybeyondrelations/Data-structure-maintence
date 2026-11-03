@@ -1,0 +1,1 @@
+PASS: clean Add Field/Setup keys start a fresh call context; unsaved state and unrelated callers retain theirs.

@@ -260,3 +260,10 @@ After deployment/restart, `validation/metadata-return-live.log` passes the real 
 `validation/add-field-dimensions-tests.log` records 63 passing regressions: type-specific length/precision, zero precision, invalid dimensions, A/N allocation, duplicates, schema compilation/maintenance, native and record-backed lookup search, browser queries and production scope. SQL checks include binary Unicode lowercase conversion and literal wildcard escaping; all owned fixtures were removed. `validation/add-field-dimensions-client.log` tests type switching, hidden/disabled irrelevant inputs, required decimal precision and omission of hidden values using active type-policy fixtures. DbFixFields.upsertField uses maximumLength for character types, maximumLength+1/dataPrecision for numeric/decimal, and omits dimensions for DATE. No Java code or metadata records were changed. The existing full browser test helper was updated to choose type before filling relevant dimensions; this pass did not rerun that full UI script.
 
 `validation/lookup-search-live.log` verifies the deployed authenticated AZ1028 lookup returns identical results for C0 and c0; disposable accounts were removed.
+
+
+## Table header and clean tool launch
+
+`validation/table-header-install.json` records the metadata-only layout update across MASTER/JAVAED/CREATE/ADMINS/W00001. `table-header-tests.log` passes 26 focused header/schema/call/command tests; `table-header-final-tests.log` rechecks the layout against retained AZ1791 rather than depending on a user's temporary table. All eight Definition properties are active in the header, their prior controls are inactive, and Columns is the first/default visible tab.
+
+`table-tool-context-live.log` reproduces the launch failure caused by an expired in-memory call context and verifies that a fresh context launches Add Field and Setup keys without creating fields. `table-tool-context-client.log` checks the new clean-record reset and preservation of dirty/unrelated caller contexts. Manual browser inspection confirmed the header/Columns layout and Add Field opening on AA1001; no changes were saved to that table.

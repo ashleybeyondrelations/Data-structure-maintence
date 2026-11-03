@@ -1,0 +1,7 @@
+test_definition_fields_are_in_header_and_columns_is_default (test_table_editor_header.TableHeaderTests.test_definition_fields_are_in_header_and_columns_is_default) ... ok
+test_retired_definition_controls_are_preserved_inactive (test_table_editor_header.TableHeaderTests.test_retired_definition_controls_are_preserved_inactive) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.085s
+
+OK

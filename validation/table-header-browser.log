@@ -1,0 +1,4 @@
+PASS: isolated local browser opened AA1001 without editing its data.
+PASS: eight Definition controls rendered in shared Table definition header; Columns was first/default and listed existing fields.
+PASS: Add Field opened before and after updated script reload; Cancel returned to the header/Columns view.
+PASS: no AA1001 records or fields saved; disposable browser/account cleaned up.
