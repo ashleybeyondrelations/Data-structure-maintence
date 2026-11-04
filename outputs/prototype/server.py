@@ -173,7 +173,7 @@ class Handler(SimpleHTTPRequestHandler):
      return self.reply({**result,'backendResult':toolbar_call(route,result,user,d.get('callInput'))})
     if result['action'].get('kind')=='browser':
      target=nav.graph(user)['routes'].get(result['routeId'])
-     if not target:raise PermissionError('This production browser is unavailable or not authorized for your user.')
+     if not target:raise PermissionError('This browser is unavailable or not authorized for your user.')
      if target.get('reason'):raise ValueError(target['reason'])
      return self.reply({**result,'route':target})
     if result['action'].get('kind') in ['designer','studio']:

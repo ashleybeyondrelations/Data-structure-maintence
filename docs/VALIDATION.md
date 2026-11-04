@@ -338,3 +338,14 @@ Final focused regression: `validation/frame-class-final.log` passes all 37 tests
 `validation/padded-frame-editor.log`: all 16 focused designer, Details metadata and grouping tests passed. The new live Chromium regression opens a disposable container with a padded short ID, drags the real AA1001 MAIN content from the palette into its tab control, saves/reloads, opens Details, changes content selection, returns to GUI and opens Details again. It compares the shared AA1001 content/field/object records before and after, confirming no changes, and removes the disposable container/content/class and accounts. A no-op save also preserves the original physical padded key and all serialized values.
 
 `validation/editor-switcher.log` passes the GUI/Details context, dirty/save guards, selection identity and checkbox/radio encoding test. Its extraction marker was updated for the existing Details-selector declaration so it executes the current switcher code.
+
+
+## Workflo selected-browser Launch (2026-11-03)
+
+`validation/selected-browser-final.log` passes 28 selected-browser, production, menu-render and toolbar checks. Its live HTTP/Chromium test selects AA1001 MAIN and AA9001 MASTER from the actual Workflo Browsers route, presses Launch for each, and waits for the correct browser and record list to render. Short SQL-padded browser keys are normalized only at the public route boundary. No application/browser records are changed; test accounts are removed.
+
+`validation/selected-browser-initial.log` contains the earlier broader run: its one failure was a test URL containing an unencoded space in ADMIN BROWSE, before the endpoint was called. The corrected final live check above uses URL encoding and actual trimmed list keys. `validation/selected-browser-adapter-final.log` separately passes all six adapter checks, including explicit production-reference precedence, exact-expression matching, single selection, hidden/security restrictions, default MASTER and source catalog cap/filter preservation.
+
+G26 in the Java generator gap analysis records the unchanged Java class/tool identity, the pre-change unavailable adapter and remaining runtime parity scope. The Java source review and fingerprints are in `validation/selected-browser-java-compatibility.json`; no live Java equivalence test or ERP code modification is claimed. The user confirmed Menu override has one edge-case use; that parity fixture remains deferred.
+
+`validation/selected-browser-security-final.log` passes the remaining 12 production-menu and session/authorization checks against the final runtime. Together with the 28-test final run, all 40 relevant checks passed. G26 records the user's clarification that Menu override is a single edge case.

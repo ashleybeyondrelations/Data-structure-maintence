@@ -1,0 +1,17 @@
+test_designer_updates_reference_and_preserves_other_launch_options (test_menu_production.MenuProductionTests.test_designer_updates_reference_and_preserves_other_launch_options) ... ok
+test_missing_item_is_disabled_not_unfiltered (test_menu_production.MenuProductionTests.test_missing_item_is_disabled_not_unfiltered) ... ok
+test_omitted_options_preserve_saved_reference (test_menu_production.MenuProductionTests.test_omitted_options_preserve_saved_reference) ... ok
+test_reference_is_a_literal_composite_identity (test_menu_production.MenuProductionTests.test_reference_is_a_literal_composite_identity) ... ok
+test_same_layout_menu_routes_keep_distinct_production_filters (test_menu_production.MenuProductionTests.test_same_layout_menu_routes_keep_distinct_production_filters) ... ok
+test_toolbar_scope_rejects_record_outside_filter (test_menu_production.MenuProductionTests.test_toolbar_scope_rejects_record_outside_filter) ... ok
+test_wrong_browser_reference_cannot_be_saved (test_menu_production.MenuProductionTests.test_wrong_browser_reference_cannot_be_saved) ... ok
+test_anonymous_and_bad_password (test_sessions.SessionTests.test_anonymous_and_bad_password) ... ok
+test_cookie_logout_and_expiry (test_sessions.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_draft_ownership (test_sessions.SessionTests.test_draft_ownership) ... ok
+test_group_restrictions_are_enforced_on_server (test_sessions.SessionTests.test_group_restrictions_are_enforced_on_server) ... ok
+test_menu_route_and_csrf (test_sessions.SessionTests.test_menu_route_and_csrf) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 91.671s
+
+OK

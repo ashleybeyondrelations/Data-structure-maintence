@@ -1,0 +1,11 @@
+test_catalog_production_scope_and_cap_are_retained (test_selected_browsers.SelectedBrowserTests.test_catalog_production_scope_and_cap_are_retained) ... ok
+test_dispatch_uses_selected_record_not_a_fixed_editor (test_selected_browsers.SelectedBrowserTests.test_dispatch_uses_selected_record_not_a_fixed_editor) ... ok
+test_exact_java_expression_has_a_bounded_adapter (test_selected_browsers.SelectedBrowserTests.test_exact_java_expression_has_a_bounded_adapter) ... ok
+test_selected_browser_adapter_precedes_generic_class_target (test_selected_browsers.SelectedBrowserTests.test_selected_browser_adapter_precedes_generic_class_target) ... ok
+test_short_ids_and_master_default (test_selected_browsers.SelectedBrowserTests.test_short_ids_and_master_default) ... ok
+test_target_security_hidden_and_query_index (test_selected_browsers.SelectedBrowserTests.test_target_security_hidden_and_query_index) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.819s
+
+OK

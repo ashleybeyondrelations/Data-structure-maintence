@@ -42,6 +42,10 @@ def frame_actions(browser,user,targets=None,header=None,tools=None,toolbar=None,
   if not create and not call_expression and s[9].strip() and resolve_backend(s[9].strip(),version=version):call_expression=hook_expression({'classId':s[9].strip(),'parameters':s[17].strip()})
   if call_expression:
    result.append({**base,'kind':'backend-call','callExpression':call_expression,'reason':None});continue
+  from .selected_browsers import action as browser_action
+  selected_browser=browser_action(browser,r)
+  if selected_browser:
+   result.append({**base,**selected_browser});continue
   from .record_creation import action as create_action
   registered_create=create_action(browser,r,user,version=version)
   if registered_create:
@@ -96,8 +100,12 @@ def resolve_launch(route,action_id,keys,user):
   if not exists:raise ValueError('The selected record no longer exists. Refresh the browser.')
  result={'action':action,'key':key,'selectedKeys':keys,'origin':route['id']}
  if action.get('kind')=='browser':
-  from .production import destination
-  result['routeId']=destination(action,key)
+  if action.get('selectedBrowser'):
+   from .selected_browsers import destination
+   result['routeId']=destination(key)
+  else:
+   from .production import destination
+   result['routeId']=destination(action,key)
  return result
 
 def primary_edit(actions):

@@ -304,3 +304,15 @@ Child lookups use AZ1003/AZ1004/AZ1303 plus parent AZ1033/AZ1633/AZ1439 records.
 
 
 Short frame IDs use a trimmed public identity in GUI documents/library entries and retain their original fixed-width SQL identity on writes. `screen_designer.identity` accepts trailing space padding within the twelve-character key width; content/document loaders normalize it before building base-token and screen maps. Existing rows retain their key mirror on no-op/shared-frame saves. Client attachment also normalizes old cached palette IDs. Empty containers still require attached, saved content before switching to Details; the status explains that step.
+
+
+`erp.selected_browsers` adapts the existing Java AZ1312 `INTERPRET MENUBROWSER` action for the exact AZ1018 C000/C001/C002 expression stored on ADMINS/JAVA01 toolbars. No Java expression is executed. The selected stored AZ1018 key supplies the destination; short padded IDs are normalized and a blank browser segment defaults to MASTER. Explicit production-reference fields retain precedence. The adapter runs before generic frame-class Edit resolution.
+
+Navigation registers BROWSER destinations only through reachable selected-browser launch tools. Source production-catalog predicates/caps, target hidden/security settings, archived storage restrictions and native read policies remain enforced. Existing target indexes and custom SQL go through the query adapter; unsupported configured queries never fall back to an unrestricted browser. Metadata revision invalidation refreshes the route graph. No class/menu records, Java files or SQL schema were changed.
+
+
+## G26: selected-browser shared Java identity review
+
+The Launch fix already retains the same `INTERPRET MENUBROWSER` AZ1036 class and AZ1312 parameter expression used by Java. Before the fix the app exposed that action as unavailable; Java already resolves it to `rise.handcode.INTERPRET.menuBrowser`. No Java changes, new class record or call conversion are required for this specific identity. Detailed before/after findings, optional G24 dispatcher work and acceptance checks are in `outputs/java-screen-generator-gap-analysis.txt`/`.json` (G26), with source fingerprints in `validation/selected-browser-java-compatibility.json`.
+
+Full runtime parity remains unclaimed: compare account/browser/developer security and window/index semantics. The user confirmed Java's SYSTEM “Menu override” behavior has one edge-case use; retain it as a deferred low-priority parity fixture, not a blocker or a mainstream migration task. No ERP changes were made.

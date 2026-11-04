@@ -33,7 +33,7 @@ def _graph(user):
    native.require_access(native_spec,user)
    if not edit:
     edit={'id':table+':edit','label':'Edit','screen':native_spec['editor'],'containerKey':native_spec['editor'],'tab':None,'create':False,'requiresSelection':True,'reason':None};actions.append(edit)
-  value={'kind':'browser','table':table,'browser':browser,'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,'studioActions':studio_actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};
+  value={'kind':'browser','table':table,'browser':browser.rstrip(),'toolbar':prefix,'defaultAction':edit['id'] if edit else None,'screen':edit['screen'] if edit else None,'frameAction':edit,'frameActions':actions,'studioActions':studio_actions,**({'native':native.capabilities(native_spec)} if native_spec else {})};
   if 'queryIndex' in (parameters or {}):
    value['queryIndex']=parameters['queryIndex']
    try:
@@ -69,10 +69,29 @@ def _graph(user):
  # Canonical MF4317 identities prevent cycles and require no new metadata table.
  production_by_identity={}
  for row in production_rows:production_by_identity.setdefault(production.identity(row['key_text']),[]).append(row)
- queue=list(routes.values());visited=set()
+ queue=list(routes.values());visited=set();selected_visited=set();headers_by_id={k.rstrip():r for k,r in browsers.items()};selected_indexes=None
  for origin in queue:
   for action in origin.get('frameActions',[])+origin.get('studioActions',[]):
    if action.get('kind')!='browser':continue
+   if action.get('selectedBrowser'):
+    if origin['table']!='AZ1018' or origin.get('reason') or action.get('reason'):continue
+    from . import selected_browsers,query_adapters
+    if selected_indexes is None:selected_indexes={k.rstrip() for k in query_adapters.catalog(version)['indexes']}
+    for row in selected_browsers.candidates(origin,browsers):
+     key=row['key_text'];canonical=key.rstrip()
+     if canonical in selected_visited or key[:6] in archived:continue
+     selected_visited.add(canonical)
+     try:target_header=headers_by_id.get(selected_browsers.target(key))
+     except ValueError:continue
+     if not target_header:continue
+     target=selected_browsers.description(target_header,user,selected_indexes)
+     if not target:continue
+     try:resolved=browser_route(target_header['key_text'],target['parameters'])
+     except (PermissionError,ValueError):continue
+     if resolved.get('reason'):continue
+     route={**resolved,**{k:v for k,v in target.items() if k!='parameters'},'kind':'browser'}
+     routes[route['id']]=route;queue.append(route)
+    continue
    ref=action['productionReference']
    if ref.get('selected'):candidates=production_rows if origin['table']=='MF4317' else []
    else:candidates=production_by_identity.get(production.reference_identity(ref),[])

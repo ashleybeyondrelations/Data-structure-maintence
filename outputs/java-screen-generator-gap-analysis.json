@@ -419,6 +419,35 @@
         "erp/schema_authoring.py",
         "erp/dictionary_schema.py"
       ]
+    },
+    {
+      "id": "G26",
+      "area": "Selected-browser Launch: shared Java/app class identity and parity",
+      "status": "Shared existing identity supported in web; Java review only; optional edge-case parity deferred",
+      "priority": "P2",
+      "java": "AZ1312 A009 INTERPRET MENUBROWSER resolves existing AZ1036 A015 INTERPRET / A016 menuBrowser. browserAll.withBehavior emits the stored Java class/method invocation with AZ1312 A017 arguments. INTERPRET.menuBrowser(String) already launches the selected module/table/browser bundle.",
+      "current": "Before this change the web did not recognize this selected-AZ1018 expression and exposed an unavailable implementation adapter (a legacy mapped path could be guarded as unsupported Java arguments). The new bounded adapter retains the exact class identity and parameter expression; no class/tool record or Java source conversion was made.",
+      "metadata": "AZ1312 ADMINS/JAVA01 tool 01: A009 class ID; A017 AZ1018.C000 + AZ1018.C001 + (( ! AZ1018.C002.trim().isEmpty() ) ? AZ1018.C002 : \"MASTER\"). AZ1036 A015 Java class, A016 exact-case method, N004 static-call style; A090/A091 remain separate optional backend slots.",
+      "impact": "No Java code change is needed merely to share the current class record and legacy expression. Common behavior remains runtime-specific. User confirmed Menu override has a single edge-case use; retain it as low-priority parity scope, not a launch blocker.",
+      "acceptance": [
+        "Retain INTERPRET MENUBROWSER and its Java target/legacy parameter string; compare generated Java calls and web selected-row launches for two different browsers and blank/short browser IDs.",
+        "Before declaring full parity, review Java menuBrowserSecurity, HR7020 termination checks, power-user/developer gating, index/filter selection and window return/refresh behavior against web policy; do not weaken either runtime.",
+        "Document and eventually reproduce the one SYSTEM MF4317 Menu override case: selection, SQL where/join/order, browser index and title substitution. Do not bulk migrate overrides or treat them as a mainstream workflow.",
+        "Optional new call-notation route depends on G24: Java call parser/emitter and typed scalar/bean parameter mapping; preserve A015/A016 and add Python A090/A091 rather than overwriting Java targets. A web backend navigation-result contract would also be needed. No new class or default conversion is required for the present fix."
+      ],
+      "evidence": [
+        "Java browserAll.java:withBehavior (5031, 5371-5401)",
+        "Java handcode/INTERPRET.java:menuBrowser (294-399)",
+        "Java beanAZ1036.java:N004 isStaticMethodReference (370-375)",
+        "erp/selected_browsers.py",
+        "erp/toolbar.py:frame_actions/resolve_launch",
+        "erp/navigation.py:_graph",
+        "validation/selected-browser-java-compatibility.json"
+      ],
+      "javaCodeChanged": false,
+      "classRecordsChanged": false,
+      "runtimeParityTested": false,
+      "usageClarification": "User: Menu overrides have a single use; it is an edge case."
     }
   ],
   "inventory": "java-screen-gap-inventory.json",
@@ -585,6 +614,12 @@
       "gap": "G24",
       "status": "pending",
       "note": "User-requested follow-up: Java call handler, default-call conversion and corresponding shared call records. Planning only; Java conversion remains deferred."
+    },
+    {
+      "date": "2026-11-03",
+      "gap": "G26",
+      "status": "Shared existing identity supported in web; Java review only; optional edge-case parity deferred",
+      "note": "Read-only Java compatibility analysis added at user request. No Java changes. Menu override single-use edge case explicitly deferred."
     }
   ]
 }

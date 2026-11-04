@@ -1,0 +1,83 @@
+test_workflo_launches_the_selected_browser_via_http_and_ui (test_selected_browsers.SelectedBrowserLiveTests.test_workflo_launches_the_selected_browser_via_http_and_ui) ... ERROR
+test_catalog_production_scope_and_cap_are_retained (test_selected_browsers.SelectedBrowserTests.test_catalog_production_scope_and_cap_are_retained) ... ok
+test_dispatch_uses_selected_record_not_a_fixed_editor (test_selected_browsers.SelectedBrowserTests.test_dispatch_uses_selected_record_not_a_fixed_editor) ... ok
+test_exact_java_expression_has_a_bounded_adapter (test_selected_browsers.SelectedBrowserTests.test_exact_java_expression_has_a_bounded_adapter) ... ok
+test_selected_browser_adapter_precedes_generic_class_target (test_selected_browsers.SelectedBrowserTests.test_selected_browser_adapter_precedes_generic_class_target) ... ok
+test_short_ids_and_master_default (test_selected_browsers.SelectedBrowserTests.test_short_ids_and_master_default) ... ok
+test_target_security_hidden_and_query_index (test_selected_browsers.SelectedBrowserTests.test_target_security_hidden_and_query_index) ... ok
+test_destination_honors_features_and_browser_security (test_production.ProductionBrowserTests.test_destination_honors_features_and_browser_security) ... ok
+test_existing_direct_fields_take_precedence (test_production.ProductionBrowserTests.test_existing_direct_fields_take_precedence) ... ok
+test_missing_or_filtered_definition_does_not_open_unrestricted (test_production.ProductionBrowserTests.test_missing_or_filtered_definition_does_not_open_unrestricted) ... ok
+test_numeric_child_identity_and_case_match_legacy_references (test_production.ProductionBrowserTests.test_numeric_child_identity_and_case_match_legacy_references) ... ok
+test_selected_record_and_literal_arguments_are_data_not_code (test_production.ProductionBrowserTests.test_selected_record_and_literal_arguments_are_data_not_code) ... ok
+test_toolbar_exposes_launch_without_a_container_or_class_lookup (test_production.ProductionBrowserTests.test_toolbar_exposes_launch_without_a_container_or_class_lookup) ... ok
+test_designer_updates_reference_and_preserves_other_launch_options (test_menu_production.MenuProductionTests.test_designer_updates_reference_and_preserves_other_launch_options) ... ok
+test_missing_item_is_disabled_not_unfiltered (test_menu_production.MenuProductionTests.test_missing_item_is_disabled_not_unfiltered) ... ok
+test_omitted_options_preserve_saved_reference (test_menu_production.MenuProductionTests.test_omitted_options_preserve_saved_reference) ... ok
+test_reference_is_a_literal_composite_identity (test_menu_production.MenuProductionTests.test_reference_is_a_literal_composite_identity) ... ok
+test_same_layout_menu_routes_keep_distinct_production_filters (test_menu_production.MenuProductionTests.test_same_layout_menu_routes_keep_distinct_production_filters) ... ok
+test_toolbar_scope_rejects_record_outside_filter (test_menu_production.MenuProductionTests.test_toolbar_scope_rejects_record_outside_filter) ... ok
+test_wrong_browser_reference_cannot_be_saved (test_menu_production.MenuProductionTests.test_wrong_browser_reference_cannot_be_saved) ... ok
+test_menu_identity_and_caption_survive_production_resolution (test_menu_production_render.MenuProductionRenderTests.test_menu_identity_and_caption_survive_production_resolution) ... ok
+test_missing_or_unsupported_resolver_never_launches_unfiltered (test_menu_production_render.MenuProductionRenderTests.test_missing_or_unsupported_resolver_never_launches_unfiltered) ... ok
+test_production_security_denial_hides_destination (test_menu_production_render.MenuProductionRenderTests.test_production_security_denial_hides_destination) ... ok
+test_unavailable_legacy_filter_is_not_ignored_when_reference_is_added (test_menu_production_render.MenuProductionRenderTests.test_unavailable_legacy_filter_is_not_ignored_when_reference_is_added) ... ok
+test_custom_argument_and_related_key_actions_are_guarded (test_toolbar.ToolbarTests.test_custom_argument_and_related_key_actions_are_guarded) ... ok
+test_default_99_overrides_01_even_if_create (test_toolbar.ToolbarTests.test_default_99_overrides_01_even_if_create) ... ok
+test_delete_toolbar_accepts_multiple_selected_rows_but_clone_requires_one (test_toolbar.ToolbarTests.test_delete_toolbar_accepts_multiple_selected_rows_but_clone_requires_one) ... ok
+test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection (test_toolbar.ToolbarTests.test_dispatch_rejects_forged_action_ambiguous_and_deleted_selection) ... ok
+test_hidden_tools_not_exposed (test_toolbar.ToolbarTests.test_hidden_tools_not_exposed) ... ok
+test_import_frame_only_and_preserve_tab (test_toolbar.ToolbarTests.test_import_frame_only_and_preserve_tab) ... ok
+test_java_clone_class_uses_shared_studio_adapter (test_toolbar.ToolbarTests.test_java_clone_class_uses_shared_studio_adapter) ... ok
+test_java_copy_lookup_flag_does_not_turn_create_into_clone (test_toolbar.ToolbarTests.test_java_copy_lookup_flag_does_not_turn_create_into_clone) ... ok
+test_primary_edit_does_not_choose_create_action (test_toolbar.ToolbarTests.test_primary_edit_does_not_choose_create_action) ... ok
+test_runtime_direct_target_needs_no_class_record (test_toolbar.ToolbarTests.test_runtime_direct_target_needs_no_class_record) ... ok
+test_unmapped_actions_visible_and_features_checked (test_toolbar.ToolbarTests.test_unmapped_actions_visible_and_features_checked) ... ok
+test_anonymous_and_bad_password (test_sessions.SessionTests.test_anonymous_and_bad_password) ... ok
+test_cookie_logout_and_expiry (test_sessions.SessionTests.test_cookie_logout_and_expiry) ... ok
+test_draft_ownership (test_sessions.SessionTests.test_draft_ownership) ... ok
+test_group_restrictions_are_enforced_on_server (test_sessions.SessionTests.test_group_restrictions_are_enforced_on_server) ... ok
+test_menu_route_and_csrf (test_sessions.SessionTests.test_menu_route_and_csrf) ... ok
+
+======================================================================
+ERROR: test_workflo_launches_the_selected_browser_via_http_and_ui (test_selected_browsers.SelectedBrowserLiveTests.test_workflo_launches_the_selected_browser_via_http_and_ui)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_selected_browsers.py", line 43, in test_workflo_launches_the_selected_browser_via_http_and_ui
+    origin='PRODUCTION:ADMIN BROWSE0500';source=client.request('/api/route?id='+origin)[0];action=next(a for a in source['frameActions'] if a.get('selectedBrowser'))
+                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_sessions.py", line 11, in request
+    r=self.opener.open(urllib.request.Request(BASE+path,data=json.dumps(body).encode() if body is not None else None,headers=headers));return json.load(r),r.headers
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1378, in _send_request
+    self.putrequest(method, url, **skips)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1212, in putrequest
+    self._validate_path(url)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1312, in _validate_path
+    raise InvalidURL(f"URL can't contain control characters. {url!r} "
+                     f"(found at least {match.group()!r})")
+http.client.InvalidURL: URL can't contain control characters. '/api/route?id=PRODUCTION:ADMIN BROWSE0500' (found at least ' ')
+
+----------------------------------------------------------------------
+Ran 40 tests in 88.477s
+
+FAILED (errors=1)

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-03",
+  "baselineCommit": "40ccee3",
+  "classId": "INTERPRET MENUBROWSER",
+  "javaClass": "INTERPRET",
+  "javaMethod": "menuBrowser",
+  "staticReferenceN004": "0",
+  "metadataChanged": false,
+  "javaCodeChanged": false,
+  "analysis": "Static supplied Java source and read-only live class/tool metadata; no Java runtime parity assertion.",
+  "menuOverrideUsage": "User confirmed a single edge-case use; low priority and deferred.",
+  "sources": [
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-java-source/rise/browserAll.java",
+      "sha256": "721b932b0623f26c79b0586f58f0f9fab1276aab511dbc87a297c28ec698f2a2"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-java-source/rise/handcode/INTERPRET.java",
+      "sha256": "439abf457deaa41057a1894311f89b66e3f05d32941dbd506865b9cd8a91d0a0"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-java-source/rise/handcode/SCREEN_CODE.java",
+      "sha256": "24fd59b2307457c9e79bd2f8d76b64b4a238f87ee2c596f9b42706c51733c3ec"
+    },
+    {
+      "path": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/work/na-java-source/rise/beanAZ1036.java",
+      "sha256": "2aea8a2603a289bc5a299f65565bf1cf1ca87c6aca243cec9428d669a8679937"
+    }
+  ]
+}

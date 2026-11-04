@@ -276,3 +276,16 @@ Pending Java browser gap: AZ1312 A090 / azToolbarTool.toolTab distinguishes TOOL
 G24 — Pending Java call handler and default-call conversion
 ---------------------------------------------------------
 Wire a Java handler/generator path for the shared call("CLASS_ID", ...) notation. Convert applicable default method calls to that notation and create or reuse deduplicated AZ1036 call records for each class/method/signature, with Java targets and backend mappings where available. Preserve scalar return types, bean mutations, arguments, default precedence and missing-method no-op behavior. Review a dry-run mapping, then compile/regenerate affected frames and validate representative calls in both runtimes before rollout. This is a deferred development item; no Java conversion was performed.
+
+
+G26 — Selected-browser Launch and shared Java class identity (2026-11-03)
+------------------------------------------------------------------------
+Before: Workflo Browsers tool AZ1018ADMINS01/AZ1018JAVA0101 referenced INTERPRET MENUBROWSER with the AZ1018 C000/C001/C002 Java expression. The web had no adapter for it, so it was unavailable (or a legacy target with arguments required an adapter). Production MF4317 Launch was already a separate supported path.
+
+After: the app recognizes that exact stored class/expression and launches the selected browser. The existing class/tool records are unchanged. Java already has rise.handcode.INTERPRET.menuBrowser(String), and browserAll.withBehavior resolves AZ1036 Java class/method fields and emits the stored parameters. No Java code changes or class conversion are needed merely to reuse this identity. The class record remains Java class INTERPRET, method menuBrowser (case-sensitive), N004 static-reference flag 0; the method is static, but Java also permits invocation through an instance. Do not silently normalize that metadata in this pass.
+
+Remaining parity scope: compare browser/account/developer security, defaults/short padded IDs, index/filter behavior and window refresh/return semantics. Java additionally checks SYSTEM MF4317 rows whose description contains Menu override and can substitute their SQL where/join/order, index and title. The user confirmed exactly one edge-case use. Keep that as a deferred, low-priority parity test, not a launch blocker or a request for broad migration.
+
+If a future common call(...) interface is desired instead of the legacy expression: reuse the same AZ1036 identity, preserve Java A015/A016, and add Python Backend code path/method A090/A091. This needs G24 Java parser/emitter support, typed scalar/bean mapping and a web backend navigation-result contract. It is extra work, not required by the current bounded adapter. Arbitrary Java expressions and business methods remain outside this pilot.
+
+Acceptance: generate/compile and run the unchanged toolbar call in an isolated Java environment; compare two selected browsers, blank/default MASTER, short IDs, denied/hidden browser and a filtered/indexed browser; later add the single Menu override fixture. This review is static Java-source evidence plus live web tests, not a completed live Java parity test. Java source and metadata were not changed. Evidence: validation/selected-browser-java-compatibility.json.

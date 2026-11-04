@@ -291,3 +291,8 @@ Embedded Add record also fills the final C-key when it is type **C5** and all pr
 ### Linking an editor to toolbar buttons
 
 Save the frame in GUI or Details first. Saving automatically creates its Java-compatible class registration, so a frame AA1001MAIN00 normally supplies class EDITAA1001MAIN00. In a toolbar tool, select that class in the class field and use the Create flag for a new-record action; leave Create off for Edit of the selected record. Edit links use the class's frame and tab directly. There is no separate target mapping to generate. Existing custom implementation classes are preserved.
+
+
+### Launching a browser from Workflo
+
+In **Workflo → Browsers**, select the browser definition and choose **Launch** to open that browser's records. Launch uses the selected module/table/browser ID; it does not open the definition editor. The selected browser's permissions, hidden status and configured query/index still apply. Production-browser items (MF4317) continue to launch their own configured production queries.
