@@ -6,8 +6,8 @@ function renderJavaLayout(model,host=$('fields'),tabs=$('tabs'),instance=activeF
   if(region.id!==model.frame.header&&!insertedTabs){if(model.tabs.length)fragment.append(tabs);insertedTabs=true;}
   const section=el('section','java-region layout-region'+(region.id===model.frame.header?' layout-header':' layout-tab-area'));section.dataset.screen=region.id;section.setAttribute('aria-label',region.title||region.id);const layout=region.layout;
   if(!layout){for(const f of region.fields){const box=boxes.get(f.id);if(box)section.append(box);}for(const object of region.embeddedBrowsers||[]){if(object.hidden)continue;const grid=createEmbeddedBrowser(object,instance);grid.classList.add('flow-embedded-browser');grid.style.height=object.geometry.height+'px';section.append(grid);}fragment.append(section);continue;}
-  const size=screenFrameSize(region.fields,layout.panels),canvas=el('div','java-canvas layout-frame');Object.assign(canvas.style,{width:size.width+'px',height:size.height+'px'});
-  const renderedPanels=screenRenderPanels(region.fields,layout.panels).filter(p=>!p.hidden),parents=screenPanelParents(renderedPanels),panelHosts=new Map();
+  const size=screenFrameSize(region.fields,layout.panels,{objects:region.embeddedBrowsers}),canvas=el('div','java-canvas layout-frame');section.hidden=size.height===0&&!(region.embeddedBrowsers||[]).some(b=>!b.hidden);Object.assign(canvas.style,{width:size.width+'px',height:size.height+'px'});
+  const renderedPanels=screenRenderPanels(region.fields,layout.panels,{objects:region.embeddedBrowsers}).filter(p=>!p.hidden&&!p.empty),parents=new Map(renderedPanels.map(p=>[p.id,p.parent])),panelHosts=new Map();
   for(const panel of renderedPanels){const host=screenPanelNode(panel);panelHosts.set(panel.id,host);Object.assign(host.box.style,{width:panel.width+'px',height:panel.height+'px'});}
   for(const panel of renderedPanels){const host=panelHosts.get(panel.id);screenPlaceInPanel(host.box,panel.x,panel.y,parents.get(panel.id),renderedPanels,panelHosts,canvas);}
 

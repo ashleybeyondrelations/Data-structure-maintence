@@ -313,3 +313,6 @@ Bridge is a place to discuss and arrange proposals. Moving cards does not change
 **Edit canvas** accepts custom HTML, inline CSS and JavaScript. Publishing keeps shared state unless you explicitly replace it. **Download snapshot** saves the HTML and state together; import it through Edit canvas to restore it. Generated code runs in an isolated frame with network and application credential access blocked. It can use the Bridge shared-state API described in [Bridge authoring](BRIDGE.md).
 
 Content is kept outside SQL in private files and memory. Each accepted update is saved atomically, and graceful shutdown flushes the cache. Restarting the application restores the workspace. Only its menu link and class registration are ordinary application database records.
+
+
+New fields added through the GUI editor start with their label and description pinned to the input. Choose independent positions to unpin them. Existing explicit pinning settings are preserved. Empty panels disappear on rendered screens; the GUI editor keeps a small 24-pixel target so they can still be selected and dragged. Panels containing a child list or populated nested panel remain visible. This changes display only, without rewriting stored panel dimensions or positions.
