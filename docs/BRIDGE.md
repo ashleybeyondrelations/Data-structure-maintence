@@ -4,6 +4,10 @@ Bridge provides a shared custom web canvas per authenticated username. Studio ac
 
 HTML can include inline JavaScript and CSS. The sandbox allows scripts but has an opaque origin, no parent DOM/cookies, and no network access. Bundle dependencies inline. The parent only relays shared-state messages from the current frame and channel through authenticated, CSRF-protected endpoints.
 
+## Review boundary
+
+Bridge content is for collaboration and review only. Generating or updating a Bridge canvas, selecting tools, sorting fields, or adding notes does not authorize database, schema, metadata, or application screen changes based on that content. Discuss the review with the user and agree on the changes to apply before making them. Keep Bridge interactions in its private shared-state files until that separate implementation direction is given.
+
 ## Shared-state API
 
 ```js
