@@ -316,3 +316,5 @@ Content is kept outside SQL in private files and memory. Each accepted update is
 
 
 New fields added through the GUI editor start with their label and description pinned to the input. Choose independent positions to unpin them. Existing explicit pinning settings are preserved. Empty panels disappear on rendered screens; the GUI editor keeps a small 24-pixel target so they can still be selected and dragged. Panels containing a child list or populated nested panel remain visible. This changes display only, without rewriting stored panel dimensions or positions.
+
+Rendered populated panels fit the bottom of their visible content, including nested panels, child lookups, and independently positioned labels and descriptions, with a small bottom margin. Stored panel dimensions and control coordinates stay unchanged; populated panels retain their design height in the GUI editor.
