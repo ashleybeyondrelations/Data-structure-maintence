@@ -52,7 +52,16 @@ class TableInterfaceTests(unittest.TestCase):
   buttons=m.records('AZ1339',prefix=PARENT+'MASTER');self.assertIn('SAVE_RECORD',[r['strings'][14].strip() for r in buttons])
   tools=m.records('AZ1312',prefix=PARENT+'MASTER');actions=toolbar.frame_actions(PARENT+'MASTER',USER,tools=tools)
   self.assertTrue(any(a.get('create') and a.get('containerKey')==PARENT+'MASTER' for a in actions));self.assertTrue(any(not a.get('create') and a.get('containerKey')==PARENT+'MASTER' for a in actions))
-  self.assertEqual({a.get('studioOperation') for a in actions if a['kind']=='browser-tool'},{'clone','delete'})
+  self.assertFalse(any(a['kind']=='browser-tool' for a in actions))
+  studio=toolbar.frame_actions(PARENT+'MASTER',USER,tools=tools,tool_tab='STUDIO')
+  self.assertEqual({a.get('studioOperation') for a in studio if a['kind']=='browser-tool'},{'clone','delete'})
+  # Rebuilding repairs an earlier generated default-tab tool in place.
+  clone=next(r for r in tools if r['strings'][9].strip()=='WEB:BROWSER:CLONE');clone_id=clone['key_text']
+  with connect() as db,db.cursor() as q:
+   reg=Registrar(q,['AZ1312']);clone['strings'][90]='TOOLBAR';reg.put('AZ1312',clone,replace=True);reg.finish();q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1')
+  schema_authoring.invalidate();interface.generate(PARENT)
+  repaired=m.records('AZ1312',prefix=PARENT+'MASTER');self.assertEqual(next(r for r in repaired if r['key_text']==clone_id)['strings'][90],'STUDIO')
+  self.assertEqual(sum(r['strings'][9].strip()=='WEB:BROWSER:CLONE' for r in repaired),1)
   self.assertEqual(m.records('AZ1036',keys=[('EDIT'+PARENT+'MASTER').ljust(60)])[0]['strings'][4].strip(),'MASTER')
   parent=self.save(PARENT,C000='ONE',A001='First parent');self.save(PARENT,C000='TWO',A001='Other parent');child=self.save(CHILD,C000='ONE',C001='CHILD1',A001='Included child');self.save(CHILD,C000='TWO',C001='CHILD2',A001='Excluded child')
   frame=frames.definition(PARENT+'MASTER');item=next(b for s in frame['screens'].values() for b in s.get('embeddedBrowsers',[]));result=embedded.rows(frame,USER,{'key':parent,'object':item['id']})

@@ -93,9 +93,14 @@ def generate(table,add_screen_fields=True,add_browser_fields=True):
     if not found:put('AZ1312',tool_key(number),{1:label,2:label,9:cls,90:'TOOLBAR'},{0:number,8:int(create),9:int(create),10:1})
    # Keep the established Studio authorization and reviewed delete/clone flow.
    from .browser_tools import toolbar_action
-   operations={a['studioOperation'] for r in tools if (a:=toolbar_action(cid,r,{'studio':True}))}
+   from .toolbar_tabs import category
+   # Repair earlier Build interface output without reclassifying custom Java tools.
+   for row in tools:
+    if row['strings'][9].strip() in ['WEB:BROWSER:CLONE','WEB:BROWSER:DELETE'] and category(row)!='STUDIO':
+     row['strings'][90]='STUDIO';reg.put('AZ1312',row,replace=True)
+   operations={a['studioOperation'] for r in tools if category(r)=='STUDIO' and (a:=toolbar_action(cid,r,{'studio':True}))}
    for number,label,class_id in [(3,'Clone record','WEB:BROWSER:CLONE'),(4,'Delete selected','WEB:BROWSER:DELETE')]:
-    if ('clone' if number==3 else 'delete') not in operations:put('AZ1312',tool_key(number),{1:label,2:label,4:'Z',9:class_id,90:'TOOLBAR'},{0:number,10:1})
+    if ('clone' if number==3 else 'delete') not in operations:put('AZ1312',tool_key(number),{1:label,2:label,4:'Z',9:class_id,90:'STUDIO'},{0:number,10:1})
    standards={r['strings'][13].strip():r['key_text'].strip() for r in m.records('AZ1063')}
    buttons=m.records('AZ1339',prefix=cid);next_button=max([int(r['key_text'][12:]) for r in buttons]+[0])+1000
    for i,(label,routine) in enumerate([('New','ADD_RECORD'),('Save','SAVE_RECORD'),('Abandon changes','ABORT_EDIT')],1):
