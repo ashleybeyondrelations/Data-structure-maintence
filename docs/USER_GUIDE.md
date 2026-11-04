@@ -27,7 +27,7 @@ After creating a new container, reload the page and turn Studio mode on again be
 
 Open a browser menu card. Use the search box, **Previous/Next**, selection checkboxes and the toolbar. Actions requiring a selection remain disabled until one is selected. Double-clicking a row runs its configured default action, which may be **Design screen** in an administration browser rather than ordinary record editing. **Preview** is a separate read-only view.
 
-**Columns** opens the visual browser/lookup column editor. Select a heading to change caption, width, alignment, wrapping, mask or decimals. Drag headings to reorder, resize their right edge, or use the detailed settings view. Hidden and available dictionary fields can be added from the library. Save updates the shared browser/lookup definition; it can affect every place using that definition. Undo changes before saving if you are only experimenting.
+In Studio mode, **Edit browser** or **Edit lookup** opens the visual browser/lookup editor. Select a heading to change caption, width, alignment, wrapping, mask or decimals. Drag headings to reorder, resize their right edge, or use the detailed settings view. Hidden and available dictionary fields can be added from the library. Save updates the shared browser/lookup definition; it can affect every place using that definition. Undo changes before saving if you are only experimenting.
 
 For conditions, related-table fields and multi-field ordering, see [Filter and sort your browser view](#filter-and-sort-your-browser-view) below.
 
@@ -44,7 +44,7 @@ If Save says the record or metadata changed, reopen/reload before retrying. Do n
 
 ## Filter and sort your browser view
 
-Open any available record browser and choose **Filter & sort** beside **Columns**. This changes which rows you see and their order; it does not edit records, column layouts or shared browser definitions. Studio mode is not required if you already have access to the browser.
+Open any available record browser and choose **Filter & sort** in the browser toolbar. This changes which rows you see and their order; it does not edit records, column layouts or shared browser definitions. Studio mode is not required if you already have access to the browser.
 
 ![Browser actions, quick search, Filter & sort and Columns highlighted](images/03-record-browser.png)
 
@@ -318,3 +318,12 @@ Content is kept outside SQL in private files and memory. Each accepted update is
 New fields added through the GUI editor start with their label and description pinned to the input. Choose independent positions to unpin them. Existing explicit pinning settings are preserved. Empty panels disappear on rendered screens; the GUI editor keeps a small 24-pixel target so they can still be selected and dragged. Panels containing a child list or populated nested panel remain visible. This changes display only, without rewriting stored panel dimensions or positions.
 
 Rendered populated panels fit the bottom of their visible content, including nested panels, child lookups, and independently positioned labels and descriptions, with a small bottom margin. Stored panel dimensions and control coordinates stay unchanged; populated panels retain their design height in the GUI editor.
+
+
+### Browser and lookup editor
+
+Open **Design and administration → Browser & lookup designer**. The entry page has separate searchable lookups for browser definitions and lookup definitions. Choose **Design**, double-click a row, or press Enter on a focused row to open its layout. Each catalog has its own search and paging controls.
+
+For browser layouts, expand **Toolbar tools**, then expand a tool to edit its description, label, program/class, pass parameters, security group, tab, position, Create/selection flags, or hidden flag. **Save tool** writes only changed properties through the shared metadata writer; a stale record is rejected. These are shared toolbar records, so changes affect all browsers using that toolbar. Save pending tool edits before saving or closing the layout. Column layout saves remain separate.
+
+With **Studio mode on**, **Edit browser** opens the current browser definition. **Edit lookup** is available in both selection lookup dialogs and embedded child lists, and opens that lookup's layout. The links follow the definition currently displayed.

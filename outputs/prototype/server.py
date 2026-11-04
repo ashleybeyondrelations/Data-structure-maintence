@@ -3,7 +3,7 @@ import hashlib,json,re,traceback,uuid,os,signal
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs,unquote
 from erp.db import ROOT,query,connect,read_session
-from erp import metadata as m,bridge
+from erp import metadata as m,bridge,browser_designer
 from erp import app_surfaces,frame_variants,beans,lifecycle,login_actions,temporary_objects
 from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded,lookup_edit,browser_tools
 def allowed_origin(origin,host):
@@ -87,6 +87,7 @@ class Handler(SimpleHTTPRequestHandler):
      problem=frames.launch_problem(frame)
      if problem:return self.reply({'error':problem,'code':'missing-frame-reference'},409)
     return self.reply({**frame,'cacheHit':hit,'requestedFrameId':requested,'requestedMode':arg('mode','desktop'),'canGenerateMobile':frame_variants.can_generate(selected,user),'commands':frame_commands.definition(frame['id'],user,frame.get('native'),security_group=frame.get('securityGroup',''),targets=frame.get('directScreenActions',[]))},etag=frame['cacheToken'])
+   if path.path=='/api/browser-designer/toolbar':return self.reply(browser_designer.settings(user,arg('browser'),arg('toolbar') or None))
    if path.path=='/api/columns':
     nav.require_table(user,arg('table'));native.require_access(arg('table'),user)
     return self.reply(column_appearance.settings(arg('table'),arg('browser'),arg('context','browser'),user))
@@ -148,6 +149,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/menu-designer/save':return self.reply(menu_designer.save(user,d))
    if path=='/api/designer/mobile':return self.reply(frame_variants.create(user,d))
    if path=='/api/designer/save':return self.reply(screen_designer.save(user,d))
+   if path=='/api/browser-designer/toolbar':return self.reply(browser_designer.save(user,d))
    if path=='/api/columns':
     nav.require_studio(user);nav.require_table(user,d.get('table'));native.require_access(d.get('table'),user)
     return self.reply(column_appearance.save(d['table'],d['browser'],d.get('context','browser'),d.get('changes',[]),user,order=d.get('order'),additions=d.get('additions'),revisions=d.get('revisions')))

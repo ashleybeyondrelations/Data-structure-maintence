@@ -460,3 +460,6 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:#fff;}
 .browser-tool-detachment{padding:10px 12px;border-left:3px solid #d29828;background:#fff6df;color:#4b3a16}
 
 .browser-clear-option{display:flex;align-items:center;gap:8px;margin:12px 0}.browser-clear-option input{width:auto}
+
+/* Browser and lookup designer entry points and tool authoring. */
+.run-mode .studio-browser-editor{display:none!important}.vt-definition-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.vt-definition-choices .table-scroll{max-height:50vh}.vt-toolbar-tools{margin:12px 0;padding:12px;border:1px solid #ccd7e2;border-radius:8px}.vt-tool-record{padding:10px;border-top:1px solid #dce3eb}.vt-tool-properties{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}@media(max-width:800px){.vt-definition-choices{grid-template-columns:1fr}}
