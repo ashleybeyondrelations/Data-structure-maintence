@@ -17,11 +17,11 @@ def version(row):
  return hashlib.sha256(json.dumps(arrays,sort_keys=True).encode()).hexdigest()
 def ref(row):return ''.join(text(row,i) for i in [11,12,13])
 def identity(value):
- if not isinstance(value,str) or not IDENT.fullmatch(value):raise ValueError('Use a defined table plus a container/frame ID of up to six characters.')
- return value
+ if not isinstance(value,str) or len(value)>12 or not IDENT.fullmatch(value.rstrip(' ')):raise ValueError('Use a defined table plus a container/frame ID of up to six characters.')
+ return value.rstrip(' ')
 
 def content(screen):
- identity(screen);rs=m.records('AZ1033',keys=[screen])
+ screen=identity(screen);rs=m.records('AZ1033',keys=[screen])
  if not rs:raise ValueError('This content frame is not defined.')
  row=rs[0];runtime=m.definition(screen)[0];runtime_fields={f['id']:f for f in runtime['fields']};fields=[];panels=[];base={'AZ1033:'+screen:version(row)}
  for r in m.records('AZ1333',prefix=screen.ljust(12)):
@@ -55,7 +55,7 @@ def content(screen):
  return {'id':screen,'title':text(row,1),'fields':fields,'panels':panels,'browsers':browsers,'base':base}
 
 def document(container):
- identity(container);rs=m.records('AZ1039',keys=[container])
+ container=identity(container);rs=m.records('AZ1039',keys=[container])
  if not rs:raise ValueError('The screen container does not exist.')
  row=rs[0];base={'AZ1039:'+container:version(row)};tabs=[];buttons=[]
  for r in m.records('AZ1439',prefix=container.ljust(12)):
@@ -80,7 +80,7 @@ def library():
  from .db import query
  editors={r['table_id']:r['editor'] for r in query('SELECT table_id,editor FROM sql_dictionary_tables')}
  lookups=[{'id':r['key_text'],'title':text(r,1),'table':r['key_text'][:6],'editor':editors.get(r['key_text'][:6]) or ''} for r in m.records('AZ1003')]
- return {'lookups':lookups,'tables':[{'id':r['key_text'],'title':text(r,1)} for r in m.records('AZ1001')],'frames':[{'id':r['key_text'],'title':text(r,1)} for r in m.records('AZ1033') if not number(r,84)],'buttons':[{'id':r['key_text'].strip(),'title':text(r,1),'routine':text(r,13)} for r in m.records('AZ1063') if text(r,13) and not text(r,13).endswith('_ROUTINES:')],'controls':[{'id':r['key_text'].strip(),'title':text(r,1)} for r in m.records('AZ1069') if r['key_text'].strip() in ['INPUTE','INPUTN','INPUTD','INPUTX','INPUTB','CHECKB','RADIOB','LISTBN','STATIC','ACTION']]}
+ return {'lookups':lookups,'tables':[{'id':r['key_text'],'title':text(r,1)} for r in m.records('AZ1001')],'frames':[{'id':r['key_text'].rstrip(),'title':text(r,1)} for r in m.records('AZ1033') if not number(r,84)],'buttons':[{'id':r['key_text'].strip(),'title':text(r,1),'routine':text(r,13)} for r in m.records('AZ1063') if text(r,13) and not text(r,13).endswith('_ROUTINES:')],'controls':[{'id':r['key_text'].strip(),'title':text(r,1)} for r in m.records('AZ1069') if r['key_text'].strip() in ['INPUTE','INPUTN','INPUTD','INPUTX','INPUTB','CHECKB','RADIOB','LISTBN','STATIC','ACTION']]}
 
 def dictionary(table):
  if not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}',table):raise ValueError('Invalid table.')
@@ -138,7 +138,9 @@ def save(user,body):
     r=existing(table,key)
     if not r and base.get(table+':'+key):raise native.Conflict('A design record was removed in another session.')
     before=version(r) if r else None;original=copy.deepcopy(r) if r else None
-    r=r or registrar.record(table,key);r['strings'][0]=key;update(r['strings'],r['numbers'])
+    r=r or registrar.record(table,key)
+    if original is None:r['strings'][0]=key
+    update(r['strings'],r['numbers'])
     if original and only is not None:
      for array in ['strings','numbers']:
       for i in range(len(r[array])):

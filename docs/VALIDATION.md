@@ -331,3 +331,10 @@ Final focused regression: `validation/frame-class-final.log` passes all 37 tests
 `validation/build-interface-ui.log` passes the complete initial integration/browser check. The subsequent broader run in `validation/build-interface-regression.log` passes 32 embedded-lookup, toolbar and backend-dispatch tests; its one error was an overlength custom label in the expanded test fixture, before generation. The fixture label was shortened to the declared database limit.
 
 `validation/build-interface-preservation-final.log` passes the corrected expanded integration check, including the occupied custom default-action slot, no duplicated tools after UI rebuilds, and the generated Save operation. Together with the 32 passing related checks above, all 33 relevant tests have passed after correction. The running app uses the final runtime files.
+
+
+## Short/padded frame drag and Details (2026-11-03)
+
+`validation/padded-frame-editor.log`: all 16 focused designer, Details metadata and grouping tests passed. The new live Chromium regression opens a disposable container with a padded short ID, drags the real AA1001 MAIN content from the palette into its tab control, saves/reloads, opens Details, changes content selection, returns to GUI and opens Details again. It compares the shared AA1001 content/field/object records before and after, confirming no changes, and removes the disposable container/content/class and accounts. A no-op save also preserves the original physical padded key and all serialized values.
+
+`validation/editor-switcher.log` passes the GUI/Details context, dirty/save guards, selection identity and checkbox/radio encoding test. Its extraction marker was updated for the existing Details-selector declaration so it executes the current switcher code.

@@ -87,7 +87,7 @@ $('screenSearch').oninput=()=>{$('catalog').classList.add('visible');listScreens
 let editorContext=null,detailsFrameBusy=false;
 function inDetailsEditor(){
  if(!editorContext)return false;
- const root=frame=>frame?.definition.id==='AZ1033WEBMET'&&String(frame.key||'').trim()===editorContext.screen.trim();
+ const root=frame=>frame?.definition.id==='AZ1033WEBMET'&&String(frame.key||'').trim()===String(editorContext.screen||'').trim();
  return root(activeFrame)||embeddedOrigins.slice(editorContext.stackDepth||0).some(o=>root(o.instance));
 }
 function detailsFrameChoices(doc){
@@ -121,7 +121,7 @@ async function switchToDetailsEditor(){
  if(screenDesign.saving){sdMessage('Wait for the GUI save to finish.');return;}
  if(screenDesign.dirty){sdMessage('Save your GUI changes before switching to the Details editor.');return;}
  const doc=screenDesign.doc,screen=screenDesign.selected?.screen||screenDesign.targetScreen||doc.header||doc.tabs.find(t=>!t.removed)?.screen;
- if(!screen){sdMessage('Add a content screen before opening the Details editor.');return;}
+ if(!screen){sdMessage('Attach a content frame to Header or the tab area, then save before opening Details.');return;}
  const previous=editorContext;
  editorContext={container:doc.id,screen,choices:detailsFrameChoices(doc),guiView:sdViewState(),stackDepth:embeddedOrigins.length,returnTo:screenDesignerReturn,origin:previous?.container===doc.id?previous.origin:(screenDesignerReturn?{instance:activeFrame,route:currentRoute}:null)};
  const selected=screenDesign.selected,object=selected&&['panel','browser'].includes(selected.kind),embeddedSelections=selected?.id&&['field','panel','browser'].includes(selected.kind)?{[object?'AZ1033WOBJS 001000':'AZ1033WFLDS 001000']:selected.id}:{};

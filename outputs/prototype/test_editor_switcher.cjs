@@ -1,10 +1,10 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const app=fs.readFileSync(__dirname+'/web/app.js','utf8');
 const controls=fs.readFileSync(__dirname+'/web/controls.js','utf8');
-const messages=[],calls=[],nodes={Details:{},backToBrowser:{}};
+const messages=[],calls=[],nodes={Details:{},backToBrowser:{},detailsFrame:{}};
 const original={definition:{id:'AA9001MASTER'}},doc={id:'AA9001MASTER',header:'AA9001TABCTL',screens:{},tabs:[]};
 const c={embeddedOrigins:[],frameCommandBusy:false,screenDesign:{doc,dirty:true,targetScreen:doc.header},activeFrame:original,currentRoute:'origin',screenDesignerReturn:()=>{},sd:id=>nodes[id],$:id=>nodes[id],sdMessage:s=>messages.push(s),status:s=>messages.push(s),captureFrame:()=>true,updateStudioTools:()=>{},syncFrame:()=>{},sdRender:()=>{},load:async(...args)=>{calls.push(args);c.activeFrame={dirty:false};return true;},openScreenDesigner:async id=>{calls.push(['gui',id]);c.screenDesign={doc,dirty:false};}};
-vm.createContext(c);const designer=fs.readFileSync(__dirname+'/web/screen_designer.js','utf8');vm.runInContext(designer.slice(designer.indexOf('function sdViewState()'),designer.indexOf('function sdOpen(')),c);vm.runInContext(app.slice(app.indexOf('let editorContext=null;'),app.indexOf("$('detailsToGui').onclick")),c);vm.runInContext(controls,c);
+vm.createContext(c);const designer=fs.readFileSync(__dirname+'/web/screen_designer.js','utf8');vm.runInContext(designer.slice(designer.indexOf('function sdViewState()'),designer.indexOf('function sdOpen(')),c);vm.runInContext(app.slice(app.indexOf('let editorContext=null,detailsFrameBusy=false;'),app.indexOf("$('detailsToGui').onclick")),c);vm.runInContext(controls,c);
 (async()=>{
  await c.switchToDetailsEditor();assert.equal(calls.length,0);assert.match(messages.pop(),/Save your GUI/);
  c.screenDesign.dirty=false;c.screenDesign.saving=true;await c.switchToDetailsEditor();assert.equal(calls.length,0);assert.match(messages.pop(),/Wait for the GUI/);c.screenDesign.saving=false;await c.switchToDetailsEditor();assert.equal(calls[0][0],'AZ1033WEBMET');assert.equal(calls[0][2],doc.header);assert.equal(calls[0][4].fresh,true);assert.equal(calls[0][4].skipCapture,true);

@@ -1,0 +1,21 @@
+test_short_frame_drag_save_and_details_round_trip (test_padded_screen_designer.PaddedScreenDesignerTests.test_short_frame_drag_save_and_details_round_trip) ... ok
+test_editor_requires_studio (test_screen_designer.ScreenDesignerTests.test_editor_requires_studio) ... ok
+test_existing_disabled_and_hidden_parts_are_preserved_in_document (test_screen_designer.ScreenDesignerTests.test_existing_disabled_and_hidden_parts_are_preserved_in_document) ... ok
+test_positioned_buttons_keep_existing_authorization (test_screen_designer.ScreenDesignerTests.test_positioned_buttons_keep_existing_authorization) ... ok
+test_positions_are_bounded_and_finite (test_screen_designer.ScreenDesignerTests.test_positions_are_bounded_and_finite) ... ok
+test_valid_metadata_id_only (test_screen_designer.ScreenDesignerTests.test_valid_metadata_id_only) ... ok
+test_version_normalizes_unused_native_numeric_slots (test_screen_designer.ScreenDesignerTests.test_version_normalizes_unused_native_numeric_slots) ... ok
+test_absolute_positions_are_display_only_and_grid_is_editable (test_screen_metadata_editor.ScreenMetadataEditorTests.test_absolute_positions_are_display_only_and_grid_is_editable) ... ok
+test_boolean_properties_use_boolean_controls (test_screen_metadata_editor.ScreenMetadataEditorTests.test_boolean_properties_use_boolean_controls) ... ok
+test_child_lists_scope_and_selection_use_shared_runtime (test_screen_metadata_editor.ScreenMetadataEditorTests.test_child_lists_scope_and_selection_use_shared_runtime) ... ok
+test_standard_frame_exposes_both_child_tables_and_java_properties (test_screen_metadata_editor.ScreenMetadataEditorTests.test_standard_frame_exposes_both_child_tables_and_java_properties) ... ok
+test_standard_writer_only_changes_requested_property_and_rejects_stale_version (test_screen_metadata_editor.ScreenMetadataEditorTests.test_standard_writer_only_changes_requested_property_and_rejects_stale_version) ... ok
+test_compact_groups_hide_unused_controls_and_keep_web_extensions (test_details_groups.DetailsGroupTests.test_compact_groups_hide_unused_controls_and_keep_web_extensions) ... ok
+test_every_property_has_one_active_group_control_and_help (test_details_groups.DetailsGroupTests.test_every_property_has_one_active_group_control_and_help) ... ok
+test_generator_help_distinguishes_web_pixels_and_java_grid (test_details_groups.DetailsGroupTests.test_generator_help_distinguishes_web_pixels_and_java_grid) ... ok
+test_selectors_and_standalone_editors_use_shared_property_tabs (test_details_groups.DetailsGroupTests.test_selectors_and_standalone_editors_use_shared_property_tabs) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 51.396s
+
+OK

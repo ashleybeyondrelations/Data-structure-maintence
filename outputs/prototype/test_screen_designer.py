@@ -11,6 +11,7 @@ class ScreenDesignerTests(unittest.TestCase):
   with self.assertRaises(PermissionError):d.require({'studio':False})
  def test_valid_metadata_id_only(self):
   self.assertEqual(d.identity('AA9001MASTER'),'AA9001MASTER')
+  self.assertEqual(d.identity('AA1001MAIN  '),'AA1001MAIN')
   for value in ['AA9001TOOLONG','../example','AA9001',None]:
    with self.assertRaises(ValueError):d.identity(value)
  def test_positions_are_bounded_and_finite(self):
