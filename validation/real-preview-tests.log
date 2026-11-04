@@ -1,0 +1,18 @@
+test_studio_scope_roundtrip_and_browser_ui (test_browser_designer.BrowserDesignerTests.test_studio_scope_roundtrip_and_browser_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 72.904s
+
+OK
+Opening chooser
+Both catalogs loaded
+Browser chosen
+Lookup catalog chosen
+PASS: two lookup catalogs, select browser/lookup designer, toolbar tool save, Studio lookup link to exact definition.
+
+test_preview_pages_are_stable_and_sort_across_page_boundary (test_browser_designer.PreviewReadTests.test_preview_pages_are_stable_and_sort_across_page_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.918s
+
+OK

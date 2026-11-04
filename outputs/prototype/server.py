@@ -149,6 +149,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/menu-designer/save':return self.reply(menu_designer.save(user,d))
    if path=='/api/designer/mobile':return self.reply(frame_variants.create(user,d))
    if path=='/api/designer/save':return self.reply(screen_designer.save(user,d))
+   if path=='/api/browser-designer/preview':return self.reply(browser_designer.preview(user,d))
    if path=='/api/browser-designer/toolbar':return self.reply(browser_designer.save(user,d))
    if path=='/api/columns':
     nav.require_studio(user);nav.require_table(user,d.get('table'));native.require_access(d.get('table'),user)

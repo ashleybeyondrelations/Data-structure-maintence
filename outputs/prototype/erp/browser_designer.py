@@ -46,3 +46,42 @@ def save(user,body):
    db.commit()
   except BaseException:db.rollback();raise
  return settings(user,body['browser'],body.get('toolbar'))
+
+def preview(user,body):
+ """Read a bounded real-data page, ordering the entire query by value length."""
+ from . import column_appearance,browser_query,production
+ from .db import query
+ nav.require_studio(user)
+ browser=body.get('browser');context=body.get('context','browser')
+ if not isinstance(browser,str) or not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}[A-Z0-9_-]{1,6}',browser):raise ValueError('Choose a valid definition.')
+ table=browser[:6];nav.require_table(user,table);settings_=column_appearance.settings(table,browser,context,user)
+ fields=body.get('fields',[]);sort=body.get('sort',[]);offset=body.get('offset',0)
+ if not isinstance(fields,list) or not 1<=len(fields)<=200 or any(not isinstance(k,str) for k in fields) or len(set(fields))!=len(fields):raise ValueError('Choose up to 200 distinct preview fields.')
+ if not isinstance(sort,list) or len(sort)>200 or any(not isinstance(k,str) for k in sort) or len(set(sort))!=len(sort) or set(sort)-set(fields):raise ValueError('Choose valid preview sort columns.')
+ if type(offset) is not int or not 0<=offset<=1000000:raise ValueError('Invalid preview page.')
+ allowed={c['key'] for c in settings_['columns']}|{f['key'] for f in settings_['availableFields']}
+ schema=browser_query.Schema(user);root=schema.table(table)
+ if set(fields)-allowed or set(fields)-set(root['fields']):raise PermissionError('A preview field is unavailable or sensitive.')
+ route={'table':table,'browser':browser};base=None
+ if body.get('route'):
+  route=nav.graph(user)['routes'].get(body['route'])
+  if not route or route.get('kind')!='browser' or route.get('browser')!=browser:raise PermissionError('The preview route does not match this browser.')
+ if context=='browser' and (route.get('productionKey') or route.get('queryIndex')):base=production.query_plan(route)
+ plan=browser_query.compose(route,user,{},base)
+ def expression(key):
+  binding=m.slot(key,root['definitions'][key])
+  if not root['spec'] and binding['kind'] in ['strings','numbers']:
+   return "JSON_UNQUOTE(NULLIF(JSON_EXTRACT(r."+binding['kind']+",'$["+str(binding['index'])+"]'),CAST('null' AS JSON)))"
+  if not root['spec'] and binding['kind']=='key':
+   return 'SUBSTRING(r.key_text,'+str(binding['start']+1)+','+str(binding['length'])+')' if binding['length'] else 'r.key_text'
+  return schema.expression(table,key,'r')
+ expressions={key:expression(key) for key in fields}
+ if sort:
+  tie=','.join('r.'+native.ident(c['name']) for c in native.key_columns(root['spec'])) if root['spec'] else 'r.key_text'
+  plan['order']=','.join(["CHAR_LENGTH(TRIM(COALESCE(CAST("+expressions[key]+" AS CHAR),''))) DESC" for key in sort]+[tie]);plan['orderArgs']=[]
+ key_expression='JSON_ARRAY('+','.join('r.'+native.ident(c['name']) for c in native.key_columns(root['spec']))+')' if root['spec'] else 'r.key_text'
+ total=query('SELECT COUNT(*) n FROM '+plan['from']+' WHERE '+plan['where'],plan['args'])[0]['n']
+ if plan.get('cap') is not None:total=min(total,plan['cap'])
+ selection=','.join(expressions[k]+' AS v'+str(i) for i,k in enumerate(fields))
+ rows=query('SELECT '+key_expression+' AS preview_key,'+selection+' FROM '+plan['from']+' WHERE '+plan['where']+' ORDER BY '+plan['order']+' LIMIT %s OFFSET %s',[*plan['args'],*plan.get('orderArgs',[]),min(25,max(0,total-offset)),offset])
+ return {'rows':[{'key':r['preview_key'],'values':{key:(r['v'+str(i)].strip() if isinstance(r['v'+str(i)],str) else native.normal(r['v'+str(i)])) for i,key in enumerate(fields)}} for r in rows],'total':total,'offset':offset,'limit':25,'sort':sort,'lengthMode':'trimmed value characters'}
