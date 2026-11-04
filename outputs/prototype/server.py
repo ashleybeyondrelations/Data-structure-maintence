@@ -339,6 +339,8 @@ if __name__=='__main__':
   bridge.flush();raise SystemExit(0)
  signal.signal(signal.SIGTERM,graceful_stop)
  auth.initialize()
+ from erp.dictionary_delete import recover
+ recover()
  with connect() as c,c.cursor() as q:
   q.execute("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='prototype_drafts' AND COLUMN_NAME='owner_user'")
   if not q.fetchone():q.execute('ALTER TABLE prototype_drafts ADD COLUMN owner_user VARCHAR(64) NULL')

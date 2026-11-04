@@ -43,6 +43,8 @@ def plan(table):
    if message in ds.plan(table,unchanged)['blocked']:continue
    if c['sqlType'].lower().endswith('text') and c.get('default',{}).get('kind')=='literal':continue
    result['blocked'].remove(message);result['steps'].append('ALTER TABLE '+native.ident(spec['sqlName'])+' MODIFY COLUMN '+ddl.column_sql(c))
+ from .dictionary_delete import reconcile_fields
+ reconcile_fields(result,spec,actual)
  result['blocked']=list(dict.fromkeys(result['blocked']));result['matches']=not result['steps'] and not result['blocked'];return result
 
 def update(table):
@@ -59,6 +61,9 @@ def update(table):
    for statement in current['steps']:
     if ds.definition(table)['token']!=current['schemaToken']:raise native.Conflict('Metadata changed during the schema update.')
     q.execute(statement);completed+=1
+   from .dictionary_delete import finish_fields
+   if current.get('pendingDrops'):
+    finish_fields(q,current['pendingDrops']);q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1');ds.invalidate()
   except Exception as error:
    raise ValueError('Schema update stopped after '+str(completed)+' completed change(s); completed DDL remains applied. '+str(error)) from error
   finally:
@@ -68,4 +73,6 @@ def update(table):
    q.execute('SELECT RELEASE_LOCK(%s) released',['dataMaintenance.updateTableSchema'])
  ds.invalidate();native.invalidate();sql_storage.refresh();m.CACHE.clear();verified=ds.plan(table)
  if not verified['matches']:raise ValueError('Schema update completed '+str(completed)+' change(s), but verification requires review: '+' '.join(verified['blocked']))
+ from .dictionary_delete import complete_fields
+ complete_fields(current.get('pendingDrops',[]))
  return {'updated':True,'table':table,'sqlName':result['view'],'changes':completed,'blocked':[],'message':table+' → '+result['view']+(': '+str(completed)+' schema change(s) applied and verified.' if completed else ': schema is already up to date.')}

@@ -23,11 +23,11 @@ class SchemaMaintenanceTests(unittest.TestCase):
     self.assertEqual(dataMaintenance.updateTableSchema(obj).value,{'message':'verified'});update.assert_called_once_with('AZ1793')
   finally:call_context.ACTIVE.reset(token)
  def test_ct_metadata_conflict_is_reported_without_overriding_dictionary(self):
-  spec={'role':'business','sqlName':'test','adapter':'record','columns':[{'field':'AZ1793A001','sqlType':'varchar(80)'}]}
+  spec={'table':'AZ1793','role':'business','sqlName':'test','adapter':'record','columns':[{'field':'AZ1793A001','sqlType':'varchar(80)'}]}
   with patch.object(sm.ds,'definition',return_value=spec),patch.object(sm.ds,'plan',return_value={'steps':[],'blocked':[]}),patch.object(sm.ds,'data',return_value={'fieldsByTable':{'AZ1793':{'AZ1793A001':{'fieldTypeId':'CT'}}}}),patch.object(sm.ddl,'inspect',return_value=None):
    result=sm.plan('AZ1793');self.assertTrue(any('DbFixFields requires TEXT' in b for b in result['blocked']));self.assertFalse(result['steps'])
  def test_key_widening_is_not_automatically_applied(self):
-  spec={'role':'business','sqlName':'test','columns':[{'field':'AZ1793A001','name':'name','sqlType':'varchar(80)'}]}
+  spec={'table':'AZ1793','role':'business','sqlName':'test','columns':[{'field':'AZ1793A001','name':'name','sqlType':'varchar(80)'}]}
   message='SQL column definition changed: name. Review a data-preserving migration.'
   actual={'columns':[{'COLUMN_NAME':'name','COLUMN_TYPE':'varchar(20)'}],'indexes':[{'COLUMN_NAME':'name'}],'constraints':[]}
   with patch.object(sm.ds,'definition',return_value=spec),patch.object(sm.ds,'plan',return_value={'steps':[],'blocked':[message]}),patch.object(sm.ds,'data',return_value={'fieldsByTable':{'AZ1793':{}}}),patch.object(sm.ddl,'inspect',return_value=actual),patch.object(sm,'query',return_value=[]):

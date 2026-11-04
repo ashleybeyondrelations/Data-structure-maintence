@@ -21,7 +21,7 @@ def key(spec,row):
 def node_id(spec,row):return spec['table']+':'+digest(identity(spec,row))
 def allowed(spec,user,operation=None):
  if not spec or spec['role']=='platform':raise PermissionError('Protected storage is not available to browser record tools.')
- if spec['table'] in ['AZ1001','AZ1002']:raise ValueError('Table and field dictionary records need schema maintenance so metadata and physical SQL stay synchronized.')
+ if spec['table'] in ['AZ1001','AZ1002'] and operation=='clone':raise ValueError('Cloning table and field dictionary records requires schema maintenance.')
  if spec['adapter']=='columns':
   native.require_access(spec,user,'write')
   if operation and not spec.get('allowDelete' if operation=='delete' else 'allowCreate'):raise PermissionError('This table does not permit '+operation+' operations.')
@@ -151,7 +151,7 @@ def route_context(user,body):
  return route,spec,keys,operation
 
 class Impact:
- def __init__(self,user,body,q,lock=False):
+ def __init__(self,user,body,q,lock=False,dictionary_plan=None):
   if not user.get('studio'):raise PermissionError('Application Studio access is required.')
   self.user=user;self.body=body;self.q=q;self.lock=lock;self.version=m.epoch();self.specs,self.inbound=catalog(self.version);self.nodes={};self.roots=[];self.blocked=[];self.links=[];self.detachments=[]
   self.route,self.spec,self.keys,self.operation=route_context(user,body)
@@ -206,7 +206,10 @@ class Impact:
      self.blocked.append(str(len(outside))+' referencing record(s) in '+fk['childSql']+(' ('+examples+')' if examples else '')+' must be resolved first.'+reason)
   self.fields=[];self.replacements={};self.overrides={}
   if self.operation=='clone':self.clone_inputs()
-  self.token=digest([user['username'],self.version,self.route['id'],self.operation,sorted(self.keys),body.get('query') or {},clear,body.get('q',''),body.get('newKey'),body.get('overrides') or {},[(nid,digest(n['row'])) for nid,n in sorted(self.nodes.items())],[(n['spec']['table'],n['key'],n['target'],n['field'],n['value'],digest(n['row'])) for n in self.detachments],self.blocked])
+  from . import dictionary_delete
+  self.dictionary_plan=(dictionary_plan if dictionary_plan is not None else dictionary_delete.review(self)) if self.operation=='delete' else {'tables':[],'fields':[],'blocked':[]}
+  self.blocked.extend(self.dictionary_plan['blocked'])
+  self.token=digest([user['username'],self.version,self.route['id'],self.operation,sorted(self.keys),body.get('query') or {},clear,body.get('q',''),body.get('newKey'),body.get('overrides') or {},[(nid,digest(n['row'])) for nid,n in sorted(self.nodes.items())],[(n['spec']['table'],n['key'],n['target'],n['field'],n['value'],digest(n['row'])) for n in self.detachments],self.blocked,self.dictionary_plan])
  def select(self,table,where,args,alias=''):
   self.q.execute('SELECT '+(alias+'.' if alias else '')+'* FROM '+native.ident(table)+(' '+alias if alias else '')+' WHERE '+where+' LIMIT '+str(MAX_ROWS+1)+(' FOR UPDATE' if self.lock else ''),args);rows=self.q.fetchall()
   if len(rows)>MAX_ROWS:raise ValueError('This operation exceeds the 5,000-record review limit.')
@@ -248,7 +251,9 @@ class Impact:
    spec=node['spec'];item=counts.setdefault(spec['table'],{'table':spec['table'],'title':spec['title'],'count':0});item['count']+=1
   policy='Owned key-prefix/cascade children are included. '
   policy+=('Listed references are cleared; referring records are kept. ' if self.detachments else '')+'Other references must be resolved before deletion.' if self.operation=='delete' else 'Other references are not copied.'
-  return {'token':self.token,'operation':self.operation,'selected':len(self.roots),'total':len(self.nodes),'tables':list(counts.values()),'blocked':sorted(set(self.blocked)),'canExecute':not self.blocked,'fields':self.fields,'detachedLinks':[{'table':n['spec']['table'],'key':n['key'],'field':n['field'],'target':n['target'],'label':n['label']} for n in self.detachments],'policy':policy}
+  if self.dictionary_plan['tables']:policy+=' Selected SQL tables and their data are deleted along with the reviewed metadata.'
+  if self.dictionary_plan['fields']:policy+=' Run Update schema after field changes for: '+', '.join(sorted({f['table'] for f in self.dictionary_plan['fields']}))+'. Existing SQL columns and data are retained until then; pending column removals delete their data.'
+  return {'sqlTables':[{'table':t['table'],'sqlName':t['sqlName'],'records':t['records'],'exists':t['exists']} for t in self.dictionary_plan['tables']],'pendingFieldRemovals':self.dictionary_plan['fields'],'token':self.token,'operation':self.operation,'selected':len(self.roots),'total':len(self.nodes),'tables':list(counts.values()),'blocked':sorted(set(self.blocked)),'canExecute':not self.blocked,'fields':self.fields,'detachedLinks':[{'table':n['spec']['table'],'key':n['key'],'field':n['field'],'target':n['target'],'label':n['label']} for n in self.detachments],'policy':policy}
 
 def preview(user,body):
  with connect() as db,db.cursor() as q:return Impact(user,body,q).public()
@@ -297,16 +302,24 @@ def audit(user,node,event,new_key,q):
  beans.write(trace,'',values,None,q,system_fields=lifecycle.managed(trace))
 
 def execute(user,body):
+ from . import navigation,dictionary_delete
+ route=navigation.graph(user)['routes'].get(body.get('route'))
+ if route and route.get('table')=='AZ1001' and body.get('operation')=='delete':return dictionary_delete.execute(user,body,_execute)
+ return _execute(user,body)
+
+def _execute(user,body,dictionary_plan=None):
+ from . import dictionary_delete
  with connect() as db,db.cursor() as q:
   db.begin()
   try:
    q.execute('SELECT revision FROM metadata_epoch WHERE id=1 FOR UPDATE');q.fetchone()
-   impact=Impact(user,body,q,True)
+   impact=Impact(user,body,q,True,dictionary_plan)
    if body.get('token')!=impact.token:raise native.Conflict('Records or definitions changed after review. Review the operation again.')
    if impact.blocked:raise ValueError('; '.join(sorted(set(impact.blocked))))
    if impact.detachments and body.get('reviewedDetachments')!=impact.public()['detachedLinks']:raise native.Conflict('Refresh the app and review the reference cleanup before deleting.')
    for table in {n['spec']['table'] for n in [*impact.nodes.values(),*impact.detachments]}:ds.require_current(table)
    if impact.operation=='delete':
+    dictionary_delete.prepare_fields(impact.dictionary_plan)
     # Clear only reviewed non-key anchors; referring records survive.
     for node in impact.detachments:
      persist(q,node['spec']['sqlName'],{column(node['spec'],node['field']):node['value']},identity(node['spec'],node['row']))
@@ -332,7 +345,9 @@ def execute(user,body):
     for nid in impact.roots:audit(user,impact.nodes[nid],'Deleted',None,q)
     for nid in order:
      node=impact.nodes[nid];persist(q,node['spec']['sqlName'],{},identity(node['spec'],node['row']),operation='delete')
+    dictionary_delete.clean_tables(q,impact.dictionary_plan)
     result={'deleted':len(impact.roots),'total':len(order),'detachedLinks':len(impact.detachments)}
+    if impact.dictionary_plan['fields']:result['message']='Fields deleted. Run Update schema for '+', '.join(sorted({f['table'] for f in impact.dictionary_plan['fields']}))+(' to remove the pending SQL columns and their data.' if any(f.get('pending') for f in impact.dictionary_plan['fields']) else ' to reconcile its SQL structure.')
    else:
     newrows={};staged=[]
     for nid,node in impact.nodes.items():

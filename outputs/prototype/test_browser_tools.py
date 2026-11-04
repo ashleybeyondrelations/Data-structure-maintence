@@ -70,7 +70,8 @@ class BrowserToolTests(unittest.TestCase):
    result=self.run_tool(body);self.assertEqual(result['cloned'],clone);fields=m.records('AZ1333',prefix=clone);self.assertEqual(len(fields),1);self.assertEqual(fields[0]['strings'][90].strip(),'Copied help');self.assertEqual(fields[0]['key_text'][12:],m.records('AZ1333',prefix=cid)[0]['key_text'][12:]);self.assertEqual(len(m.records('AZ1633',prefix=clone)),1);self.assertEqual(int(fields[0]['strings'][39]),int(panel_row['key_text'][12:]))
    self.run_tool(self.body('AZ1033',[clone]));self.assertFalse(m.records('AZ1033',keys=[clone]));self.assertFalse(m.records('AZ1333',prefix=clone));self.assertTrue(m.records('AZ1033',keys=[cid]))
  def test_schema_dictionary_requires_schema_maintenance(self):
-  for table in ['AZ1001','AZ1002']:self.assertTrue(all(a['reason'] for a in tools.capabilities(table,USER)))
+  for table in ['AZ1001','AZ1002']:
+   actions={a['operation']:a for a in tools.capabilities(table,USER)};self.assertTrue(actions['clone']['reason']);self.assertIsNone(actions['delete']['reason'])
 
  def test_multi_delete_success_and_trace(self):
   keys=[self.create('AZ1791',name='Delete batch') for i in range(2)]

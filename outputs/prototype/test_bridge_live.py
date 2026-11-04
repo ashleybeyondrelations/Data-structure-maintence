@@ -13,7 +13,7 @@ class BridgeLiveTests(unittest.TestCase):
   cls.start()
  @classmethod
  def start(cls):
-  env={**os.environ,'ERP_PORT':str(cls.port),'ERP_BIND_HOST':'127.0.0.1','ERP_BRIDGE_DIR':str(cls.snapshots)}
+  env={**os.environ,'ERP_PORT':str(cls.port),'ERP_BIND_HOST':'127.0.0.1','ERP_BRIDGE_DIR':str(cls.snapshots),'ERP_SCHEMA_JOURNAL_DIR':str(cls.directory/'schema-journals')}
   cls.process=subprocess.Popen([sys.executable,str(Path(__file__).with_name('server.py'))],env=env,stdout=cls.log,stderr=cls.log)
   for _ in range(100):
    if cls.process.poll() is not None:raise RuntimeError('Isolated Bridge server exited.')

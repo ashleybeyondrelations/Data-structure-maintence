@@ -28,7 +28,8 @@ def _graph(user):
    require_studio(user)
    actions=[a for a in actions if a.get('studioOperation') in {'screen-edit','screen-new','screen-panel'}]
    edit=next((a for a in actions if a.get('studioOperation')=='screen-edit'),None)
-  native_spec=native.definition(table)
+  try:native_spec=native.definition(table)
+  except native.Conflict as error:return {'kind':'browser','table':table,'browser':browser.rstrip(),'reason':table+': run Update schema before opening this browser. '+str(error)}
   if native_spec:
    native.require_access(native_spec,user)
    if not edit:
