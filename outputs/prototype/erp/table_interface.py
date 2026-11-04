@@ -19,7 +19,7 @@ def prepare(table):
  bound={''.join(v.strip() for v in r['strings'][2:5]) for r in controls}
  shown={''.join(v.strip() for v in r['strings'][2:5]) for r in m.records('AZ1318',prefix=cid)}
  fields=[c for c in spec['columns'] if c['code']!='A000']
- return {'interaction':'tableInterface','table':table,'title':spec['title'],'editor':cid,'existingScreen':bool(frame),'existingBrowser':bool(browser),'screenFields':[{'id':c['code'],'label':c['label']} for c in fields if c['field'] not in bound],'browserFields':[{'id':c['code'],'label':c['label']} for c in fields if c['field'] not in shown]}
+ return {'interaction':'tableInterface','table':table,'title':spec['title'],'editor':cid,'existingScreen':bool(frame),'existingBrowser':bool(browser),'screenFields':[{'id':c['code'],'label':c['label']} for c in fields if c['code']!='MD01' and c['field'] not in bound],'browserFields':[{'id':c['code'],'label':c['label']} for c in fields if c['field'] not in shown]}
 
 def screen_controls(cid):
  frames=m.records('AZ1039',keys=[cid]);contents={cid}
@@ -68,7 +68,7 @@ def generate(table,add_screen_fields=True,add_browser_fields=True):
     if s[29].strip() in ['INPUTE','INPUTN','INPUTB','INPUTD','INPUTX','CHECKB','RADIOB','LISTBN']:kind=s[29].strip()
     fallback=16 if kind in ['INPUTN','CHECKB'] else min(42,max(8,int(float(n[2] or 42)))) if kind!='INPUTB' else 42
     width=int(float(n[25] or 0) or float(n[22] or 0) or fallback);font=int(float(n[23] or 0) or 13)
-    if c['field'] not in bound and (not existing_frame or add_screen_fields):
+    if code!='MD01' and c['field'] not in bound and (not existing_frame or add_screen_fields):
      put('AZ1333',content+str(next_control).zfill(6),{1:label,8:label,2:table[:2],3:table[2:],4:code,30:kind,7:s[6].strip(),50:s[44].strip(),51:s[41].strip(),55:s[44].strip(),56:s[41].strip(),90:s[48].strip() or s[46].strip()},{1:30,2:int(y/19),3:width,7:2,8:int(y/19),9:28,17:font,27:font,15:0,25:0,35:1,52:1,61:1,90:240,91:y,92:16,93:y,96:1})
      next_control+=1000;y+=114 if kind=='INPUTB' else 57
     if c['field'] not in shown and (not existing_browser or add_browser_fields):

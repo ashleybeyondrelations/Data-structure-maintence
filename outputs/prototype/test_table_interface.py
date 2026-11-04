@@ -6,6 +6,15 @@ from erp import metadata as m,native,dictionary_schema as ds,schema_authoring,ta
 from erp.db import connect,query
 from register_native import Registrar
 PARENT='AZ1797';CHILD='AZ1798';USER={'username':'BUILD_TEST','studio':True,'group':'Z'}
+class InterfaceScreenFieldPolicyTests(unittest.TestCase):
+ def test_missing_notes_are_not_offered_as_screen_additions(self):
+  columns=[{'code':'A001','field':'AA1001A001','label':'Description'},{'code':'MD01','field':'AA1001MD01','label':'Notes'}]
+  with patch.object(interface,'checked_spec',return_value={'columns':columns,'title':'Test table'}),patch.object(interface.m,'records',side_effect=lambda table,**kwargs:[] if table=='AZ1318' else [{'key_text':'AA1001MASTER'}]),patch.object(interface,'screen_controls',return_value=[]):
+   proposal=interface.prepare('AA1001')
+  self.assertEqual(proposal['screenFields'],[{'id':'A001','label':'Description'}])
+  self.assertIn({'id':'MD01','label':'Notes'},proposal['browserFields'])
+  self.assertEqual(len(columns),2)
+
 class TableInterfaceTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
