@@ -1,0 +1,9 @@
+test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook (test_missing_save_hooks.MissingHookLiveTests.test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook) ... ok
+test_before_and_after_missing_hooks_are_not_invoked (test_missing_save_hooks.MissingHookTests.test_before_and_after_missing_hooks_are_not_invoked) ... ok
+test_change_review_policy_is_not_bypassed (test_missing_save_hooks.MissingHookTests.test_change_review_policy_is_not_bypassed) ... ok
+test_missing_backend_hook_is_checked_again_without_metadata_change (test_missing_save_hooks.MissingHookTests.test_missing_backend_hook_is_checked_again_without_metadata_change) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 53.949s
+
+OK

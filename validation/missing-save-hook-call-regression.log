@@ -1,0 +1,17 @@
+test_before_save_and_after_save_pending_change (test_screen_calls.ScreenLifecycleTests.test_before_save_and_after_save_pending_change) ... ok
+test_before_save_error_prevents_write_and_after_save_error_reports_commit (test_screen_calls.ScreenLifecycleTests.test_before_save_error_prevents_write_and_after_save_error_reports_commit) ... ok
+test_close_hook_changes_stay_pending_and_can_be_discarded (test_screen_calls.ScreenLifecycleTests.test_close_hook_changes_stay_pending_and_can_be_discarded) ... ok
+test_expression_columns_are_dictionary_backed_and_wide_enough (test_screen_calls.ScreenLifecycleTests.test_expression_columns_are_dictionary_backed_and_wide_enough) ... ok
+test_initial_and_tab_leave_enter_hooks (test_screen_calls.ScreenLifecycleTests.test_initial_and_tab_leave_enter_hooks) ... ok
+test_missing_lifecycle_methods_are_noops (test_screen_calls.ScreenLifecycleTests.test_missing_lifecycle_methods_are_noops) ... ok
+test_invalid_action_input_does_not_allocate_a_context (test_backend_calls.BackendCallTests.test_invalid_action_input_does_not_allocate_a_context) ... ok
+test_missing_method_does_not_evaluate_or_change_state (test_backend_calls.BackendCallTests.test_missing_method_does_not_evaluate_or_change_state) ... ok
+test_missing_or_outside_code_is_ignored (test_backend_calls.BackendCallTests.test_missing_or_outside_code_is_ignored) ... ok
+test_new_camel_case_and_existing_preserved (test_backend_calls.BackendCallTests.test_new_camel_case_and_existing_preserved) ... ok
+test_new_code_file_and_class_are_discovered_without_generation (test_backend_calls.BackendCallTests.test_new_code_file_and_class_are_discovered_without_generation) ... ok
+test_real_metadata_dispatch_and_generic_return (test_backend_calls.BackendCallTests.test_real_metadata_dispatch_and_generic_return) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 13.260s
+
+OK

@@ -11,6 +11,15 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 async function api(path,options){const viewer=sessionUser,r=await fetch(path,{credentials:'same-origin',...options});if(r.status===401){if(viewer&&sessionUser===viewer)showSignin('Your session ended. Sign in again.');throw Error('Your session ended. Sign in again.');}if(!r.ok){const d=await r.json();const error=Error(d.error||r.statusText);error.fieldErrors=d.fieldErrors||{};throw error;}return r.json();}
 const post=(path,body)=>api(path,{method:'POST',headers:{'Content-Type':'application/json',...(sessionUser?{'X-CSRF-Token':sessionUser.csrf}:{})},body:JSON.stringify(body)});
 function status(s){$('status').textContent=s;}
+function showSaveWarnings(result){
+ let notice=$('saveWarningNotice');const warnings=result.warnings||[];
+ if(!warnings.length){if(notice)notice.hidden=true;return;}
+ if(!notice){notice=el('div','notice');notice.id='saveWarningNotice';notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.querySelector('main').prepend(notice);}
+ notice.hidden=false;notice.replaceChildren(el('strong','','Record '+result.key+' saved.'));
+ for(const warning of warnings)notice.append(el('p','',warning.message));
+ const dismiss=el('button','','Dismiss save note');dismiss.type='button';dismiss.onclick=()=>notice.hidden=true;notice.append(dismiss);
+}
+
 function listScreens(){const q=$('screenSearch').value.toLowerCase();const matches=allScreens.filter(s=>(s.id+' '+s.title).toLowerCase().includes(q));$('catalog').replaceChildren();for(const s of matches.slice(0,100)){const b=el('button','screen-link'+(s.id===model?.id?' selected':''));b.append(el('span','',s.title),el('small','',s.id+' · '+(s.kind==='java_container'?'Container':'BDK content')));b.onclick=()=>enterStudio(s.id);$('catalog').append(b);}if(matches.length>100)$('catalog').append(el('div','empty',`${matches.length.toLocaleString()} matches · refine your search`));}
 async function fetchDefinition(id){const previous=definitions.get(id),headers={};if(previous)headers['If-None-Match']='"'+previous.cacheToken+'"';const r=await fetch('/api/screen?id='+encodeURIComponent(id),{headers,credentials:'same-origin'});if(r.status===304)return {...previous,cacheHit:true};if(!r.ok)throw Error((await r.json()).error);const value=await r.json();definitions.set(id,value);return value;}
 function captureFrame(report=false){if(!activeFrame||!model)return true;try{const readings=new Map();for(const f of model.fields){const input=$(f.id);if(input&&!input.disabled)readings.set(f.id,readTypedValue(f,input));}activeFrame.capture(model,f=>readings.get(f.id));activeFrame.invalidInput=false;return true;}catch(e){activeFrame.invalidInput=true;status(e.message);if(report)$('generatedForm').reportValidity();return false;}}
@@ -63,6 +72,7 @@ async function saveFrameRecord(command){
  if(!captureFrame(true))throw Error('Correct the invalid field before saving.');
  const instance=activeFrame;status('Saving record…');await instance.evaluate('repaint');syncFrame();
  const result=await post('/api/records/save',{screen:instance.definition.id,command,key:instance.key,values:instance.recordValues(),temporaryObjects:instance.temporaryObjects,recordKeys:instance.recordKeys,recordVersions:instance.recordVersions,metadataToken:instance.definition.cacheToken,callContext:instance.callContext,selectedPanel:instance.selectedPanel,embeddedSelections:instance.embeddedSelections});
+ showSaveWarnings(result);
  frameInstances.delete(instance.definition.id+'\0'+instance.key);instance.callContext=result.afterCall?.callContext||null;instance.backendDirty=!!result.afterCall?.backendDirty;instance.key=result.key;instance.values={};instance.touched.clear();
  status('Record saved. Refreshing the screen and browser…');
  if(result.metadataChanged){
@@ -74,6 +84,7 @@ async function saveFrameRecord(command){
 async function saveNativeRecord(operation='save',command){
  const instance=activeFrame,cap=instance.definition.native;if(!cap)throw Error('No native table is selected.');
  const result=await post('/api/records/save',{screen:instance.definition.id,command,key:instance.key,values:operation==='delete'?{}:instance.recordValues(),temporaryObjects:instance.temporaryObjects,recordKeys:instance.recordKeys,recordVersions:instance.recordVersions,metadataToken:instance.definition.cacheToken,callContext:instance.callContext,selectedPanel:instance.selectedPanel,operation});
+ if(!result.deleted)showSaveWarnings(result);
  frameInstances.delete(instance.definition.id+'\0'+instance.key);
  if(cap.affectsMenus){menuGraph=await api('/api/menu');applicationNav();}
  if(result.deleted){activeFrame=null;if(currentRoute?.kind==='browser'){showPane('runtimeBrowser');await renderBrowser();}else showMenu(currentPage||menuGraph.root);return;}
@@ -144,7 +155,7 @@ async function switchToGuiEditor(){
 $('detailsToGui').onclick=async()=>{$('detailsToGui').disabled=true;try{await switchToGuiEditor();}catch(e){status(e.message);}finally{$('detailsToGui').disabled=false;}};
 $('schema').onclick=async()=>{try{schemaPlan=await api('/api/schema?table='+model.table);$('schemaTitle').textContent=model.table+' → '+schemaPlan.view+' · '+schemaPlan.columns.length+' mapped fields';$('schemaSQL').textContent=schemaPlan.sql;$('schemaStatus').textContent=schemaPlan.strategy;$('schemaDialog').showModal();}catch(e){status(e.message);}};
 $('closeSchema').onclick=()=>$('schemaDialog').close();$('applySchema').onclick=async()=>{try{const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(schemaPlan.sql));const digest=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');const d=await post('/api/schema/apply',{table:schemaPlan.table,digest,nativePlanToken:schemaPlan.nativePlanToken});$('schemaStatus').textContent=d.storage==='native'?`Native schema verified; ${d.changes} changes applied.`:`Created ${d.view} with ${d.columns} metadata-mapped columns.`;}catch(e){$('schemaStatus').textContent=e.message;}};
-function resetWorkspace(){menuRequest++;menuAccessVersion=null;for(const id of ['recordPreview','appearanceDialog','lookup','browserToolDialog'])if($(id)?.open)$(id).close();lookupState=null;browserToolState=null;if($('browserQueryDialog')?.open)$('browserQueryDialog').close();embeddedOrigins.length=0;sessionUser=null;sessionTemporaryObjects={};screenDesignerReturn=null;editorContext=null;for(const input of document.querySelectorAll('input[type=password]'))input.value='';$('fields').replaceChildren();currentRoute=null;clearTimeout(browserTimer);menuTrail=[];currentPage=null;resetBrowserSelection();activeFrame=null;frameInstances.clear();definitions.clear();frameDefinitions.clear();allScreens=[];model=null;menuGraph=null;}
+function resetWorkspace(){$('saveWarningNotice')?.remove();menuRequest++;menuAccessVersion=null;for(const id of ['recordPreview','appearanceDialog','lookup','browserToolDialog'])if($(id)?.open)$(id).close();lookupState=null;browserToolState=null;if($('browserQueryDialog')?.open)$('browserQueryDialog').close();embeddedOrigins.length=0;sessionUser=null;sessionTemporaryObjects={};screenDesignerReturn=null;editorContext=null;for(const input of document.querySelectorAll('input[type=password]'))input.value='';$('fields').replaceChildren();currentRoute=null;clearTimeout(browserTimer);menuTrail=[];currentPage=null;resetBrowserSelection();activeFrame=null;frameInstances.clear();definitions.clear();frameDefinitions.clear();allScreens=[];model=null;menuGraph=null;}
 async function showSignin(message=''){
  const generation=++startupGeneration;resetWorkspace();
  showSplash('Opening sign-in','Preparing your sign-in screen…');

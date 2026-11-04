@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('node:assert/strict');const {chromium}=require(process.env.ERP_PLAYWRIGHT_MODULE||process.env.HOME+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const c=JSON.parse(fs.readFileSync(0,'utf8')),b=await chromium.launch({executablePath:process.env.ERP_CHROMIUM_BIN||'/snap/bin/chromium',headless:true,args:['--no-sandbox']});try{
+ const p=await b.newPage({viewport:{width:1440,height:1000}});p.setDefaultTimeout(60000);const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+ await p.goto('http://127.0.0.1:8766/');await p.locator('#username').fill(c.username);await p.locator('#password').fill(c.password);await p.locator('#signinButton').click();await p.waitForFunction(()=>menuGraph!==null);
+ assert.ok(await p.evaluate(key=>load('AZ1312MASTER',false,key),c.key));const id=await p.evaluate(()=>Object.values(activeFrame.definition.screens).flatMap(s=>s.fields).find(f=>f.key==='AZ1312A002').id);await p.locator('#'+id).fill('Hook UI saved');
+ const saved=p.waitForResponse(r=>r.url().endsWith('/api/records/save')&&r.request().method()==='POST');await p.locator('[data-operation="save"]').click();const response=await saved;assert.equal(response.status(),200);assert.ok((await response.json()).warnings.some(w=>w.code==='missing-save-hook'));await p.waitForFunction(()=>!frameCommandBusy);
+ const note=p.locator('#saveWarningNotice');await note.waitFor();assert.ok((await note.textContent()).includes('SCREEN_CODE ON_SAVE'));assert.ok((await note.textContent()).includes('AZ1312TABCTL'));
+ await p.evaluate(()=>showPane('applicationHome'));assert.equal(await note.isVisible(),true,'Save note survives closing the form');await note.getByRole('button',{name:'Dismiss save note'}).click();assert.equal(await note.isVisible(),false);assert.deepEqual(errors,[]);
+ console.log('PASS: AZ1312 Save commits with a missing Java hook, displays a persistent dismissible note, and remains nonblocking.');
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exit(1);});

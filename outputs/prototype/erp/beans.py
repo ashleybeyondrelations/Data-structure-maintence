@@ -270,8 +270,10 @@ def save_frame(frame,user,body,selected_records=None,_backend_changes=None,_chil
    if v!=baseline['values'].get(fk) and not f.get('readOnly') and not f.get('keyPolicy',{}).get('autoIncrement'):
     states=[evaluated['controls'][ff['id']] for sm in frame['screens'].values() for ff in sm['fields'] if ff['key']==fk]
     if not any(s['visible'] and s['enabled'] for s in states) and not (fk in backend_changes and v==backend_changes[fk]):raise PermissionError(f['label']+' is not editable.')
+  warnings=lifecycle.missing_warnings(frame,{frame['table']}) if operation=='save' else []
   from .row_writer import save_columns
   result=save_columns(frame['table'],key,{**backend_changes,**{k:v for k,v in submitted.items() if bykey[k]['table']==frame['table'] and (k not in backend_changes or any(evaluated['controls'].get(f['id'],{}).get('visible') and evaluated['controls'].get(f['id'],{}).get('enabled') for f in fields if f['key']==k))}},versions.get(frame['table']),column_spec['token'],user,operation,_child_key=_child_key)
+  if warnings:result['warnings']=warnings;lifecycle.note_warnings(warnings,frame['table'],result['key'])
   result.update(storage='sql',metadataChanged=column_spec.get('affectsMenus',False),records={frame['table']:{'key':result['key'],'version':result.get('record',{}).get('version')}})
   return result
  if operation!='save':raise ValueError('This table needs a configured delete lifecycle adapter.')
@@ -320,4 +322,5 @@ def save_frame(frame,user,body,selected_records=None,_backend_changes=None,_chil
    except BaseException:db.rollback();raise
  except (pymysql.IntegrityError,pymysql.DataError) as e:raise ValueError('The record violates a database type, key or relationship constraint.') from e
  primary=results.get(frame['table'])
- return {'saved':True,'key':primary['key'] if primary else key,'records':results,'storage':'sql','traceKeys':trace_keys,'lifecycle':context.events,'metadataChanged':any(r['metadataChanged'] for r in results.values())}
+ lifecycle.note_warnings(context.warnings,frame['table'],primary['key'] if primary else key)
+ return {'warnings':context.warnings,'saved':True,'key':primary['key'] if primary else key,'records':results,'storage':'sql','traceKeys':trace_keys,'lifecycle':context.events,'metadataChanged':any(r['metadataChanged'] for r in results.values())}

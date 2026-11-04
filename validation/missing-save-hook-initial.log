@@ -1,0 +1,49 @@
+test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook (test_missing_save_hooks.MissingHookLiveTests.test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook) ... ERROR
+test_before_and_after_missing_hooks_are_not_invoked (test_missing_save_hooks.MissingHookTests.test_before_and_after_missing_hooks_are_not_invoked) ... ok
+test_change_review_policy_is_not_bypassed (test_missing_save_hooks.MissingHookTests.test_change_review_policy_is_not_bypassed) ... ok
+test_missing_backend_hook_is_checked_again_without_metadata_change (test_missing_save_hooks.MissingHookTests.test_missing_backend_hook_is_checked_again_without_metadata_change) ... ok
+test_before_hook_preserves_body_from_locked_record (test_save_lifecycle.AdapterTests.test_before_hook_preserves_body_from_locked_record) ... ok
+test_combined_address_fills_blank_and_preserves_existing_text (test_save_lifecycle.AdapterTests.test_combined_address_fills_blank_and_preserves_existing_text) ... ok
+test_only_named_single_bean_hooks_are_enabled (test_save_lifecycle.AdapterTests.test_only_named_single_bean_hooks_are_enabled) ... ok
+test_phone_formatter_matches_java_including_extensions_and_short_values (test_save_lifecycle.AdapterTests.test_phone_formatter_matches_java_including_extensions_and_short_values) ... ok
+test_production_line_rule_returns_a_field_error (test_save_lifecycle.AdapterTests.test_production_line_rule_returns_a_field_error) ... ok
+test_revision_roles_are_server_owned_and_time_is_not_guessed (test_save_lifecycle.AdapterTests.test_revision_roles_are_server_owned_and_time_is_not_guessed) ... ok
+test_after_hook_failure_rolls_back_record_and_trace (test_save_lifecycle.BillToLifecycleTests.test_after_hook_failure_rolls_back_record_and_trace) ... ok
+test_billto_hook_format_revision_trace_and_reopen (test_save_lifecycle.BillToLifecycleTests.test_billto_hook_format_revision_trace_and_reopen) ... ok
+test_trace_failure_rolls_back_record (test_save_lifecycle.BillToLifecycleTests.test_trace_failure_rolls_back_record) ... ok
+test_validation_creates_neither_billto_nor_trace (test_save_lifecycle.BillToLifecycleTests.test_validation_creates_neither_billto_nor_trace) ... ok
+test_exact_and_minimum_group_semantics (test_save_lifecycle.TabPolicyTests.test_exact_and_minimum_group_semantics) ... ok
+test_group_membership_and_unenforced_frame (test_save_lifecycle.TabPolicyTests.test_group_membership_and_unenforced_frame) ... ok
+test_hidden_tab_values_are_not_returned_and_readonly_fields_stay_disabled (test_save_lifecycle.TabPolicyTests.test_hidden_tab_values_are_not_returned_and_readonly_fields_stay_disabled) ... ok
+test_catalog_precision_is_inferred_and_explicit_zero_survives (test_schema_authoring.SchemaAuthoringTests.test_catalog_precision_is_inferred_and_explicit_zero_survives) ... ok
+test_ct_conflict_and_reserved_full_key_rejected (test_schema_authoring.SchemaAuthoringTests.test_ct_conflict_and_reserved_full_key_rejected) ... ok
+test_existing_flags_and_sql_name_do_not_change_on_open (test_schema_authoring.SchemaAuthoringTests.test_existing_flags_and_sql_name_do_not_change_on_open) ... ok
+test_key_width_and_position_default_but_explicit_width_survives (test_schema_authoring.SchemaAuthoringTests.test_key_width_and_position_default_but_explicit_width_survives) ... ok
+test_literal_defaults_and_expression_boundary (test_schema_authoring.SchemaAuthoringTests.test_literal_defaults_and_expression_boundary) ... ok
+test_new_defaults_and_explicit_values_are_preserved (test_schema_authoring.SchemaAuthoringTests.test_new_defaults_and_explicit_values_are_preserved) ... ok
+test_semantic_type_changes_keep_an_inferred_type_synchronized (test_schema_authoring.SchemaAuthoringTests.test_semantic_type_changes_keep_an_inferred_type_synchronized) ... ok
+test_shared_decimal_convention (test_schema_authoring.SchemaAuthoringTests.test_shared_decimal_convention) ... ok
+test_backend_hook_is_not_processed_as_an_unported_java_hook (test_schema_authoring.SchemaBoundaryTests.test_backend_hook_is_not_processed_as_an_unported_java_hook) ... ok
+test_numeric_default_semantics_are_exact (test_schema_authoring.SchemaBoundaryTests.test_numeric_default_semantics_are_exact) ... ok
+
+======================================================================
+ERROR: test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook (test_missing_save_hooks.MissingHookLiveTests.test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_missing_save_hooks.py", line 42, in test_actual_toolbar_tool_saves_and_surfaces_missing_java_hook
+    with self.assertLogs('erp.lifecycle',level='WARNING') as log:result=backend_calls.save_frame(f,USER,body)
+                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/erp/backend_calls.py", line 296, in save_frame
+    result=_save_current(frame,user,body,selected_records)
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/erp/backend_calls.py", line 271, in _save_current
+    if not body.get('callContext'):return writer.save_frame(frame,user,body,selected_records)
+                                          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/erp/beans.py", line 287, in save_frame
+    if not any(s['visible'] and s['enabled'] for s in states) and not (fk in backend_changes and v==backend_changes[fk]):raise PermissionError(f['label']+' is not editable.')
+                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: Module is not editable.
+
+----------------------------------------------------------------------
+Ran 27 tests in 16.801s
+
+FAILED (errors=1)

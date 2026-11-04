@@ -296,3 +296,6 @@ Save the frame in GUI or Details first. Saving automatically creates its Java-co
 ### Launching a browser from Workflo
 
 In **Workflo → Browsers**, select the browser definition and choose **Launch** to open that browser's records. Launch uses the selected module/table/browser ID; it does not open the definition editor. The selected browser's permissions, hidden status and configured query/index still apply. Production-browser items (MF4317) continue to launch their own configured production queries.
+
+
+If a screen names a Java save hook that has no implementation in this app, **Save** still writes the record and shows a dismissible note identifying the skipped hook. The note remains visible if the form closes. Implemented validations still run and can reject a Save; a missing-hook note does not mean those checks were bypassed.

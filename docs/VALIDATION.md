@@ -349,3 +349,10 @@ Final focused regression: `validation/frame-class-final.log` passes all 37 tests
 G26 in the Java generator gap analysis records the unchanged Java class/tool identity, the pre-change unavailable adapter and remaining runtime parity scope. The Java source review and fingerprints are in `validation/selected-browser-java-compatibility.json`; no live Java equivalence test or ERP code modification is claimed. The user confirmed Menu override has one edge-case use; that parity fixture remains deferred.
 
 `validation/selected-browser-security-final.log` passes the remaining 12 production-menu and session/authorization checks against the final runtime. Together with the 28-test final run, all 40 relevant checks passed. G26 records the user's clarification that Menu override is a single edge case.
+
+
+## Missing Java save hooks (2026-11-03)
+
+`validation/missing-save-hook-final.log` passes four tests: before/after Java hooks are skipped rather than invoked; missing backend availability is rechecked without a metadata change; change-review still blocks; and a real AZ1312 toolbar tool saves with SCREEN_CODE ON_SAVE(AZ1312) on AZ1312TABCTL missing. The latter uses the standard seeded lookup-create context, verifies SQL persistence, returned warnings and audit/log notes, and runs Chromium to edit/Save the record and verify that its dismissible note survives leaving the form. Disposable tool/header/accounts and trace rows are removed.
+
+The initial 27-test run (`missing-save-hook-initial.log`) passed 26 cases; its one test error came from attempting to edit read-only parent keys without the required seeded lookup context. The fixture was corrected and all four new tests rerun successfully. The 23 existing save lifecycle/schema tests passed, including implemented validation failure, after-hook rollback and trace rollback. The additional 12 screen lifecycle/backend-dispatch tests pass in `missing-save-hook-call-regression.log`, covering before-save failure and committed after-save failure behavior. All 39 relevant tests passed after the fixture correction.

@@ -316,3 +316,10 @@ Navigation registers BROWSER destinations only through reachable selected-browse
 The Launch fix already retains the same `INTERPRET MENUBROWSER` AZ1036 class and AZ1312 parameter expression used by Java. Before the fix the app exposed that action as unavailable; Java already resolves it to `rise.handcode.INTERPRET.menuBrowser`. No Java changes, new class record or call conversion are required for this specific identity. Detailed before/after findings, optional G24 dispatcher work and acceptance checks are in `outputs/java-screen-generator-gap-analysis.txt`/`.json` (G26), with source fingerprints in `validation/selected-browser-java-compatibility.json`.
 
 Full runtime parity remains unclaimed: compare account/browser/developer security and window/index semantics. The user confirmed Java's SYSTEM “Menu override” behavior has one edge-case use; retain it as a deferred low-priority parity fixture, not a blocker or a mainstream migration task. No ERP changes were made.
+
+
+## Unimplemented save-hook policy
+
+Missing Java save adapters no longer reject an ordinary Save. `lifecycle.SaveContext` invokes supported adapters only and returns structured `missing-save-hook` warnings plus skipped lifecycle events for hooks on the saved tables. Explicit backend call hooks whose module/class/method is absent also produce a warning; availability is checked dynamically on Save rather than cached with metadata. Existing implemented validation, SQL constraints, stale-write checks and change-review policy remain enforced. Import/runtime errors in an existing implementation are not treated as missing hooks.
+
+The save result carries the warning text (routine, arguments, screen, table and phase). A dismissible global save note remains visible across form closure/pane changes, clears on a later warning-free Save, and is removed on logout/session reset. Skips are logged after a successful commit; record-adapter audit descriptions include the skip note when auditing is enabled. Native column saves return/log warnings without changing their existing audit policy. No metadata or Java hooks are deleted or rewritten.

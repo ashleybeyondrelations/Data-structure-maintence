@@ -1,5 +1,5 @@
 """Named save adapters ported from Java; stored Java is never evaluated."""
-import re
+import re,logging
 from threading import RLock
 from . import metadata as m,defaults
 
@@ -25,7 +25,7 @@ def definition(frame):
  epoch=m.epoch();key=(frame['id'],epoch)
  with LOCK:
   if key in CACHE:return CACHE[key]
- hooks=[];seen=set()
+ hooks=[];backend=[];seen=set()
  for sid,screen in frame['screens'].items():
   rows=m.records('AZ1033',keys=[sid])
   if not rows:continue
@@ -34,16 +34,34 @@ def definition(frame):
    routine=s[slot].strip() if len(s)>slot else ''
    if not routine:continue
    arguments=s[arg].strip()
-   from .backend_calls import registered
-   if routine.startswith('call(') or arguments.startswith('call(') or registered(routine,epoch):continue
+   from .backend_calls import registered,hook_expression
    table=screen['table'];identity=(phase,routine,arguments,table)
    if identity in seen:continue
-   seen.add(identity);hooks.append({'screen':sid,'table':table,'phase':phase,'routine':routine,'arguments':arguments,'adapter':adapter(routine,arguments,table)})
- result={'hooks':hooks,'unsupported':[h for h in hooks if not h['adapter']]}
+   seen.add(identity)
+   hook={'screen':sid,'table':table,'phase':phase,'routine':routine,'arguments':arguments}
+   if routine.startswith('call(') or arguments.startswith('call(') or registered(routine,epoch):
+    backend.append({**hook,'expression':hook_expression({'classId':routine,'parameters':arguments})});continue
+   hooks.append({**hook,'adapter':adapter(routine,arguments,table)})
+ result={'hooks':hooks,'unsupported':[h for h in hooks if not h['adapter']],'backend':backend}
  with LOCK:
   if len(CACHE)>128:CACHE.clear()
   CACHE[key]=result
  return result
+
+def missing_warnings(frame,tables):
+ """Missing implementations are diagnostics, not business validation failures."""
+ declared=definition(frame);missing=list(declared['unsupported'])
+ from .backend_calls import resolve
+ from .expressions import parse
+ for hook in declared.get('backend',[]):
+  if hook['table'] not in tables:continue
+  node=parse(hook['expression'])
+  if node[0]!='backend-call' or not node[1] or node[1][0][0]!='literal' or not isinstance(node[1][0][1],str):continue
+  if resolve(node[1][0][1]) is None:missing.append(hook)
+ return [{**{k:h[k] for k in ['screen','table','phase','routine','arguments']},'code':'missing-save-hook','message':'Skipped missing save hook '+h['routine']+'('+h['arguments']+') on '+h['screen']+'.'} for h in missing if h['table'] in tables]
+
+def note_warnings(warnings,table,key):
+ for warning in warnings:logging.getLogger(__name__).warning('Saved %s %s: %s',table,key,warning['message'])
 
 def phone_us(value):
  digits=re.sub('[^0-9]','',str(value))
@@ -55,11 +73,8 @@ def managed(plan):
 
 class SaveContext:
  def __init__(self,frame,user,plans):
-  self.frame=frame;self.user=user;self.clock=defaults.context(user);self.plans=plans;self.hooks=definition(frame)['hooks'];self.events=[];self.traceKeys={}
+  self.frame=frame;self.user=user;self.clock=defaults.context(user);self.plans=plans;self.hooks=[h for h in definition(frame)['hooks'] if h['adapter']];self.warnings=missing_warnings(frame,plans);self.events=[{**w,'status':'skipped'} for w in self.warnings];self.traceKeys={}
   if any(p.get('changeReviewRequired') for p in plans.values()):raise ValueError('This table requires a change-review confirmation adapter before saving.')
-  unsupported=[h for h in self.hooks if h['table'] in plans and not h['adapter']]
-  if unsupported:
-   h=unsupported[0];raise ValueError('Java save hooks require an adapter: '+h['routine']+'('+h['arguments']+') on '+h['screen'])
  def before(self,plan,key,record,values,q):
   from . import beans
   old={c:beans.value(record,f) if record else '' for c,f in plan['fields'].items()};data={**old,**values}
@@ -125,7 +140,7 @@ class SaveContext:
   # it is server-authored text, not a new AZ1036 registration or launch target.
   provenance=assign('generatingClass','web:'+self.frame['id'])
   actor={assign('reportedUser',self.user['username']),assign('revisedBy',self.user['username']),provenance}
-  assign('eventDate',self.clock['now'].replace(tzinfo=None).isoformat(timespec='microseconds'));assign('applicationTraceDesc','Saved '+plan['table']+' '+key)
+  assign('eventDate',self.clock['now'].replace(tzinfo=None).isoformat(timespec='microseconds'));assign('applicationTraceDesc',('; '.join(w['message'] for w in getattr(self,'warnings',[]) if w['table']==plan['table'])+' Saved '+plan['table']+' '+key).strip())
   assign('revisedDate',self.clock['now'].date().isoformat())
   for i in range(5):assign('key'+str(i+1),beans.value(record,plan['fields'][plan['keys'][i]]) if i<len(plan['keys']) else '')
   assign('isHidden',False)
