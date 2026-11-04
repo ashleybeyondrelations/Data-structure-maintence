@@ -1,0 +1,18 @@
+test_atomic_batch_and_invalid_state_cannot_partially_write (test_bridge.BridgeStoreTests.test_atomic_batch_and_invalid_state_cannot_partially_write) ... ok
+test_authenticated_username_is_the_only_workspace_selector (test_bridge.BridgeStoreTests.test_authenticated_username_is_the_only_workspace_selector) ... ok
+test_flush_does_not_resurrect_removed_snapshots (test_bridge.BridgeStoreTests.test_flush_does_not_resurrect_removed_snapshots) ... ok
+test_independent_process_stores_merge_without_lost_updates (test_bridge.BridgeStoreTests.test_independent_process_stores_merge_without_lost_updates) ... ok
+test_numeric_json_values_and_explicit_null_are_not_boolean (test_bridge.BridgeStoreTests.test_numeric_json_values_and_explicit_null_are_not_boolean) ... ok
+test_publish_is_hot_reloaded_and_preserves_state (test_bridge.BridgeStoreTests.test_publish_is_hot_reloaded_and_preserves_state) ... ok
+test_separate_paths_merge_and_same_path_conflicts (test_bridge.BridgeStoreTests.test_separate_paths_merge_and_same_path_conflicts) ... ok
+test_snapshot_restore_and_private_permissions (test_bridge.BridgeStoreTests.test_snapshot_restore_and_private_permissions) ... ok
+test_collaborate_publish_and_restore_after_graceful_restart (test_bridge_live.BridgeLiveTests.test_collaborate_publish_and_restore_after_graceful_restart) ... ok
+test_adapter_requires_registered_matching_class_and_studio (test_menu_callers.MenuCallerTests.test_adapter_requires_registered_matching_class_and_studio) ... ok
+test_authoring_saves_and_changes_caller_without_browser_columns (test_menu_callers.MenuCallerTests.test_authoring_saves_and_changes_caller_without_browser_columns) ... ok
+test_caller_does_not_need_browser_definition (test_menu_callers.MenuCallerTests.test_caller_does_not_need_browser_definition) ... ok
+test_installed_editor_links_use_native_class_field (test_menu_callers.MenuCallerTests.test_installed_editor_links_use_native_class_field) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 65.517s
+
+OK

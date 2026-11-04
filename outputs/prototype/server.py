@@ -1,9 +1,9 @@
 """Local metadata UI/API on the established preview port 8766."""
-import hashlib,json,re,traceback,uuid,os
+import hashlib,json,re,traceback,uuid,os,signal
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,parse_qs,unquote
 from erp.db import ROOT,query,connect,read_session
-from erp import metadata as m
+from erp import metadata as m,bridge
 from erp import app_surfaces,frame_variants,beans,lifecycle,login_actions,temporary_objects
 from erp import auth,navigation as nav,frames,interpretation,screen_links,native,native_schema,production,browser_query,column_appearance,record_preview,screen_designer,menu_designer,toolbar,frame_commands,controls,embedded,lookup_edit,browser_tools
 def allowed_origin(origin,host):
@@ -38,6 +38,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path.path=='/api/login-screen':return self.reply(app_surfaces.login(arg('mode','desktop'),arg('frame') or None))
    if path.path=='/api/session':return self.reply({'authenticated':bool(user),'user':auth.public(user) if user else None})
    if not user:return self.reply({'error':'Sign in to continue.'},401)
+   if path.path=='/api/bridge':return self.reply(bridge.read(user,int(arg('since','0'))))
    if path.path=='/api/temporary-objects':return self.reply(temporary_objects.read(user,arg('id')))
    if path.path=='/api/metadata-version':return self.reply({'metadataVersion':m.epoch(),'accessVersion':hashlib.sha256(json.dumps(auth.public(user),sort_keys=True).encode()).hexdigest()})
    if path.path=='/api/app-surfaces':return self.reply(app_surfaces.surfaces())
@@ -129,7 +130,7 @@ class Handler(SimpleHTTPRequestHandler):
   if self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.reply({'error':'JSON required'},415)
   try:
    length=int(self.headers.get('Content-Length','0'))
-   if length>500000:raise ValueError('Request too large')
+   if length>(32*1024*1024 if urlsplit(self.path).path=='/api/bridge' else 500000):raise ValueError('Request too large')
    d=json.loads(self.rfile.read(length));path=urlsplit(self.path).path
    if not isinstance(d,dict):raise ValueError('JSON object required')
    if path=='/api/login':
@@ -137,6 +138,7 @@ class Handler(SimpleHTTPRequestHandler):
    user=auth.session(self.headers.get('Cookie'))
    if not user:return self.reply({'error':'Sign in to continue.'},401)
    if not __import__('hmac').compare_digest(self.headers.get('X-CSRF-Token',''),user['csrf']):return self.reply({'error':'Session verification failed. Refresh and try again.'},403)
+   if path=='/api/bridge':return self.reply(bridge.write(user,d))
    if path=='/api/temporary-objects':
     operation=d.get('operation')
     if operation=='create' and set(d)<={'operation','name','properties'}:return self.reply(temporary_objects.create(user,d.get('name'),d.get('properties')))
@@ -330,10 +332,14 @@ class Handler(SimpleHTTPRequestHandler):
   except Exception:traceback.print_exc();return self.reply({'error':'Write failed; see local server log.'},500)
 if __name__=='__main__':
  __import__('pathlib').Path(ROOT.parents[1]/'work/prototype-server.pid').write_text(str(__import__('os').getpid()))
+ def graceful_stop(signum,frame):
+  bridge.flush();raise SystemExit(0)
+ signal.signal(signal.SIGTERM,graceful_stop)
  auth.initialize()
  with connect() as c,c.cursor() as q:
   q.execute("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='prototype_drafts' AND COLUMN_NAME='owner_user'")
   if not q.fetchone():q.execute('ALTER TABLE prototype_drafts ADD COLUMN owner_user VARCHAR(64) NULL')
  bind_host=os.environ.get('ERP_BIND_HOST','0.0.0.0')
- print('BDK metadata runtime listening on '+bind_host+':8766 (local: http://127.0.0.1:8766/)',flush=True)
- ThreadingHTTPServer((bind_host,8766),Handler).serve_forever()
+ port=int(os.environ.get('ERP_PORT','8766'))
+ print('BDK metadata runtime listening on '+bind_host+':'+str(port)+' (local: http://127.0.0.1:'+str(port)+'/)',flush=True)
+ ThreadingHTTPServer((bind_host,port),Handler).serve_forever()

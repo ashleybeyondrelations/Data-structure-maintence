@@ -14,3 +14,7 @@ work/server.log
 # Raw browser recordings and intermediate screenshots; the edited guide video is tracked.
 validation/schema-authoring-ui/
 outputs/java-schema-authoring-proof/classes/
+
+# Private Bridge content belongs to the login's local workspace, never the repository.
+work/bridge/
+work/prototype-server.pid

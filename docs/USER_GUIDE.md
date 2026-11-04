@@ -302,3 +302,14 @@ If a screen names a Java save hook that has no implementation in this app, **Sav
 
 
 Double-click a data row in a selection lookup to select it, just like **Select**. In an embedded lookup/child list on a screen, double-click a row to run its authorized **Edit** action. Enter on a focused row performs the same action. Buttons, checkboxes and links retain their own behavior; an unavailable Edit does not fall back to Create or another default action.
+
+
+### Shared Bridge workspace
+
+Open **Design and administration → Bridge** with a Studio-enabled login. Browsers using the same login share one workspace; different logins have separate workspaces. Try dragging a card into a group, or use its destination selector on a touchscreen. Open Bridge in a second browser with the same login to see changes, normally within a second. Notes are shared too: if another browser changes the same draft, the app asks you to use the shared notes rather than overwriting them.
+
+Bridge is a place to discuss and arrange proposals. Moving cards does not change application metadata. Ask for the agreed arrangement to be applied separately.
+
+**Edit canvas** accepts custom HTML, inline CSS and JavaScript. Publishing keeps shared state unless you explicitly replace it. **Download snapshot** saves the HTML and state together; import it through Edit canvas to restore it. Generated code runs in an isolated frame with network and application credential access blocked. It can use the Bridge shared-state API described in [Bridge authoring](BRIDGE.md).
+
+Content is kept outside SQL in private files and memory. Each accepted update is saved atomically, and graceful shutdown flushes the cache. Restarting the application restores the workspace. Only its menu link and class registration are ordinary application database records.

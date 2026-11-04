@@ -2,6 +2,7 @@
 from . import metadata as m
 from .studio_actions import MODULE
 CALLERS={
+ 'WEB:BRIDGE:OPEN':{'method':'bridgeOpen','operation':'bridge','title':'Bridge'},
  'WEB:MENU:EDIT':{'method':'menuEdit','operation':'menu-edit','title':'Menu page designer'},
  'WEB:SCREEN:CATALOG':{'method':'screenCatalog','operation':'screen-catalog','title':'Screen designer'},
  'WEB:LAYOUT:CATALOG':{'method':'tableLayoutCatalog','operation':'table-layout','title':'Browser & lookup designer'},
