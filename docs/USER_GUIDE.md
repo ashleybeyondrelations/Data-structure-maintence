@@ -299,3 +299,6 @@ In **Workflo → Browsers**, select the browser definition and choose **Launch**
 
 
 If a screen names a Java save hook that has no implementation in this app, **Save** still writes the record and shows a dismissible note identifying the skipped hook. The note remains visible if the form closes. Implemented validations still run and can reject a Save; a missing-hook note does not mean those checks were bypassed.
+
+
+Double-click a data row in a selection lookup to select it, just like **Select**. In an embedded lookup/child list on a screen, double-click a row to run its authorized **Edit** action. Enter on a focused row performs the same action. Buttons, checkboxes and links retain their own behavior; an unavailable Edit does not fall back to Create or another default action.
