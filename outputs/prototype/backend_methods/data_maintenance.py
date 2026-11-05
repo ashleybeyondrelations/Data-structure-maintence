@@ -68,4 +68,4 @@ class dataMaintenance:
    return CallResult(value=describe(table,request.get('relatedTable')))
   if request.get('stage')=='type':return CallResult(value={k:v for k,v in add_field.field_type(request.get('fieldType')).items() if k!='row'})
   if request.get('stage')!='create':raise ValueError('Invalid Add Field stage.')
-  return CallResult(value=add_field.create(table,request.get('description'),request.get('length'),request.get('fieldType'),request.get('precision'),request.get('relatedTable'),request.get('keySegments'),request.get('referenceToken')))
+  return CallResult(value=add_field.create(table,request.get('description'),request.get('length'),request.get('fieldType'),request.get('precision'),request.get('relatedTable'),request.get('keySegments'),request.get('referenceToken'),request.get('parentField')))

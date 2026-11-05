@@ -86,7 +86,7 @@ def proposal(table,description,length,type_id,existing,precision=None):
  defaults.column_default({'fieldKey':row['key_text'],'defaultValue':s[12]},typ,False)
  return row,{'id':code,'sqlName':name,'description':description,'fieldType':info['id'],'sqlType':typ,'length':length,'precision':int(n[5]),'isJava':True,'control':s[29]}
 
-def create(table,description,length,type_id,precision=None,related_table=None,key_segments=None,reference_token=None):
+def create(table,description,length,type_id,precision=None,related_table=None,key_segments=None,reference_token=None,parent_field=None):
  prepare(table)
  from register_native import Registrar
  with connect() as db,db.cursor() as q:
@@ -100,9 +100,9 @@ def create(table,description,length,type_id,precision=None,related_table=None,ke
     from . import foreign_fields as foreign
     if reference_token!=m.epoch():raise native.Conflict('Related key definitions changed. Cancel and reopen Add Field, then select the related table again.')
     related,key,target_spec=foreign.inspect(table,related_table)
-    segments=foreign.validate_mapping(related,key_segments)
+    segments=foreign.validate_mapping(related,key_segments,parent_field)
     type_id=key['strings'][2].strip();length=int(float(key['numbers'][2] or 0));precision=int(float(key['numbers'][5] or 0))
-   elif key_segments is not None or reference_token is not None:raise ValueError('Choose a related table before mapping key segments.')
+   elif key_segments is not None or reference_token is not None or parent_field is not None:raise ValueError('Choose a related table before mapping key segments.')
    record,info=proposal(table,description,length,type_id,existing,precision)
    if related:
     foreign.apply(record,key,related_table,segments,target_spec)

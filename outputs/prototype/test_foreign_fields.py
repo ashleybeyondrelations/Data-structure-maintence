@@ -55,7 +55,7 @@ class ForeignFieldTests(unittest.TestCase):
   module=self.create('Module ID','AZ1000',[]);other_module=add.create(ROOT,'Other module',2,'C1')['field'];table=self.create('Table ID','AZ1001',[module['id']])
   d=foreign.describe(ROOT,'AZ1002');self.assertEqual(len(d['prefixes']),2)
   with self.assertRaisesRegex(ValueError,'parent key mapping'):add.create(ROOT,'Wrong chain',None,None,None,'AZ1002',[other_module['id'],table['id']],d['token'])
-  field=self.create('Field ID','AZ1002',[module['id'],table['id']]);self.assertEqual(field['keySegments'],[module['id'],table['id']])
+  field=add.create(ROOT,'Field ID',None,None,None,'AZ1002',None,d['token'],table['id'])['field'];self.assertEqual(field['keySegments'],[module['id'],table['id']]);saved_field=m.records('AZ1002',keys=[ROOT+field['id']])[0];self.assertEqual([v.strip() for v in saved_field['strings'][20:22]],[module['id'],table['id']])
   d=foreign.describe(ROOT,'AR2010');add.create(ROOT,'Other value',20,'C0')
   with self.assertRaises(native.Conflict):add.create(ROOT,'Stale reference',None,None,None,'AR2010',[],d['token'])
   from erp import schema_maintenance,table_interface,frames,browser_query
@@ -69,24 +69,39 @@ class ForeignFieldTests(unittest.TestCase):
   record=native.get(ROOT,saved['key'],USER);self.assertIsNone(record['native'][numeric['sqlName']]);self.assertTrue(ds.plan(ROOT)['matches'])
 
 class ForeignCompatibilityTests(unittest.TestCase):
- def test_metadata_only_type_keeps_unsigned_and_rejects_signed_mismatch(self):
+ def test_dialog_offers_matching_table_even_with_different_sql_type(self):
   from erp.interpretation import field_record
   from unittest.mock import patch
-  local=field_record(ROOT,'A010','workOrder','Work Order',8,'BIGINT',flag=False)
+  def row(table,code,target,kind):
+   r=field_record(table,code,code,code,8,kind,flag=False);r['strings'][17:19]=[target[:2],target[2:]];return r
+  keys=[row('MF4051','C000','MF4050','BIGINT'),row('MF4051','C001','MF4051','BIGINT')]
+  local=[row(ROOT,'A010','MF4050','VARCHAR'),row(ROOT,'A011','MF4090','BIGINT'),row(ROOT,'A012','','BIGINT')]
+  spec={'role':'application','primaryKey':['C000','C001'],'columns':[{'code':'C000','sqlType':'bigint unsigned'},{'code':'C001','sqlType':'bigint'}]}
+  with patch.object(foreign,'header',return_value={'strings':['','Stops']}),patch.object(ds,'definition',return_value=spec),patch.object(m,'records',side_effect=lambda table,**kw:keys if kw.get('prefix')=='MF4051' else local),patch.object(m,'epoch',return_value='test'),patch('erp.add_field.field_type',return_value={'id':'C5'}),patch('erp.migration_policy.archived_note_log_tables',return_value=set()):
+   description=foreign.describe(ROOT,'MF4051')
+  self.assertEqual([o['id'] for o in description['immediateParent']['options']],['A010'])
+  self.assertEqual(foreign.validate_mapping(description,parent_field='A010'),['A010'])
+  with self.assertRaises(ValueError):foreign.validate_mapping(description,parent_field='A011')
+ def test_parent_identity_ignores_sql_shape_and_requires_matching_relation(self):
+  from erp.interpretation import field_record
+  local=field_record(ROOT,'A010','workOrder','Work Order',8,'VARCHAR',flag=False)
   remote=field_record('MF4051','C000','workOrderId','Work Order',8,'BIGINT',flag=False)
-  spec={'columns':[{'code':'C000','sqlType':'bigint unsigned'}]}
-  with patch.object(ds,'data',return_value={'attributes':{local['key_text']:{'unsigned':True}}}):
-   self.assertTrue(foreign.compatible(local,remote,remote_spec=spec))
-  with patch.object(ds,'data',return_value={'attributes':{local['key_text']:{'unsigned':False}}}):
-   self.assertFalse(foreign.compatible(local,remote,remote_spec=spec))
- def test_mapping_preserves_java_data_family_and_sql_width(self):
+  remote['strings'][17:19]=['MF','4050'];local['strings'][17:19]=['MF','4050']
+  self.assertTrue(foreign.compatible(local,remote))
+  local['strings'][17:19]=['MF','4051'];self.assertFalse(foreign.compatible(local,remote))
+  local['strings'][17:19]=['',''];self.assertFalse(foreign.compatible(local,remote))
+ def test_inferred_chain_rejects_missing_wrong_and_cyclic_ancestors(self):
   from erp.interpretation import field_record
-  a=field_record(ROOT,'A010','module','Module',2,'VARCHAR',flag=False);b=field_record('AZ1001','C000','moduleId','Module ID',2,'VARCHAR',flag=False)
-  a['strings'][2]=b['strings'][2]='C1';families={'C1':(True,False),'I0':(False,True)}
-  from unittest.mock import patch
-  with patch.object(ds,'data',return_value={'attributes':{}}):
-   self.assertTrue(foreign.compatible(a,b,families=families));a['strings'][2]='I0';self.assertFalse(foreign.compatible(a,b,families=families))
-   a['strings'][2]='C1';a['numbers'][2]='3';self.assertFalse(foreign.compatible(a,b,families=families))
+  def row(code,target,parts):
+   r=field_record(ROOT,code,code,code,8,'VARCHAR',flag=False);r['strings'][17:19]=[target[:2],target[2:]];r['strings'][20:24]=parts+['']*(4-len(parts));return r
+  local={'A001':row('A001','AZ1000',[]),'A002':row('A002','AZ1001',['A001']),'A003':row('A003','AZ1002',['A002'])}
+  expected=['AZ1000','AZ1001','AZ1002']
+  self.assertEqual(foreign.resolve_parent('A003',expected,local),['A001','A002','A003'])
+  local['A003']['strings'][20:24]=['A001','A002','',''];self.assertEqual(foreign.resolve_parent('A003',expected,local),['A001','A002','A003'])
+  local['A002']['strings'][20]='A999'
+  with self.assertRaisesRegex(ValueError,'missing'):foreign.resolve_parent('A003',expected,local)
+  local['A002']['strings'][20]='A002'
+  with self.assertRaisesRegex(ValueError,'cycle'):foreign.resolve_parent('A003',expected,local)
  def test_archived_targets_are_not_authorable(self):
   from unittest.mock import patch
   with patch('erp.migration_policy.archived_note_log_tables',return_value={'AR2011'}),self.assertRaisesRegex(ValueError,'archived'):foreign.describe(ROOT,'AR2011')

@@ -17,11 +17,28 @@ def sql_type(row,spec=None):
  state=ds.data();attributes=state['attributes'].get(row['key_text'].strip(),{}) if state else {}
  return record_type(row,attributes)
 
-def compatible(local,remote,local_spec=None,remote_spec=None,families=None):
- # Match the effective SQL declaration, including digit count/scale and unsigned.
- # A semantic C5 field can legitimately have native BIGINT storage.
- try:return (families is None or families.get(local['strings'][2].strip())==families.get(remote['strings'][2].strip())) and sql_type(local,local_spec).lower()==sql_type(remote,remote_spec).lower()
- except (ValueError,TypeError):return False
+def compatible(local,remote):
+ # Parent identity is a dictionary relationship, not a SQL storage-type test.
+ expected=''.join(v.strip() for v in remote['strings'][17:19])
+ return bool(expected) and ''.join(v.strip() for v in local['strings'][17:19])==expected
+
+def resolve_parent(code,expected,local,trail=()):
+ """Return the complete local ancestor chain, oldest first, from one parent."""
+ if code in trail:raise ValueError('The parent field chain contains a cycle.')
+ row=local.get(code)
+ if not row or not CODE.fullmatch(code) or code=='A000':raise ValueError('A parent field is missing from this table.')
+ relation=''.join(v.strip() for v in row['strings'][17:19])
+ if not expected or not expected[-1] or relation!=expected[-1]:raise ValueError('The parent field points to a different table than the child key segment.')
+ parts=[v.strip() for v in row['strings'][20:24] if v.strip()]
+ if len(expected)==1:
+  if parts:raise ValueError('The parent field has unexpected ancestor segments.')
+  return [code]
+ if not parts:raise ValueError('The parent field is missing its ancestor mapping.')
+ chain=resolve_parent(parts[-1],expected[:-1],local,trail+(code,))
+ # Accept an immediate-parent pointer or the standard expanded AZ1002 slots.
+ if parts not in [[chain[-1]],chain]:raise ValueError('The parent field has an inconsistent ancestor mapping.')
+ if code in chain:raise ValueError('The parent field chain contains a cycle.')
+ return chain+[code]
 
 def inspect(table,target):
  from .add_field import field_type
@@ -38,32 +55,34 @@ def inspect(table,target):
  if not re.fullmatch(r'(?:var)?char\(\d+\)|(?:tinyint(?:\(1\))?|smallint|mediumint|int|bigint|decimal\(\d+,\d+\)|float|double)(?: unsigned)?|date|datetime(?:\([0-6]\))?|timestamp(?:\([0-6]\))?',typ):raise ValueError('This key type needs an explicit foreign-field adapter.')
  info={k:v for k,v in field_type(key['strings'][2].strip()).items() if k!='row'}
  info.update(length=int(float(key['numbers'][2] or 0)),precision=int(float(key['numbers'][5] or 0)),sqlType=typ.upper(),inherited=True)
- local=m.records('AZ1002',prefix=table);local_spec=ds.definition(table);prefixes=[]
- from .expressions import truth
- families={r['key_text'].strip():(truth(r['numbers'][12]),truth(r['numbers'][13])) for r in m.records('AZ1028')}
+ local={r['key_text'][6:]:r for r in m.records('AZ1002',prefix=table)};prefixes=[]
+ expected_tables=[''.join(v.strip() for v in r['strings'][17:19]) for r in keys[:-1]]
  for i,remote in enumerate(keys[:-1]):
   expected=''.join(v.strip() for v in remote['strings'][17:19]);options=[]
-  for row in local:
+  for row in local.values():
    code=row['key_text'][6:]
-   if not CODE.fullmatch(code) or code=='A000' or not compatible(row,remote,local_spec,target_spec,families):continue
-   relation=''.join(v.strip() for v in row['strings'][17:19])
-   # Do not offer an already-linked field pointing at an unrelated parent.
-   if relation not in ['',table] and expected and relation!=expected:continue
-   parts=[v.strip() for v in row['strings'][20:24] if v.strip()]
-   options.append({'id':code,'description':row['strings'][1].strip(),'sqlName':row['strings'][3].strip(),'parentFields':parts if relation not in ['',table] else None})
-  prefixes.append({'key':remote['key_text'][6:],'description':remote['strings'][1].strip(),'sqlType':sql_type(remote,target_spec),'options':options})
- return {'table':target,'title':h['strings'][1].strip(),'key':key['key_text'][6:],'type':info,'prefixes':prefixes,'token':m.epoch()},key,target_spec
+   if not CODE.fullmatch(code) or code=='A000' or not compatible(row,remote):continue
+   try:chain=resolve_parent(code,expected_tables[:i+1],local)
+   except ValueError:continue
+   options.append({'id':code,'description':row['strings'][1].strip(),'sqlName':row['strings'][3].strip(),'parentFields':chain[:-1],'keySegments':chain,'ancestors':[{'id':p,'description':local[p]['strings'][1].strip()} for p in chain[:-1]]})
+  prefixes.append({'key':remote['key_text'][6:],'table':expected,'description':remote['strings'][1].strip(),'sqlType':sql_type(remote,target_spec),'options':options})
+ return {'table':target,'title':h['strings'][1].strip(),'key':key['key_text'][6:],'type':info,'prefixes':prefixes,'immediateParent':prefixes[-1] if prefixes else None,'token':m.epoch()},key,target_spec
 
 def describe(table,target):return inspect(table,target)[0]
 
-def validate_mapping(description,prefixes):
- if not isinstance(prefixes,list) or len(prefixes)!=len(description['prefixes']) or any(not isinstance(c,str) for c in prefixes):raise ValueError('Choose an existing field for every preceding key segment. Cancel and add missing parent fields first.')
- if len(set(prefixes))!=len(prefixes):raise ValueError('Choose a different local field for each preceding key segment.')
- for i,(code,segment) in enumerate(zip(prefixes,description['prefixes'])):
-  option=next((o for o in segment['options'] if o['id']==code),None)
-  if not option:raise ValueError('Choose a compatible existing field for '+segment['key']+'.')
-  if option['parentFields'] is not None and option['parentFields']!=prefixes[:i]:raise ValueError('The parent key mapping for '+code+' disagrees with the preceding selected fields.')
- return prefixes
+def validate_mapping(description,prefixes=None,parent_field=None):
+ parent=description['immediateParent']
+ if not parent:
+  if parent_field not in [None,''] or prefixes not in [None,[]]:raise ValueError('This table has no parent key segments.')
+  return []
+ if parent_field is None:
+  if not isinstance(prefixes,list) or len(prefixes)!=len(description['prefixes']) or any(not isinstance(c,str) for c in prefixes):raise ValueError('Choose the immediate parent field, or Cancel and add it first.')
+  parent_field=prefixes[-1]
+ option=next((o for o in parent['options'] if o['id']==parent_field),None)
+ if not option:raise ValueError('Choose an immediate parent field with a complete, consistent parent key mapping.')
+ chain=option['keySegments']
+ if prefixes is not None and prefixes!=chain:raise ValueError('The parent key mapping disagrees with the selected parent field’s saved ancestors.')
+ return chain
 
 def apply(row,key,target,prefixes,target_spec):
  s=row['strings'];n=row['numbers']

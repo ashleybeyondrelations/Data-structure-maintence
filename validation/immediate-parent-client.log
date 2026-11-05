@@ -1,0 +1,2 @@
+PASS: one immediate-parent selector, inferred ancestor preview, missing/invalid parent blocking, Cancel and parent-only payload with inherited dimensions.
+PASS: type switching shows/requires only relevant dimensions; date, Boolean, TEXT and integer omit dimensions; decimal preserves zero precision and SQL limit.

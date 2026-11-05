@@ -1,6 +1,12 @@
 # Validation
 
+## Immediate-parent foreign field authoring (2026-11-05)
+
+`validation/immediate-parent-tests.log` records 11 passing Add Field/foreign-field regressions, including real SQL-backed metadata creation from one immediate parent for a three-part target key. The saved AZ1002 row retains all inferred ancestor slots. `immediate-parent-unit.log` adds four focused checks: dialog eligibility follows the related table even when SQL types differ, equal types with the wrong/no relationship are excluded, and recursive shorthand/expanded chains reject missing or cyclic ancestors. `immediate-parent-client.log` checks one selector, read-only ancestor preview, invalid/missing selection blocking, Cancel, the parent-only request, and unchanged type-specific dimensions. No user records or new database columns are required.
+
 ## Metadata-only Work Order parent selection (2026-11-05)
+
+The SQL-compatibility eligibility rule described in this earlier checkpoint is superseded by the relationship/chain rule above. Saved SQL attributes still determine inherited declarations, but do not filter valid parent fields.
 
 `validation/work-order-parent-tests.log` passes five foreign-field tests, including real creation of Work Order and Work Order Stop references before the disposable owning SQL table exists. The parent preserves its UNSIGNED attribute, appears among the child key's options, and is stored in AZ1002's preceding key-segment slot. Missing mappings and genuine signed/unsigned mismatches remain rejected. The existing end-to-end reference test covers multi-level ancestry, schema creation and generated UI bindings. Disposable fixture metadata/schema are removed. A read-only check of AA2000 offers its existing A003 (`wo`) for MF4051 C000; the user's records are unchanged. The fix is source-only.
 

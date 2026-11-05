@@ -1,0 +1,9 @@
+test_archived_targets_are_not_authorable (test_foreign_fields.ForeignCompatibilityTests.test_archived_targets_are_not_authorable) ... ok
+test_dialog_offers_matching_table_even_with_different_sql_type (test_foreign_fields.ForeignCompatibilityTests.test_dialog_offers_matching_table_even_with_different_sql_type) ... ok
+test_inferred_chain_rejects_missing_wrong_and_cyclic_ancestors (test_foreign_fields.ForeignCompatibilityTests.test_inferred_chain_rejects_missing_wrong_and_cyclic_ancestors) ... ok
+test_parent_identity_ignores_sql_shape_and_requires_matching_relation (test_foreign_fields.ForeignCompatibilityTests.test_parent_identity_ignores_sql_shape_and_requires_matching_relation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK
