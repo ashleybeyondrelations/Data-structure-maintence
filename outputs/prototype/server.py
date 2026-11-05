@@ -105,7 +105,7 @@ class Handler(SimpleHTTPRequestHandler):
      query_plan=menu_designer.production_lookup_plan(user,arg('destinationBrowser'))
     data=m.lookup(arg('table'),arg('q'),max(0,int(arg('offset','0'))),25,arg('browser') or None,query_plan=query_plan,context=arg('context','browser'),user=user)
     if arg('context')=='lookup':
-     data['editAction']=lookup_edit.target(user,arg('table'));data['createAction']=lookup_edit.create_target(user,arg('table'))
+     data['editAction']=lookup_edit.target(user,arg('table'),browser=arg('browser') or None);data['createAction']=lookup_edit.create_target(user,arg('table'),browser=arg('browser') or None)
     return self.reply(data)
    if path.path=='/api/record':
     nav.require_screen(user,arg('screen'));native.require_access(arg('screen')[:6],user);return self.reply(m.values(arg('screen'),arg('key')))
@@ -154,7 +154,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/columns':
     nav.require_studio(user);nav.require_table(user,d.get('table'));native.require_access(d.get('table'),user)
     return self.reply(column_appearance.save(d['table'],d['browser'],d.get('context','browser'),d.get('changes',[]),user,order=d.get('order'),additions=d.get('additions'),revisions=d.get('revisions')))
-   if path=='/api/lookup/create':return self.reply(lookup_edit.create(user,d.get('table')))
+   if path=='/api/lookup/create':return self.reply(lookup_edit.create(user,d.get('table'),browser=d.get('browser')))
    if path=='/api/lookup/edit':return self.reply(lookup_edit.launch(user,d))
    if path=='/api/record-preview':return self.reply(record_preview.preview(user,d))
    if path=='/api/browser/query':

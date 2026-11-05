@@ -40,7 +40,7 @@ def prepare(user,body):
 def rows(user,body):
  field,route,plan,scope=prepare(user,body)
  result=m.lookup(route['table'],str(body.get('search') or ''),max(0,int(body.get('offset') or 0)),25,route['browser'],query_plan=plan,context='lookup',user=user)
- result['parentScope']=scope;result['editAction']=lookup_edit.target(user,route['table']);result['createAction']=lookup_edit.create_target(user,route['table']);return result
+ result['parentScope']=scope;result['editAction']=lookup_edit.target(user,route['table'],browser=route['browser']);result['createAction']=lookup_edit.create_target(user,route['table'],browser=route['browser']);return result
 
 def edit(user,body):
  field,route,plan,scope=prepare(user,body);key=body.get('selectedKey')
@@ -53,4 +53,4 @@ def edit(user,body):
 
 def create(user,body):
  field,route,plan,scope=prepare(user,body)
- return lookup_edit.create(user,route['table'],{route['table']+p['targetField']:p['value'] for p in scope})
+ return lookup_edit.create(user,route['table'],{route['table']+p['targetField']:p['value'] for p in scope},browser=route['browser'])

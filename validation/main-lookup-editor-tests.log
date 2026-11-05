@@ -1,0 +1,21 @@
+test_custom_designer_is_not_a_record_editor (test_lookup_declared_editor.DeclaredLookupEditorTests.test_custom_designer_is_not_a_record_editor) ... ok
+test_explicit_edit_class_used (test_lookup_declared_editor.DeclaredLookupEditorTests.test_explicit_edit_class_used) ... ok
+test_foreign_editor_cannot_redirect (test_lookup_declared_editor.DeclaredLookupEditorTests.test_foreign_editor_cannot_redirect) ... ok
+test_invalid_browser_rejected (test_lookup_declared_editor.DeclaredLookupEditorTests.test_invalid_browser_rejected) ... ok
+test_legacy_direct_adapter_keeps_global_editor (test_lookup_declared_editor.DeclaredLookupEditorTests.test_legacy_direct_adapter_keeps_global_editor) ... ok
+test_unavailable_declared_editor_is_rejected (test_lookup_declared_editor.DeclaredLookupEditorTests.test_unavailable_declared_editor_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+test_existing_permissions_and_save_capability_gate_target (test_lookup_edit.LookupEditTests.test_existing_permissions_and_save_capability_gate_target) ... ok
+test_invalid_table_rejected_before_resolution (test_lookup_edit.LookupEditTests.test_invalid_table_rejected_before_resolution) ... ok
+test_launch_keeps_composite_key_and_uses_server_resolved_editor (test_lookup_edit.LookupEditTests.test_launch_keeps_composite_key_and_uses_server_resolved_editor) ... ok
+test_missing_record_cannot_open_as_new (test_lookup_edit.LookupEditTests.test_missing_record_cannot_open_as_new) ... ok
+test_unauthorized_editor_cannot_be_forged (test_lookup_edit.LookupEditTests.test_unauthorized_editor_cannot_be_forged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

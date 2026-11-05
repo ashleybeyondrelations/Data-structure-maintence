@@ -396,3 +396,16 @@ The initial 27-test run (`missing-save-hook-initial.log`) passed 26 cases; its o
 
 
 `validation/dictionary-delete-tests.log` records 24 passing server regression cases across the dictionary delete/recovery, schema maintenance, pending-schema menu, metadata-only field and existing browser-tool tests. Real disposable tables verify deferred field data retention, explicit Update schema removal, surviving records, generated interface cleanup, source-registration removal, actual SQL FK child-first order, metadata-failure compensation, startup restore/completion, and metadata-only table deletion. The browser DOM check verifies SQL table/data counts in review and the post-refresh field schema reminder. Live authenticated requests confirmed Delete selected is enabled on AZ1001 and AZ1002; no user table deletion was executed during that smoke check.
+
+### MAIN workspace checkpoint
+
+- The additive install preserved all **168,540** preexisting records in its affected metadata catalogs. Extensions and annotation updates touched only newly created MAIN records; original screens and menus remain in place.
+- `tools/check_main_workspace.py`: **22/22** maintenance views compile with resolved controls, no duplicate active bindings, working Save/Create/Edit targets and no launch gaps. **128/128** metadata properties directly traced in Java `browserAll.java` are exposed; see `validation/browserall-main-coverage.json`.
+- `tools/check_main_relationships.py`: **19/19** embedded-list runtime plans have complete parent scope and available MAIN Add/Edit targets, using existing saved metadata as read-only samples.
+- `tools/run_main_workspace.py`: actual browser creation of a disposable table, keys and a field; field width edit through a scoped child; schema update; interface generation; browser-column navigation; selected screen/browser/lookup visual-editor launches; generated native record Save/reload; independent SQL width/value checks. No generated menu or Notes screen control. Fixture and test accounts removed.
+- Eleven lookup-editor unit regressions, four child-create integration cases and seven field-lookup integration cases passed. The JS context-renewal harness verifies clean saved-form renewal, dirty-edit protection, preservation of new child scopes and returned call feedback.
+- The walkthrough exposed missing form-call feedback and stale clean-form call contexts after schema changes; both were fixed and the full walkthrough rerun successfully. Only the final successful log is retained as `validation/main-workspace-ui.log`.
+
+Screenshots are in `validation/main-workspace/`. The new definitions and menu nodes are exported in `outputs/main-workspace-data.json`; business records and session data are excluded. Reproduction and known boundaries are in [MAIN_WORKSPACE.md](MAIN_WORKSPACE.md).
+
+The final visual pass also confirms the Java-only label and existing hover popup on a real MAIN Browser form. MAIN preferred container height is 480 pixels in metadata; longer property groups grow with their content. Existing form dimensions remain unchanged.

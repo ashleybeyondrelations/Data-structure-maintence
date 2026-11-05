@@ -1,0 +1,21 @@
+test_browser_tool_buttons_and_actions_use_shared_creation (test_lookup_create.LookupCreateTests.test_browser_tool_buttons_and_actions_use_shared_creation) ... ok
+test_cancel_only_discards_context_without_inserting (test_lookup_create.LookupCreateTests.test_cancel_only_discards_context_without_inserting) ... ok
+test_create_capability_is_required (test_lookup_create.LookupCreateTests.test_create_capability_is_required) ... ok
+test_empty_browser_first_column_create_save_and_refresh (test_lookup_create.LookupCreateTests.test_empty_browser_first_column_create_save_and_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 30.868s
+
+OK
+test_cross_parent_edit_rejected (test_field_lookup.FieldLookupTests.test_cross_parent_edit_rejected) ... ok
+test_foreign_settings_have_one_active_control (test_field_lookup.FieldLookupTests.test_foreign_settings_have_one_active_control) ... ok
+test_incomplete_mapping_fails_closed (test_field_lookup.FieldLookupTests.test_incomplete_mapping_fails_closed) ... ok
+test_missing_parent_fails_closed (test_field_lookup.FieldLookupTests.test_missing_parent_fails_closed) ... ok
+test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank (test_field_lookup.FieldLookupTests.test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank) ... ok
+test_search_pagination_and_protected_parent_values (test_field_lookup.FieldLookupTests.test_search_pagination_and_protected_parent_values) ... ok
+test_stale_metadata_and_unrelated_field_rejected (test_field_lookup.FieldLookupTests.test_stale_metadata_and_unrelated_field_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 30.750s
+
+OK

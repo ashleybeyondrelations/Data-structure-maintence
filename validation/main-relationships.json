@@ -1,0 +1,223 @@
+{
+  "checked": [
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1002",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1002C000": "AA",
+        "AZ1002C001": "1001"
+      },
+      "editor": "AZ1002MAIN",
+      "createEditor": "AZ1002MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1004",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1004C000": "AA",
+        "AZ1004C001": "1001"
+      },
+      "editor": "AZ1004MAIN",
+      "createEditor": "AZ1004MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1003",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1003C000": "AA",
+        "AZ1003C001": "1001"
+      },
+      "editor": "AZ1003MAIN",
+      "createEditor": "AZ1003MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1018",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1018C000": "AA",
+        "AZ1018C001": "1001"
+      },
+      "editor": "AZ1018MAIN",
+      "createEditor": "AZ1018MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1039",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1039C000": "AA",
+        "AZ1039C001": "1001"
+      },
+      "editor": "AZ1039MAIN",
+      "createEditor": "AZ1039MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1033",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1033C000": "AA",
+        "AZ1033C001": "1001"
+      },
+      "editor": "AZ1033MAIN",
+      "createEditor": "AZ1033MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1012",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1012C000": "AA",
+        "AZ1012C001": "1001"
+      },
+      "editor": "AZ1012MAIN",
+      "createEditor": "AZ1012MAIN"
+    },
+    {
+      "parentTable": "AZ1001",
+      "childTable": "AZ1005",
+      "sampleParent": "AA1001",
+      "scope": {
+        "AZ1005C000": "AA",
+        "AZ1005C001": "1001"
+      },
+      "editor": "AZ1005MAIN",
+      "createEditor": "AZ1005MAIN"
+    },
+    {
+      "parentTable": "AZ1003",
+      "childTable": "AZ1303",
+      "sampleParent": "AA9001BACKUP",
+      "scope": {
+        "AZ1303C000": "AA",
+        "AZ1303C001": "9001",
+        "AZ1303C002": "BACKUP"
+      },
+      "editor": "AZ1303MAIN",
+      "createEditor": "AZ1303MAIN"
+    },
+    {
+      "parentTable": "AZ1018",
+      "childTable": "AZ1318",
+      "sampleParent": "AA1001MAIN  ",
+      "scope": {
+        "AZ1318C000": "AA",
+        "AZ1318C001": "1001",
+        "AZ1318C002": "MAIN"
+      },
+      "editor": "AZ1318MAIN",
+      "createEditor": "AZ1318MAIN"
+    },
+    {
+      "parentTable": "AZ1018",
+      "childTable": "AZ1918",
+      "sampleParent": "AA1001MAIN  ",
+      "scope": {
+        "AZ1918C000": "AA",
+        "AZ1918C001": "1001",
+        "AZ1918C002": "MAIN"
+      },
+      "editor": "AZ1918MAIN",
+      "createEditor": "AZ1918MAIN"
+    },
+    {
+      "parentTable": "AZ1039",
+      "childTable": "AZ1439",
+      "sampleParent": "AA1001MAIN  ",
+      "scope": {
+        "AZ1439C000": "AA",
+        "AZ1439C001": "1001",
+        "AZ1439C002": "MAIN"
+      },
+      "editor": "AZ1439MAIN",
+      "createEditor": "AZ1439MAIN"
+    },
+    {
+      "parentTable": "AZ1039",
+      "childTable": "AZ1339",
+      "sampleParent": "AA1001MAIN  ",
+      "scope": {
+        "AZ1339C000": "AA",
+        "AZ1339C001": "1001",
+        "AZ1339C002": "MAIN"
+      },
+      "editor": "AZ1339MAIN",
+      "createEditor": "AZ1339MAIN"
+    },
+    {
+      "parentTable": "AZ1033",
+      "childTable": "AZ1333",
+      "sampleParent": "AA1001MAIN  ",
+      "scope": {
+        "AZ1333C000": "AA",
+        "AZ1333C001": "1001",
+        "AZ1333C002": "MAIN"
+      },
+      "editor": "AZ1333MAIN",
+      "createEditor": "AZ1333MAIN"
+    },
+    {
+      "parentTable": "AZ1033",
+      "childTable": "AZ1633",
+      "sampleParent": "AA1001MAIN  ",
+      "scope": {
+        "AZ1633C000": "AA",
+        "AZ1633C001": "1001",
+        "AZ1633C002": "MAIN"
+      },
+      "editor": "AZ1633MAIN",
+      "createEditor": "AZ1633MAIN"
+    },
+    {
+      "parentTable": "AZ1012",
+      "childTable": "AZ1312",
+      "sampleParent": "AA1001MASTER",
+      "scope": {
+        "AZ1312C000": "AA",
+        "AZ1312C001": "1001",
+        "AZ1312C002": "MASTER"
+      },
+      "editor": "AZ1312MAIN",
+      "createEditor": "AZ1312MAIN"
+    },
+    {
+      "parentTable": "AZ1004",
+      "childTable": "AZ1504",
+      "sampleParent": "AA9001AUTOUP",
+      "scope": {
+        "AZ1504C000": "AA",
+        "AZ1504C001": "9001",
+        "AZ1504C002": "AUTOUP"
+      },
+      "editor": "AZ1504MAIN",
+      "createEditor": "AZ1504MAIN"
+    },
+    {
+      "parentTable": "MF4017",
+      "childTable": "MF4317",
+      "sampleParent": "ADMIN       ",
+      "scope": {
+        "MF4317C000": "ADMIN"
+      },
+      "editor": "MF4317MAIN",
+      "createEditor": "MF4317MAIN"
+    },
+    {
+      "parentTable": "AZ1005",
+      "childTable": "AZ1505",
+      "sampleParent": "AA9001MASTER",
+      "scope": {
+        "AZ1505C000": "AA",
+        "AZ1505C001": "9001",
+        "AZ1505C002": "MASTER"
+      },
+      "editor": "AZ1505MAIN",
+      "createEditor": "AZ1505MAIN"
+    }
+  ],
+  "failures": []
+}

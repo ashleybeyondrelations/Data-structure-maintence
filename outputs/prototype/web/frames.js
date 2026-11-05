@@ -17,6 +17,7 @@ class FrameInstance {
  const current=await api('/api/metadata-version');
  if(this.definition.metadataVersion!==current.metadataVersion||this.definition.accessVersion!==current.accessVersion){
   if(this.dirty)throw Error('Screen metadata changed while you were editing. Reopen the screen to review it before saving.');
+  if(this.key)this.discardCalls();
   this.definition=await fetchFrameDefinition(this.definition.id);
   menuGraph=await api('/api/menu');allScreens=await api('/api/screens');applicationNav();listScreens();
  }
@@ -56,8 +57,9 @@ class FrameInstance {
   if(activeFrame!==this)return;
   this.callContext=data.callContext||this.callContext;if(Object.hasOwn(data,'backendDirty'))this.backendDirty=!!data.backendDirty;for(const table of data.relatedSaved||[])if(data.recordVersions?.[table])this.recordVersions[table]=data.recordVersions[table];
   for(const [key,value] of Object.entries(data.changes||{})){this.values[key]=value;this.touched.add(key);if((data.relatedSaved||[]).includes(key.slice(0,6)))this.original[key]=value;}
-  if(data.refresh)await this._evaluate('repaint');
-  if(activeFrame===this)syncFrame();
+  if(!phase&&!callInput&&data.metadataChanged&&this.key&&!this.dirty&&!data.value?.interaction){this.discardCalls();await this._evaluate('saved');}
+  else if(data.refresh)await this._evaluate('repaint');
+  if(activeFrame===this){syncFrame();if(!phase&&data.value?.message)status(data.value.message);}
   if(!phase&&!callInput&&data.value?.interaction&&typeof handleBackendInteraction==='function')await handleBackendInteraction(this,action,data.value);
   return data;
  }

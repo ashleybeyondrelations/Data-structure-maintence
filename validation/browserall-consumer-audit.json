@@ -1,0 +1,1713 @@
+{
+  "scope": "Static non-generated Java member/constant consumers, excluding generated metadata authoring forms and bean codecs; dynamic/reflection access cannot be proven by this scan. App Details usage is separately retained.",
+  "javaSource": "/home/devuser/beyondrelations-workflo/src/main/java",
+  "consumerFiles": 1,
+  "tables": {
+    "AZ1001": {
+      "A003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2063,
+          "source": "displayColSqlTables.add( BrBean.apTablePrefix + chanAZ1001.getSqlName()+\"_0\" );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2067,
+          "source": "chanAZ1002.getFieldTypeId(), BrBean.apTablePrefix + chanAZ1001.getSqlName()+\"_0\","
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2070,
+          "source": "sqlNamesOfCombo.add( BrBean.apTablePrefix + chanAZ1001.getSqlName() +\"_0.\"+ chanAZ1002.getSqlName() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2074,
+          "source": "displayColAs.add( BrBean.apTablePrefix + chanAZ1001.getSqlName()+\"_0\" + chanAZ1002.getSqlName() );"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3748,
+          "source": "if ( ! chanAZ1001.getTableId().equals( browserTableId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3755,
+          "source": ".AND().equalQri( beanAZ1002.snTableId, chanAZ1001.getTableId() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4296,
+          "source": "if ( ! chanAZ1001.getTableId().equals("
+        }
+      ],
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3749,
+          "source": "|| ! chanAZ1001.getModuleId().equals( browserModuleId ) )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3754,
+          "source": ".AND().equalQri( beanAZ1002.snModuleId, chanAZ1001.getModuleId() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4298,
+          "source": "|| ! chanAZ1001.getModuleId().equals("
+        }
+      ]
+    },
+    "AZ1002": {
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1459,
+          "source": ".AND().equalQri( beanAZ1002.snModuleId, browserModuleId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2051,
+          "source": ".equalQri( beanAZ1002.snModuleId, browserModuleId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2061,
+          "source": "chanAZ1001.readData( chanAZ1002.getModuleId(), chanAZ1002.getTableId(), false );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2085,
+          "source": "column.moduleId = chanAZ1002.getModuleId();"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1460,
+          "source": ".AND().equalQri( beanAZ1002.snTableId, browserTableId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2052,
+          "source": ".AND().equalQri( beanAZ1002.snTableId, browserTableId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2061,
+          "source": "chanAZ1001.readData( chanAZ1002.getModuleId(), chanAZ1002.getTableId(), false );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2086,
+          "source": "column.tableId = chanAZ1002.getTableId();"
+        }
+      ],
+      "C002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1461,
+          "source": ".AND().LIKE_Qri( beanAZ1002.snFieldId, \"C00_\" )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2053,
+          "source": ".AND().LIKE_Qri( beanAZ1002.snFieldId, \"C0__\" )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2087,
+          "source": "column.fieldId = chanAZ1002.getFieldId();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2165,
+          "source": "column.fieldId = chanAZ1002.getFieldId();"
+        }
+      ],
+      "A003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2062,
+          "source": "displayColHeadings.add( chanAZ1002.getSqlName() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2068,
+          "source": "chanAZ1002.getSqlName() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2070,
+          "source": "sqlNamesOfCombo.add( BrBean.apTablePrefix + chanAZ1001.getSqlName() +\"_0.\"+ chanAZ1002.getSqlName() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2074,
+          "source": "displayColAs.add( BrBean.apTablePrefix + chanAZ1001.getSqlName()+\"_0\" + chanAZ1002.getSqlName() );"
+        }
+      ],
+      "A002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2067,
+          "source": "chanAZ1002.getFieldTypeId(), BrBean.apTablePrefix + chanAZ1001.getSqlName()+\"_0\","
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2077,
+          "source": "displayColType.add( chanAZ1002.getFieldTypeId() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2185,
+          "source": "sqlCol = getCast( chanAZ1002.getFieldTypeId(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2211,
+          "source": "else if ( chanAZ1002.getFieldTypeId().equals( beanAll.BDK_DATATYPE_DATETIME ) )"
+        }
+      ],
+      "A048": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2082,
+          "source": "chanAZ1002.getHoverText() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2269,
+          "source": "chanAZ1002.getHoverText() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2416,
+          "source": "chanAZ1002.getHoverText() );"
+        }
+      ],
+      "N014": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2169,
+          "source": "&& chanAZ1002.getIsJava() )"
+        }
+      ],
+      "A007": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2434,
+          "source": "String mask = chanAZ1002.getOutputMask();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2444,
+          "source": "String mask = chanAZ1002.getOutputMask();"
+        }
+      ],
+      "N027": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3756,
+          "source": ".AND().equalQri( beanAZ1002.snSqlName, beanAZ1002.snIsHidden )"
+        }
+      ],
+      "A053": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4333,
+          "source": "columnsToQuery[ fieldColorBackIndex ] = beanAZ1002.snBackroundDefaultColor;"
+        }
+      ],
+      "A054": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4334,
+          "source": "columnsToQuery[ fieldColorFrontIndex ] = beanAZ1002.snForegroundDefaultColor;"
+        }
+      ]
+    },
+    "AZ1004": {
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 447,
+          "source": "beanAZ1004.fullSqlTableName, beanAZ1004.snModuleId, browserModuleId )"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 449,
+          "source": "beanAZ1004.fullSqlTableName, beanAZ1004.snTableId, browserTableId )"
+        }
+      ]
+    },
+    "AZ1003": {},
+    "AZ1303": {},
+    "AZ1018": {
+      "A004": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 304,
+          "source": "selectedIndex = browserbeanAZ1018.getIndexId();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 357,
+          "source": "selectedIndex = browserbeanAZ1018.getIndexId();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 393,
+          "source": "selectedIndex = browserbeanAZ1018.getIndexId();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 424,
+          "source": "selectedIndex = browserbeanAZ1018.getIndexId();"
+        }
+      ],
+      "A027": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 586,
+          "source": "return browserbeanAZ1018.getToolbarId();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3395,
+          "source": "beanAZ1312.snToolbarId, browserbeanAZ1018.getToolbarId() ) ) )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4766,
+          "source": "browserbeanAZ1018.getToolbarId(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4971,
+          "source": "browserbeanAZ1018.getToolbarId(), firstToolbarToolId ) )"
+        }
+      ],
+      "A070": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 967,
+          "source": "coreTableAlias, beanAZ1018.snSiteId,"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 970,
+          "source": ".OR().IS_NULL( coreTableAlias, beanAZ1018.snSiteId );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 978,
+          "source": "coreTableAlias, beanAZ1018.snSiteId, chanPersonSitesHR7820.getSitesForUser() );"
+        }
+      ],
+      "N009": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1166,
+          "source": "if ( ! browserbeanAZ1018.getIsHideSummaryTab() && ! haveEverRefreshed )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1194,
+          "source": "if ( ! browserbeanAZ1018.getIsHideSummaryTab() && ! haveEverRefreshed ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1239,
+          "source": "if ( ! browserbeanAZ1018.getIsHideSummaryTab() && ! haveEverRefreshed  )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3011,
+          "source": "if ( ! browserbeanAZ1018.getIsHideSummaryTab() )"
+        }
+      ],
+      "N110": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1287,
+          "source": "if ( browserbeanAZ1018.getIsForgetSortWhenRefresh() )"
+        }
+      ],
+      "N049": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1795,
+          "source": "if ( ! browserbeanAZ1018.getIsMouseCapture()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2472,
+          "source": "&& ! browserbeanAZ1018.getIsMouseCapture() )"
+        }
+      ],
+      "N000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1813,
+          "source": "! browserbeanAZ1018.getIsLockBrowser() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2597,
+          "source": "return browserbeanAZ1018.getIsLockBrowser() ? \"Unlock\" : \"Lock\";"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4268,
+          "source": "return browserbeanAZ1018.getIsLockBrowser() ? \"Locked\" : \"\";"
+        }
+      ],
+      "A022": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2698,
+          "source": "browserbeanAZ1018.getSecurityGroupId(),"
+        }
+      ],
+      "N138": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2788,
+          "source": "if ( browserbeanAZ1018.getIsMayAccessFileNotes()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4012,
+          "source": "if ( browserbeanAZ1018.getIsMayAccessFileNotes()"
+        }
+      ],
+      "N139": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2822,
+          "source": "if ( browserbeanAZ1018.getIsMayUseEntireIndex()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4075,
+          "source": "if ( browserbeanAZ1018.getIsMayUseEntireIndex()"
+        }
+      ],
+      "N109": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2856,
+          "source": "if ( ! browserbeanAZ1018.getIsHideStandardTools() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4126,
+          "source": "if ( ! browserbeanAZ1018.getIsHideStandardTools() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4247,
+          "source": "|| ! browserbeanAZ1018.getIsHideStandardTools() )"
+        }
+      ],
+      "N108": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2907,
+          "source": "if ( ! browserbeanAZ1018.getIsHideFilterbar() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4120,
+          "source": "if ( ! browserbeanAZ1018.getIsHideFilterbar() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4246,
+          "source": "|| ! browserbeanAZ1018.getIsHideFilterbar()"
+        }
+      ],
+      "N031": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2966,
+          "source": "if ( ! browserbeanAZ1018.getIsHideToolbox() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4117,
+          "source": "if ( ! browserbeanAZ1018.getIsHideToolbox() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4245,
+          "source": "if ( ! browserbeanAZ1018.getIsHideToolbox()"
+        }
+      ],
+      "N023": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3219,
+          "source": "if ( browserbeanAZ1018.getGridrowheight() > 0 )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3221,
+          "source": "int cellHeight = browserbeanAZ1018.getGridrowheight();"
+        }
+      ],
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3393,
+          "source": "beanAZ1312.snModuleId, browserbeanAZ1018.getModuleId(),"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3394,
+          "source": "beanAZ1312.snTableId, browserbeanAZ1018.getTableId(),"
+        }
+      ],
+      "A046": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3579,
+          "source": "String headerImage = browserbeanAZ1018.getHeaderImage();"
+        }
+      ],
+      "N102": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3591,
+          "source": "if ( ! browserbeanAZ1018.getIsAutoScan() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4873,
+          "source": "if ( browserbeanAZ1018.getIsAutoScan() )"
+        }
+      ],
+      "N008": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3595,
+          "source": "if ( ! browserbeanAZ1018.getIsHideHeader() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3628,
+          "source": "if ( browserbeanAZ1018.getIsHideHeader() )"
+        }
+      ],
+      "A058": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3601,
+          "source": "repliesToScan = new Librarian( this, browserbeanAZ1018.getScanPass() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4985,
+          "source": "tmpToolbarToolAZ1312.setJavaPassVar( browserbeanAZ1018.getScanPass() );"
+        }
+      ],
+      "N010": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3902,
+          "source": "int browserX = browserbeanAZ1018.getLocationX();"
+        }
+      ],
+      "N011": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3903,
+          "source": "int browserY = browserbeanAZ1018.getLocationY();"
+        }
+      ],
+      "N130": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3972,
+          "source": "if ( browserbeanAZ1018.getIsMayChangeIndex()"
+        }
+      ],
+      "N132": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3982,
+          "source": "if ( browserbeanAZ1018.getIsMayHideRecords()"
+        }
+      ],
+      "N134": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3992,
+          "source": "if ( browserbeanAZ1018.getIsMayDumpToExcel()"
+        }
+      ],
+      "N136": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4002,
+          "source": "if ( browserbeanAZ1018.getIsMayDeleteSelected()"
+        }
+      ],
+      "N140": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4022,
+          "source": "if ( browserbeanAZ1018.getIsMayLockLayout()"
+        }
+      ],
+      "N131": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4035,
+          "source": "if ( browserbeanAZ1018.getIsMayFindLinks()"
+        }
+      ],
+      "N133": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4045,
+          "source": "if ( browserbeanAZ1018.getIsMayRevealRecords()"
+        }
+      ],
+      "N135": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4055,
+          "source": "if ( browserbeanAZ1018.getIsMayAccessSettings()"
+        }
+      ],
+      "N137": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4065,
+          "source": "if ( browserbeanAZ1018.getIsMayEditSelected()"
+        }
+      ],
+      "N119": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4085,
+          "source": "if ( browserbeanAZ1018.getIsIncludeCsvImportTool()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4579,
+          "source": "if ( ! browserbeanAZ1018.getIsIncludeCsvImportTool()"
+        }
+      ],
+      "N048": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4212,
+          "source": "browserbeanAZ1018.getIsIsuserresizeable() );"
+        }
+      ],
+      "N034": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4215,
+          "source": "shouldBeginMaximized = browserbeanAZ1018.getIsMaximizeOnOpen()"
+        }
+      ],
+      "N012": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4221,
+          "source": "int[] prefSize = { browserbeanAZ1018.getSizeW(), browserbeanAZ1018.getSizeH() };"
+        }
+      ],
+      "N013": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4221,
+          "source": "int[] prefSize = { browserbeanAZ1018.getSizeW(), browserbeanAZ1018.getSizeH() };"
+        }
+      ],
+      "A001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4232,
+          "source": "setTitle( browserbeanAZ1018.getBrowserDesc() );"
+        }
+      ],
+      "N106": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4857,
+          "source": "if ( browserbeanAZ1018.getIsAutoRefresh() )"
+        }
+      ],
+      "N107": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4861,
+          "source": "(int)Math.floor( browserbeanAZ1018.getRefreshWaitTime()"
+        }
+      ],
+      "N111": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4875,
+          "source": "Integer refreshSeconds = browserbeanAZ1018.getScanInputFocusSeconds();"
+        }
+      ],
+      "A052": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4917,
+          "source": "if ( ! browserbeanAZ1018.getJavaRefreshClass().isEmpty() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4933,
+          "source": "\"bsh refresh \"+ browserbeanAZ1018.getJavaRefreshClass() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4936,
+          "source": "browserbeanAZ1018.getJavaRefreshClass().trim(),"
+        }
+      ],
+      "A053": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4937,
+          "source": "browserbeanAZ1018.getJavaRefreshPass().trim(),"
+        }
+      ],
+      "A057": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4954,
+          "source": "String handlerId = browserbeanAZ1018.getScanClass();"
+        }
+      ]
+    },
+    "AZ1318": {
+      "N016": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1413,
+          "source": "if ( ( pBrColAZ1318.getTextDisplaySize() != null"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1414,
+          "source": "&& pBrColAZ1318.getTextDisplaySize() > 0 )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1419,
+          "source": "if ( pBrColAZ1318.getTextDisplaySize() > 0 )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1423,
+          "source": "using = using.deriveFont( (float)pBrColAZ1318.getTextDisplaySize() );"
+        }
+      ],
+      "A019": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1415,
+          "source": "|| ! ( pBrColAZ1318.getFontStyleId() == null"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1416,
+          "source": "|| pBrColAZ1318.getFontStyleId().isEmpty() ) )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1436,
+          "source": "if ( ! pBrColAZ1318.getFontStyleId().isEmpty() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1439,
+          "source": "pBrColAZ1318.getFontStyleId() );"
+        }
+      ],
+      "N020": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1846,
+          "source": "&& ! chanAZ1318.getIsIscolumneditable() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1876,
+          "source": "if ( pBrColumnAZ1318.getIsIscolumneditable() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2230,
+          "source": "if ( columnsAZ1318.getIsIscolumneditable()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2258,
+          "source": "columnsAZ1318.getIsIscolumneditable() );"
+        }
+      ],
+      "N039": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1889,
+          "source": "if ( pBrColumnAZ1318.getDateFormat1() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1918,
+          "source": "if ( pBrColumnAZ1318.getDateFormat1() )"
+        }
+      ],
+      "N040": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1891,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat2() )"
+        }
+      ],
+      "N041": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1893,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat3() )"
+        }
+      ],
+      "N042": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1895,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat4() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1938,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat4()"
+        }
+      ],
+      "N043": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1897,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat5() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1922,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat5() )"
+        }
+      ],
+      "N037": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1899,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat6() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1926,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat6() )"
+        }
+      ],
+      "N034": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1901,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat7MonthDayYear() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1930,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat7MonthDayYear() )"
+        }
+      ],
+      "N033": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1903,
+          "source": "else if ( pBrColumnAZ1318.getIsDateFormat8() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1934,
+          "source": "else if ( pBrColumnAZ1318.getIsDateFormat8() )"
+        }
+      ],
+      "N029": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1905,
+          "source": "else if ( pBrColumnAZ1318.getDateFormat9() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1939,
+          "source": "|| pBrColumnAZ1318.getDateFormat9() )"
+        }
+      ],
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2130,
+          "source": ".equalQri( beanAZ1318.snModuleId, browserModuleId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2131,
+          "source": ".AND().equalQri( beanAZ1318.snModuleId, browserModuleId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2149,
+          "source": "chanAZ1001.readData( columnsAZ1318.getModuleId(), columnsAZ1318.getTableId(), false );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2157,
+          "source": "columnsAZ1318.getModuleId(),"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2132,
+          "source": ".AND().equalQri( beanAZ1318.snTableId, browserTableId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2149,
+          "source": "chanAZ1001.readData( columnsAZ1318.getModuleId(), columnsAZ1318.getTableId(), false );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2158,
+          "source": "columnsAZ1318.getTableId(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2175,
+          "source": "+ columnsAZ1318.getTableId() + columnsAZ1318.getBrowserId()"
+        }
+      ],
+      "C002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2133,
+          "source": ".AND().equalQri( beanAZ1318.snBrowserId, browserId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2175,
+          "source": "+ columnsAZ1318.getTableId() + columnsAZ1318.getBrowserId()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4381,
+          "source": "aliasBc, beanAZ1318.snBrowserId, browserId )"
+        }
+      ],
+      "A002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2134,
+          "source": ".AND().NOT_LIKE_Qri( beanAZ1318.snColumnmoduleid, \"X%\" )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2152,
+          "source": "columnsAZ1318.getColumnmoduleid(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2176,
+          "source": "+ \" related tabled:\" + columnsAZ1318.getColumnmoduleid()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2181,
+          "source": "columnsAZ1318.getColumnmoduleid() + columnsAZ1318.getColumntableid() )"
+        }
+      ],
+      "A004": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2136,
+          "source": ".OR().notEqualQri( beanAZ1318.snColumnfieldid, \"\" )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2154,
+          "source": "columnsAZ1318.getColumnfieldid(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2159,
+          "source": "columnsAZ1318.getColumnfieldid(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4363,
+          "source": "aliasBc, beanAZ1318.snColumnfieldid, aliasF, beanAZ1002.snFieldId )"
+        }
+      ],
+      "A045": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2137,
+          "source": ".OR().notEqualQri( beanAZ1318.snDisplayCodeVariable, \"\" )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2148,
+          "source": "columnsAZ1318.getDisplayCodeVariable().trim() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2168,
+          "source": "if ( columnsAZ1318.getDisplayCodeVariable().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2314,
+          "source": "else if ( ! columnsAZ1318.getDisplayCodeVariable().isEmpty()"
+        }
+      ],
+      "C003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2139,
+          "source": ".ORDER_BY( beanAZ1318.snBrowserColumnId, SqlStr.Arg.ASC )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2195,
+          "source": "columnsAZ1318.getBrowserColumnId() ) ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2197,
+          "source": "columnsAZ1318.getBrowserColumnId() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2383,
+          "source": "columnsAZ1318.getBrowserColumnId() ) ) {"
+        }
+      ],
+      "A020": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2144,
+          "source": "if ( ! FeatureCache.find.isEnabled( columnsAZ1318.getFeatureId() ) )"
+        }
+      ],
+      "A003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2153,
+          "source": "columnsAZ1318.getColumntableid(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2177,
+          "source": "+ columnsAZ1318.getColumntableid() + \" this table:\""
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2181,
+          "source": "columnsAZ1318.getColumnmoduleid() + columnsAZ1318.getColumntableid() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2232,
+          "source": "|| ! columnsAZ1318.getColumntableid().equals( browserTableId ) ) )"
+        }
+      ],
+      "N012": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2166,
+          "source": "column.isSumValues = columnsAZ1318.getIsTotal();"
+        }
+      ],
+      "A008": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2171,
+          "source": "displayColHeadings.add( columnsAZ1318.getColumnheadercelltext() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2228,
+          "source": "filterColHeadings.add( columnsAZ1318.getColumnheadercelltext() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2395,
+          "source": "columnsAZ1318.getColumnheadercelltext() );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2411,
+          "source": "filterColHeadings.add( columnsAZ1318.getColumnheadercelltext() );"
+        }
+      ],
+      "N019": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2182,
+          "source": "+\"_\"+ columnsAZ1318.getJoinIdTo();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2367,
+          "source": "+\"_\"+columnsAZ1318.getJoinIdTo();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4810,
+          "source": "String toAsName=toTableBean.tableName+\"_\"+columnAZ1318.getJoinIdTo();"
+        }
+      ],
+      "A017": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2191,
+          "source": "if ( ! columnsAZ1318.getFormatAttributeTag().isEmpty() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2192,
+          "source": "colorIdToFind = columnsAZ1318.getFormatAttributeTag();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2379,
+          "source": "if ( ! columnsAZ1318.getFormatAttributeTag().isEmpty() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2380,
+          "source": "colorIdToFind = columnsAZ1318.getFormatAttributeTag();"
+        }
+      ],
+      "N017": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2206,
+          "source": "if ( columnsAZ1318.getColumnwidth() > 0 )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2208,
+          "source": "displayColWidths.add( Integer.valueOf( columnsAZ1318.getColumnwidth() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2209,
+          "source": "filterColWidths.add( Integer.valueOf( columnsAZ1318.getColumnwidth() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2397,
+          "source": "if ( columnsAZ1318.getColumnwidth() > 0 )"
+        }
+      ],
+      "N003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2214,
+          "source": "filterColWidths.add( Integer.valueOf( columnsAZ1318.getDataLength() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2219,
+          "source": "displayColWidths.add( Integer.valueOf( columnsAZ1318.getDataLength() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2220,
+          "source": "filterColWidths.add( Integer.valueOf( columnsAZ1318.getDataLength() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2404,
+          "source": "displayColWidths.add( Integer.valueOf( columnsAZ1318.getDataLength() ) );"
+        }
+      ],
+      "A005": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2231,
+          "source": "&& ( ! columnsAZ1318.getFieldForKey().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4371,
+          "source": "aliasBc, beanAZ1318.snFieldForKey, aliasF, beanAZ1002.snFieldId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4791,
+          "source": "if ( ! columnAZ1318.getFieldForKey().isEmpty() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4797,
+          "source": "columnAZ1318.getFieldForKey() ) ) )"
+        }
+      ],
+      "A006": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2263,
+          "source": "columnsAZ1318.getControlTypeId() ) );"
+        }
+      ],
+      "A022": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2277,
+          "source": "column.indexIdWhenEditorIsCombobox = columnsAZ1318.getIndexIdOfListButtonEditor().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2278,
+          "source": "? Optional.empty() : Optional.of( columnsAZ1318.getIndexIdOfListButtonEditor() );"
+        }
+      ],
+      "A023": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2280,
+          "source": "if ( ! columnsAZ1318.getOnLostFocusBehavior().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2281,
+          "source": "&& chanJclassAZ1036.readData( columnsAZ1318.getOnLostFocusBehavior() ) )"
+        }
+      ],
+      "A024": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2282,
+          "source": "column.behavior = INTERPRET.asJclass( chanJclassAZ1036, columnsAZ1318.getOnLostFocusArguments() );"
+        }
+      ],
+      "N022": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2287,
+          "source": "if ( columnsAZ1318.getIsLeft() || columnsAZ1318.getIsRight() || columnsAZ1318.getIsCenter() ) {"
+        }
+      ],
+      "N024": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2287,
+          "source": "if ( columnsAZ1318.getIsLeft() || columnsAZ1318.getIsRight() || columnsAZ1318.getIsCenter() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2293,
+          "source": "else if ( columnsAZ1318.getIsRight() ) {"
+        }
+      ],
+      "N023": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2287,
+          "source": "if ( columnsAZ1318.getIsLeft() || columnsAZ1318.getIsRight() || columnsAZ1318.getIsCenter() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2290,
+          "source": "if ( columnsAZ1318.getIsCenter() ) {"
+        }
+      ],
+      "N021": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2431,
+          "source": "if ( ! columnsAZ1318.getIsSuppressZeros() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2445,
+          "source": "if ( columnsAZ1318.getIsSuppressZeros() )"
+        }
+      ],
+      "N031": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2447,
+          "source": "else if ( columnsAZ1318.getNumericPrecision() > 0 )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2448,
+          "source": "mask = Global.numberToString.outputMask( columnsAZ1318.getNumericPrecision() );"
+        }
+      ],
+      "A027": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2538,
+          "source": "if ( ! columnsAZ1318.getBooleanTrueBackgroundColor().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2557,
+          "source": "imageIdToCheck = columnsAZ1318.getBooleanTrueBackgroundColor();"
+        }
+      ],
+      "A028": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 2539,
+          "source": "|| ! columnsAZ1318.getBooleanFalseBackgroundColor().isEmpty() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 2544,
+          "source": "imageIdToCheck = columnsAZ1318.getBooleanFalseBackgroundColor();"
+        }
+      ],
+      "A030": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4331,
+          "source": "columnsToQuery[ browserColumnColorBackIndex ] = beanAZ1318.snBackgroundDefaultColor;"
+        }
+      ],
+      "A031": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4332,
+          "source": "columnsToQuery[ browserColumnColorFrontIndex ] = beanAZ1318.snForegroundDefaultColor;"
+        }
+      ],
+      "A013": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4367,
+          "source": "aliasBc, beanAZ1318.snKeyModule, aliasF, beanAZ1002.snModuleId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4795,
+          "source": "columnAZ1318.getKeyModule(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4802,
+          "source": "String fromModule=columnAZ1318.getKeyModule();"
+        }
+      ],
+      "A014": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4369,
+          "source": "aliasBc, beanAZ1318.snKeyTable, aliasF, beanAZ1002.snTableId )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4796,
+          "source": "columnAZ1318.getKeyTable(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 4803,
+          "source": "String fromTable=columnAZ1318.getKeyTable();"
+        }
+      ],
+      "N014": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4811,
+          "source": "String fromAsName=fromTableBean.tableName+\"_\"+columnAZ1318.getJoinIdFrom();"
+        }
+      ]
+    },
+    "AZ1039": {
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5170,
+          "source": "= browserModuleId.equals( chanFrameAZ1039.getModuleId() )"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5171,
+          "source": "&& browserTableId.equals( chanFrameAZ1039.getTableId() );"
+        }
+      ],
+      "C002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5225,
+          "source": "chanFrameAZ1039.getJavaFrameId() )"
+        }
+      ]
+    },
+    "AZ1033": {},
+    "AZ1439": {},
+    "AZ1333": {},
+    "AZ1633": {},
+    "AZ1339": {},
+    "AZ1012": {},
+    "AZ1312": {
+      "C000": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1664,
+          "source": "\"bsh tbt \"+ pAZ1312.getModuleId() +\"-\"+ pAZ1312.getTableId()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3393,
+          "source": "beanAZ1312.snModuleId, browserbeanAZ1018.getModuleId(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3470,
+          "source": "buttonToAdd.setName( buttonAZ1312.getModuleId() + buttonAZ1312.getTableId()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3474,
+          "source": "{ buttonAZ1312.getModuleId(), buttonAZ1312.getTableId(), buttonAZ1312.getToolbarId(),"
+        }
+      ],
+      "C001": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1664,
+          "source": "\"bsh tbt \"+ pAZ1312.getModuleId() +\"-\"+ pAZ1312.getTableId()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3394,
+          "source": "beanAZ1312.snTableId, browserbeanAZ1018.getTableId(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3470,
+          "source": "buttonToAdd.setName( buttonAZ1312.getModuleId() + buttonAZ1312.getTableId()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3474,
+          "source": "{ buttonAZ1312.getModuleId(), buttonAZ1312.getTableId(), buttonAZ1312.getToolbarId(),"
+        }
+      ],
+      "C002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1665,
+          "source": "+\"-\"+ pAZ1312.getToolbarId() +\"-\"+ pAZ1312.getToolbarToolId() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3395,
+          "source": "beanAZ1312.snToolbarId, browserbeanAZ1018.getToolbarId() ) ) )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3471,
+          "source": "+ buttonAZ1312.getToolbarId() + buttonAZ1312.getToolbarToolId() + \"_Button\" );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3474,
+          "source": "{ buttonAZ1312.getModuleId(), buttonAZ1312.getTableId(), buttonAZ1312.getToolbarId(),"
+        }
+      ],
+      "C003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1665,
+          "source": "+\"-\"+ pAZ1312.getToolbarId() +\"-\"+ pAZ1312.getToolbarToolId() )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3407,
+          "source": "if ( Integer.parseInt( buttonAZ1312.getToolbarToolId() ) < 25 )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3410,
+          "source": ".parseInt( buttonAZ1312.getToolbarToolId() ) - 1 ];"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3415,
+          "source": "if ( Integer.parseInt( buttonAZ1312.getToolbarToolId() ) == 1"
+        }
+      ],
+      "N009": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1706,
+          "source": "! pAZ1312.getDoesNotNeedSelectionReminder() && ! pAZ1312.getIsCreate(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1769,
+          "source": "pAZ1312.getDoesNotNeedSelectionReminder(),"
+        }
+      ],
+      "N008": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1706,
+          "source": "! pAZ1312.getDoesNotNeedSelectionReminder() && ! pAZ1312.getIsCreate(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1767,
+          "source": "pAZ1312.getIsCreate(),"
+        }
+      ],
+      "A017": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1738,
+          "source": "String methodArguments = pAZ1312.getJavaPassVar().trim();"
+        }
+      ],
+      "A016": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1758,
+          "source": "Optional<Triple<String, String, String>> maybeJavaActionId = pAZ1312.getActionId().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 1760,
+          "source": "pAZ1312.getJavaModule(), pAZ1312.getJavaTable(), pAZ1312.getActionId() ) );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3392,
+          "source": "beanAZ1312.snJavaClass, beanAZ1312.snActionId,"
+        }
+      ],
+      "A014": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1760,
+          "source": "pAZ1312.getJavaModule(), pAZ1312.getJavaTable(), pAZ1312.getActionId() ) );"
+        }
+      ],
+      "A015": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1760,
+          "source": "pAZ1312.getJavaModule(), pAZ1312.getJavaTable(), pAZ1312.getActionId() ) );"
+        }
+      ],
+      "A009": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1763,
+          "source": "pAZ1312.getJavaClass().trim(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3392,
+          "source": "beanAZ1312.snJavaClass, beanAZ1312.snActionId,"
+        }
+      ],
+      "N010": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 1768,
+          "source": "pAZ1312.getIsDoNotCopyOnCreate(),"
+        }
+      ],
+      "A006": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3399,
+          "source": "if ( buttonAZ1312.getFeatureId() != null"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3400,
+          "source": "&& ! buttonAZ1312.getFeatureId().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3401,
+          "source": "&& ! FeatureCache.find.isEnabled( buttonAZ1312.getFeatureId() ) )"
+        }
+      ],
+      "A002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 3403,
+          "source": "String label = buttonAZ1312.getLabel();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 3453,
+          "source": "buttonToAdd.setToolTipText( buttonAZ1312.getLabel() );"
+        }
+      ],
+      "A004": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 4278,
+          "source": "\"AZ\", \"1312\", new varArray<>( key ), chanAZ1312.getSecurityGroupId(), false );"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5002,
+          "source": "tmpToolbarToolAZ1312.getSecurityGroupId(),"
+        }
+      ]
+    },
+    "AZ1036": {
+      "A004": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5088,
+          "source": "if ( ! chanClassAZ1036.getJavaFrameId().trim().isEmpty() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5143,
+          "source": "chanClassAZ1036.getJavaFrameId() ) )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5147,
+          "source": "+ chanClassAZ1036.getJavaFrameId();"
+        }
+      ],
+      "A002": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5141,
+          "source": "chanClassAZ1036.getModuleid(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5145,
+          "source": "String frameClassName = \"edit\"+ chanClassAZ1036.getModuleid()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5150,
+          "source": "String brBeanOfFrameVariable = chanClassAZ1036.getModuleid() + chanClassAZ1036.getTableid();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5343,
+          "source": "chanClassAZ1036.getModuleid(),"
+        }
+      ],
+      "A003": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5142,
+          "source": "chanClassAZ1036.getTableid(),"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5146,
+          "source": "+ chanClassAZ1036.getTableid()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5150,
+          "source": "String brBeanOfFrameVariable = chanClassAZ1036.getModuleid() + chanClassAZ1036.getTableid();"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5344,
+          "source": "chanClassAZ1036.getTableid(),"
+        }
+      ],
+      "A007": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5335,
+          "source": "else if ( ! chanClassAZ1036.getBrowserId().isEmpty() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5345,
+          "source": "chanClassAZ1036.getBrowserId() ) )"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5348,
+          "source": "+ chanClassAZ1036.getTableid() + chanClassAZ1036.getBrowserId() +\"_\"+ uniqueCallNumber++;"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5357,
+          "source": "chanClassAZ1036.getBrowserId() )"
+        }
+      ],
+      "A015": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5371,
+          "source": "else if ( ! chanClassAZ1036.getJavaClass().isEmpty() ) {"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5374,
+          "source": "className += chanClassAZ1036.getJavaClass();"
+        }
+      ],
+      "A016": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5386,
+          "source": "String method = chanClassAZ1036.getJavaMethod().isEmpty()"
+        },
+        {
+          "file": "rise/browserAll.java",
+          "line": 5387,
+          "source": "? INTERPRET.METHOD_NAME_MAIN : chanClassAZ1036.getJavaMethod();"
+        }
+      ],
+      "N004": [
+        {
+          "file": "rise/browserAll.java",
+          "line": 5389,
+          "source": "String statementPlaceholder = chanClassAZ1036.getIsStaticMethodReference()"
+        }
+      ]
+    },
+    "MF4017": {},
+    "MF4317": {},
+    "AZ1005": {},
+    "AZ1504": {},
+    "AZ1918": {},
+    "AZ1505": {}
+  }
+}

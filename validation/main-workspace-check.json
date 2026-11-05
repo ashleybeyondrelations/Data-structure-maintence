@@ -1,0 +1,315 @@
+{
+  "tables": {
+    "AZ1001": {
+      "frame": "AZ1001MAIN",
+      "controls": 24,
+      "tabs": [
+        "Definition",
+        "Labels",
+        "Behavior",
+        "Java options",
+        "Fields",
+        "Indexes",
+        "Lookups",
+        "Browsers",
+        "Screen containers",
+        "Content frames",
+        "Toolbars",
+        "Filters"
+      ],
+      "childLookups": [
+        "AZ1002",
+        "AZ1004",
+        "AZ1003",
+        "AZ1018",
+        "AZ1039",
+        "AZ1033",
+        "AZ1012",
+        "AZ1005"
+      ],
+      "columns": 5,
+      "lookupEditor": "AZ1001MAIN"
+    },
+    "AZ1002": {
+      "frame": "AZ1002MAIN",
+      "controls": 43,
+      "tabs": [
+        "Definition",
+        "Relationship",
+        "Labels & controls",
+        "Behavior",
+        "Java options"
+      ],
+      "childLookups": [],
+      "columns": 11,
+      "lookupEditor": "AZ1002MAIN"
+    },
+    "AZ1004": {
+      "frame": "AZ1004MAIN",
+      "controls": 23,
+      "tabs": [
+        "Index",
+        "Related fields",
+        "Index rules"
+      ],
+      "childLookups": [
+        "AZ1504"
+      ],
+      "columns": 8,
+      "lookupEditor": "AZ1004MAIN"
+    },
+    "AZ1003": {
+      "frame": "AZ1003MAIN",
+      "controls": 36,
+      "tabs": [
+        "Lookup",
+        "Display",
+        "Behavior",
+        "Java options",
+        "Lookup columns"
+      ],
+      "childLookups": [
+        "AZ1303"
+      ],
+      "columns": 8,
+      "lookupEditor": "AZ1003MAIN"
+    },
+    "AZ1303": {
+      "frame": "AZ1303MAIN",
+      "controls": 53,
+      "tabs": [
+        "Column",
+        "Appearance",
+        "Behavior",
+        "Java options"
+      ],
+      "childLookups": [],
+      "columns": 9,
+      "lookupEditor": "AZ1303MAIN"
+    },
+    "AZ1018": {
+      "frame": "AZ1018MAIN",
+      "controls": 56,
+      "tabs": [
+        "Browser",
+        "Query",
+        "Appearance",
+        "Behavior",
+        "Java options 1",
+        "Java options 2",
+        "Browser columns",
+        "Browser actions",
+        "Java browserAll"
+      ],
+      "childLookups": [
+        "AZ1318",
+        "AZ1918"
+      ],
+      "columns": 7,
+      "lookupEditor": "AZ1018MAIN"
+    },
+    "AZ1318": {
+      "frame": "AZ1318MAIN",
+      "controls": 52,
+      "tabs": [
+        "Column",
+        "Appearance",
+        "Behavior",
+        "Java options 1",
+        "Java options 2"
+      ],
+      "childLookups": [],
+      "columns": 10,
+      "lookupEditor": "AZ1318MAIN"
+    },
+    "AZ1039": {
+      "frame": "AZ1039MAIN",
+      "controls": 28,
+      "tabs": [
+        "Container",
+        "Size & placement",
+        "Behavior",
+        "Java options",
+        "Tabs",
+        "Screen buttons"
+      ],
+      "childLookups": [
+        "AZ1439",
+        "AZ1339"
+      ],
+      "columns": 7,
+      "lookupEditor": "AZ1039MAIN"
+    },
+    "AZ1033": {
+      "frame": "AZ1033MAIN",
+      "controls": 24,
+      "tabs": [
+        "Content frame",
+        "Calls & defaults",
+        "Java options",
+        "Screen fields",
+        "Screen objects"
+      ],
+      "childLookups": [
+        "AZ1333",
+        "AZ1633"
+      ],
+      "columns": 6,
+      "lookupEditor": "AZ1033MAIN"
+    },
+    "AZ1439": {
+      "frame": "AZ1439MAIN",
+      "controls": 19,
+      "tabs": [
+        "Tab",
+        "Appearance & access"
+      ],
+      "childLookups": [],
+      "columns": 9,
+      "lookupEditor": "AZ1439MAIN"
+    },
+    "AZ1333": {
+      "frame": "AZ1333MAIN",
+      "controls": 90,
+      "tabs": [
+        "Binding",
+        "Position & size",
+        "Labels & appearance",
+        "Behavior & Java"
+      ],
+      "childLookups": [],
+      "columns": 11,
+      "lookupEditor": "AZ1333MAIN"
+    },
+    "AZ1633": {
+      "frame": "AZ1633MAIN",
+      "controls": 30,
+      "tabs": [
+        "Object binding",
+        "Position & appearance"
+      ],
+      "childLookups": [],
+      "columns": 10,
+      "lookupEditor": "AZ1633MAIN"
+    },
+    "AZ1339": {
+      "frame": "AZ1339MAIN",
+      "controls": 34,
+      "tabs": [
+        "Button",
+        "Appearance",
+        "Behavior"
+      ],
+      "childLookups": [],
+      "columns": 8,
+      "lookupEditor": "AZ1339MAIN"
+    },
+    "AZ1012": {
+      "frame": "AZ1012MAIN",
+      "controls": 7,
+      "tabs": [
+        "Toolbar",
+        "Toolbar tools"
+      ],
+      "childLookups": [
+        "AZ1312"
+      ],
+      "columns": 5,
+      "lookupEditor": "AZ1012MAIN"
+    },
+    "AZ1312": {
+      "frame": "AZ1312MAIN",
+      "controls": 23,
+      "tabs": [
+        "Tool",
+        "Access & routing",
+        "Java options"
+      ],
+      "childLookups": [],
+      "columns": 9,
+      "lookupEditor": "AZ1312MAIN"
+    },
+    "AZ1036": {
+      "frame": "AZ1036MAIN",
+      "controls": 18,
+      "tabs": [
+        "Call",
+        "Frame target",
+        "Documentation"
+      ],
+      "childLookups": [],
+      "columns": 6,
+      "lookupEditor": "AZ1036MAIN"
+    },
+    "MF4017": {
+      "frame": "MF4017MAIN",
+      "controls": 6,
+      "tabs": [
+        "Production browser",
+        "Production browser items"
+      ],
+      "childLookups": [
+        "MF4317"
+      ],
+      "columns": 4,
+      "lookupEditor": "MF4017MAIN"
+    },
+    "MF4317": {
+      "frame": "MF4317MAIN",
+      "controls": 16,
+      "tabs": [
+        "Browser item",
+        "Query",
+        "Appearance & access"
+      ],
+      "childLookups": [],
+      "columns": 8,
+      "lookupEditor": "MF4317MAIN"
+    },
+    "AZ1005": {
+      "frame": "AZ1005MAIN",
+      "controls": 4,
+      "tabs": [
+        "Filter",
+        "Filter rules"
+      ],
+      "childLookups": [
+        "AZ1505"
+      ],
+      "columns": 4,
+      "lookupEditor": "AZ1005MAIN"
+    },
+    "AZ1504": {
+      "frame": "AZ1504MAIN",
+      "controls": 15,
+      "tabs": [
+        "Rule"
+      ],
+      "childLookups": [],
+      "columns": 8,
+      "lookupEditor": "AZ1504MAIN"
+    },
+    "AZ1918": {
+      "frame": "AZ1918MAIN",
+      "controls": 11,
+      "tabs": [
+        "Action"
+      ],
+      "childLookups": [],
+      "columns": 8,
+      "lookupEditor": "AZ1918MAIN"
+    },
+    "AZ1505": {
+      "frame": "AZ1505MAIN",
+      "controls": 11,
+      "tabs": [
+        "Rule"
+      ],
+      "childLookups": [],
+      "columns": 9,
+      "lookupEditor": "AZ1505MAIN"
+    }
+  },
+  "failures": [],
+  "policy": "Read-only definition compilation, launch authorization and relationship checks; no record saves."
+}

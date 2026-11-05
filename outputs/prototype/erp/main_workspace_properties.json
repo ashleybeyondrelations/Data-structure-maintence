@@ -1,0 +1,13 @@
+{
+  "AZ1018N009": "Java only — hides browserAll's summary tab. The web browser does not implement this summary tab.",
+  "AZ1018N049": "Java only — browserAll mouse-capture behavior. Web pointer handling is implemented independently.",
+  "AZ1018N119": "Java only — includes the Java CSV import tool. This does not enable a web CSV importer.",
+  "AZ1018N131": "Java only — permits browserAll's Find links tool, subject to Java permissions.",
+  "AZ1018N132": "Java only — permits browserAll's Hide records tool, subject to Java permissions. This does not delete data.",
+  "AZ1018N133": "Java only — permits browserAll's Reveal records tool, subject to Java permissions.",
+  "AZ1018N134": "Java only — permits browserAll's Dump to Excel tool, subject to Java permissions.",
+  "AZ1018N135": "Java only — permits browserAll's Access settings tool. Web column/design access uses its own Studio authorization.",
+  "AZ1018N138": "Java only — permits browserAll's File notes tool. Inline web Notes fields are maintained separately.",
+  "AZ1018N139": "Java only — permits browserAll's Use entire index tool. Web query scope is resolved independently.",
+  "AZ1018N140": "Java only — permits browserAll's Lock layout tool. This does not lock the web visual editor."
+}

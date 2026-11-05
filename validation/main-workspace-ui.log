@@ -1,0 +1,12 @@
+PASS: Design workspace is available from Applications.
+PASS: MAIN Table create, defaults, save and stay-open.
+PASS: MAIN calls create keys, Description, Notes and an additional field.
+PASS: scoped Fields list opens MAIN Field editor, saves and returns to MAIN Table.
+PASS: schema and interface generation run from MAIN Table.
+PASS: generated browser and columns reachable through new MAIN maintenance screens.
+PASS: new Screen containers browser opens the selected generated screen in GUI.
+PASS: AZ1018 second toolbar button opens its selected visual editor.
+PASS: AZ1003 second toolbar button opens its selected visual editor.
+PASS: generated native record persists after reload; no JavaScript page errors.
+PASS: independent SQL confirms edited field width, persisted sample value, no generated menu or Notes control.
+PASS: disposable MAIN fixture and temporary accounts removed.

@@ -1,0 +1,192 @@
+{
+  "changes": [
+    {
+      "record": "AZ1018MAIN05004000",
+      "field": "AZ1018N009",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN05011000",
+      "field": "AZ1018N049",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN05014000",
+      "field": "AZ1018N119",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN06001000",
+      "field": "AZ1018N131",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN06002000",
+      "field": "AZ1018N134",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN06003000",
+      "field": "AZ1018N135",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN06004000",
+      "field": "AZ1018N138",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN06005000",
+      "field": "AZ1018N139",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAIN06006000",
+      "field": "AZ1018N140",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAINBA002000",
+      "field": "AZ1018N132",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1018MAINBA003000",
+      "field": "AZ1018N133",
+      "change": "Java label and hover help"
+    },
+    {
+      "record": "AZ1001MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 12,
+      "height": 480
+    },
+    {
+      "record": "AZ1002MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 5,
+      "height": 480
+    },
+    {
+      "record": "AZ1004MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 3,
+      "height": 480
+    },
+    {
+      "record": "AZ1003MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 5,
+      "height": 480
+    },
+    {
+      "record": "AZ1303MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 4,
+      "height": 480
+    },
+    {
+      "record": "AZ1018MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 9,
+      "height": 480
+    },
+    {
+      "record": "AZ1318MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 5,
+      "height": 480
+    },
+    {
+      "record": "AZ1039MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 6,
+      "height": 480
+    },
+    {
+      "record": "AZ1033MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 5,
+      "height": 480
+    },
+    {
+      "record": "AZ1439MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 2,
+      "height": 480
+    },
+    {
+      "record": "AZ1333MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 4,
+      "height": 480
+    },
+    {
+      "record": "AZ1633MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 2,
+      "height": 480
+    },
+    {
+      "record": "AZ1339MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 3,
+      "height": 480
+    },
+    {
+      "record": "AZ1012MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 2,
+      "height": 480
+    },
+    {
+      "record": "AZ1312MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 3,
+      "height": 480
+    },
+    {
+      "record": "AZ1036MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 3,
+      "height": 480
+    },
+    {
+      "record": "MF4017MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 2,
+      "height": 480
+    },
+    {
+      "record": "MF4317MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 3,
+      "height": 480
+    },
+    {
+      "record": "AZ1005MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 2,
+      "height": 480
+    },
+    {
+      "record": "AZ1504MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 1,
+      "height": 480
+    },
+    {
+      "record": "AZ1918MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 1,
+      "height": 480
+    },
+    {
+      "record": "AZ1505MAIN",
+      "change": "tab count / compact preferred height",
+      "tabCount": 1,
+      "height": 480
+    }
+  ],
+  "scope": "Only MAIN records created by this checkpoint; no original records."
+}
