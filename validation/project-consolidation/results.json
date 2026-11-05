@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "6d960d42b9e7e71c3cc9dd0cf699f1f93d79db11",
+  "documentationLinkCheck": {
+    "files": 33,
+    "localLinksChecked": 223,
+    "absoluteWorkstationLinks": 17,
+    "missing": []
+  },
+  "usabilityIDsPreserved": 16,
+  "historicalDevelopmentBodyPreserved": true,
+  "runtimeAuditTestsPassed": 4,
+  "applicationRegressionSuitesRerun": false,
+  "applicationDataChanged": false,
+  "runtimeSourceChanged": false,
+  "codeChanges": "Read-only tools/runtime_identity.py and focused tests only",
+  "currentAuthorities": [
+    "docs/PROJECT_CHARTER.md",
+    "docs/DEVELOPMENT.md"
+  ],
+  "loadedSourceAttestation": "Still unverified; explicit T01 future work"
+}

@@ -1,5 +1,7 @@
 # Project history and corrected reconstruction route
 
+> Historical reconstruction guidance. Current scope and status live in the [charter](PROJECT_CHARTER.md) and [work list](DEVELOPMENT.md); restore/deploy instructions live in [RESTORE](RESTORE.md).
+
 ## How this checkpoint developed
 
 1. Inspected BDK generators, Java ERP beans/frames and legacy metadata, then prototyped metadata-driven menus, browsers and screens.

@@ -1,5 +1,7 @@
 # Visual menu page editor
 
+**Feature history and reference.** This records the visual menu designer implementation and its original launch registration. Later class-call routing and MAIN navigation changes supersede older launch/install details. Ordinary metadata remains authoritative. See the [user guide](../../docs/USER_GUIDE.md), [current work list](../../docs/DEVELOPMENT.md), and [project charter](../../docs/PROJECT_CHARTER.md). Historical installers are not required restore steps.
+
 Open **Design and administration → Menu page designer**, or choose **Edit menu page** while viewing a menu with studio access. The raw **Menu data** editor remains available.
 
 The left library selects pages for editing and supplies page/browser destinations to drag onto the canvas. Each canvas column is a vertical group. Drag buttons within a stack or between groups; the blue insertion marker shows their next position. Named groups can be added and reordered by their grip. Buttons have no free-position coordinates.

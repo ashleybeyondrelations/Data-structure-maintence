@@ -1,5 +1,7 @@
 # Shared visual rendering and table authoring
 
+**Feature history and reference.** This records the initial shared geometry and visual-column implementation. Later work added integer absolute positions, independent field parts and real-data browser/lookup previews; the older grid-only and illustrative-preview descriptions below belong to the initial checkpoint. See the [user guide](../../docs/USER_GUIDE.md), [current work list](../../docs/DEVELOPMENT.md), and [project charter](../../docs/PROJECT_CHARTER.md). Historical installers are not required restore steps.
+
 Screens and menu pages use the same geometry and appearance in the visual designer and in the live application. `layout_metrics.js` supplies screen control dimensions, frame extents, font handling and menu button markup. `layout_shared.css` supplies the common surfaces, tabs, panels, buttons and vertical menu groups after the legacy stylesheets. Runtime controls are reparented, preserving their values, handlers and authorization rules.
 
 Screen coordinates stay in the existing AZ1333 grid/tweak fields. Newly authored controls and independently moved labels use the existing N061 independent-position flag. Container dimensions stay in AZ1039; panel bounds stay in AZ1633. Positioned buttons use their metadata captions, locations and dimensions; unsupported routines remain guarded. Designer-only drop zones and grips are excluded from preview.

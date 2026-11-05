@@ -1,8 +1,14 @@
 # Design workspace: MAIN authoring views
 
-Applications → **Design workspace** is the new top-level entry for the table-to-interface lifecycle. Access uses group Z, like the existing design tools. All original screens, browsers, lookups and menu entries remain in place.
+Applications → **Design workspace** provides the MAIN record-form path for the table-to-interface lifecycle. Access uses group Z, like the existing design tools. All original screens, browsers, lookups and menu entries remain in place. The [project charter](PROJECT_CHARTER.md) defines the agreed scope; the [current work list](DEVELOPMENT.md) is authoritative for status and acceptance criteria. This page explains how the implemented workspace is organized.
 
 The record forms, tabs, controls, related lists, lookup columns, browser columns, Save buttons and toolbar launches are ordinary metadata. The web app uses its existing renderer, writer, schema calls and local generators. No SQL columns, new application tables, Java source changes or external generation calls are required for these views.
+
+## Intended authoring paths
+
+MAIN is a grouped metadata-maintenance path for experienced Workflo users and data-savvy designers. The GUI and its Details editor are parallel authoring paths over the same definitions, not temporary routes that must all be replaced by MAIN. Different user groups may use different forms and navigation without changing everyone else's workflow. The GUI path remains incomplete for some advanced properties; coverage gaps belong in the current work list.
+
+The immediate product goal is BDK replacement, including near drop-in Java ERP screen generation. Current Java emission is feasibility-level; metadata exposure alone does not meet that target. Needed business behavior will move into the web application over time. Phone use prioritizes full record work and simple design edits, with complex visual design desktop-first.
 
 ## Navigation
 
@@ -49,9 +55,11 @@ Editing Java-consumed metadata does not implement Java behavior in the web runti
 - Supporting catalogs outside this workspace, such as field types, fonts, colors, sites and security groups, retain their established lookup/editor definitions. They are dependencies rather than newly redesigned lifecycle forms.
 - The existing visual editor implementations and their original Details switcher are preserved. No existing screen is replaced by MAIN.
 
-## Reproduction and evidence
+## Installation history and evidence
 
-`tools/audit_main_workspace.py` scans non-generated Java metadata consumers. Its `--only browserAll.java` mode records the direct shared-browser evidence. `outputs/prototype/install_main_workspace.py` prints a metadata plan by default; `--apply` installs new identities transactionally and refuses occupied identities. The explicit `--extend` mode recognizes only identities listed in this checkpoint's installer manifests and preserves those records while adding missing identities. It does not apply later layout edits to existing MAIN definitions. After installing MAIN, run `outputs/prototype/install_main_guidance.py` to add the landing-page guidance and section groupings to the existing menu metadata.
+Restore the current application database using [RESTORE.md](RESTORE.md) to reproduce the current MAIN layouts. The installers below describe the original installation and are not a replay recipe for all later refinements.
+
+`tools/audit_main_workspace.py` scans non-generated Java metadata consumers. Its `--only browserAll.java` mode records the direct shared-browser evidence. `outputs/prototype/install_main_workspace.py` prints a metadata plan by default; `--apply` installs new identities transactionally and refuses occupied identities. The explicit `--extend` mode recognizes only identities listed in this checkpoint's installer manifests and preserves those records while adding missing identities. It does not apply later layout edits to existing MAIN definitions. `outputs/prototype/install_main_guidance.py` added the original landing-page guidance and section groupings; later navigation/layout refinements are preserved in the current database checkpoint. Do not rerun historical installers to overwrite a tuned workspace.
 
 The initial installation hashes every preexisting record in its affected catalogs and verifies preservation after commit. The current application database was privately backed up before installation; the migration archive was excluded. Installed records are also exported in the repository as a metadata checkpoint. See validation/main-workspace* and validation/browserall* for coverage, preservation and UI-check results.
 

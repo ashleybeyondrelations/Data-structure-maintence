@@ -1,4 +1,21 @@
-# Validation
+# Validation evidence catalog
+
+This catalog records checks performed at specific implementation checkpoints. It is not a single fresh regression run, a current deployment manifest, or a complete usability/accessibility assessment. Historical test counts, screenshots and database inventories apply to their recorded code and data; later entries do not imply earlier suites were rerun.
+
+The [project charter](PROJECT_CHARTER.md) defines the acceptance principles, and [DEVELOPMENT.md](DEVELOPMENT.md) is the authoritative current work list. Follow [RESTORE.md](RESTORE.md) for installation; dated evidence below is not a migration replay procedure. The backup currently selected for restore is identified by [the backup manifest](../backups/manifest.json), not by older counts quoted in this file.
+
+## Evidence entry points
+
+| Capability | Recorded evidence | Scope |
+| --- | --- | --- |
+| MAIN refinement and shared regions | [MAIN evidence](../validation/main-refinement/) | Metadata preservation, representative save/reopen, navigation and light/dark/phone checks |
+| Related display columns G27 | [Related-column evidence](../validation/related-columns/) | Explicit aliases, composite keys, missing rows, authorization, sorting/paging and native reads |
+| Mobile pinning and initial generation G28 | [Pinning evidence](../validation/mobile-pinning/), [generation evidence](../validation/mobile-generator/) | Shared geometry plus editable generated SQL metadata and overwrite refusal |
+| Parent recovery and build review U02/U15/U16 | [Recovery evidence](../validation/authoring-recovery/) | Nineteen distinct successful cases across runs, including seven focused tests, plus live browser workflow and cleanup |
+| Java output | [Java feasibility artifacts](../outputs/java-feasibility/), [schema-authoring probe](../outputs/java-schema-authoring-proof/) | Compilation, selected JDBC/Swing and schema comparisons; no near drop-in ERP acceptance established |
+| Recoverable database checkpoint | [Backup manifest](../backups/manifest.json), [restore result](../backups/restore-validation.json) | Exact snapshot identity and independent restore results; excludes migration archive |
+
+No application regression suites were rerun merely to consolidate this catalog. The next hands-on usability pass must identify the source/deployment and database state it actually evaluates.
 
 ## Dark mode (2026-11-05)
 
@@ -33,9 +50,9 @@ The SQL-compatibility eligibility rule described in this earlier checkpoint is s
 
 The reduced Customer/Bill-to repeat also passed entirely through the UI: AZ1795 has six selected columns and AZ1796 has seven, with one synthetic record each. All selected structural column properties, primary keys, character profiles, row formats and table options match the original ERP reference; key metadata and every saved value were independently checked. The 172/314 omitted columns and differences from the migrated app copies are recorded in [the comparison](CUSTOMER_BILLTO_SCHEMA_VALIDATION.md), with evidence in `validation/customer-billto-*`.
 
-The refreshed active-only snapshot `backups/bdk-20261103T060547Z.sql.gz` independently restored in an isolated MySQL 8.4 container: all 994 native tables, 377,866 rows and extended table checksums matched, with zero views and no archive database. See `validation/schema-authoring-restore.log` and `backups/restore-validation.json`.
+The refreshed active-only snapshot `backups/bdk-20261103T060547Z.sql.gz` independently restored in an isolated MySQL 8.4 container: all 994 native tables, 377,866 rows and extended table checksums matched, with zero views and no archive database. See the historical run in `validation/schema-authoring-restore.log`; `backups/restore-validation.json` follows the currently selected snapshot and may describe a later restore.
 
-## Current checkpoint checks
+## Initial checkpoint checks (2 November 2026)
 
 `validation/regression-372.log`: **372 tests passed** in the full default discovery run against the running application and active native database. This includes the durable Chromium Parent/Child and touch regression, server permissions, login/session/temporary binding security, cache invalidation, SQL schema drift, save lifecycles, browser queries, menus, layouts, mobile conversion and designer checks.
 
@@ -70,15 +87,15 @@ Its assertions cover actual scoped child rows, browser-only and no-layout render
 - `outputs/java-feasibility/`: generated bean/Swing sources, source comparison and prior compilation/JDBC evidence. Java probe verification needs a JDK; `work/check_java_billto_probe.sh` retains the original local Java path, which may need adjustment. No live Java writes were used for the feasibility test.
 - `tools/verify_checkpoint_restore.py`: independent MySQL 8.4 restore, every table's row count and extended checksum, database/view/archive exclusion. The temporary container is removed afterward.
 
-The guide is validated by direct interface exercises plus the corresponding functional tests. No test compares prose to UI wording, as requested. Historical reports under outputs retain their original dates/scopes; they are not all fresh execution evidence for this checkpoint.
+The recorded guide workflows were exercised through the interface and corresponding functional tests at their checkpoints. No test compares prose to UI wording, as requested. Subsequent interface changes require relevant workflow checks; historical evidence does not automatically validate the current guide or application.
 
 ## Guide walkthrough evidence
 
-Direct browser exercise on this checkpoint created and saved `AZ1002GUIDE1` using **New container**, **New content frame**, dictionary field selection and inspector properties. The resulting eight-control form created `AZ1791A099` (`guide_note`, VARCHAR, length 80) using **New/Save**. **SQL projection → Apply generated view** reported “Native schema verified; 1 changes applied.” A direct SQL inspection confirmed `guide_note varchar(80)` and a matching dictionary schema.
+The 2 November browser exercise created and saved `AZ1002GUIDE1` using **New container**, **New content frame**, dictionary field selection and inspector properties. The resulting eight-control form created `AZ1791A099` (`guide_note`, VARCHAR, length 80) using **New/Save**. **SQL projection → Apply generated view** reported “Native schema verified; 1 changes applied.” A direct SQL inspection confirmed `guide_note varchar(80)` and a matching dictionary schema.
 
 The same UI then added `AZ1791A099` to the Parent container as control `AZ1791MASTER005200`, saved the design, returned and refreshed the runtime form. A new `GUIDE-20261102` Parent record (ID 148) was saved with “Saved from the user guide UI walkthrough”. Refresh reloaded that same value; SQL independently confirmed the named column value. These clearly named example definitions/data remain in the database backup. Disposable login accounts/sessions/drafts were removed.
 
-The exercise exposed stale catalog/runtime refresh, incomplete legacy field forms, schema dialog wording/plan visibility and cold-load delays. They are documented as pending bugs, with tested workarounds in USER_GUIDE.md. Concurrent test metadata edits correctly rejected the first stale save; the successful walkthrough was repeated after full regression completion. No guide-prose comparison was added to regression testing.
+The exercise exposed stale catalog/runtime refresh, incomplete legacy field forms, schema dialog wording/plan visibility and cold-load delays. These were findings at that checkpoint; their current disposition belongs in DEVELOPMENT.md, with applicable instructions in USER_GUIDE.md. Concurrent test metadata edits correctly rejected the first stale save; the successful walkthrough was repeated after full regression completion. No guide-prose comparison was added to regression testing.
 
 | Guide topic | Functional evidence |
 | --- | --- |
@@ -99,7 +116,7 @@ Post-walkthrough: **30 focused tests passed** after the guide field/layout chang
 
 Final native audit: 991 base tables, 375,788 rows, 836 foreign keys and five CHECK constraints inspected; zero views, historical runtime stores, active incomplete key rows or audit failures. Two preserved historical null logical-key rows remain explicitly reported. Every one of the 991 native schema plans matches (`validation/native-schema-audit.json`).
 
-Independent restore: **passed**. Restored `bdk-20261102T115655Z.sql.gz` into a separate MySQL 8.4 container and compared all 991 table counts and extended checksums: zero mismatches, 375,788 restored rows, zero views and no archive database. The temporary container was removed. See `backups/restore-validation.json` and `validation/restore-check.log`.
+Independent restore: **passed**. Restored `bdk-20261102T115655Z.sql.gz` into a separate MySQL 8.4 container and compared all 991 table counts and extended checksums: zero mismatches, 375,788 restored rows, zero views and no archive database. The temporary container was removed. See the historical `validation/restore-check.log`; the current backup restore manifest may describe a later snapshot.
 
 ## Illustrated guide and Filter & sort update — November 2, 2026
 
@@ -415,7 +432,7 @@ The Design workspace navigation pass was checked with real sign-in at 1440px and
 
 ## MAIN refinement and shared presentation, 2026-11-05
 
-`validation/main-refinement/forms-check.json` verifies all 22 MAIN forms, 623 preserved dictionary bindings and hooks/defaults, resolved unique list bindings, and 111,048 unchanged records outside MAIN. `ui-save-check.json` records disposable class creation, cross-tab editing, save and reopen verification; `cleanup.json` records cleanup. The shared shell pass is presentation-only and preserves authored coordinates. Related-column and mobile-generator gaps remain deferred, as does the documented AA1001 Build interface toolbar-key defect.
+`validation/main-refinement/forms-check.json` verifies all 22 MAIN forms, 623 preserved dictionary bindings and hooks/defaults, resolved unique list bindings, and 111,048 unchanged records outside MAIN. `ui-save-check.json` records disposable class creation, cross-tab editing, save and reopen verification; `cleanup.json` records cleanup. The shared shell pass is presentation-only and preserves authored coordinates. This checkpoint preceded the related-column, mobile-generator and authoring-recovery work recorded below; it did not itself resolve those findings.
 
 The combined focused suite passed 32 tests. Live checks covered MAIN navigation, table browser and table form in light/dark themes and a 390 × 844 viewport; the viewport was reset afterward. A metadata-change notice during concurrent regression execution cleared after the tests completed and the page reloaded. The disposable visual-validation account was removed. Evidence: `shared-regions-check.json` and `screenshots/shared-*.png`. These checks are representative, not an exhaustive review of every legacy screen.
 
@@ -429,9 +446,9 @@ Focused variant/positioning/layout tests passed; existing Node geometry checks p
 
 ## Consolidated checkpoint, 2026-11-05
 
-The active `bdk` snapshot is `backups/bdk-20261105T183557Z.sql.gz` (SHA-256 `fb39f67c265a5b5c2cddbdf5085be476aa8914c68b647ca15ffcf8f7a6bd35f0`). The migration archive is excluded. This snapshot captures MAIN's SQL metadata together with the source and review evidence. The checkpoint restore result is recorded in `backups/restore-validation.json`.
+The snapshot recorded for this checkpoint is `backups/bdk-20261105T183557Z.sql.gz` (SHA-256 `fb39f67c265a5b5c2cddbdf5085be476aa8914c68b647ca15ffcf8f7a6bd35f0`). The migration archive is excluded. Commit `660ad99` paired this SQL snapshot, including MAIN metadata, with application source and review evidence. The snapshot does not represent later edits to the live database. The checkpoint restore result is recorded in `backups/restore-validation.json`.
 
-## Authoring recovery follow-up
+## Authoring recovery and build review
 
 Seven focused tests passed for numeric key aliases/exhaustion, read-only first-call dispatch, stale preview rejection, transactional generation/idempotence, existing-layout append/skip preservation, parent creation/refresh and complete key mapping. Twelve Add Field/foreign-field regression cases passed in the preceding run; a test fixture missing header strings was fixed and its case rerun successfully. See the retained initial log and passing targeted log.
 

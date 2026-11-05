@@ -1,5 +1,7 @@
 # Visual screen container editor
 
+**Feature history and reference.** This records the visual screen editor implementation and later feature notes. Subsequent absolute-position and independent-part work extends the initial whole-field dragging description. GUI and MAIN are intentional alternate authoring paths over shared metadata. See the [user guide](../../docs/USER_GUIDE.md), [current work list](../../docs/DEVELOPMENT.md), and [project charter](../../docs/PROJECT_CHARTER.md). Historical installers are not required restore steps.
+
 Open the third application menu, **Design and administration → Screen containers**. Select a container and choose **Design screen**, or choose **New container**.
 
 Drag an existing frame into Header, the tab strip, or the tab content area. Dropping in either tab area creates a tab. Headers use the container's table; tabs may use another registered table. New content frames also use existing registered tables. Content frames are shared definitions: editing one affects every container that uses it.

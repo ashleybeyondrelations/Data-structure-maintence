@@ -1,5 +1,7 @@
 # Workflo menu launch review
 
+> Dated audit evidence from the menu review. Counts and adapter limitations below describe that run, not a fresh inventory. [DEVELOPMENT J04/J05](DEVELOPMENT.md#java-and-operational-compatibility) owns current disposition; the [charter](PROJECT_CHARTER.md) owns product scope.
+
 The audit covered all 1,373 active Java-source entries across 15 menu classes, including generated panel navigation. Source files and SHA-256 values are recorded in `validation/workflo-menu-audit-applied.json`. No Java was executed.
 
 823 menu entries were updated. Captions, access rules, user destination overrides and unrelated parameters were preserved. A pre-change application backup is available locally at `/home/devuser/backups/20261102-before-workflo-menu-audit`; it excludes the reference and archive databases.

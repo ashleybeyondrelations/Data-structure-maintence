@@ -1,6 +1,6 @@
 # BDK table/field editor and schema/Java comparison
 
-Update: this report is the pre-change audit. The grouped editors, inference flags, native-table declaration and local interface builder described in [Development](DEVELOPMENT.md#table-and-field-schema-authoring) and [User guide](USER_GUIDE.md#add-a-database-field-through-the-interface) have since been implemented. The inventories below remain dated evidence rather than current control counts.
+Update: this report is the pre-change audit. The grouped editors, inference flags, native-table declaration and local interface builder described in [Development](DEVELOPMENT.md#implemented-baseline-and-acceptance-evidence) and [User guide](USER_GUIDE.md#add-a-database-field-through-the-interface) have since been implemented. The inventories below remain dated evidence rather than current control counts.
 
 
 This is a read-only review of the current app metadata for AZ1001 (Table) and AZ1002 (Field), all 37 configured containers (including MASTER/CREATE/administration/Java variants and utility forms), Java's generated edit screens, all available Java source files, and the schema compiler. No application data, screen layouts or Java sources were changed.

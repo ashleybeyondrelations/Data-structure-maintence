@@ -1,6 +1,8 @@
 # Design workspace: original request and review brief
 
-This preserves the requested outcome separately from the implementation report. Use it to compare the app with the request and refine the prompt. The implementation and audit are described in [MAIN_WORKSPACE.md](MAIN_WORKSPACE.md).
+**Historical request and review record.** This preserves the original wording and the interpretation used for the first MAIN pass. It is not the current backlog or a statement that every proposal below remains unfinished. The [project charter](PROJECT_CHARTER.md) now governs scope and design standards; [DEVELOPMENT.md](DEVELOPMENT.md) holds the current work list; [MAIN_WORKSPACE.md](MAIN_WORKSPACE.md) describes the implemented workspace.
+
+The later scope clarification explicitly retains multiple authoring paths. MAIN serves Workflo-familiar maintainers and data-savvy designers, while GUI/Details remains a separate path to improve. Supporting older paths is intentional, so their presence alone is not a defect against the original “new screens throughout” wording. The immediate milestone is BDK replacement with near drop-in Java output as a target; current emission remains feasibility-level. New-table creation is implemented, bounded widening exists, and physical field renames/integer-to-decimal conversion remain capability work. Future release packaging and tracked-issue integration are outside this milestone.
 
 ## User requests, in order
 
@@ -18,7 +20,7 @@ This preserves the requested outcome separately from the implementation report. 
 
 The quotations retain the original wording, including transcription and spelling ambiguities. The checklist below is an interpretation for review, not a replacement for those requests.
 
-## Intended outcome
+## Original intended outcome
 
 Create a coherent, data-defined authoring area for the complete lifecycle from dictionary/table fields to working screens, browser and lookup views, and the buttons and calls that support them. The primary goal is interface and user-experience evaluation, using the existing framework rather than a substantial new custom editor implementation.
 
@@ -56,7 +58,7 @@ Create a coherent, data-defined authoring area for the complete lifecycle from d
 - Keep the form-based editing option available so users can choose their preferred approach.
 - Distinguish Java-only properties without making the interface busy or requiring a new renderer feature. Color and hover text were suggestions; the request did not mandate a particular color.
 
-## Implementation choices to evaluate
+## Initial implementation choices recorded for evaluation
 
 These were implementation decisions, not names or exact layouts prescribed by the user:
 
@@ -71,10 +73,10 @@ These were implementation decisions, not names or exact layouts prescribed by th
 - The MAIN landing page has an **A place to start** guide and five catalog sections: Tables and fields; Browsers and lookups; Screens; Toolbars and calls; and Production browsers. These are menu-page sections, not additional sidebar groups.
 - Field help and Dark mode are together under the sidebar's **Preferences** disclosure. The sidebar highlights the current top-level section; the header shows the originating section while browsing records and the duplicate record-card title is hidden in run mode.
 - The landing-page description, steps, links and section membership are stored in existing menu parameters. The shared menu renderer displays only links to available page items; search retains the existing cross-menu behavior.
-- These are current design choices to review, not requirements that the exact grouping, copy, disclosure or layout remain unchanged.
+- These were design choices at the initial review, not requirements that the exact grouping, copy, disclosure or layout remain unchanged.
 - Java-only classification is conservative: confirmed cases are marked; an unmarked property is not proof that both runtimes implement it.
 
-## Review questions
+## Original review questions
 
 1. Can a user complete table/field creation, schema update, browser/lookup design, screen design and button/call wiring without relying on the older maintenance screens?
 2. Are any required properties missing, including properties consumed by browserAll or the Java generators/screens?
@@ -106,7 +108,7 @@ The first implementation was committed as **4719086**. It reports 22 validated f
 - [Phone workspace capture](../validation/workspace-ux-390.png)
 - [Workspace navigation checks](../validation/workspace-ux-tests.log)
 
-This document records the request for review. It does not authorize further screen, metadata, schema or Java changes based on review findings; those changes should follow the next agreed refinement.
+The original request and questions remain evidence for comparison. Later agreed scope and implementation statuses are maintained in the charter and current work list rather than inferred from these historical questions.
 
 ## Review refinements agreed on 5 November 2026
 
@@ -118,10 +120,10 @@ This document records the request for review. It does not authorize further scre
 - Scope related-table columns for browsers/lookups and mobile pinned-field stacking (label above, description below).
 - Improve first-generation mobile layouts as editable metadata. Existing mobile screens already retain their manual edits and are selected at runtime; generation refuses an existing alternate. Do not add speculative replacement/merge behavior.
 
-The completed [design review and proposed groupings](UX_REVIEW_2026-11-05.md) records the findings, priorities, shared-code boundaries, screenshots and validation limits. It is a proposal; the reviewed screens have not been rearranged by this pass.
+The [design review and proposed groupings](UX_REVIEW_2026-11-05.md) preserves the findings, priorities, shared-code boundaries, screenshots and validation limits from that review. MAIN regrouping, shared regions, related columns and mobile refinements were implemented afterward; use the current work list for their status.
 
 ## Task-effort follow-up and scope boundary
 
-The user asked for guidance that challenges unnecessary choices and detours, using a single module/table selector as the example. Record these as future usability targets, not new controls to build in the next pass. Assess each against the planned design changes and state which problems should be addressed, partly improved or remain active. Metadata-only improvements to MAIN may be folded into the proposed next pass. Small enhancements to existing custom dialogs may be considered separately; specifically, Add Field could offer creation of a missing parent field while retaining the unfinished child. This is not blanket authorization for new custom controls or immediate implementation.
+The follow-up asked for guidance that challenges unnecessary choices and detours, using a single module/table selector as the example. At that time, new controls were future targets and improvements to existing custom dialogs required their own scope. Add Field parent recovery, consistent Build interface review and the numeric toolbar-key fix were subsequently authorized and implemented. Combined reference selection remains a separate future target. This historical review does not turn the remaining ideas into automatic implementation instructions.
 
 The [numbered findings and scope comparison](USABILITY_TARGETS_2026-11-05.md) preserve this distinction, the provenance of the user-raised combined selector, the targeted live walkthrough, and an independently discovered Build interface defect.

@@ -1,0 +1,55 @@
+{
+  "observedUTC": "2026-11-05T22:16:36.709362+00:00",
+  "repository": "/home/devuser/Data-structure-maintence",
+  "liveDirectory": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype",
+  "source": {
+    "commit": "6d960d42b9e7e71c3cc9dd0cf699f1f93d79db11",
+    "runtimeSourceDirty": false,
+    "changedRuntimePaths": []
+  },
+  "onDiskRuntime": {
+    "scope": "server/start/start_mysql/requirements; Python in erp and backend_methods; allowlisted definition JSON; web assets",
+    "excluded": "tests, docs, migration/installer/audit tools, generated outputs, caches, dependencies, private configs and runtime data",
+    "repositoryFiles": 122,
+    "liveFiles": 122,
+    "repositoryTreeSHA256": "04f355c0c3e145b793e44737f833502a517befe1e013edfb5ae71d8090b26271",
+    "liveTreeSHA256": "04f355c0c3e145b793e44737f833502a517befe1e013edfb5ae71d8090b26271",
+    "different": [],
+    "missingFromLive": [],
+    "extraInLive": [],
+    "repositoryReadErrors": {},
+    "liveReadErrors": {},
+    "matches": true
+  },
+  "process": {
+    "port": 8766,
+    "listeners": [
+      {
+        "pid": 241699,
+        "executable": "/usr/bin/python3.14",
+        "startedUTC": "2026-11-05T20:38:51.060000+00:00",
+        "serverScriptMatchesLive": true,
+        "serverScript": "/home/devuser/Documents/Codex/2026-10-30/erp-web-migration/outputs/prototype/server.py",
+        "pythonOrDefinitionFilesModifiedAfterStart": [],
+        "staticFilesModifiedAfterStart": [
+          "web/add_field.js",
+          "web/index.html"
+        ]
+      }
+    ],
+    "loadedSourceRevision": null,
+    "loadedRevisionVerification": "Unverified: current process has no startup source-digest attestation. Disk parity does not prove which Python modules are already loaded.",
+    "listening": true
+  },
+  "backup": {
+    "createdUTC": "20261105T183557Z",
+    "database": "bdk",
+    "archiveIncluded": false,
+    "file": "bdk-20261105T183557Z.sql.gz",
+    "bytes": 62214521,
+    "sha256": "fb39f67c265a5b5c2cddbdf5085be476aa8914c68b647ca15ffcf8f7a6bd35f0",
+    "snapshotPresent": true,
+    "snapshotChecksumMatches": true,
+    "currentDatabaseComparison": "Not performed. This identifies a historical backup, not the live database contents or metadata revision."
+  }
+}

@@ -1,13 +1,15 @@
 # Desktop and mobile frames
 
-Each AZ1039 container can now have an alternate frame and a mobile flag. These use previously empty slots, registered in AZ1002 and exposed in the existing `azJavaFrame` SQL view:
+**Feature history and reference.** This feature reference combines the original alternate-frame design with the 5 November generator checkpoint. Current status and acceptance criteria belong in the project work list; validation counts remain scoped to their recorded runs. See the [user guide](../../docs/USER_GUIDE.md), [current work list](../../docs/DEVELOPMENT.md), and [project charter](../../docs/PROJECT_CHARTER.md). Historical installers are not required restore steps.
+
+AZ1039 containers support an alternate frame and a mobile flag. These registered AZ1002 fields are stored in the native `azJavaFrame` SQL table:
 
 | Dictionary field | SQL name | Meaning |
 | --- | --- | --- |
 | AZ1039A038 | alternateFrameId | Alternate container suffix, referencing the same table's AZ1039 record through its existing composite key |
 | AZ1039N038 | isMobile | Boolean: this is a mobile layout |
 
-Existing SQL table names, slots and views remain available. `install_frame_variants.py` adds ordinary management controls to AZ1039MASTER and preserves existing edits on rerun. No new storage tables were introduced.
+The original installer added ordinary management controls to AZ1039MASTER while preserving existing edits. Restored checkpoints already contain the definitions; do not rerun historical installers as an implicit upgrade. The active database uses native tables, not the earlier view-backed storage.
 
 Open **Design and administration → Screen containers**, select a desktop container, then choose **Create mobile version…**. Supply a new frame ID and a 320–480 px canvas width. Save any pending desktop edits first. The utility immediately creates the mobile frame, links both versions and opens the new layout for review. Existing alternates are never overwritten.
 
@@ -34,4 +36,4 @@ Generation now writes integer absolute coordinates and nearest integer Java row/
 
 The existing refusal to overwrite an alternate remains intact. Only new mobile generation uses these rules; existing mobile records and desktop layouts are not regenerated. Generation copies bindings/defaults/hooks and changes the desktop only to add its alternate link.
 
-Current validation: `validation/mobile-generator/` contains focused regression results, a disposable native-SQL generate/save/reload/no-op/edit/refuse-regeneration check, comparisons of representative MAIN content, and a 390-pixel browser screenshot of the emitted metadata using the shared renderer. `tools/check_mobile_generation_roundtrip.py` repeats the SQL check and removes its reserved fixture records. Older `work/check_mobile_frames.py` references retired migration storage and is historical, not the current validation command.
+Validation recorded on 5 November 2026: `validation/mobile-generator/` contains focused regression results, a disposable native-SQL generate/save/reload/no-op/edit/refuse-regeneration check, comparisons of representative MAIN content, and a 390-pixel browser screenshot of the emitted metadata using the shared renderer. `tools/check_mobile_generation_roundtrip.py` repeats the SQL check and removes its reserved fixture records. Older `work/check_mobile_frames.py` references retired migration storage and is historical, not the current validation command.

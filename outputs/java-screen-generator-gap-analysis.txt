@@ -1,3 +1,7 @@
+HISTORICAL REPORT — source/data observations, not the current work list.
+Current scope: docs/PROJECT_CHARTER.md. Current status/acceptance: docs/DEVELOPMENT.md.
+See outputs/README.md before interpreting the original labels below.
+
 Java screen generator gap analysis
 ==================================
 

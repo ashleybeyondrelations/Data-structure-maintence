@@ -1,5 +1,7 @@
 # Zoom, alignment, and nested panel objects
 
+**Feature history and reference.** This records the original zoom and panel implementation. Subsequent whole-pixel absolute positioning, Shift+wheel zoom and independent label/description dragging extend the original grid/together-movement descriptions. See the [user guide](../../docs/USER_GUIDE.md), [current work list](../../docs/DEVELOPMENT.md), and [project charter](../../docs/PROJECT_CHARTER.md). Historical installers are not required restore steps.
+
 The screen container designer has **zoom out/in, a percentage selector, and Fit screen**. Ctrl/Cmd + plus/minus zooms, Ctrl/Cmd + 0 restores 100%, and Ctrl/Cmd + Alt + 0 fits the screen. Ctrl + mouse wheel zooms around the pointer. The canvas uses the remaining viewport height so its controls, library, and inspector remain usable on smaller displays. Zoom is view state only; positions, drag deltas, and grid snapping remain logical 8 × 19 coordinates.
 
 **Align nearby** previews column/row alignment within the current panel group. Select a field to use it as the anchor, or select a panel to align its descendant controls within their own panel boundaries. Tolerance is measured in logical pixels at 100%, regardless of zoom. Labels and descriptions move with inputs; the entire operation can be undone.

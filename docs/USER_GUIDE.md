@@ -1,10 +1,22 @@
 # User guide
 
-This guide describes the local checkpoint at http://127.0.0.1:8766. Use a Studio-authorized account for design and schema work. Only available actions are implemented; a disabled Java routine is not a working web operation. See VALIDATION.md for the checks behind the instructions and DEVELOPMENT.md for limitations.
+This guide describes supported workflows in the application at http://127.0.0.1:8766. Use a Studio-authorized account for design and schema work. Read the [project charter](PROJECT_CHARTER.md) for the agreed product scope, the [current work list](DEVELOPMENT.md) for capability gaps, and [validation evidence](VALIDATION.md) for the checks behind these instructions. Screenshots and the video retain their original tested examples; differences from current controls are called out where relevant. An enabled action does not imply that every Java routine behind the original ERP workflow has been ported.
 
 Jump to: [Navigation](#find-your-way-around) · [Records](#browse-and-edit-records) · [Filter & sort](#filter-and-sort-your-browser-view) · [Create screens](#create-a-screen-and-attach-fields) · [Database fields](#add-a-database-field-through-the-interface) · [Tabs and mobile](#tabs-child-lists-and-mobile-layouts) · [Menus](#menus-and-other-tools)
 
 ![Login inputs and the Log in action highlighted](images/01-login.png)
+
+## Choose an authoring path
+
+The paths edit shared metadata and are intentional alternatives:
+
+- **Applications → Design workspace (MAIN)** provides grouped record forms and related lists for tables, fields, screens, browsers, lookups, tools and calls. It serves experienced Workflo maintainers and data-savvy designers; the current scope is replacing BDK authoring.
+- **GUI editor** provides visual placement and manipulation. Its **Details editor** (`AZ1033WEBMET`) is the accompanying property editor, distinct from MAIN's record forms. The GUI path is still incomplete for some advanced authoring; use the metadata forms for properties it does not expose.
+- **BDK menus** and existing administration editors remain available for familiar or specialized maintenance. They are not scheduled for removal merely because MAIN exists.
+
+Choose the path that suits the task. A saved definition can be used by the other paths and by every screen or browser that references it. Design saves make changes available after definition refresh; they are not isolated previews. Database changes still require **Update schema**. Java output currently remains a feasibility implementation; near drop-in replacement generation is the milestone target, not an established capability.
+
+Phone layouts support record use and simple design edits. Use desktop for complex visual authoring.
 
 ## Find your way around
 
@@ -12,7 +24,7 @@ Sign in with your existing User ID and password. Login uses the normal screen re
 
 On opening the app, a loading splash checks your session before showing sign-in. If you are still signed in, it opens your workspace directly. The server prepares permission-specific menus and common screen definitions in the background when it starts. Logging in immediately after a restart can still require a wait while that work finishes; less frequently used forms may build on first opening. After **Log in**, the splash remains until your workspace is ready. A loading failure offers **Try again**. If it says **You’re signed in**, retry opens the workspace without re-entering credentials. Invalid credentials return to the sign-in screen with an error.
 
-**Applications** opens the menu root. The application shortcuts include **BDK menus**, **Workflo**, and **Design and administration**. Menu cards open another menu or a record browser. Browser cards retain the list/hamburger icon even when unavailable; grey disabled cards show their reason. Use breadcrumbs or **Parent menu** to go up, and the menu search to find tasks.
+**Applications** opens the menu root. The application shortcuts include **Design workspace**, **BDK menus**, **Workflo**, and **Design and administration**. Menu cards open another menu or a record browser. Browser cards retain the list/hamburger icon even when unavailable; grey disabled cards show their reason. Use breadcrumbs or **Parent menu** to go up, and the menu search to find tasks.
 
 **Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Editor** opens the **GUI editor** for the current container. Its **Details editor** button switches to the standard metadata-defined property editor (`AZ1033WEBMET`); **GUI editor** switches back. Save changes before switching views. Older screenshots show the former **Edit container** and **Edit layout** labels.
 
@@ -20,7 +32,7 @@ On opening the app, a loading splash checks your session before showing sign-in.
 
 ![Studio mode, screen search and application menus highlighted](images/02-navigation.png)
 
-After creating a new container, reload the page and turn Studio mode on again before searching for it. The current catalog does not refresh automatically after designer Save. Initial catalog/frame loads can be slow when metadata caches are cold; wait for the requested title and controls before entering data.
+If a newly created container is missing from Find a screen, reload the page before searching again. Initial catalog/frame loads can take longer when metadata caches are cold; wait for the requested title and controls before entering data. Catalog refresh and timing findings are tracked in the [current work list](DEVELOPMENT.md), rather than treated as permanent application behavior.
 
 ## Browse and edit records
 
@@ -44,7 +56,7 @@ To delete, select records using row checkboxes (or the page checkbox), open **St
 ![Reviewing two selected records before deletion](images/browser-delete-review.png)
 
 
-If Save says the record or metadata changed, reopen/reload before retrying. Do not overwrite another user's changes. Unported Java hooks, invalid references or schema drift can block Save with a reason. Delete is not available for every table.
+If Save says the record or metadata changed, reopen/reload before retrying. Do not overwrite another user's changes. A missing Java/backend save-hook implementation produces a dismissible note after a successful Save; implemented validation failures, permission checks, SQL constraints and schema/version conflicts still apply. Delete is not available for every table.
 
 ## Filter and sort your browser view
 
@@ -126,11 +138,13 @@ The saved example is selected here. **Save design** becomes available after a de
 
 ## Add a database field through the interface
 
-Use **BDK menus → Tables** and **Fields** with Studio access. Their normal editors now expose schema inputs directly; the older Guide field maintenance screen is no longer required. The forms use ordinary screen metadata, the standard renderer and the standard writer.
+Use **Applications → Design workspace → Tables and fields** or the established **BDK menus → Tables / Fields** with Studio access. Both maintain the shared dictionary through ordinary screen metadata, the standard renderer and the standard writer. The older Guide field maintenance screen is no longer required.
 
-The header contains the required record identity. **Definition** contains the schema inputs. **Behavior** (or **Relationships & behavior**) contains nonvisual behavior, **Appearance** contains presentation defaults, and **Legacy** retains the remaining compatibility properties. Enable **Field help** in the sidebar to read explanations by hover or keyboard focus.
+The header contains required identity and, on Table forms, the main definition properties. The field list is first: **Fields** in MAIN, **Columns** in the established Table editors. Field editors group definition, relationships, appearance, behavior and Java/legacy settings; exact tab captions vary by authoring path. Enable **Field help** in the sidebar to read explanations by hover or keyboard focus.
 
 ### Create a native table and its fields
+
+The guided route is **Save Table → Setup keys → Add Field → Update schema → Build interface**. Setup keys supplies the standard key, description and notes definitions; Add Field assigns ordinary field IDs and defaults. The numbered example below also documents the full field-record route for explicit control of those properties. Both paths use the same dictionary.
 
 The [narrated UI walkthrough](videos/create-native-table.mp4) creates the retained **AZ1794 · Studio stock demo**, generates its browser/editor and saves two records. [Transcript](videos/create-native-table-transcript.md) and [captions](videos/create-native-table.vtt) are included. Use a different unused table ID and SQL name to repeat it.
 
@@ -145,7 +159,7 @@ The [narrated UI walkthrough](videos/create-native-table.mp4) creates the retain
 
 ![Generated stock browser with two saved records](images/schema-generated-records.png)
 
-The recorded walkthrough predates the optional rebuild dialog and still shows the older automatic menu entry. Current Build interface does not add menu entries.
+The recorded walkthrough predates the current Build interface review and still shows the older automatic menu entry. Current Build interface always presents its targets/options first and does not add menu entries.
 
 For a child table with a complete AZ1002 parent-key relationship, Build interface also creates a normal lookup definition and adds a scoped child tab to the parent editor when it exists. If the parent editor is not built yet, build it and then rebuild the child to attach the tab. Existing child tabs are preserved.
 
@@ -161,7 +175,7 @@ Choose **Review keys**, inspect the proposed fields, then **Create fields**. Can
 
 This saves AZ1002 field metadata and the new table’s key count/length. Use **Update schema** afterward to apply the native SQL columns/key, then **Build interface** to include the fields in the generated browser/editor. Notes is stored directly in its native TEXT column. Build interface does not automatically add MD01 Notes to screens; add it manually in the GUI editor when wanted. MD01 is marked non-Java; the broader Java ERP exclusion for all `MD*` fields is tracked as gap G25 and has not been converted in Java source.
 
-To add a field to an existing registered table, create and save its dictionary field, select the table and run **Update schema**, then add the control using the GUI editor's **Fields** palette or run **Build interface** to append missing controls. Safe non-key widening and default-only changes are supported. Renames, narrowing, key/constraint changes, existing-table character-set changes, arbitrary foreign keys and required-column backfills require an explicit migration. Related-table fields still need valid read-chain metadata.
+To add a field to an existing registered table, create and save its dictionary field, select the table and run **Update schema**, then add the control using the GUI editor's **Fields** palette or run **Build interface** to append missing controls. Supported widening is bounded: same-family character/binary length increases, decimal expansions that retain the existing integral digits and scale, and supported moves to larger TEXT types. These changes must pass the non-key/index/reference and remaining-column-semantics guards; eligible default changes can also be applied. Physical SQL column renames and integer-to-decimal conversions are milestone work, not currently supported by this automatic path. Narrowing, key/constraint changes, existing-table character-set changes, arbitrary foreign keys and required-column backfills need explicit migration handling. Related-table fields still need valid read-chain metadata. The [schema implementation](../outputs/prototype/erp/schema_maintenance.py) and [focused tests](../outputs/prototype/test_schema_maintenance.py) define the current widening subset; the [work list](DEVELOPMENT.md) tracks its expansion.
 
 Java DbFixFields uses the same effective widths and numeric precision rule, including CT/TEXT. The web SQL name omits Java's `ap` prefix. The included Java output is an isolated feasibility probe, not a replacement for the production BrBean/BrFrame generator. See [validation](VALIDATION.md) for the measured comparison.
 
@@ -169,7 +183,9 @@ Java DbFixFields uses the same effective widths and numeric precision rule, incl
 
 In the GUI editor, select a tab to see its child lists and **Add child list** from a registered lookup. Select a list to edit title, lookup, visibility and geometry. Its inspector shows the parent relationship and child editor; it can open the shared lookup column editor or the child container and return. New child bindings require a complete unambiguous parent relationship. Dragging/resizing list objects and their containing panels supports Undo.
 
-The running form offers **Automatic / Desktop / Mobile**. Automatic chooses a layout on launch; resizing an already open form does not automatically replace it. Mode switches preserve the record key and reject unsaved changes. If no mobile alternate exists, authorized designers can generate one. In the container editor, **Create mobile version** creates and links a separate initial layout, stacking horizontal groups vertically. Review the result; existing alternates are not overwritten.
+The running form offers **Automatic / Desktop / Mobile**. Automatic chooses a layout on launch; resizing an already open form does not automatically replace it. Mode switches preserve the record key and reject unsaved changes. If no mobile alternate exists, the desktop fallback offers generation to authorized designers. **Create mobile version** creates and links a separate, editable initial layout. It retains source groups and reading order, stacks wider controls, and can pair short controls when they fit. Existing alternates are reused and are not overwritten by generation.
+
+On mobile, pinned fields render their label above the input and related description below it. Unpinned parts retain their authored positions. This runtime rule does not rewrite saved desktop coordinates. Review a new mobile layout in its normal editors and save refinements on that separate mobile record.
 
 ## Menus and other tools
 
@@ -274,7 +290,7 @@ The Field editor header shows **Inferred SQL type**, a read-only temporary value
 
 Lookup quick search ignores case in both record-backed and native tables, while treating `%` and `_` as literal characters. Record-key identity and production filters are unchanged.
 
-Table edit forms keep the Definition properties in the header above the tabs. **Columns** is the first/default tab, showing the table’s field records. Behavior, Appearance, Legacy and related tabs remain available. Add Field and Setup keys require a saved SQL name and clean record; they start a fresh call context so an expired context from an earlier visit or server restart does not block opening their dialogs.
+Table edit forms keep the main definition properties in the header above the tabs. The first/default tab shows the table’s field records: **Fields** in MAIN and **Columns** in the established editors. Additional properties and related records remain grouped in the tabs for that authoring path. Add Field and Setup keys require a saved SQL name and clean record; they start a fresh call context so an expired context from an earlier visit or server restart does not block opening their dialogs.
 
 The Table editor stays open after **Save**. Set the SQL name, save, then use **Setup keys** or **Add Field** directly. The frame setting is **Is Close on Save** (AZ1039 N003); it is disabled for the Table edit variants. Other frames retain their own setting.
 
@@ -283,11 +299,11 @@ The Table editor stays open after **Save**. Set the SQL name, save, then use **S
 
 In **Add Field**, use **Choose related table…** instead of selecting a type. The field inherits the selected table’s final C-key type, SQL declaration, length and precision. Supply a description; the usual A/N allocation and Java flag apply.
 
-For a child/composite-key table, select just the existing field linked to its **immediate parent table**. For example, add a Customer reference first, then select it when adding Bill-to. For a deeper chain such as Module → Table → Field, select the Table reference; its saved Module reference is inferred automatically. The dialog shows the resulting key chain. Fields qualify by the tables they reference, rather than by matching SQL types. Save remains disabled until a complete parent chain is selected. Cancel to add or repair a missing parent field first. The complete inferred chain is saved in the existing metadata, supporting up to four preceding segments.
+For a child/composite-key table, select just the existing field linked to its **immediate parent table**. For example, add a Customer reference first, then select it when adding Bill-to. For a deeper chain such as Module → Table → Field, select the Table reference; its saved Module reference is inferred automatically. The dialog shows the resulting key chain. Fields qualify by the tables they reference, rather than by matching SQL types. Save remains disabled until a complete parent chain is selected. Use **Add parent field…** to create a missing parent while retaining the child draft, or **Refresh parent fields** after repairing one elsewhere. The complete inferred chain is saved in the existing metadata, supporting up to four preceding segments.
 
 Saving writes AZ1002 Related Module, Related Table ID, Lookup ID MASTER, the preceding Key Segment fields and the complete-record rule. These are Java-style application references, not automatically added SQL FOREIGN KEY constraints. Use Update schema to add the native column, then add it to a screen or Build interface. Its lookup and related-browser paths use the complete mapping. Choosing a type instead switches back to an ordinary field.
 
-Field editing includes a **Foreign key** tab, immediately after Definition, in the standard Field editors. Set the related module/table and lookup there. Key Segments 1–4 identify existing fields on the **local table** that supply the foreign table's preceding key parts; they are not literal key values. For example, a Browser's Index lookup uses its module and table to show only indexes for that table. Set every parent value before opening a composite lookup. Searching and paging retain these restrictions, and selecting a record changes only the final foreign-key field.
+Field editing includes relationship properties in MAIN and a **Foreign key** tab in the established Field editors. Set the related module/table and lookup in that group. Key Segments 1–4 identify existing fields on the **local table** that supply the foreign table's preceding key parts; they are not literal key values. For example, a Browser's Index lookup uses its module and table to show only indexes for that table. Set every parent value before opening a composite lookup. Searching and paging retain these restrictions, and selecting a record changes only the final foreign-key field.
 
 To add the first column to a browser, save/open the Browser record, choose its Columns tab, then choose **Add column** in the Columns lookup header. No existing column needs to be selected. The Column editor receives the browser's module, table and browser ID; these parent fields remain fixed. Enter the new column's ID, description and field binding, then Save. On returning, Columns reloads and shows records matching that parent and your current search. The same Create record control is available above a screen field's lookup results, including empty results, when creation is permitted. Cancelling a new editor inserts nothing.
 

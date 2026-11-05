@@ -1,5 +1,7 @@
 # App frame links and login
 
+**Feature history and reference.** This records the initial two-control login adapter and utility-surface linking. Login subsequently moved to the restricted shared renderer and temporary-object binding model. The targets and installation steps below are historical, not current sign-in configuration instructions. See the [user guide](../../docs/USER_GUIDE.md), [current work list](../../docs/DEVELOPMENT.md), and [project charter](../../docs/PROJECT_CHARTER.md). Historical installers are not required restore steps.
+
 The public sign-in adapter reads **HR7020LOGINS** (AZ1039), its current header panel **HR7020TABSEC** (AZ1033/AZ1333), and its LOGIN action (AZ1339). Use the existing Screen containers browser and visual editor to change those records, then refresh the app. Titles, User ID/Password labels, coordinates, widths, font sizes/styles and the Submit caption follow the records.
 
 The adapter recognizes the existing HR7020C000 user identifier and transient AZ1030A002 password bindings. Authentication still uses the existing server login service. Site/location/group and remember-me processing are not implemented by this presentation change. Password masking and required credentials are enforced independently of the layout. `/api/login-screen` exposes only the presentation of these two recognized controls and the login action. It never returns business records, defaults, lookups, hooks or Java source.

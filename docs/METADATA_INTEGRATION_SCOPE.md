@@ -1,5 +1,7 @@
 # Focused metadata integration scope
 
+> This is a scoped design analysis and alternative-storage proposal. The [project charter](PROJECT_CHARTER.md) owns current goals; [DEVELOPMENT M06](DEVELOPMENT.md#milestone-work) owns implementation status. These alternatives are not competing authoritative storage systems or an instruction to implement all of them.
+
 Recorded November 3, 2026. **Planning only: no application, schema, data or Java changes are authorized by this document.** Candidate table/field names below are proposals; no dictionary IDs or field slots are reserved.
 
 ## Intent and boundary
