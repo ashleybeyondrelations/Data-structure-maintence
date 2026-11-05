@@ -11,7 +11,11 @@ def column(row,spec=None):
 
 def sql_type(row,spec=None):
  c=column(row,spec)
- return c['sqlType'] if c else record_type(row)
+ if c:return c['sqlType']
+ # Add Field works before the owning table has SQL storage. Its saved field
+ # attributes (notably UNSIGNED) already participate in the schema compiler.
+ state=ds.data();attributes=state['attributes'].get(row['key_text'].strip(),{}) if state else {}
+ return record_type(row,attributes)
 
 def compatible(local,remote,local_spec=None,remote_spec=None,families=None):
  # Match the effective SQL declaration, including digit count/scale and unsigned.

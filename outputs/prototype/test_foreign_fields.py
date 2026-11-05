@@ -26,6 +26,18 @@ class ForeignFieldTests(unittest.TestCase):
  def create(self,description,target,segments):
   d=foreign.describe(ROOT,target)
   return add.create(ROOT,description,None,None,None,target,segments,d['token'])['field']
+ def test_00_work_order_parent_is_available_before_sql_table_exists(self):
+  self.assertIsNone(ds.definition(ROOT))
+  parent=self.create('Work Order','MF4050',[])
+  row=m.records('AZ1002',keys=[ROOT+parent['id']])[0]
+  self.assertEqual(foreign.sql_type(row),'bigint unsigned')
+  child=foreign.describe(ROOT,'MF4051')
+  self.assertIn(parent['id'],[o['id'] for o in child['prefixes'][0]['options']])
+  with self.assertRaises(ValueError):self.create('Incomplete Work Order Stop','MF4051',[])
+  stop=self.create('Work Order Stop','MF4051',[parent['id']])
+  saved=m.records('AZ1002',keys=[ROOT+stop['id']])[0]
+  self.assertEqual([v.strip() for v in saved['strings'][17:19]],['MF','4051'])
+  self.assertEqual(saved['strings'][20].strip(),parent['id']);self.assertEqual(stop['sqlType'],'bigint')
  def test_complete_reference_authoring_and_generated_runtime(self):
   child=foreign.describe(ROOT,'AR2011');self.assertEqual(child['key'],'C001');self.assertEqual(len(child['prefixes']),1);self.assertEqual(child['prefixes'][0]['options'],[])
   count=len(m.records('AZ1002',prefix=ROOT))
@@ -57,12 +69,24 @@ class ForeignFieldTests(unittest.TestCase):
   record=native.get(ROOT,saved['key'],USER);self.assertIsNone(record['native'][numeric['sqlName']]);self.assertTrue(ds.plan(ROOT)['matches'])
 
 class ForeignCompatibilityTests(unittest.TestCase):
+ def test_metadata_only_type_keeps_unsigned_and_rejects_signed_mismatch(self):
+  from erp.interpretation import field_record
+  from unittest.mock import patch
+  local=field_record(ROOT,'A010','workOrder','Work Order',8,'BIGINT',flag=False)
+  remote=field_record('MF4051','C000','workOrderId','Work Order',8,'BIGINT',flag=False)
+  spec={'columns':[{'code':'C000','sqlType':'bigint unsigned'}]}
+  with patch.object(ds,'data',return_value={'attributes':{local['key_text']:{'unsigned':True}}}):
+   self.assertTrue(foreign.compatible(local,remote,remote_spec=spec))
+  with patch.object(ds,'data',return_value={'attributes':{local['key_text']:{'unsigned':False}}}):
+   self.assertFalse(foreign.compatible(local,remote,remote_spec=spec))
  def test_mapping_preserves_java_data_family_and_sql_width(self):
   from erp.interpretation import field_record
   a=field_record(ROOT,'A010','module','Module',2,'VARCHAR',flag=False);b=field_record('AZ1001','C000','moduleId','Module ID',2,'VARCHAR',flag=False)
   a['strings'][2]=b['strings'][2]='C1';families={'C1':(True,False),'I0':(False,True)}
-  self.assertTrue(foreign.compatible(a,b,families=families));a['strings'][2]='I0';self.assertFalse(foreign.compatible(a,b,families=families))
-  a['strings'][2]='C1';a['numbers'][2]='3';self.assertFalse(foreign.compatible(a,b,families=families))
+  from unittest.mock import patch
+  with patch.object(ds,'data',return_value={'attributes':{}}):
+   self.assertTrue(foreign.compatible(a,b,families=families));a['strings'][2]='I0';self.assertFalse(foreign.compatible(a,b,families=families))
+   a['strings'][2]='C1';a['numbers'][2]='3';self.assertFalse(foreign.compatible(a,b,families=families))
  def test_archived_targets_are_not_authorable(self):
   from unittest.mock import patch
   with patch('erp.migration_policy.archived_note_log_tables',return_value={'AR2011'}),self.assertRaisesRegex(ValueError,'archived'):foreign.describe(ROOT,'AR2011')

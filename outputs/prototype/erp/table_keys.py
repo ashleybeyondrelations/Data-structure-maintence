@@ -4,8 +4,8 @@ from . import metadata as m,native,dictionary_schema as ds,schema_defaults
 from .db import connect,query
 from .interpretation import field_record
 
-def record_type(record):
- return ds.sql_type({'fieldKey':record['key_text'],'fieldTypeId':record['strings'][2].strip(),'sQLDataType':record['strings'][16].strip(),'maximumLength':int(float(record['numbers'][2] or 0)),'dataPrecision':int(float(record['numbers'][5] or 0))},{})
+def record_type(record,attributes=None):
+ return ds.sql_type({'fieldKey':record['key_text'],'fieldTypeId':record['strings'][2].strip(),'sQLDataType':record['strings'][16].strip(),'maximumLength':int(float(record['numbers'][2] or 0)),'dataPrecision':int(float(record['numbers'][5] or 0))},attributes or {})
 
 def header(table,tool='Setup keys'):
  if not re.fullmatch('[A-Z0-9]{2}[0-9]{4}',table):raise ValueError('Select a saved table.')

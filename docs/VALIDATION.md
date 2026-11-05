@@ -1,5 +1,9 @@
 # Validation
 
+## Metadata-only Work Order parent selection (2026-11-05)
+
+`validation/work-order-parent-tests.log` passes five foreign-field tests, including real creation of Work Order and Work Order Stop references before the disposable owning SQL table exists. The parent preserves its UNSIGNED attribute, appears among the child key's options, and is stored in AZ1002's preceding key-segment slot. Missing mappings and genuine signed/unsigned mismatches remain rejected. The existing end-to-end reference test covers multi-level ancestry, schema creation and generated UI bindings. Disposable fixture metadata/schema are removed. A read-only check of AA2000 offers its existing A003 (`wo`) for MF4051 C000; the user's records are unchanged. The fix is source-only.
+
 ## Text save normalization (2026-11-05)
 
 `validation/text-normalization-tests.log`: 78 regressions passed across SQL/native/record writes, CT/MD01 notes, width checks, clone/delete, save hooks, pre-login rendering, authentication, sessions and frame-class registration. Real disposable SQL fixtures verify trimmed VARCHAR byte lengths, whitespace-only nullable text, unchanged JSON string content/binary bytes, preserved interior line breaks/tabs and exact addressing of historical padded identities. Metadata-writer checks verify normalized named values and their written compatibility snapshots while retaining packed technical keys. Cloning cleans the new copy without rewriting the original. The existing textarea test now expects the final newline to be trimmed; interior paragraph breaks remain. A no-op frame save leaves an already-trimmed class registration's revision unchanged.

@@ -1,0 +1,10 @@
+test_archived_targets_are_not_authorable (test_foreign_fields.ForeignCompatibilityTests.test_archived_targets_are_not_authorable) ... ok
+test_mapping_preserves_java_data_family_and_sql_width (test_foreign_fields.ForeignCompatibilityTests.test_mapping_preserves_java_data_family_and_sql_width) ... ok
+test_metadata_only_type_keeps_unsigned_and_rejects_signed_mismatch (test_foreign_fields.ForeignCompatibilityTests.test_metadata_only_type_keeps_unsigned_and_rejects_signed_mismatch) ... ok
+test_00_work_order_parent_is_available_before_sql_table_exists (test_foreign_fields.ForeignFieldTests.test_00_work_order_parent_is_available_before_sql_table_exists) ... ok
+test_complete_reference_authoring_and_generated_runtime (test_foreign_fields.ForeignFieldTests.test_complete_reference_authoring_and_generated_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 51.833s
+
+OK
