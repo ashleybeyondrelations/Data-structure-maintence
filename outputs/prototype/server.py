@@ -336,7 +336,8 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__=='__main__':
  __import__('pathlib').Path(ROOT.parents[1]/'work/prototype-server.pid').write_text(str(__import__('os').getpid()))
  def graceful_stop(signum,frame):
-  bridge.flush();raise SystemExit(0)
+  from erp import cache_warmup
+  cache_warmup.stop();bridge.flush();raise SystemExit(0)
  signal.signal(signal.SIGTERM,graceful_stop)
  auth.initialize()
  from erp.dictionary_delete import recover
@@ -347,4 +348,7 @@ if __name__=='__main__':
  bind_host=os.environ.get('ERP_BIND_HOST','0.0.0.0')
  port=int(os.environ.get('ERP_PORT','8766'))
  print('BDK metadata runtime listening on '+bind_host+':'+str(port)+' (local: http://127.0.0.1:'+str(port)+'/)',flush=True)
- ThreadingHTTPServer((bind_host,port),Handler).serve_forever()
+ httpd=ThreadingHTTPServer((bind_host,port),Handler)
+ from erp import cache_warmup
+ cache_warmup.start()
+ httpd.serve_forever()

@@ -12,7 +12,10 @@ def record_sql(source_id,alias=''):
 
 def source(table):
  rows=query('SELECT s.* FROM sources s JOIN sql_dictionary_tables d ON d.source_id=s.id WHERE s.table_id IN (%s,%s) AND status="complete" ORDER BY (row_count>0) DESC, FIELD(SUBSTRING_INDEX(path,"/",1),"data","appdata","dataJ","appdataJ"),id',(table,table+'J'))
- return rows[0] if rows else None
+ result=rows[0] if rows else None
+ from .definition_cache import observe_source
+ observe_source(table,result)
+ return result
 
 def unpack(r,source_id=None):
  for k in ['strings','numbers']:
@@ -21,13 +24,14 @@ def unpack(r,source_id=None):
  return r
 
 def records(table,prefix=None,keys=None):
+ from .definition_cache import observe
  s=source(table)
- if not s:return []
+ if not s:observe(table,prefix,keys,[]);return []
  from .sql_storage import definition as stored_definition
  sql='SELECT key_hash,key_text,strings,numbers,native_values'+(',interpretedRecordLayout' if stored_definition(s['id']) else '')+' FROM '+record_sql(s['id'])+' WHERE source_id=%s';args=[s['id']]
  if prefix is not None:sql+=' AND key_text LIKE %s';args.append(prefix.replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%')
  if keys is not None:
-  if not keys:return []
+  if not keys:observe(table,prefix,keys,[]);return []
   sql+=' AND key_text IN ('+','.join(['%s']*len(keys))+')';args.extend(keys)
  rows=query(sql+' ORDER BY key_text',args)
  result=[unpack(r) for r in rows]
@@ -35,6 +39,7 @@ def records(table,prefix=None,keys=None):
   for r in result:
    r['strings']=['' if v is None else v for v in r['strings']]
    r['numbers']=['0' if v is None else v for v in r['numbers']]
+ observe(table,prefix,keys,result)
  return result
 
 def epoch():
@@ -84,13 +89,16 @@ def masked_fields(table):
 def sensitive(f):return bool(f.get('password') or re.search(r'password|secret|token|private.?key',f.get('name','')+' '+f.get('label',''),re.I))
 
 def definition(screen):
+ from . import definition_cache as dc
+ value,hit=dc.get('screen',('content',screen),lambda:_definition(screen)[0])
+ return dc.rebase(value),hit
+
+def _definition(screen):
  if not re.fullmatch('[A-Z0-9_-]{6,128}',screen):raise ValueError('Invalid screen id')
  global SIGNATURE
  version=epoch();ov=query('SELECT definition,revision FROM layout_overrides WHERE screen_id=%s',(screen,))
  override=json.loads(ov[0]['definition']) if ov else {};ovrev=ov[0]['revision'] if ov else 0
  cachekey=(screen,version,ovrev)
- with LOCK:
-  if cachekey in CACHE:return CACHE[cachekey],True
  screens=records('AZ1033',keys=[screen])
  if not screens:raise KeyError('Screen not found')
  raw=records('AZ1333',prefix=screen);keys=list({r['strings'][2].strip()+r['strings'][3].strip()+r['strings'][4].strip() for r in raw})

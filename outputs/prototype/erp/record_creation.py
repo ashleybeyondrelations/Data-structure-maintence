@@ -19,6 +19,8 @@ def registry(version):
  return classes,frames
 
 def action(browser,tool,user,version=None):
+ from .definition_cache import revision
+ revision('AZ1036');revision('AZ1039')
  create=bool(float(tool['numbers'][8] or 0));kind='Create' if create else 'Edit'
  class_id=tool['strings'][9].strip()
  # Specialized commands keep their adapters; an explicit frame registration

@@ -45,6 +45,8 @@ class Query:
   for name in self.context['tableAliases'].get(table,[]):
    self.aliases[name]=(table,'r');self.aliases[name+'_0']=(table,'r')
  def add_table(self,table,alias):
+  from . import definition_cache as dc
+  dc.table(table)
   if table not in self.context['fields']:
    # Query compilation consumes only field identity, SQL name/type and key
    # geometry. These native dictionary columns are already loaded for this
@@ -197,8 +199,13 @@ def index_records(version,table,index):
 def _compiled_plan(version,browser,join,where,order,index):
  # Unsupported legacy expressions recur across menu entries too. Cache their
  # diagnostic, never an exception/traceback, and retry on a metadata revision.
- try:return _build_plan(version,browser,join,where,order,index),None
- except (ValueError,KeyError,IndexError) as error:return None,str(error)
+ from . import definition_cache as dc
+ dependencies={};token=dc.CAPTURE.set(dependencies)
+ try:
+  try:value,error=_build_plan(version,browser,join,where,order,index),None
+  except (ValueError,KeyError,IndexError) as exc:value,error=None,str(exc)
+ finally:dc.CAPTURE.reset(token)
+ return value,error,dependencies
 
 def _build_plan(version,browser,join,where,order,index):
  table=browser[:6];q=Query(table,catalog(version));indexes,rules=index_records(version,table,index)
@@ -233,7 +240,10 @@ def _build_plan(version,browser,join,where,order,index):
 def _plan(version,key,browser,join,where,order,index):
  # Production item identity does not affect SQL. Share compilation for identical
  # resolved clauses, retaining revision, browser and index in the cache key.
- value,error=_compiled_plan(version,browser,join,where,order,index)
+ value,error,dependencies=_compiled_plan(version,browser,join,where,order,index)
+ from .definition_cache import CAPTURE
+ parent=CAPTURE.get()
+ if parent is not None:parent.update(dependencies)
  if error is not None:raise Unsupported(error)
  return value
 

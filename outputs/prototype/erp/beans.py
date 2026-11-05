@@ -19,9 +19,12 @@ def version(row):
  return hashlib.sha256(json.dumps(parts,ensure_ascii=True,sort_keys=True,default=str).encode()).hexdigest()
 
 def definition(table):
+ from . import definition_cache as dc
+ value,_=dc.get('table',table,lambda:_definition(table))
+ return dc.rebase(value)
+
+def _definition(table):
  epoch=m.epoch();key=(table,epoch)
- with LOCK:
-  if key in CACHE:return CACHE[key]
  sql_storage.refresh()
  rows=m.records('AZ1001',keys=[table]);source=m.source(table)
  if not rows or not source:raise ValueError('No persistent dictionary/source is defined for '+table)

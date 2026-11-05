@@ -15,6 +15,8 @@ def retired_kind(definition):
 
 def archived_note_log_tables():
  """Current dictionary-only archive status, cached by metadata revision."""
+ from .definition_cache import revision
+ revision('AZ1001')
  return _archived_note_log_tables(m.epoch())
 
 @lru_cache(maxsize=2)

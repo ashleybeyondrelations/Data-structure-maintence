@@ -31,7 +31,7 @@ class QueryAdapterTests(unittest.TestCase):
   plan={'where':'r.description=%s','args':['restricted'],'from':'legacy_records r','order':'r.key_text DESC','orderArgs':[],'cap':26}
   calls=[]
   def query(sql,args):calls.append((sql,args));return [{'n':100}] if 'COUNT(*)' in sql else []
-  with patch('erp.native.table_definition',return_value=None),patch.object(m,'source',return_value={'id':1,'path':'test'}),patch.object(m,'query',side_effect=query),patch('erp.browser_columns.validated',return_value=([],{},[])),patch.object(m,'records',return_value=[]):
+  with patch('erp.definition_cache.get',side_effect=lambda kind,key,load:(load(),False)),patch('erp.native.table_definition',return_value=None),patch.object(m,'source',return_value={'id':1,'path':'test'}),patch.object(m,'query',side_effect=query),patch('erp.browser_columns.validated',return_value=([],{},[])),patch.object(m,'records',return_value=[]):
    data=m.lookup('MF4050',search='a%',offset=25,query_plan=plan)
   self.assertEqual(data['total'],26);self.assertEqual(calls[1][1][-2:],[1,25]);self.assertEqual(calls[0][1][0],'restricted');self.assertIn('r.description=%s',calls[1][0]);self.assertEqual(calls[0][1][1],'%a\\%%')
  def test_mysql_json_null_and_zero_dates_are_null_but_iso_dates_are_preserved(self):

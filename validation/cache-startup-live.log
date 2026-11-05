@@ -1,0 +1,6 @@
+BDK metadata runtime listening on 0.0.0.0:8766 (local: http://127.0.0.1:8766/)
+Cache warm-up: 1/4 access-profile menus ready.
+Cache warm-up: 2/4 access-profile menus ready.
+Cache warm-up: 3/4 access-profile menus ready.
+Cache warm-up: 4/4 access-profile menus ready.
+Cache warm-up complete: {'phase': 'ready', 'menus': 4, 'screens': 72, 'browsers': 72, 'lookups': 72, 'failures': 0, 'startedAt': 25994.546625578, 'elapsedSeconds': 55.642}

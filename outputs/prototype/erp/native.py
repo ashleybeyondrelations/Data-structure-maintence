@@ -8,6 +8,8 @@ def begin_request():
  _REQUEST_CACHE.set({})
  from .sql_storage import refresh
  refresh()
+def reset_request_definitions():
+ if _REQUEST_CACHE.get() is not None:_REQUEST_CACHE.set({})
 def invalidate():
  from .dictionary_schema import refresh
  refresh()
@@ -32,7 +34,11 @@ def ident(value):
  return '`'+value+'`'
 def decode(value):return json.loads(value) if isinstance(value,str) else value
 
-def table_definition(table):return _cached('tables',table,lambda:_table_definition(table))
+def table_definition(table):
+ from . import definition_cache as dc
+ value=_cached('tables',table,lambda:_table_definition(table))
+ dc.table(table,full=bool(value))
+ return value
 def _table_definition(table):
  from . import dictionary_schema as dictionary
  # Most ERP tables use the record adapter. Reading their full schema merely to

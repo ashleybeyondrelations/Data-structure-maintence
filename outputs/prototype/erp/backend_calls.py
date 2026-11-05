@@ -13,7 +13,10 @@ def registrations(version):
  spec=ds.definition('AZ1036');cols={c['code']:c['name'] for c in spec['columns']}
  if not all(code in cols for code in ['A090','A091']):return set()
  return {r['__legacy_key'].strip() for r in m.query('SELECT __legacy_key FROM '+native.ident(spec['sqlName'])+' WHERE '+native.ident(cols['A090'])+"<>'' AND "+native.ident(cols['A091'])+"<>''")}
-def registered(class_id,version=None):return bool(class_id) and class_id in registrations(version or m.epoch())
+def registered(class_id,version=None):
+ from .definition_cache import revision
+ revision('AZ1036')
+ return bool(class_id) and class_id in registrations(version or m.epoch())
 
 def resolve(class_id):
  rows=m.records('AZ1036',keys=[class_id.ljust(60)])

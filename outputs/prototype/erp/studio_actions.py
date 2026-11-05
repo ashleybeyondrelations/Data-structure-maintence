@@ -17,6 +17,8 @@ def registry(version):
  return {r['key_text'].strip():r for r in m.records('AZ1036',keys=[key.ljust(60) for key in ACTIONS])}
 
 def action(browser,tool,user,classes=None):
+ from .definition_cache import revision
+ revision('AZ1036')
  key=tool['strings'][9].strip()
  if key not in ACTIONS:return None
  expected=ACTIONS[key];classes=registry(m.epoch()) if classes is None else classes;record=classes.get(key);reason=None

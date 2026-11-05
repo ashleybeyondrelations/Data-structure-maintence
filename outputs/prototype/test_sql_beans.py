@@ -11,6 +11,8 @@ def dictionary(table,code,name,dtype='C0',start=1,width=12):
 
 class SQLBeanTests(unittest.TestCase):
  def setUp(self):
+  from erp import definition_cache
+  definition_cache.clear()
   self.name='test_bean_'+uuid.uuid4().hex[:12];self.sid=None;self.table='ZZ9901';self.epoch='fixture-v1';beans.CACHE.clear();lifecycle.CACHE.clear()
   self.header={'key_text':self.table,'strings':['']*90,'numbers':['0']*100};self.header['strings'][3]=self.name;self.header['numbers'][36]='1'
   self.fields=[dictionary(self.table,'C000','id'),dictionary(self.table,'A001','title',width=80),dictionary(self.table,'A002','hidden',width=80)]
@@ -152,17 +154,19 @@ class SQLBeanTests(unittest.TestCase):
    with self.assertRaises(PermissionError):beans.save_frame(model,user,forged)
    with self.assertRaises(native.Conflict):beans.save_frame(model,user,{**body,'metadataToken':'obsolete'})
    self.assertEqual(beans.read(beans.definition(self.table),'FORM')['strings'][2],'')
- def test_java_save_hook_blocks_partial_write(self):
+ def test_missing_java_save_hook_warns_and_saves(self):
   model=self.frame_fixture();original=m.records.side_effect
   hook={'strings':['']*90};hook['strings'][79]='REQUIRES_JAVA_SAVE_ADAPTER'
   def records(table,prefix=None,keys=None):return [hook] if table=='AZ1033' else original(table,prefix=prefix,keys=keys)
   with patch.object(m,'records',side_effect=records),patch('erp.frame_commands.require_operation'),patch('erp.navigation.require_table'):
-   with self.assertRaisesRegex(ValueError,'Java save hooks'):
-    beans.save_frame(model,{'username':'fixture','studio':True,'group':'Z'},{'key':'','values':{self.table+'C000':'HOOK',self.table+'A001':'must not save'},'metadataToken':'token'})
-  self.assertFalse(query('SELECT __legacy_key FROM '+native.ident(self.name)))
+   result=beans.save_frame(model,{'username':'fixture','studio':True,'group':'Z'},{'key':'','values':{self.table+'C000':'HOOK',self.table+'A001':'Saved with a missing-hook warning'},'metadataToken':'token'})
+  self.assertTrue(result['saved']);self.assertTrue(any(w['code']=='missing-save-hook' for w in result['warnings']))
+  self.assertEqual(query('SELECT title FROM '+native.ident(self.name)+' WHERE __legacy_key=%s',['HOOK'])[0]['title'],'Saved with a missing-hook warning')
 
 class CompiledFrameTests(unittest.TestCase):
  def test_unchanged_metadata_skips_container_assembly(self):
+  from erp import definition_cache
+  definition_cache.clear()
   frames.COMPILED.clear();result={'metadataVersion':'v1'}
   with patch.object(frames.m,'epoch',return_value='v1'),patch.object(frames,'_definition',return_value=result) as compile:
    self.assertIs(frames.definition('ZZ9901MASTER'),result);self.assertIs(frames.definition('ZZ9901MASTER'),result);self.assertEqual(compile.call_count,1)

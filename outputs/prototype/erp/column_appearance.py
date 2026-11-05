@@ -1,5 +1,5 @@
 """Column presentation read and written through the existing SQL metadata catalogs."""
-import hashlib,json,re
+import copy,hashlib,json,re
 from . import metadata as m,native,controls
 from .controls import text
 from .browser_columns import owned
@@ -22,6 +22,15 @@ def cell_spec(dictionary,appearance):
  return {'kind':kind,'scale':appearance['precision'],'mask':appearance['mask'] or text(dictionary,35),'storage':'legacy'}
 
 def catalog(table,browser,context='browser',user=None):
+ if context not in ['browser','lookup']:raise ValueError('Invalid column context.')
+ if not isinstance(table,str) or not isinstance(browser,str):raise ValueError('Invalid table or browser reference.')
+ if not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}[A-Z0-9_-]{1,6}',browser) or not browser.startswith(table):raise ValueError('Invalid browser or lookup reference.')
+ from . import definition_cache as dc
+ access=dc.digest({k:user.get(k) for k in ['group','studio','settingsId','menuFlags','menuAccess']}) if user else None
+ value,_=dc.get('lookup' if context=='lookup' else 'browser',(table,browser,context,access),lambda:_catalog(table,browser,context,user))
+ return copy.deepcopy(value)
+
+def _catalog(table,browser,context='browser',user=None):
  if context not in ['browser','lookup']:raise ValueError('Invalid column context.')
  if not isinstance(table,str) or not isinstance(browser,str):raise ValueError('Invalid table or browser reference.')
  if not re.fullmatch(r'[A-Z][A-Z0-9][0-9]{4}[A-Z0-9_-]{1,6}',browser) or not browser.startswith(table):raise ValueError('Invalid browser or lookup reference.')

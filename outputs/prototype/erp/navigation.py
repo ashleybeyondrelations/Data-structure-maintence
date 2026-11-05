@@ -8,8 +8,6 @@ from . import menu_permissions,menu_generator,native,production
 LOCK=threading.RLock();CACHE={}
 def _graph(user):
  version=m.epoch();features,workflow_token=menu_permissions.state(user);cachekey=(version,user['group'],user['studio'],workflow_token)
- with LOCK:
-  if cachekey in CACHE:return CACHE[cachekey]
  definitions=m.records('AZ1033');screens={r['key_text']:{'id':r['key_text'],'title':r['strings'][1].strip()} for r in definitions}
  browsers={r['key_text']:r for r in m.records('AZ1018')}
  direct_targets={r['toolbar_key']:r for r in m.query('SELECT toolbar_key,frame_id,tab_id,container_key,legacy_program FROM '+toolbar_links())}
@@ -157,7 +155,16 @@ def _graph(user):
 
 def graph(user):
  from .db import read_session
- with LOCK,read_session():return _graph(user)
+ from . import definition_cache as dc
+ # Identity includes all access/feature inputs; cache entries never grant access
+ # based on another user's warm-up. Existing permission checks remain in _graph.
+ identity=dc.digest({k:user.get(k) for k in ['group','studio','menuFlags','menuAccess','settingsId']})
+ with read_session():
+  value,_=dc.get('menu',identity,lambda:_locked_graph(user))
+  return {**value,'version':dc.version()}
+
+def _locked_graph(user):
+ with LOCK:return _graph(user)
 
 def public(user):
  g=graph(user);return {'root':g['root'],'pages':g['pages'],'metadataVersion':g['version'],'launchable':len(g['routes'])}

@@ -11,14 +11,17 @@ from .screen_links import content_target,implementation_target,from_id,container
 from .expressions import evaluate,default_value,truth,Unsupported
 
 def cached(screen):
- key=(screen,m.epoch())
- with LOCK:return key in COMPILED
+ from . import definition_cache as dc
+ return dc.contains('screen',('container',screen))
 
 def definition(screen):
+ from . import definition_cache as dc
+ value,_=dc.get('screen',('container',screen),lambda:_compiled(screen))
+ return dc.rebase(value)
+
+def _compiled(screen):
  # Look up the compiled container before reading/assembling its children.
  version=m.epoch();cachekey=(screen,version)
- with LOCK:
-  if cachekey in COMPILED:return COMPILED[cachekey]
  result=_definition(screen)
  if result['metadataVersion']!=version or m.epoch()!=version:
   raise native.Conflict('Metadata changed while compiling this screen. Retry opening it.')
