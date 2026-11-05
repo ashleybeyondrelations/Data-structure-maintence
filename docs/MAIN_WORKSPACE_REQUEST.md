@@ -14,6 +14,8 @@ This preserves the requested outcome separately from the implementation report. 
 
 > Is there a way to visually flag the ones that are Java only? Color maybe? I don't want to make it too busy or as a feature to renderer we haven't built yet; but would be useful to have a way to distinguish... Maybe hover text?
 
+> Take a pass at both design within that main section for guiding a user and sidebar/header interface with user experience in mind. I don't hate it's balance, but it's a bit busy and too easy to get lost in general
+
 The quotations retain the original wording, including transcription and spelling ambiguities. The checklist below is an interpretation for review, not a replacement for those requests.
 
 ## Intended outcome
@@ -38,6 +40,15 @@ Create a coherent, data-defined authoring area for the complete lifecycle from d
 - Make the lifecycle navigable through the new screens and standard data controls.
 - Reuse the existing metadata-driven renderers and call architecture wherever possible.
 
+### Guidance, sidebar and header
+
+- Help users understand where to start and how to move through the table-to-screen lifecycle, while allowing them to go directly to a particular maintenance task.
+- Organize the MAIN section by meaningful tasks so users can find related tools without knowing the underlying metadata tables first.
+- Make the sidebar and header less busy and help users recognize their current location and how to return to the surrounding workspace.
+- Preserve the general visual balance the user already likes; refine the existing interface rather than replace its visual identity.
+- Keep Field help and Dark mode together and accessible, and maintain their independent settings. Existing navigation, search, screen editing and visual-editor entry points must remain usable.
+- Use existing metadata and common rendering mechanisms for workspace-specific guidance and groupings where practical.
+
 ### Java coverage and visual editing
 
 - Include metadata properties used by Java browserAll, alongside the properties needed by generators and Java screens.
@@ -57,6 +68,10 @@ These were implementation decisions, not names or exact layouts prescribed by th
 - Clean saved forms renew call contexts after metadata changes; form calls show their returned messages in the existing status area.
 - Existing visual-editor implementations and their original GUI/Details switcher remain available. This is a review point against the request to use new screens throughout the lifecycle.
 - Supporting catalogs such as modules, field types, fonts, colors, sites and security groups retain their established lookup/editor definitions. Review whether any should also receive new MAIN views.
+- The MAIN landing page has an **A place to start** guide and five catalog sections: Tables and fields; Browsers and lookups; Screens; Toolbars and calls; and Production browsers. These are menu-page sections, not additional sidebar groups.
+- Field help and Dark mode are together under the sidebar's **Preferences** disclosure. The sidebar highlights the current top-level section; the header shows the originating section while browsing records and the duplicate record-card title is hidden in run mode.
+- The landing-page description, steps, links and section membership are stored in existing menu parameters. The shared menu renderer displays only links to available page items; search retains the existing cross-menu behavior.
+- These are current design choices to review, not requirements that the exact grouping, copy, disclosure or layout remain unchanged.
 - Java-only classification is conservative: confirmed cases are marked; an unmarked property is not proof that both runtimes implement it.
 
 ## Review questions
@@ -70,10 +85,16 @@ These were implementation decisions, not names or exact layouts prescribed by th
 7. Do the second visual-editor buttons open the selected record, and is the choice between form and visual editing clear?
 8. Are Java-only markers and hover explanations useful without adding visual clutter?
 9. Should the preserved visual-editor Details switcher and supporting catalogs be brought into the new MAIN path?
+10. Does the starting guidance make the lifecycle and the next useful action clear, both for a first-time user and someone returning to a specific task?
+11. Do the five MAIN catalog sections make the options easier to scan? Are any items misplaced, duplicated in a confusing way, or missing useful context?
+12. Can users tell where they are and return to the workspace from browsers, records, nested lookups and editors? Does the sidebar highlight remain meaningful when searching across menus?
+13. Does grouping Field help and Dark mode under Preferences reduce clutter without making either setting hard to discover or use?
+14. Does the header add useful location and account context without repeating the page title or implying a connection status it cannot verify?
+15. Does the layout remain readable and navigable on desktop and phone, including keyboard access, search, dialogs, dark mode and long labels?
 
 ## Output and evidence for comparison
 
-The first implementation was committed as **4719086**. It reports 22 validated forms, 19 validated child-list relationships and exposure of all 128 metadata properties directly traced in browserAll. Static tracing does not prove exhaustive dynamic or reflective Java access.
+The first implementation was committed as **4719086**. It reports 22 validated forms, 19 validated child-list relationships and exposure of all 128 metadata properties directly traced in browserAll. Static tracing does not prove exhaustive dynamic or reflective Java access. The subsequent guidance and navigation pass was committed as **0b5c23d**; its checks cover sign-in, grouped menus, search, preference switches and a browser return path at desktop and phone widths. These checks establish the tested flows, not a complete usability study.
 
 - [Implementation, navigation and known boundaries](MAIN_WORKSPACE.md)
 - [Validation notes](VALIDATION.md)
@@ -81,5 +102,8 @@ The first implementation was committed as **4719086**. It reports 22 validated f
 - [Direct browserAll coverage](../validation/browserall-main-coverage.json)
 - [Full lifecycle walkthrough log](../validation/main-workspace-ui.log)
 - [Java-only label and hover screenshot](../validation/main-workspace/java-only-help.png)
+- [Desktop workspace capture](../validation/workspace-ux-1440.png)
+- [Phone workspace capture](../validation/workspace-ux-390.png)
+- [Workspace navigation checks](../validation/workspace-ux-tests.log)
 
 This document records the request for review. It does not authorize further screen, metadata, schema or Java changes based on review findings; those changes should follow the next agreed refinement.
