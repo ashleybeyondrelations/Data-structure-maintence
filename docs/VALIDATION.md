@@ -1,5 +1,11 @@
 # Validation
 
+## Dark mode (2026-11-05)
+
+`validation/theme-tests.log` runs Chromium against a representative fixture using every shared stylesheet. It checks dark surfaces and 4.5:1 text contrast on normal menu/form/embedded/dialog components, readable default black authored labels, keyboard toggling, preserved unsaved input/location, reload persistence, cross-tab synchronization, mobile availability and storage-denied fallback. With `ERP_THEME_BASELINE=b183a04`, the fixture's computed light-mode colors/backgrounds/borders also match the previous styles. Screenshots under `validation/theme/` were visually inspected on desktop and mobile.
+
+`validation/theme-live.log` checks the deployed app with disposable authentication: the toggle is adjacent to Field help and independent of it; a dark menu survives reload; the standard Table renderer and lookup dialog are dark; switching back to light retains the current frame; and dark mode remains applied to the sign-in page after logout/reload. No application records were saved, and disposable accounts/sessions were removed. The tests preserve explicit authored colors rather than claiming contrast compliance for arbitrary custom metadata or sandbox content. This change requires only static assets and a browser refresh, with no database/schema changes or server restart.
+
 ## Immediate-parent foreign field authoring (2026-11-05)
 
 `validation/immediate-parent-tests.log` records 11 passing Add Field/foreign-field regressions, including real SQL-backed metadata creation from one immediate parent for a three-part target key. The saved AZ1002 row retains all inferred ancestor slots. `immediate-parent-unit.log` adds four focused checks: dialog eligibility follows the related table even when SQL types differ, equal types with the wrong/no relationship are excluded, and recursive shorthand/expanded chains reject missing or cyclic ancestors. `immediate-parent-client.log` checks one selector, read-only ancestor preview, invalid/missing selection blocking, Cancel, the parent-only request, and unchanged type-specific dimensions. No user records or new database columns are required.

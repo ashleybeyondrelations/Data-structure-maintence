@@ -1,7 +1,7 @@
-.java-region{max-width:100%;overflow:auto;background:#fafbfc;border:1px solid #d5dce3;border-radius:5px;margin:8px 0 14px;padding:8px;}
+.java-region{max-width:100%;overflow:auto;background:var(--theme-surface-alt,#fafbfc);border:1px solid var(--theme-border,#d5dce3);border-radius:5px;margin:8px 0 14px;padding:8px;}
 .java-canvas{position:relative;min-width:320px;font:13px Arial,sans-serif;}
-.java-panel{position:absolute;margin:0;padding:0;border:1px solid #bbc7d2;border-radius:4px;pointer-events:none;box-sizing:border-box;min-width:0;background:rgba(233,239,245,.16);}
-.java-panel legend{font-size:12px;color:#3b536c;padding:0 6px;margin-left:8px;}
+.java-panel{position:absolute;margin:0;padding:0;border:1px solid var(--theme-border,#bbc7d2);border-radius:4px;pointer-events:none;box-sizing:border-box;min-width:0;background:var(--theme-panel-tint,rgba(233,239,245,.16));}
+.java-panel legend{font-size:12px;color:var(--theme-ink,#3b536c);padding:0 6px;margin-left:8px;}
 .java-canvas .java-field{position:absolute;margin:0;padding:0;min-width:0;height:21px;display:block;}
 .java-field>label{position:absolute;white-space:nowrap;margin:0;font-size:13px;line-height:19px;width:max-content;max-width:none;}
 .java-field input:not([type=checkbox]),.java-field select,.java-field textarea{height:21px;min-height:21px;padding:0 5px;border-radius:3px;width:100%;font:inherit;box-sizing:border-box;}
@@ -11,12 +11,12 @@
 .java-field .check-control{height:21px;min-height:0;padding:0;background:none;border:0;}
 .java-field .check-control input{width:15px;height:15px;margin:2px 0;}
 .java-field .java-help{position:static;margin:0;min-height:0;}
-.java-field .relation-desc{position:absolute;white-space:nowrap;line-height:19px;color:#526579;}
+.java-field .relation-desc{position:absolute;white-space:nowrap;line-height:19px;color:var(--theme-ink,#526579);}
 .java-field [hidden]{display:none!important;}
 .java-field[hidden]{display:none!important;}
-#fields>.tabs{margin:8px 0 0;border-bottom:2px solid #a9bbcc;}
+#fields>.tabs{margin:8px 0 0;border-bottom:2px solid var(--theme-border,#a9bbcc);}
 #fields>.tabs button{border-radius:5px 5px 0 0;}
-#fields>.tabs button.active{background:#e6eff8;color:#143e64;border-bottom-color:#143e64;}
+#fields>.tabs button.active{background:var(--theme-info-soft,#e6eff8);color:var(--theme-info,#143e64);border-bottom-color:var(--theme-info,#143e64);}
 .java-panel[data-border=EMPTY_BORDER]{border-color:transparent;}
 .java-panel[data-border=ETCHED_BORDER]{border-style:groove;}
 .java-panel[data-border=BEVEL_BORDER]{border-style:inset;}

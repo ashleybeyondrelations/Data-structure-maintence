@@ -1,16 +1,16 @@
-.embedded-browser{position:absolute;box-sizing:border-box;border:1px solid #b9c8d5;border-radius:5px;background:white;display:flex;flex-direction:column;overflow:hidden;font:13px Arial,sans-serif;color:#263d50;z-index:1;}
-.embedded-heading{display:flex;align-items:center;justify-content:space-between;background:#edf3f8;padding:6px 9px;gap:8px;}
+.embedded-browser{position:absolute;box-sizing:border-box;border:1px solid var(--theme-border,#b9c8d5);border-radius:5px;background:var(--theme-surface,white);display:flex;flex-direction:column;overflow:hidden;font:13px Arial,sans-serif;color:var(--theme-ink,#263d50);z-index:1;}
+.embedded-heading{display:flex;align-items:center;justify-content:space-between;background:var(--theme-info-soft,#edf3f8);padding:6px 9px;gap:8px;}
 .embedded-browser button{font:12px Arial,sans-serif;padding:4px 8px;min-height:25px;white-space:nowrap;}
-.embedded-toolbar{display:flex;gap:4px;flex-wrap:wrap;padding:5px 8px;border-bottom:1px solid #e1e7ed;max-height:80px;overflow:auto;}
+.embedded-toolbar{display:flex;gap:4px;flex-wrap:wrap;padding:5px 8px;border-bottom:1px solid var(--theme-border,#e1e7ed);max-height:80px;overflow:auto;}
 .embedded-search{margin:5px 8px;width:calc(100% - 16px);min-height:27px;height:27px;font:13px Arial,sans-serif;padding:3px 7px;}
 .embedded-table-wrap{flex:1;min-height:45px;overflow:auto;}
 .embedded-browser table{font:12px Arial,sans-serif;width:100%;border-collapse:collapse;}
-.embedded-browser th,.embedded-browser td{padding:5px 8px;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #e8edf2;}
-.embedded-browser th{position:sticky;top:0;background:#f2f6fa;text-align:left;z-index:1;}
+.embedded-browser th,.embedded-browser td{padding:5px 8px;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--theme-border,#e8edf2);}
+.embedded-browser th{position:sticky;top:0;background:var(--theme-info-soft,#f2f6fa);text-align:left;z-index:1;}
 .embedded-browser input[type=checkbox]{width:14px;height:14px;margin:0;}
 .embedded-browser tr.selected-record{background:var(--selection-bg);}
 .embedded-browser tbody tr:focus{outline:2px solid var(--selection-outline);outline-offset:-2px;}
-.embedded-footer{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid #e1e7ed;font-size:11px;}
+.embedded-footer{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--theme-border,#e1e7ed);font-size:11px;}
 .embedded-footer span{flex:1;line-height:1.4;}
 
 .embedded-browser.flow-embedded-browser{position:relative;width:100%;min-width:0;margin:16px 0}

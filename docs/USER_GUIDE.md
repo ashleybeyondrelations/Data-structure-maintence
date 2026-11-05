@@ -16,6 +16,8 @@ On opening the app, a loading splash checks your session before showing sign-in.
 
 **Studio mode** adds design tools while keeping the current page/record context. It is available only to authorized users. The left **Find a screen** search accepts a title or full ID. A container holds a header plus optional tabs; a content frame defines the controls inside one of those regions. **Editor** opens the **GUI editor** for the current container. Its **Details editor** button switches to the standard metadata-defined property editor (`AZ1033WEBMET`); **GUI editor** switches back. Save changes before switching views. Older screenshots show the former **Edit container** and **Edit layout** labels.
 
+**Dark mode: On/Off**, directly beside **Field help** in the sidebar, switches the application palette without leaving the current screen or changing your edits. Light mode is the default. Your choice is remembered in this browser for this site address, stays in sync across its open tabs, and applies to sign-in after signing out. It is independent of Field help and Studio mode.
+
 ![Studio mode, screen search and application menus highlighted](images/02-navigation.png)
 
 After creating a new container, reload the page and turn Studio mode on again before searching for it. The current catalog does not refresh automatically after designer Save. Initial catalog/frame loads can be slow when metadata caches are cold; wait for the requested title and controls before entering data.

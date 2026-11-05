@@ -1,0 +1,30 @@
+/* Shared palette. Existing light colors stay as fallbacks in component styles. */
+:root{color-scheme:light;}
+:root[data-theme=dark]{
+ color-scheme:dark;background:#10191f;
+ --theme-surface:#17252d;
+ --theme-surface-alt:#21343e;
+ --theme-ink:#e1ebf1;
+ --theme-muted:#afc0cc;
+ --theme-on-accent:#fff;
+ --theme-border:#587586;
+ --theme-accent:#86dbc8;
+ --theme-accent-soft:#193c36;
+ --theme-info:#91c9f0;
+ --theme-info-soft:#193448;
+ --theme-danger:#ffb4b4;
+ --theme-danger-soft:#452a31;
+ --theme-warning:#f2cf91;
+ --theme-warning-soft:#413622;
+ --theme-purple:#cbb5ff;
+ --theme-purple-soft:#342b48;
+ --theme-panel-tint:rgba(113,159,184,.09);
+ --ink:var(--theme-ink);--muted:var(--theme-muted);--line:#3b5260;
+ --control-disabled-bg:#273740;--control-disabled-ink:#a8b7c0;--control-disabled-border:#4a606d;
+ --control-invalid:#ff9ba8;--selection-bg:#264d46;--selection-outline:#86dbc8;
+}
+:root[data-theme=dark] a{color:var(--theme-info);}
+:root[data-theme=dark] a.brand{color:white;}
+:root[data-theme=dark] :is(input,textarea)::placeholder{color:#a3b5c0;opacity:1;}
+:root[data-theme=dark] #darkModeToggle[aria-pressed=true]{background:#315951;color:#fff;}
+:root[data-theme=dark] dialog{background:var(--theme-surface);color:var(--theme-ink);}
