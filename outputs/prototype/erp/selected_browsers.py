@@ -30,11 +30,13 @@ def description(header,user,indexes=()):
  parameters={'queryIndex':index} if browser[:6]+index in indexes or index!='MASTER' or any(s[i].strip() for i in [47,48,49]) else {}
  return {'id':'BROWSER:'+browser,'title':s[1].strip() or browser,'parameters':parameters}
 
-def candidates(origin,headers):
+def candidates(origin,headers,*,version=None,production_rows=None):
  """Keep production-catalog scope, including its ordered record cap."""
  if not (origin.get('productionKey') or origin.get('queryIndex')):return headers.values()
  from .production import query_plan
- plan=query_plan(origin)
+ row=next((r for r in production_rows if r['key_text'].strip()==origin.get('productionKey')),None) if production_rows is not None else None
+ header=next((r for r in headers.values() if r['key_text'].rstrip()==origin.get('browser','').rstrip()),None)
+ plan=query_plan(origin,row=row,header=header,version=version)
  if not plan:return headers.values()
  sql='SELECT r.key_text FROM '+plan['from']+' WHERE '+plan['where'];args=list(plan['args'])
  if plan['cap'] is not None:sql+=' ORDER BY '+plan['order']+' LIMIT '+str(plan['cap']);args+=plan['orderArgs']

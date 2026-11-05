@@ -264,6 +264,20 @@ The runtime already caches database dictionary rows and compiled definitions by 
 
 Further candidate: invalidate by affected definition and dependency rather than discarding the entire dictionary/menu cache after every metadata change. Prefer monotonic revisions over modification timestamps (rapid changes and timestamp precision must not hide an update). This requires dependable change tracking across UI saves, backend methods, direct SQL triggers and schema actions; affected owners/targets on rename/delete; dependency traversal for fields, types, calls, menus and screen variants; multi-process observation; and stale-write protection. Keep the current global revision as a safe fallback for unknown changes. This finer-grained invalidation is proposed, not implemented in this pass.
 
+The November 4 optimization pass keeps that conservative invalidation policy. Production-query compilation now indexes table aliases once per revision, shares identical effective queries across production-item identities, and caches unsupported-query diagnostics within the bounded revision-keyed cache. Unsupported queries remain blocked; unexpected runtime failures are retried. Menu construction passes already-loaded production/browser records and its revision into selected-browser scope compilation. The SQL membership filter, ordering and cap are still executed against current data.
+
+Comparison with the existing optimization plan:
+
+| Work | Status after this pass |
+| --- | --- |
+| Bounded read-connection reuse; cached dictionary/definitions; narrow dictionary projections | Already implemented; retained |
+| Remove repeated compilation and metadata reads inside a menu build | Extended in this pass |
+| Refresh by monotonic metadata revision | Retained, including unsupported-query diagnostics |
+| Invalidate only affected definitions and dependencies | Still proposed; requires complete write/dependency tracking and global fallback |
+| Reduce remaining cold-start catalog reads and production-scope SQL cost | Next profiling target; preserve record codecs, filters and permissions |
+
+Three alternating fresh-process comparisons against commit `89d68ca`, at one unchanged database revision, reduced median cold menu compilation from 12.3189 to 11.3873 seconds (7.6%). Warm menu time remained approximately 35 ms; Table form timings were essentially unchanged. All six menu/route/permission descriptor hashes match. These are local component timings, not end-to-end login or Save timings, and are not directly comparable to older measurements with a smaller menu catalog. See `validation/optimization-comparison.json` and the validation notes.
+
 
 Add Field now publishes type-specific dimension requirements to the dialog and validates them again server-side. Character types require length; NUMBER/DECIMAL require length and precision, using the DbFixFields length+1 convention and MySQL digit/scale bounds. Dimensionless SQL types discard stale dimension inputs and keep catalog display width with zero SQL precision. The create call accepts an optional precision argument; omitted decimal precision retains the catalog default. The shared literal quick-search helper converts binary projections to UTF-8 before lowercase comparison, applying consistent case-insensitive lookup search without changing identity comparisons or explicit query predicates.
 

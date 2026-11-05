@@ -37,9 +37,13 @@ class Query:
  def __init__(self,table,context=None):
   self.table=table;self.context=context if context is not None else catalog(m.epoch());self.aliases={};self.args=[];self.joins=[];self.parts=[];self.i=0;self.depth=0
   self.add_table(table,'r')
-  for name,ids in self.context['tables'].items():
-   if ids==[table]:self.aliases[name]=(table,'r')
-   if ids==[table]:self.aliases[name+'_0']=(table,'r')
+  if 'tableAliases' not in self.context:
+   aliases={}
+   for name,ids in self.context['tables'].items():
+    if len(ids)==1:aliases.setdefault(ids[0],[]).append(name)
+   self.context['tableAliases']=aliases
+  for name in self.context['tableAliases'].get(table,[]):
+   self.aliases[name]=(table,'r');self.aliases[name+'_0']=(table,'r')
  def add_table(self,table,alias):
   if table not in self.context['fields']:
    # Query compilation consumes only field identity, SQL name/type and key
@@ -190,7 +194,13 @@ def index_records(version,table,index):
  return ([row] if row else []),context['rules'].get(key,[])
 
 @lru_cache(maxsize=2048)
-def _plan(version,key,browser,join,where,order,index):
+def _compiled_plan(version,browser,join,where,order,index):
+ # Unsupported legacy expressions recur across menu entries too. Cache their
+ # diagnostic, never an exception/traceback, and retry on a metadata revision.
+ try:return _build_plan(version,browser,join,where,order,index),None
+ except (ValueError,KeyError,IndexError) as error:return None,str(error)
+
+def _build_plan(version,browser,join,where,order,index):
  table=browser[:6];q=Query(table,catalog(version));indexes,rules=index_records(version,table,index)
  if join:q.join(join)
  # Bind arguments occur in SQL order: JOIN, WHERE, ORDER BY.
@@ -219,6 +229,13 @@ def _plan(version,key,browser,join,where,order,index):
     if target!=table:raise Unsupported('Related index ordering needs an explicit join adapter.')
     terms.append(q.field(code))
  return {'from':q.from_sql(),'where':predicate or '1=1','args':where_args,'order':','.join(terms+['r.key_text']),'orderArgs':order_args,'cap':cap,'source':q.context['sources'][table],'securityGroup':text(indexes[0],11) if indexes else ''}
+
+def _plan(version,key,browser,join,where,order,index):
+ # Production item identity does not affect SQL. Share compilation for identical
+ # resolved clauses, retaining revision, browser and index in the cache key.
+ value,error=_compiled_plan(version,browser,join,where,order,index)
+ if error is not None:raise Unsupported(error)
+ return value
 
 def plan(row,header,version=None):
  s=row['strings'];h=header['strings'];browser=''.join(v.strip() for v in s[2:5])

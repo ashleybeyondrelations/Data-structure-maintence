@@ -67,13 +67,13 @@ def query_plan(route,row=None,*,header=None,version=None):
   synthetic['strings'][2:5]=[browser[:2],browser[2:6],browser[6:]];synthetic['strings'][7]=index
   return query_adapters.plan(synthetic,headers[0],version=version)
  rows=[row] if row is not None else m.records('MF4317',keys=[route['productionKey']])
- headers=m.records('AZ1018',keys=[route['browser']])
+ headers=[header] if header is not None else m.records('AZ1018',keys=[route['browser']])
  if not rows or not headers:raise ValueError('The production-browser definition is missing.')
  from . import native
  if native.table_definition(route['browser'][:6]):
   if any(rows[0]['strings'][i].strip() for i in [5,6,8]) or any(headers[0]['strings'][i].strip() for i in [47,48,49]):raise ValueError('Production queries over native tables need a storage adapter.')
   return None
- return query_adapters.plan(rows[0],headers[0])
+ return query_adapters.plan(rows[0],headers[0],version=version)
 
 
 def require_members(route,keys):

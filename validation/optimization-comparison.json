@@ -1,0 +1,95 @@
+{
+  "baselineCommit": "89d68ca27d5962080ae1165d7e1adcac6dab1177",
+  "runs": [
+    {
+      "variant": "before",
+      "round": 1,
+      "coldForm": 1.3188,
+      "warmForm": 0.01,
+      "coldMenu": 12.3166,
+      "warmMenu": 0.0407,
+      "screenCatalog": 0.3516,
+      "menuHash": "95b45e12c74b27992063133474347d671f00ead618c90b8a5de0f197ef7e7266",
+      "metadataVersion": "0ca28673580ee1960b2ac83f26a47afdaa61ac0c406efac5f66b8f0c1ad13a00",
+      "stableMetadata": true
+    },
+    {
+      "variant": "after",
+      "round": 1,
+      "coldForm": 1.302,
+      "warmForm": 0.009,
+      "coldMenu": 11.0265,
+      "warmMenu": 0.0399,
+      "screenCatalog": 0.3301,
+      "menuHash": "95b45e12c74b27992063133474347d671f00ead618c90b8a5de0f197ef7e7266",
+      "metadataVersion": "0ca28673580ee1960b2ac83f26a47afdaa61ac0c406efac5f66b8f0c1ad13a00",
+      "stableMetadata": true
+    },
+    {
+      "variant": "before",
+      "round": 2,
+      "coldForm": 1.3029,
+      "warmForm": 0.0089,
+      "coldMenu": 12.7299,
+      "warmMenu": 0.034,
+      "screenCatalog": 0.3322,
+      "menuHash": "95b45e12c74b27992063133474347d671f00ead618c90b8a5de0f197ef7e7266",
+      "metadataVersion": "0ca28673580ee1960b2ac83f26a47afdaa61ac0c406efac5f66b8f0c1ad13a00",
+      "stableMetadata": true
+    },
+    {
+      "variant": "after",
+      "round": 2,
+      "coldForm": 1.2816,
+      "warmForm": 0.0091,
+      "coldMenu": 11.3936,
+      "warmMenu": 0.0337,
+      "screenCatalog": 0.3517,
+      "menuHash": "95b45e12c74b27992063133474347d671f00ead618c90b8a5de0f197ef7e7266",
+      "metadataVersion": "0ca28673580ee1960b2ac83f26a47afdaa61ac0c406efac5f66b8f0c1ad13a00",
+      "stableMetadata": true
+    },
+    {
+      "variant": "before",
+      "round": 3,
+      "coldForm": 1.3337,
+      "warmForm": 0.009,
+      "coldMenu": 12.3189,
+      "warmMenu": 0.0338,
+      "screenCatalog": 0.3339,
+      "menuHash": "95b45e12c74b27992063133474347d671f00ead618c90b8a5de0f197ef7e7266",
+      "metadataVersion": "0ca28673580ee1960b2ac83f26a47afdaa61ac0c406efac5f66b8f0c1ad13a00",
+      "stableMetadata": true
+    },
+    {
+      "variant": "after",
+      "round": 3,
+      "coldForm": 1.386,
+      "warmForm": 0.0086,
+      "coldMenu": 11.3873,
+      "warmMenu": 0.0346,
+      "screenCatalog": 0.3298,
+      "menuHash": "95b45e12c74b27992063133474347d671f00ead618c90b8a5de0f197ef7e7266",
+      "metadataVersion": "0ca28673580ee1960b2ac83f26a47afdaa61ac0c406efac5f66b8f0c1ad13a00",
+      "stableMetadata": true
+    }
+  ],
+  "medians": {
+    "before": {
+      "coldMenu": 12.3189,
+      "warmMenu": 0.034,
+      "coldForm": 1.3188,
+      "warmForm": 0.009,
+      "screenCatalog": 0.3339
+    },
+    "after": {
+      "coldMenu": 11.3873,
+      "warmMenu": 0.0346,
+      "coldForm": 1.302,
+      "warmForm": 0.009,
+      "screenCatalog": 0.3301
+    }
+  },
+  "equivalent": true,
+  "stableMetadata": true
+}

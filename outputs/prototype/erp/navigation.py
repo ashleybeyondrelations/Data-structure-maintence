@@ -78,7 +78,7 @@ def _graph(user):
     if origin['table']!='AZ1018' or origin.get('reason') or action.get('reason'):continue
     from . import selected_browsers,query_adapters
     if selected_indexes is None:selected_indexes={k.rstrip() for k in query_adapters.catalog(version)['indexes']}
-    for row in selected_browsers.candidates(origin,browsers):
+    for row in selected_browsers.candidates(origin,browsers,version=version,production_rows=production_rows):
      key=row['key_text'];canonical=key.rstrip()
      if canonical in selected_visited or key[:6] in archived:continue
      selected_visited.add(canonical)
