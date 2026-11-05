@@ -349,3 +349,5 @@ In the Fields browser, **Delete selected** removes the field metadata and review
 Open **Applications → Design workspace** for the new MAIN maintenance views. Start with Tables, save its definition, then use Setup keys, Add Field, Update schema and Build interface as needed. Related tabs open the new MAIN forms for fields and designs; the same menu provides direct browsers across tables. Screen containers, Browsers and Lookups offer both Edit and a second visual-editor button. Existing menus and screens remain available.
 
 Confirmed Java-only settings carry a small **(Java)** suffix. With Field help enabled, their help begins **Java only —** and describes the Java behavior. Shared properties remain unmarked. See [the Design workspace guide](MAIN_WORKSPACE.md) for the complete navigation and audit boundaries.
+
+On the Design workspace landing page, **A place to start** links to the main stages, and the catalogs below are grouped by task. Search still searches application tasks. The sidebar highlights your current section; expand **Preferences** for Field help and Dark mode.

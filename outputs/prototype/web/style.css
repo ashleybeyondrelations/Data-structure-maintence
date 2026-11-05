@@ -465,3 +465,20 @@ aside .nav:hover,aside .nav:focus-visible{background:#315b53;color:var(--theme-o
 .run-mode .studio-browser-editor{display:none!important}.vt-definition-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.vt-definition-choices .table-scroll{max-height:50vh}.vt-toolbar-tools{margin:12px 0;padding:12px;border:1px solid var(--theme-border,#ccd7e2);border-radius:8px}.vt-tool-record{padding:10px;border-top:1px solid var(--theme-border,#dce3eb)}.vt-tool-properties{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}@media(max-width:800px){.vt-definition-choices{grid-template-columns:1fr}}
 
 .vt-length-sort{display:block;font-size:11px;padding:3px 6px;margin-top:5px;max-width:100%;white-space:nowrap}.vt-column .vt-length-sort{cursor:pointer}
+
+/* Keep workspace navigation prominent; preferences remain together on the rail. */
+.rail-preferences{margin:8px 0 16px;color:#d2e1df;}
+.rail-preferences summary{cursor:pointer;padding:8px 12px;font-size:12px;border-radius:6px;}
+.rail-preferences summary:hover,.rail-preferences summary:focus-visible{background:#244b4b;outline-color:#b5dcd5;}
+.rail-preferences .nav{display:block;width:100%;background:transparent;padding:8px 12px 8px 22px;font-size:12px;}
+.rail-preferences .nav:hover{background:#244b4b;}
+.application-nav button.active{background:#315c57;color:#fff;}
+.menu-guidance{margin:8px 0 25px;padding:18px 20px;background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#dce8e5);border-radius:8px;}
+.menu-guidance-heading{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;}
+.menu-guidance-heading span,.menu-guidance-steps p{color:var(--theme-muted,#72828a);font-size:12px;}
+.menu-guidance-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px 24px;margin:14px 0 0;padding-left:20px;}
+.menu-guidance-steps li{padding-left:2px;}.menu-guidance-steps p{margin:4px 0 8px;line-height:1.45;}.menu-guidance-steps button{font-size:12px;padding:6px 9px;white-space:normal;}
+.menu-guidance[hidden]{display:none;}
+/* The page heading already names the current record workspace. */
+.run-mode #screenStudio .card-head>div:first-child{display:none;}
+.run-mode #screenStudio .card-head{justify-content:flex-end;}

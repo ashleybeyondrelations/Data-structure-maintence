@@ -15,7 +15,7 @@ def render(nodes,user,browsers,browser_route,features,unavailable_tables=None,pr
  pages={}
  for r in nodes:
   if r['node_kind']!='page' or gate(r):continue
-  pages[r['node_id']]={'id':r['node_id'],'title':r['title'],'parent':r['parent_id'],'source':r['source_system'],'layout':(json.loads(r['parameters']) if isinstance(r['parameters'],str) else r['parameters'] or {}).get('layout'),'groups':[],'items':[]}
+  pages[r['node_id']]={'id':r['node_id'],'title':r['title'],'parent':r['parent_id'],'source':r['source_system'],'layout':(json.loads(r['parameters']) if isinstance(r['parameters'],str) else r['parameters'] or {}).get('layout'),'description':(json.loads(r['parameters']) if isinstance(r['parameters'],str) else r['parameters'] or {}).get('description',''),'guidance':(json.loads(r['parameters']) if isinstance(r['parameters'],str) else r['parameters'] or {}).get('guidance',[]),'sections':(json.loads(r['parameters']) if isinstance(r['parameters'],str) else r['parameters'] or {}).get('sections',[]),'groups':[],'items':[]}
  root=next((r['node_id'] for r in nodes if r['node_kind']=='page' and r['node_id']==r['parent_id'] and r['node_id'] in pages),None)
  if not root:return None,{},{}
  def item(r):

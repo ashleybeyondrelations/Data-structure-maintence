@@ -409,3 +409,5 @@ The initial 27-test run (`missing-save-hook-initial.log`) passed 26 cases; its o
 Screenshots are in `validation/main-workspace/`. The new definitions and menu nodes are exported in `outputs/main-workspace-data.json`; business records and session data are excluded. Reproduction and known boundaries are in [MAIN_WORKSPACE.md](MAIN_WORKSPACE.md).
 
 The final visual pass also confirms the Java-only label and existing hover popup on a real MAIN Browser form. MAIN preferred container height is 480 pixels in metadata; longer property groups grow with their content. Existing form dimensions remain unchanged.
+
+The Design workspace navigation pass was checked with real sign-in at 1440px and 390px: the four metadata-defined starting links, five catalog groups, search, selected sidebar section, both preference switches, opening Tables and returning to the workspace passed. The menu regression suite passed 13 tests, and a focused menu-metadata test verifies guidance and sections do not introduce new routes. See `validation/workspace-ux-tests.log` and the `workspace-ux-*.png` captures.
