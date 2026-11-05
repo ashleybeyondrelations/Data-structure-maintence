@@ -350,4 +350,4 @@ Open **Applications → Design workspace** for the new MAIN maintenance views. S
 
 Confirmed Java-only settings carry a small **(Java)** suffix. With Field help enabled, their help begins **Java only —** and describes the Java behavior. Shared properties remain unmarked. See [the Design workspace guide](MAIN_WORKSPACE.md) for the complete navigation and audit boundaries.
 
-On the Design workspace landing page, **A place to start** links to the main stages, and the catalogs below are grouped by task. Search still searches application tasks. The sidebar highlights your current section; expand **Preferences** for Field help and Dark mode.
+The Design workspace landing page opens five task areas: **Tables and fields**, **Browsers and lookups**, **Screens**, **Toolbars and calls**, and **Production views**. Each contains its related catalogs. Search still searches application tasks. The sidebar highlights your current section; expand **Preferences** for Field help and Dark mode.

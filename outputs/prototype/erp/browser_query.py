@@ -119,6 +119,14 @@ def fields(route,user,path):
   operators=list(OPS) if f['kind']=='text' else ['eq','ne','gt','ge','lt','le','between','empty','not_empty'] if f['kind']!='boolean' else ['eq','ne','empty','not_empty']
   result.append({'id':f['id'],'label':columns.get(f['id']) or f['label'],'name':f['name'],'kind':f['kind'],'column':f['id'] in columns,'operators':[{'id':o,'label':OPS[o]} for o in operators]})
  result.sort(key=lambda f:(not f['column'],list(columns).index(f['id']) if f['column'] else 0,f['label'].casefold()))
+ if not path:
+  from .column_appearance import catalog
+  for c in catalog(route['table'],route['browser'],user=user)[0]:
+   if not c.get('relation') or not c['appearance']['visible']:continue
+   target=schema.table(c['key'][:6]);f=target['fields'].get(c['key'])
+   if not f:continue
+   operators=list(OPS) if f['kind']=='text' else ['eq','ne','empty','not_empty'] if f['kind']=='boolean' else ['eq','ne','gt','ge','lt','le','between','empty','not_empty']
+   result.append({'id':c['id'],'label':c['label'],'name':f['name'],'kind':f['kind'],'column':True,'operators':[{'id':o,'label':OPS[o]} for o in operators]})
  relationships=schema.relations(table['id'])
  by_field={r['id']:r for r in relationships}
  for field in result:
@@ -154,9 +162,21 @@ def compose(route,user,config,base=None):
  schema=Schema(user);root=schema.table(route['table']);joins=[];aliases={():('r',root['id'])}
  if base:plan={**base,'args':list(base['args']),'orderArgs':list(base['orderArgs'])}
  else:plan={'from':schema.source(root['id'],'r'),'where':'1=1','args':[],'order':','.join('r.'+native.ident(c['name']) for c in native.key_columns(root['spec'])) if root['spec'] else 'r.key_text','orderArgs':[],'cap':None}
+ related_state=[]
  def resolve(item):
   if not isinstance(item,dict) or not isinstance(item.get('field'),str):raise ValueError('Choose a valid field.')
-  path=item.get('path',[]);record,links=schema.resolve(root['id'],path)
+  path=item.get('path',[])
+  if not path and len(item['field'])>10:
+   from .column_appearance import catalog
+   from .related_columns import Plan
+   configured=catalog(root['id'],route['browser'],user=user)[0]
+   selected=next((c for c in configured if c['id']==item['field'] and c.get('relation')),None)
+   if not selected:raise ValueError('Related column is unavailable.')
+   if not related_state:
+    related_state.append(Plan(root['id'],configured,user));plan['from']=related_state[0].source(plan['from'])
+   resolved=related_state[0]
+   return resolved.expressions[selected['id']],resolved.fields[selected['id']]
+  record,links=schema.resolve(root['id'],path)
   for i,link in enumerate(links):
    prefix=tuple(path[:i+1])
    if prefix in aliases:continue

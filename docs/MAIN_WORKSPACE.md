@@ -6,7 +6,9 @@ The record forms, tabs, controls, related lists, lookup columns, browser columns
 
 ## Navigation
 
-Start with **Tables**. Create a definition, enter its description and SQL name, and Save. Save keeps this form open. Use **Setup keys**, **Add Field**, **Update schema** and **Build interface** in that order as appropriate. Schema updates and interface generation remain explicit actions; saving dictionary data alone does not update physical SQL.
+Choose one of five task areas: **Tables and fields**, **Browsers and lookups**, **Screens**, **Toolbars and calls**, or **Production views**. All 22 catalogs remain available.
+
+Start with **Tables and fields → Tables**. Create a definition, enter its description and SQL name, and Save. Save keeps this form open. Use **Setup keys**, **Add Field**, **Update schema** and **Build interface** in that order as appropriate. Schema updates and interface generation remain explicit actions; saving dictionary data alone does not update physical SQL.
 
 The Table form has related lists for fields, indexes, lookups, browsers, screen containers, content frames, toolbars and filters. These are scoped by the selected table's saved keys. Their Add/Edit actions open the corresponding MAIN editor. Closing a child editor returns to its originating list. Unsaved parent key changes cannot silently change the list's scope.
 
@@ -58,3 +60,11 @@ The initial installation hashes every preexisting record in its affected catalog
 Confirmed Java-only browser settings have **(Java)** in the field label and help beginning **Java only —**. Enable Field help in the sidebar and hover or focus a control to read its role. Shared settings are not marked just because browserAll also reads them. The initial reviewed set covers Java summary-tab, mouse-capture, CSV-import and specific Java tool-permission flags. These are ordinary label/help metadata; no renderer color convention or new widget is introduced. Settings not yet conclusively classified remain unmarked rather than guessing.
 
 Schema calls made from form buttons also display their returned message using the existing status area, so Update schema reports success or a reviewed block instead of appearing to do nothing.
+
+MAIN properties now use compact functional tabs, with required identity fields in the header. The Fields header shows the inferred SQL type using the existing temporary preview binding. Hidden or ignored layout records remain listed with their status so they can be restored.
+
+## Related columns in browsers and lookups
+
+Related display columns now use the existing column metadata. For browser columns, choose the target module/table/field, source key module/table/field, and distinct destination join IDs when reading the same table twice. Source join ID 0 means the root table instance; a later join can use an earlier destination ID as its source. For lookup columns, choose the target module/table/field, the owner-table Key field and an alias suffix for each relationship. Each description column explicitly identifies its source; display order does not change that relationship. Use separate column records for the two descriptions even when both reference the same target field.
+
+The source key field's AZ1002 parent segments supply composite-key mappings. Complete target primary keys are required. Related values are read-only, and a missing related record leaves its cells blank. Browser Filter & sort includes the configured related columns, and the visual designer previews their actual data and longest-first ordering independently. Invalid or inaccessible relationships are omitted and counted; Java-only XML expression columns remain outside this implementation.

@@ -239,16 +239,24 @@ def rows(frame,user,body):
   columns=[*native.key_columns(spec),native.by_code(spec)[spec['descriptionField']]] if spec else None
   where+=' AND ('+' OR '.join('CAST(r.'+native.ident(c['name'])+' AS CHAR) LIKE %s' for c in columns)+')' if spec else ' AND (r.key_text LIKE %s OR r.description LIKE %s)'
   args.extend([pattern]*(len(columns) if spec else 2))
+ from .column_appearance import catalog
+ from .related_columns import Plan
+ configured,_,omitted=catalog(plan['item']['table'],plan['item']['browser'],'lookup',user)
+ columns=[c for c in configured if c['appearance']['visible']]
+ related=Plan(plan['item']['table'],configured,user) if any(c.get('relation') for c in columns) else None
+ if related:source=related.source(source)
+ selection=related.selection(columns) if related else ''
  total=m.query('SELECT COUNT(*) n FROM '+source+' WHERE '+where,args)[0]['n']
- records=m.query('SELECT '+('r.*' if spec else 'r.key_text,r.key_hash,r.strings,r.numbers,r.description')+' FROM '+source+' WHERE '+where+' ORDER BY '+plan['order']+' LIMIT 25 OFFSET %s',args+[offset])
+ records=m.query('SELECT '+('r.*' if spec else 'r.key_text,r.key_hash,r.strings,r.numbers,r.description')+selection+' FROM '+source+' WHERE '+where+' ORDER BY '+plan['order']+' LIMIT 25 OFFSET %s',args+[offset])
  column_records=m.records('AZ1303',prefix=plan['item']['browser'])
- columns,omitted=lookup_columns(column_records,plan['item']['table'],plan['fields'],plan['features'])
+ # Shared catalog keeps embedded and selection lookups on the same binding path.
  result=[]
  for record in records:
+  related_values={c['id']:record.get('display_'+str(i)) for i,c in enumerate(columns)} if related else {}
   if spec:
    key=native.record_key(spec,record);description=record[native.by_code(spec)[spec['descriptionField']]['name']];record={'key_text':key,'description':description,'native':{k:native.normal(v) for k,v in record.items()}}
   else:record=m.unpack(record,source_id=plan['source']['id'])
-  result.append({'key':record['key_text'],'description':record['description'],'cells':[display_cell(record,c) for c in columns]})
+  result.append({'key':record['key_text'],'description':record['description'],'cells':[native.normal(related_values[c['id']]) if c.get('relation') else display_cell(record,c) for c in columns]})
  return {'rows':result,'columns':[{k:c[k] for k in ['id','key','label','appearance','format']} for c in columns],'columnsDefined':bool(column_records),'total':total,'offset':offset,'limit':25,'scope':plan['scope'],'contextToken':plan['token'],'route':plan['route'],'omittedColumns':omitted}
 
 def selections(frame,user,body):

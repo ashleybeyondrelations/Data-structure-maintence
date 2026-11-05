@@ -178,10 +178,14 @@ def lookup(table,search='',offset=0,limit=25,query_plan=None,browser=None,contex
  if search:
   from .search import contains,pattern
   escaped=pattern(search);condition='('+condition+') AND ('+' OR '.join(contains('r.'+ident(c['name'])) for c in [*key_columns(spec),description])+')';args.extend([escaped]*(len(key_columns(spec))+1))
+ from .related_columns import Plan
+ related=Plan(table,configured,user) if any(c.get('relation') for c in display) else None
+ if related:source=related.source(source)
+ selection=related.selection(display) if related else ''
  total=query('SELECT COUNT(*) n FROM '+source+' WHERE '+condition,args)[0]['n']
  if query_plan and query_plan.get('cap') is not None:total=min(total,query_plan['cap'])
- rows=query('SELECT r.* FROM '+source+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',[*args,*(query_plan.get('orderArgs',[]) if query_plan else []),min(limit,max(0,total-offset)),offset])
- return {'rows':[{'key':record_key(spec,r),'description':r[description['name']] or '', 'cells':[normal(r[c['binding']['column']]) for c in display],'keyParts':{c['code']:normal(r[c['name']]) for c in key_columns(spec)}} for r in rows],'columns':[column_appearance.public(c) for c in display],'columnsDefined':True,'total':total,'offset':offset,'limit':limit,'source':spec['sqlName'],'storage':'native'}
+ rows=query('SELECT r.*'+selection+' FROM '+source+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',[*args,*(query_plan.get('orderArgs',[]) if query_plan else []),min(limit,max(0,total-offset)),offset])
+ return {'rows':[{'key':record_key(spec,r),'description':r[description['name']] or '', 'cells':[normal(r['display_'+str(i)] if c.get('relation') else r[c['binding']['column']]) for i,c in enumerate(display)],'keyParts':{c['code']:normal(r[c['name']]) for c in key_columns(spec)}} for r in rows],'columns':[column_appearance.public(c) for c in display],'columnsDefined':True,'total':total,'offset':offset,'limit':limit,'source':spec['sqlName'],'storage':'native'}
 
 def initial_values(spec):
  result={}

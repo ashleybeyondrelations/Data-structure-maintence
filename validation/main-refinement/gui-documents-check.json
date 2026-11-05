@@ -1,0 +1,115 @@
+{
+  "forms": {
+    "AZ1001": {
+      "guiDocumentLoaded": true,
+      "fields": 26,
+      "validBindings": true
+    },
+    "AZ1002": {
+      "guiDocumentLoaded": true,
+      "fields": 45,
+      "validBindings": true
+    },
+    "AZ1004": {
+      "guiDocumentLoaded": true,
+      "fields": 24,
+      "validBindings": true
+    },
+    "AZ1003": {
+      "guiDocumentLoaded": true,
+      "fields": 37,
+      "validBindings": true
+    },
+    "AZ1303": {
+      "guiDocumentLoaded": true,
+      "fields": 54,
+      "validBindings": true
+    },
+    "AZ1018": {
+      "guiDocumentLoaded": true,
+      "fields": 57,
+      "validBindings": true
+    },
+    "AZ1318": {
+      "guiDocumentLoaded": true,
+      "fields": 53,
+      "validBindings": true
+    },
+    "AZ1039": {
+      "guiDocumentLoaded": true,
+      "fields": 29,
+      "validBindings": true
+    },
+    "AZ1033": {
+      "guiDocumentLoaded": true,
+      "fields": 25,
+      "validBindings": true
+    },
+    "AZ1439": {
+      "guiDocumentLoaded": true,
+      "fields": 20,
+      "validBindings": true
+    },
+    "AZ1333": {
+      "guiDocumentLoaded": true,
+      "fields": 91,
+      "validBindings": true
+    },
+    "AZ1633": {
+      "guiDocumentLoaded": true,
+      "fields": 31,
+      "validBindings": true
+    },
+    "AZ1339": {
+      "guiDocumentLoaded": true,
+      "fields": 35,
+      "validBindings": true
+    },
+    "AZ1012": {
+      "guiDocumentLoaded": true,
+      "fields": 8,
+      "validBindings": true
+    },
+    "AZ1312": {
+      "guiDocumentLoaded": true,
+      "fields": 24,
+      "validBindings": true
+    },
+    "AZ1036": {
+      "guiDocumentLoaded": true,
+      "fields": 19,
+      "validBindings": true
+    },
+    "MF4017": {
+      "guiDocumentLoaded": true,
+      "fields": 7,
+      "validBindings": true
+    },
+    "MF4317": {
+      "guiDocumentLoaded": true,
+      "fields": 17,
+      "validBindings": true
+    },
+    "AZ1005": {
+      "guiDocumentLoaded": true,
+      "fields": 5,
+      "validBindings": true
+    },
+    "AZ1504": {
+      "guiDocumentLoaded": true,
+      "fields": 16,
+      "validBindings": true
+    },
+    "AZ1918": {
+      "guiDocumentLoaded": true,
+      "fields": 12,
+      "validBindings": true
+    },
+    "AZ1505": {
+      "guiDocumentLoaded": true,
+      "fields": 12,
+      "validBindings": true
+    }
+  },
+  "failures": []
+}

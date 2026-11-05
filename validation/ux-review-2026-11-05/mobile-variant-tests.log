@@ -1,0 +1,27 @@
+test_absent_object_ids_are_copied_as_null_references (test_frame_variants.FrameVariantTests.test_absent_object_ids_are_copied_as_null_references) ... ok
+test_backlink_requires_unique_flagged_mobile (test_frame_variants.FrameVariantTests.test_backlink_requires_unique_flagged_mobile) ... ok
+test_deep_nesting_does_not_push_date_controls_off_canvas (test_frame_variants.FrameVariantTests.test_deep_nesting_does_not_push_date_controls_off_canvas) ... ok
+test_embedded_browser_gets_its_own_vertical_slot (test_frame_variants.FrameVariantTests.test_embedded_browser_gets_its_own_vertical_slot) ... ok
+test_explicit_mobile_and_desktop_selection (test_frame_variants.FrameVariantTests.test_explicit_mobile_and_desktop_selection) ... ok
+test_generation_offer_requires_studio_and_absent_variant (test_frame_variants.FrameVariantTests.test_generation_offer_requires_studio_and_absent_variant) ... ok
+test_missing_wrong_flag_cross_table_hidden_or_denied_falls_back (test_frame_variants.FrameVariantTests.test_missing_wrong_flag_cross_table_hidden_or_denied_falls_back) ... ok
+test_mobile_tabs_inherit_desktop_permission_identity (test_frame_variants.FrameVariantTests.test_mobile_tabs_inherit_desktop_permission_identity) ... ok
+test_navigation_inherits_only_authorized_mobile_links (test_frame_variants.FrameVariantTests.test_navigation_inherits_only_authorized_mobile_links) ... FAIL
+test_no_recursive_cycles_or_unknown_modes (test_frame_variants.FrameVariantTests.test_no_recursive_cycles_or_unknown_modes) ... ok
+test_pair_validation (test_frame_variants.FrameVariantTests.test_pair_validation) ... ok
+test_side_by_side_panels_stack_and_wide_fields_collapse (test_frame_variants.FrameVariantTests.test_side_by_side_panels_stack_and_wide_fields_collapse) ... ok
+test_vertical_reflow_preserves_nested_groups_order_and_bindings (test_frame_variants.FrameVariantTests.test_vertical_reflow_preserves_nested_groups_order_and_bindings) ... ok
+
+======================================================================
+FAIL: test_navigation_inherits_only_authorized_mobile_links (test_frame_variants.FrameVariantTests.test_navigation_inherits_only_authorized_mobile_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/devuser/Data-structure-maintence/outputs/prototype/test_frame_variants.py", line 38, in test_navigation_inherits_only_authorized_mobile_links
+    else:self.assertNotIn('AA9001MOBILE',result['screens']);self.assertNotIn('AA9001NEWPAN',result['screens'])
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'AA9001MOBILE' unexpectedly found in {'AA9001MASTER', 'AA9001MOBILE', 'AA9001NEWPAN', 'AA9001OLDPAN'}
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.326s
+
+FAILED (failures=1)

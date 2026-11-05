@@ -107,3 +107,21 @@ The first implementation was committed as **4719086**. It reports 22 validated f
 - [Workspace navigation checks](../validation/workspace-ux-tests.log)
 
 This document records the request for review. It does not authorize further screen, metadata, schema or Java changes based on review findings; those changes should follow the next agreed refinement.
+
+## Review refinements agreed on 5 November 2026
+
+- Evaluate the actual property editors as well as catalogs, and make browser/lookup summaries useful for the setup task.
+- Prefer shared renderer improvements and ordinary editable metadata. An overlay is an exception to discuss for a specific benefit, not a blanket prohibition or a default workaround.
+- Visually distinguish navigation, location/context, actions and displayed/edited content. Use stable regions so users can orient themselves without reading every section again.
+- Inventory current screen patterns and reuse them to produce a unified interface across menus, browsers, forms, lookups and visual editors. Preserve task-specific layouts.
+- Use Java as guidance for familiar actions and workflows, not a direct visual comparator; retain a fresh web identity.
+- Scope related-table columns for browsers/lookups and mobile pinned-field stacking (label above, description below).
+- Improve first-generation mobile layouts as editable metadata. Existing mobile screens already retain their manual edits and are selected at runtime; generation refuses an existing alternate. Do not add speculative replacement/merge behavior.
+
+The completed [design review and proposed groupings](UX_REVIEW_2026-11-05.md) records the findings, priorities, shared-code boundaries, screenshots and validation limits. It is a proposal; the reviewed screens have not been rearranged by this pass.
+
+## Task-effort follow-up and scope boundary
+
+The user asked for guidance that challenges unnecessary choices and detours, using a single module/table selector as the example. Record these as future usability targets, not new controls to build in the next pass. Assess each against the planned design changes and state which problems should be addressed, partly improved or remain active. Metadata-only improvements to MAIN may be folded into the proposed next pass. Small enhancements to existing custom dialogs may be considered separately; specifically, Add Field could offer creation of a missing parent field while retaining the unfinished child. This is not blanket authorization for new custom controls or immediate implementation.
+
+The [numbered findings and scope comparison](USABILITY_TARGETS_2026-11-05.md) preserve this distinction, the provenance of the user-raised combined selector, the targeted live walkthrough, and an independently discovered Build interface defect.

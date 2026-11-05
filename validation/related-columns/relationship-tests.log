@@ -1,0 +1,14 @@
+test_browser_aliases_and_related_sort (test_related_columns.RelatedColumnsTests.test_browser_aliases_and_related_sort) ... ok
+test_browser_chained_alias_resolves_even_when_listed_first (test_related_columns.RelatedColumnsTests.test_browser_chained_alias_resolves_even_when_listed_first) ... ok
+test_complete_composite_key_uses_every_segment (test_related_columns.RelatedColumnsTests.test_complete_composite_key_uses_every_segment) ... ok
+test_conflicting_browser_alias_and_permission_rejected (test_related_columns.RelatedColumnsTests.test_conflicting_browser_alias_and_permission_rejected) ... ok
+test_filter_and_sort_use_specific_column_identity (test_related_columns.RelatedColumnsTests.test_filter_and_sort_use_specific_column_identity) ... ok
+test_incomplete_composite_mapping_rejected (test_related_columns.RelatedColumnsTests.test_incomplete_composite_mapping_rejected) ... ok
+test_lookup_metadata_has_explicit_source_and_alias (test_related_columns.RelatedColumnsTests.test_lookup_metadata_has_explicit_source_and_alias) ... ok
+test_out_of_order_two_customers_missing_and_paging (test_related_columns.RelatedColumnsTests.test_out_of_order_two_customers_missing_and_paging) ... ok
+test_reordering_does_not_rebind_descriptions (test_related_columns.RelatedColumnsTests.test_reordering_does_not_rebind_descriptions) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

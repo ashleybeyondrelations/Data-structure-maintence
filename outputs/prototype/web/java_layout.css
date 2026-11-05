@@ -30,3 +30,14 @@
 .java-field .check-control:has(input[type=radio]){background:none;padding:0;border:0;}
 .java-field .field-action{height:23px;padding:1px 8px;font:inherit;}
 .java-field .field-control .calendar-helper{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;pointer-events:none;}
+
+/* Pinning is vertical on rendered mobile frames; unpinned controls keep authored positions. */
+.java-field.mobile-pinned>label,.java-field.mobile-pinned .relation-desc{white-space:normal;overflow-wrap:anywhere;}
+.java-field.mobile-pinned .field-control input:not([type=checkbox]),.java-field.mobile-pinned .field-control select,.java-field.mobile-pinned .field-control button{height:100%;min-height:32px;}
+.java-field.mobile-pinned .check-control{display:flex;align-items:center;}
+
+/* Respect a mobile label's metadata width when the generator places it above an input. */
+.layout-container[data-frame-mode=mobile] .java-field>label{white-space:normal;overflow-wrap:anywhere;line-height:1.4;}
+
+.layout-container[data-frame-mode=mobile] .java-canvas{min-width:0;}
+.layout-container[data-frame-mode=mobile] .java-field .static-control{width:100%;max-width:100%;overflow-wrap:anywhere;}

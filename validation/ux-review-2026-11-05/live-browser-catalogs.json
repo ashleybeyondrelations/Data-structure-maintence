@@ -1,0 +1,253 @@
+[
+  {
+    "title": "Lookups",
+    "outcome": "loaded",
+    "columns": [
+      "",
+      "Module ID",
+      "Table ID",
+      "Lookup ID",
+      "Lookup Desc",
+      "Index ID",
+      "Filter ID",
+      "Is Hide add buttons",
+      "Is Hide edit button",
+      ""
+    ],
+    "headings": [
+      "Lookups"
+    ],
+    "pageText": "APPLICATION RECORDS\nLookups\n\nSelect records, then choose a toolbar action. Double-click runs the default action.\n\n← Menu\nOpen a record to edit it. Save writes changes to the local database.\nRecord actions\nStudio tools\nEditF1\nCreateF2\nVisual editorF3\n\n0 selected · current page\n\nFilter & sort\n1,462 records\n\tMODULE ID\tTABLE ID\tLOOKUP ID\tLOOKUP DESC\tINDEX ID\tFILTER ID\tIS HIDE ADD BUTTONS\tIS HIDE EDIT BUTTON\t\n\tAA\t9001\tBACKUP\tSite\tMASTER\t\tNo\tNo\tEditPreview…\n\tAA\t9001\tMASTER\tSite\tMASTER\t\tNo\tNo\tEditPreview…\n\tAA\t9002\tMASTER\tA I Prompts\tMASTER\tMASTER\tNo\tNo\tEditPreview…\n\tAA\t9003\tMASTER\tInstruction Type\tMASTER\tMASTER\tNo\tNo\tEditPreview…\n\tAA\t9005\tMASTER\tDocument Type\tMASTER\tMASTER\tNo\tNo\tEditPreview…\n\tAA\t9006\tMASTER\tEvent Notification\tMASTER\tMASTER\tNo\tNo\tEditPreview…\n\tAA\t9007\tMASTER\tNotes Type\tMASTER\tMASTER\tNo\tNo\tEditPreview…\n\tAA\t9011\tMASTER\tEmail\tMASTER\tMASTER\tNo\tNo\tEditPreview…\n\tAA\t9013\tMASTER\tUnit Ty",
+    "sample": [
+      "AA9001BACKUPSiteMASTERNoNoEditPreview…",
+      "AA9001MASTERSiteMASTERNoNoEditPreview…",
+      "AA9002MASTERA I PromptsMASTERMASTERNoNoEditPreview…"
+    ],
+    "toolbar": [
+      {
+        "disabled": false,
+        "text": "Record actions"
+      },
+      {
+        "disabled": false,
+        "text": "Studio tools"
+      },
+      {
+        "disabled": true,
+        "text": "EditF1"
+      },
+      {
+        "disabled": false,
+        "text": "CreateF2"
+      },
+      {
+        "disabled": true,
+        "text": "Visual editorF3"
+      }
+    ]
+  },
+  {
+    "title": "Browser columns",
+    "outcome": "still loading after 20 seconds",
+    "columns": [
+      "",
+      "Module ID",
+      "Table ID",
+      "Browser ID",
+      "Browser Column ID",
+      "ColumnHeaderCellText",
+      "ColumnModuleId",
+      "ColumnTableID",
+      "ColumnFieldID",
+      "Data Length",
+      "ColumnWidth",
+      ""
+    ],
+    "headings": [
+      "Browser columns"
+    ],
+    "pageText": "APPLICATION RECORDS\nBrowser columns\n\nSelect records, then choose a toolbar action. Double-click runs the default action.\n\n← Menu\nOpen a record to edit it. Save writes changes to the local database.\nRecord actions\nStudio tools\nEditF1\nCreateF2\n\n0 selected · current page\n\nFilter & sort\n18,724 records\n\tMODULE ID\tTABLE ID\tBROWSER ID\tBROWSER COLUMN ID\tCOLUMNHEADERCELLTEXT\tCOLUMNMODULEID\tCOLUMNTABLEID\tCOLUMNFIELDID\tDATA LENGTH\tCOLUMNWIDTH\t\n\tAA\t1001\tMAIN\t100\t\tAA\t1001\tC000\t0\t0\tEditPreview…\n\tAA\t2001\tMASTER\t001000\tTest object ID\tAA\t2001\tC000\t32\t32\tEditPreview…\n\tAA\t2001\tMASTER\t002000\tTest object Desc\tAA\t2001\tA001\t32\t32\tEditPreview…\n\tAA\t2001\tMASTER\t003000\tNotes\tAA\t2001\tMD01\t32\t32\tEditPreview…\n\tAA\t2001\tMASTER\t004000\tCost\tAA\t2001\tN001\t16\t16\tEditPreview…\n\tAA\t9001\tMASTER\t001000\tR R\tAA\t9001\tN041\t1\t0\tEditPreview…\n\tAA\t9001\tMASTER\t001100\tOk\tAA\t9001\tN042\t1\t5\tEditPreview…\n\tAA\t9001\tMASTER\t001200\tLock\tAA\t9001\tN0",
+    "sample": [
+      "AA1001MAIN100AA1001C00000EditPreview…",
+      "AA2001MASTER001000Test object IDAA2001C0003232EditPreview…",
+      "AA2001MASTER002000Test object DescAA2001A0013232EditPreview…"
+    ],
+    "toolbar": [
+      {
+        "disabled": false,
+        "text": "Record actions"
+      },
+      {
+        "disabled": false,
+        "text": "Studio tools"
+      },
+      {
+        "disabled": true,
+        "text": "EditF1"
+      },
+      {
+        "disabled": false,
+        "text": "CreateF2"
+      }
+    ]
+  },
+  {
+    "title": "Lookup columns",
+    "columns": [
+      "",
+      "Module ID",
+      "Table ID",
+      "Lookup ID",
+      "Lookup Column ID",
+      "Lookup Column Desc",
+      "Field ID",
+      "Label",
+      "Data Length",
+      "Numeric Precision",
+      ""
+    ],
+    "sample": [
+      "AA9001BACKUP001000Site IDC000SITE70EditPreview…",
+      "AA9001BACKUP001100Site DescA001Site Desc250EditPreview…",
+      "AA9001BACKUP001200Is Select TickN045Tick50EditPreview…"
+    ],
+    "text": "APPLICATION RECORDS\nLookup columns\n\nSelect records, then choose a toolbar action. Double-click runs the default action.\n\n← Menu\nOpen a record to edit it. Save writes changes to the local database.\nRecord actions\nStudio tools\nEditF1\nCreateF2\n\n0 selected · current page\n\nFilter & sort\n8,657 records\n\tMODULE ID\tTABLE ID\tLOOKUP ID\tLOOKUP COLUMN ID\tLOOKUP COLUMN DESC\tFIELD ID\tLABEL\tDATA LENGTH\tNUMERIC PRECISION\t\n\tAA\t9001\tBACKUP\t001000\tSite ID\tC000\tSITE\t7\t0\tEditPreview…\n\tAA\t9001\tBACKUP\t001100\tSite Desc\tA001\tSite Desc\t25\t0\tEditPreview…\n\tAA\t9001\tBACKUP\t001200\tIs Select Tick\tN045\tTick\t5\t0\tEditPreview…\n\tAA\t9001\tBACKUP\t001300\tIs Select Flag\tN046\tFlag\t5\t0\tEditPreview…\n\tAA\t9001\tBACKUP\t001400\tSettings ID\tA0",
+    "toolbar": [
+      {
+        "disabled": false,
+        "text": "Record actions"
+      },
+      {
+        "disabled": false,
+        "text": "Studio tools"
+      },
+      {
+        "disabled": true,
+        "text": "EditF1"
+      },
+      {
+        "disabled": false,
+        "text": "CreateF2"
+      }
+    ]
+  },
+  {
+    "title": "Screen containers",
+    "columns": [
+      "",
+      "Module ID",
+      "Table ID",
+      "Java Frame ID",
+      "Java Frame Desc",
+      "Screen ID",
+      "Implementation Container ID",
+      "Is Close on Save",
+      ""
+    ],
+    "sample": [
+      "AA1001MAINTestMAINEDITAA1001MAINNoEditPreview…",
+      "AA2001MASTERTest objectMASTEREDITAA2001MASTERNoEditPreview…",
+      "AA9001ADMINSEDIT SiteADMINSYesEditPreview…"
+    ],
+    "text": "APPLICATION RECORDS\nScreen containers\n\nSelect records, then choose a toolbar action. Double-click runs the default action.\n\n← Menu\nOpen a record to edit it. Save writes changes to the local database.\nRecord actions\nStudio tools\nEditF1\nCreateF2\nGUI editorF3\n\n0 selected · current page\n\nFilter & sort\n3,309 records\n\tMODULE ID\tTABLE ID\tJAVA FRAME ID\tJAVA FRAME DESC\tSCREEN ID\tIMPLEMENTATION CONTAINER ID\tIS CLOSE ON SAVE\t\n\tAA\t1001\tMAIN\tTest\tMAIN\tEDITAA1001MAIN\tNo\tEditPreview…\n\tAA\t2001\tMASTER\tTest object\tMASTER\tEDITAA2001MASTER\tNo\tEditPreview…\n\tAA\t9001\tADMINS\tEDIT Site\tADMINS\t\tYes\tEditPreview…\n\tAA\t9001\tMASTER\tSite\tTABCTL\t\tYes\tEditPreview…\n\tAA\t9001\tTESTER\tTesting\tTESTER\t\tNo\tEditPreview…\n\tAA\t9001\tW000",
+    "toolbar": [
+      {
+        "disabled": false,
+        "text": "Record actions"
+      },
+      {
+        "disabled": false,
+        "text": "Studio tools"
+      },
+      {
+        "disabled": true,
+        "text": "EditF1"
+      },
+      {
+        "disabled": false,
+        "text": "CreateF2"
+      },
+      {
+        "disabled": true,
+        "text": "GUI editorF3"
+      }
+    ]
+  },
+  {
+    "title": "Content frames",
+    "columns": [
+      "",
+      "Module ID",
+      "Table ID",
+      "Screen Form ID",
+      "Screen Form Desc",
+      "Width Pixels",
+      "Height Pixels",
+      ""
+    ],
+    "sample": [
+      "AA1001MAINPrimary edit00EditPreview…",
+      "AA2001MASTERTest object00EditPreview…",
+      "AA9001ADMINSEDIT Site00EditPreview…"
+    ],
+    "text": "APPLICATION RECORDS\nContent frames\n\nSelect records, then choose a toolbar action. Double-click runs the default action.\n\n← Menu\nOpen a record to edit it. Save writes changes to the local database.\nRecord actions\nStudio tools\nEditF1\nCreateF2\n\n0 selected · current page\n\nFilter & sort\n4,316 records\n\tMODULE ID\tTABLE ID\tSCREEN FORM ID\tSCREEN FORM DESC\tWIDTH PIXELS\tHEIGHT PIXELS\t\n\tAA\t1001\tMAIN\tPrimary edit\t0\t0\tEditPreview…\n\tAA\t2001\tMASTER\tTest object\t0\t0\tEditPreview…\n\tAA\t9001\tADMINS\tEDIT Site\t0\t0\tEditPreview…\n\tAA\t9001\tMASTER\tEdit Site\t0\t0\tEditPreview…\n\tAA\t9001\tTAB010\tEdit Site\t0\t0\tEditPreview…\n\tAA\t9001\tTABCTL\tEdit Site\t0\t0\tEditPreview…\n\tAA\t9001\tTESTER\tTesting\t0\t0\tEditPreview…\n\tAA\t9002\tADMINS\tEDIT ",
+    "toolbar": [
+      {
+        "disabled": false,
+        "text": "Record actions"
+      },
+      {
+        "disabled": false,
+        "text": "Studio tools"
+      },
+      {
+        "disabled": true,
+        "text": "EditF1"
+      },
+      {
+        "disabled": false,
+        "text": "CreateF2"
+      }
+    ]
+  },
+  {
+    "title": "Tabs",
+    "columns": [
+      "",
+      "Module ID",
+      "Table ID",
+      "Java Frame ID",
+      "Tab Control ID",
+      "Title  from AZ1033",
+      "Module ID2",
+      "Table ID2",
+      "Screen ID",
+      "Tab",
+      ""
+    ],
+    "sample": [
+      "AA9001MASTER001000SiteAA9001TAB0100EditPreview…",
+      "AA9001MASTER001100OptionsAA9501TABMEN0EditPreview…",
+      "AA9002MASTER001000PromptAA9002TAB0100EditPreview…"
+    ],
+    "text": "APPLICATION RECORDS\nTabs\n\nSelect records, then choose a toolbar action. Double-click runs the default action.\n\n← Menu\nOpen a record to edit it. Save writes changes to the local database.\nRecord actions\nStudio tools\nEditF1\nCreateF2\n\n0 selected · current page\n\nFilter & sort\n2,950 records\n\tMODULE ID\tTABLE ID\tJAVA FRAME ID\tTAB CONTROL ID\tTITLE FROM AZ1033\tMODULE ID2\tTABLE ID2\tSCREEN ID\tTAB\t\n\tAA\t9001\tMASTER\t001000\tSite\tAA\t9001\tTAB010\t0\tEditPreview…\n\tAA\t9001\tMASTER\t001100\tOptions\tAA\t9501\tTABMEN\t0\tEditPreview…\n\tAA\t9002\tMASTER\t001000\tPrompt\tAA\t9002\tTAB010\t0\tEditPreview…\n\tAA\t9002\tMASTER\t001100\tRole\tAA\t9002\tTAB100\t0\tEditPreview…\n\tAA\t9002\tMASTER\t001200\tTask\tAA\t9002\tTAB200\t0\tEditPreview…\n\tAA\t9002\tMASTER",
+    "toolbar": [
+      {
+        "disabled": false,
+        "text": "Record actions"
+      },
+      {
+        "disabled": false,
+        "text": "Studio tools"
+      },
+      {
+        "disabled": true,
+        "text": "EditF1"
+      },
+      {
+        "disabled": false,
+        "text": "CreateF2"
+      }
+    ]
+  }
+]

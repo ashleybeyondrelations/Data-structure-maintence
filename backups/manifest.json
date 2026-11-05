@@ -1,10 +1,10 @@
 {
-  "createdUTC": "20261103T060547Z",
+  "createdUTC": "20261105T183557Z",
   "database": "bdk",
   "archiveIncluded": false,
-  "file": "bdk-20261103T060547Z.sql.gz",
-  "bytes": 61379573,
-  "sha256": "423df2e6ab0c9c02fa0ed8b3a6de6946b71a7969a059c94625e361817be5919e",
+  "file": "bdk-20261105T183557Z.sql.gz",
+  "bytes": 62214521,
+  "sha256": "fb39f67c265a5b5c2cddbdf5085be476aa8914c68b647ca15ffcf8f7a6bd35f0",
   "options": [
     "--single-transaction",
     "--quick",
@@ -4956,6 +4956,16 @@
     },
     {
       "name": "temporary_objects",
+      "type": "BASE TABLE",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "testObject",
+      "type": "BASE TABLE",
+      "engine": "InnoDB"
+    },
+    {
+      "name": "testParent",
       "type": "BASE TABLE",
       "engine": "InnoDB"
     },
@@ -20569,5 +20579,6 @@
     }
   ],
   "routines": [],
-  "events": []
+  "events": [],
+  "schemaJournals": []
 }

@@ -1,0 +1,18 @@
+{
+  "readOnly": true,
+  "existingVariants": [
+    {
+      "mobile": "AR2011MOBILE",
+      "desktop": "AR2011ADMINS",
+      "selectedInMobile": "AR2011MOBILE",
+      "generationOffered": false
+    },
+    {
+      "mobile": "AZ1791MOBILE",
+      "desktop": "AZ1791MASTER",
+      "selectedInMobile": "AZ1791MOBILE",
+      "generationOffered": false
+    }
+  ],
+  "metadataRevision": "0fca0bd32bea3f8d84ff6c00d25a995307d6a8749d10b8efa481a5a3b82205f9"
+}

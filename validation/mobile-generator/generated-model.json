@@ -1,0 +1,830 @@
+{
+  "id": "AA9001R272E",
+  "kind": "bdk_content_frame",
+  "definitionTable": "AZ1033",
+  "title": "Identity",
+  "table": "AA9001",
+  "fields": [
+    {
+      "id": "AA9001R272E 000100",
+      "key": "AA9001A003",
+      "table": "AA9001",
+      "label": "Mobile country",
+      "name": "addressLine1",
+      "type": "VARCHAR",
+      "hint": "INPUTE",
+      "maxLength": 90,
+      "mask": "",
+      "x": 2.0,
+      "y": 4.0,
+      "displayLength": 6.0,
+      "password": false,
+      "binding": {
+        "kind": "strings",
+        "index": 3
+      },
+      "resolved": true,
+      "interpretedFromData": false,
+      "definitionOrigin": "explicit",
+      "lookup": null,
+      "hooksPresent": false,
+      "span": 1,
+      "group": "",
+      "beforeCall": null,
+      "afterCall": null,
+      "control": "INPUTE",
+      "enabled": true,
+      "ignored": false,
+      "disableLookup": false,
+      "default": {
+        "expression": "",
+        "legacy": "Preserved 0",
+        "dictionary": "",
+        "force": false
+      },
+      "visibility": {
+        "expression": "",
+        "feature": ""
+      },
+      "relatedRead": {
+        "field": "",
+        "sourceTable": "AA9001",
+        "active": false,
+        "sourceOverrideActive": false,
+        "state": "unused_related_read"
+      },
+      "panelRefs": {
+        "vertical": "000100",
+        "horizontal": "000200"
+      },
+      "keyParts": [],
+      "helpContent": "",
+      "placement": {
+        "unpinned": true,
+        "label": {
+          "x": 16,
+          "y": 44,
+          "length": 16.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 16.0,
+          "javaY": 38.0
+        },
+        "data": {
+          "x": 16,
+          "y": 67,
+          "length": 6.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 16.0,
+          "javaY": 76.0
+        },
+        "description": {
+          "x": 16,
+          "y": 103,
+          "length": 16.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 16.0,
+          "javaY": 95.0
+        },
+        "absolute": true
+      },
+      "ui": {
+        "control": "INPUTE",
+        "kind": "text",
+        "dataType": "C0",
+        "format": "",
+        "scale": 0,
+        "grouping": false,
+        "currency": "",
+        "unsigned": false,
+        "maxDigits": 90,
+        "case": null,
+        "radioGroup": null,
+        "radioDefault": null,
+        "rows": 4,
+        "columns": 6,
+        "storage": "legacy",
+        "provenance": [
+          "AZ1333",
+          "AZ1002",
+          "AZ1028"
+        ]
+      },
+      "sensitive": false
+    },
+    {
+      "id": "AA9001R272E 000200",
+      "key": "AA9001A004",
+      "table": "AA9001",
+      "label": "Reference",
+      "name": "addressLine2",
+      "type": "VARCHAR",
+      "hint": "INPUTE",
+      "maxLength": 90,
+      "mask": "",
+      "x": 20.0,
+      "y": 4.0,
+      "displayLength": 6.0,
+      "password": false,
+      "binding": {
+        "kind": "strings",
+        "index": 4
+      },
+      "resolved": true,
+      "interpretedFromData": false,
+      "definitionOrigin": "explicit",
+      "lookup": null,
+      "hooksPresent": false,
+      "span": 1,
+      "group": "",
+      "beforeCall": null,
+      "afterCall": null,
+      "control": "INPUTE",
+      "enabled": true,
+      "ignored": false,
+      "disableLookup": false,
+      "default": {
+        "expression": "",
+        "legacy": "Preserved 1",
+        "dictionary": "",
+        "force": false
+      },
+      "visibility": {
+        "expression": "",
+        "feature": ""
+      },
+      "relatedRead": {
+        "field": "",
+        "sourceTable": "AA9001",
+        "active": false,
+        "sourceOverrideActive": false,
+        "state": "unused_related_read"
+      },
+      "panelRefs": {
+        "vertical": "000100",
+        "horizontal": "000200"
+      },
+      "keyParts": [],
+      "helpContent": "",
+      "placement": {
+        "unpinned": true,
+        "label": {
+          "x": 156,
+          "y": 44,
+          "length": 16.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 160.0,
+          "javaY": 38.0
+        },
+        "data": {
+          "x": 156,
+          "y": 67,
+          "length": 6.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 160.0,
+          "javaY": 76.0
+        },
+        "description": {
+          "x": 156,
+          "y": 103,
+          "length": 16.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 160.0,
+          "javaY": 95.0
+        },
+        "absolute": true
+      },
+      "ui": {
+        "control": "INPUTE",
+        "kind": "text",
+        "dataType": "C0",
+        "format": "",
+        "scale": 0,
+        "grouping": false,
+        "currency": "",
+        "unsigned": false,
+        "maxDigits": 90,
+        "case": null,
+        "radioGroup": null,
+        "radioDefault": null,
+        "rows": 4,
+        "columns": 6,
+        "storage": "legacy",
+        "provenance": [
+          "AZ1333",
+          "AZ1002",
+          "AZ1028"
+        ]
+      },
+      "sensitive": false
+    },
+    {
+      "id": "AA9001R272E 000300",
+      "key": "AA9001A001",
+      "table": "AA9001",
+      "label": "Description",
+      "name": "siteDesc",
+      "type": "VARCHAR",
+      "hint": "INPUTE",
+      "maxLength": 90,
+      "mask": "",
+      "x": 2.0,
+      "y": 7.0,
+      "displayLength": 35.0,
+      "password": false,
+      "binding": {
+        "kind": "strings",
+        "index": 1
+      },
+      "resolved": true,
+      "interpretedFromData": false,
+      "definitionOrigin": "explicit",
+      "lookup": null,
+      "hooksPresent": false,
+      "span": 1,
+      "group": "",
+      "beforeCall": null,
+      "afterCall": null,
+      "control": "INPUTE",
+      "enabled": true,
+      "ignored": false,
+      "disableLookup": false,
+      "default": {
+        "expression": "",
+        "legacy": "Preserved 2",
+        "dictionary": "",
+        "force": false
+      },
+      "visibility": {
+        "expression": "",
+        "feature": ""
+      },
+      "relatedRead": {
+        "field": "",
+        "sourceTable": "AA9001",
+        "active": false,
+        "sourceOverrideActive": false,
+        "state": "unused_related_read"
+      },
+      "panelRefs": {
+        "vertical": "000100",
+        "horizontal": "000200"
+      },
+      "keyParts": [],
+      "helpContent": "",
+      "placement": {
+        "unpinned": true,
+        "label": {
+          "x": 16,
+          "y": 111,
+          "length": 35.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 16.0,
+          "javaY": 114.0
+        },
+        "data": {
+          "x": 16,
+          "y": 134,
+          "length": 35.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 16.0,
+          "javaY": 133.0
+        },
+        "description": {
+          "x": 16,
+          "y": 170,
+          "length": 35.0,
+          "hidden": false,
+          "fontSize": 13,
+          "fontFace": "Tahoma",
+          "fontStyle": "PLAIN",
+          "javaX": 16.0,
+          "javaY": 171.0
+        },
+        "absolute": true
+      },
+      "ui": {
+        "control": "INPUTE",
+        "kind": "text",
+        "dataType": "CA",
+        "format": "",
+        "scale": 0,
+        "grouping": false,
+        "currency": "",
+        "unsigned": false,
+        "maxDigits": 90,
+        "case": null,
+        "radioGroup": null,
+        "radioDefault": null,
+        "rows": 4,
+        "columns": 35,
+        "storage": "legacy",
+        "provenance": [
+          "AZ1333",
+          "AZ1002",
+          "AZ1028"
+        ]
+      },
+      "sensitive": false
+    }
+  ],
+  "rows": [
+    {
+      "legacyY": 4.0,
+      "fields": [
+        {
+          "id": "AA9001R272E 000100",
+          "key": "AA9001A003",
+          "table": "AA9001",
+          "label": "Mobile country",
+          "name": "addressLine1",
+          "type": "VARCHAR",
+          "hint": "INPUTE",
+          "maxLength": 90,
+          "mask": "",
+          "x": 2.0,
+          "y": 4.0,
+          "displayLength": 6.0,
+          "password": false,
+          "binding": {
+            "kind": "strings",
+            "index": 3
+          },
+          "resolved": true,
+          "interpretedFromData": false,
+          "definitionOrigin": "explicit",
+          "lookup": null,
+          "hooksPresent": false,
+          "span": 1,
+          "group": "",
+          "beforeCall": null,
+          "afterCall": null,
+          "control": "INPUTE",
+          "enabled": true,
+          "ignored": false,
+          "disableLookup": false,
+          "default": {
+            "expression": "",
+            "legacy": "Preserved 0",
+            "dictionary": "",
+            "force": false
+          },
+          "visibility": {
+            "expression": "",
+            "feature": ""
+          },
+          "relatedRead": {
+            "field": "",
+            "sourceTable": "AA9001",
+            "active": false,
+            "sourceOverrideActive": false,
+            "state": "unused_related_read"
+          },
+          "panelRefs": {
+            "vertical": "000100",
+            "horizontal": "000200"
+          },
+          "keyParts": [],
+          "helpContent": "",
+          "placement": {
+            "unpinned": true,
+            "label": {
+              "x": 16,
+              "y": 44,
+              "length": 16.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 16.0,
+              "javaY": 38.0
+            },
+            "data": {
+              "x": 16,
+              "y": 67,
+              "length": 6.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 16.0,
+              "javaY": 76.0
+            },
+            "description": {
+              "x": 16,
+              "y": 103,
+              "length": 16.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 16.0,
+              "javaY": 95.0
+            },
+            "absolute": true
+          },
+          "ui": {
+            "control": "INPUTE",
+            "kind": "text",
+            "dataType": "C0",
+            "format": "",
+            "scale": 0,
+            "grouping": false,
+            "currency": "",
+            "unsigned": false,
+            "maxDigits": 90,
+            "case": null,
+            "radioGroup": null,
+            "radioDefault": null,
+            "rows": 4,
+            "columns": 6,
+            "storage": "legacy",
+            "provenance": [
+              "AZ1333",
+              "AZ1002",
+              "AZ1028"
+            ]
+          },
+          "sensitive": false
+        },
+        {
+          "id": "AA9001R272E 000200",
+          "key": "AA9001A004",
+          "table": "AA9001",
+          "label": "Reference",
+          "name": "addressLine2",
+          "type": "VARCHAR",
+          "hint": "INPUTE",
+          "maxLength": 90,
+          "mask": "",
+          "x": 20.0,
+          "y": 4.0,
+          "displayLength": 6.0,
+          "password": false,
+          "binding": {
+            "kind": "strings",
+            "index": 4
+          },
+          "resolved": true,
+          "interpretedFromData": false,
+          "definitionOrigin": "explicit",
+          "lookup": null,
+          "hooksPresent": false,
+          "span": 1,
+          "group": "",
+          "beforeCall": null,
+          "afterCall": null,
+          "control": "INPUTE",
+          "enabled": true,
+          "ignored": false,
+          "disableLookup": false,
+          "default": {
+            "expression": "",
+            "legacy": "Preserved 1",
+            "dictionary": "",
+            "force": false
+          },
+          "visibility": {
+            "expression": "",
+            "feature": ""
+          },
+          "relatedRead": {
+            "field": "",
+            "sourceTable": "AA9001",
+            "active": false,
+            "sourceOverrideActive": false,
+            "state": "unused_related_read"
+          },
+          "panelRefs": {
+            "vertical": "000100",
+            "horizontal": "000200"
+          },
+          "keyParts": [],
+          "helpContent": "",
+          "placement": {
+            "unpinned": true,
+            "label": {
+              "x": 156,
+              "y": 44,
+              "length": 16.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 160.0,
+              "javaY": 38.0
+            },
+            "data": {
+              "x": 156,
+              "y": 67,
+              "length": 6.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 160.0,
+              "javaY": 76.0
+            },
+            "description": {
+              "x": 156,
+              "y": 103,
+              "length": 16.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 160.0,
+              "javaY": 95.0
+            },
+            "absolute": true
+          },
+          "ui": {
+            "control": "INPUTE",
+            "kind": "text",
+            "dataType": "C0",
+            "format": "",
+            "scale": 0,
+            "grouping": false,
+            "currency": "",
+            "unsigned": false,
+            "maxDigits": 90,
+            "case": null,
+            "radioGroup": null,
+            "radioDefault": null,
+            "rows": 4,
+            "columns": 6,
+            "storage": "legacy",
+            "provenance": [
+              "AZ1333",
+              "AZ1002",
+              "AZ1028"
+            ]
+          },
+          "sensitive": false
+        }
+      ]
+    },
+    {
+      "legacyY": 7.0,
+      "fields": [
+        {
+          "id": "AA9001R272E 000300",
+          "key": "AA9001A001",
+          "table": "AA9001",
+          "label": "Description",
+          "name": "siteDesc",
+          "type": "VARCHAR",
+          "hint": "INPUTE",
+          "maxLength": 90,
+          "mask": "",
+          "x": 2.0,
+          "y": 7.0,
+          "displayLength": 35.0,
+          "password": false,
+          "binding": {
+            "kind": "strings",
+            "index": 1
+          },
+          "resolved": true,
+          "interpretedFromData": false,
+          "definitionOrigin": "explicit",
+          "lookup": null,
+          "hooksPresent": false,
+          "span": 1,
+          "group": "",
+          "beforeCall": null,
+          "afterCall": null,
+          "control": "INPUTE",
+          "enabled": true,
+          "ignored": false,
+          "disableLookup": false,
+          "default": {
+            "expression": "",
+            "legacy": "Preserved 2",
+            "dictionary": "",
+            "force": false
+          },
+          "visibility": {
+            "expression": "",
+            "feature": ""
+          },
+          "relatedRead": {
+            "field": "",
+            "sourceTable": "AA9001",
+            "active": false,
+            "sourceOverrideActive": false,
+            "state": "unused_related_read"
+          },
+          "panelRefs": {
+            "vertical": "000100",
+            "horizontal": "000200"
+          },
+          "keyParts": [],
+          "helpContent": "",
+          "placement": {
+            "unpinned": true,
+            "label": {
+              "x": 16,
+              "y": 111,
+              "length": 35.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 16.0,
+              "javaY": 114.0
+            },
+            "data": {
+              "x": 16,
+              "y": 134,
+              "length": 35.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 16.0,
+              "javaY": 133.0
+            },
+            "description": {
+              "x": 16,
+              "y": 170,
+              "length": 35.0,
+              "hidden": false,
+              "fontSize": 13,
+              "fontFace": "Tahoma",
+              "fontStyle": "PLAIN",
+              "javaX": 16.0,
+              "javaY": 171.0
+            },
+            "absolute": true
+          },
+          "ui": {
+            "control": "INPUTE",
+            "kind": "text",
+            "dataType": "CA",
+            "format": "",
+            "scale": 0,
+            "grouping": false,
+            "currency": "",
+            "unsigned": false,
+            "maxDigits": 90,
+            "case": null,
+            "radioGroup": null,
+            "radioDefault": null,
+            "rows": 4,
+            "columns": 35,
+            "storage": "legacy",
+            "provenance": [
+              "AZ1333",
+              "AZ1002",
+              "AZ1028"
+            ]
+          },
+          "sensitive": false
+        }
+      ]
+    }
+  ],
+  "tabs": [],
+  "legacyContainers": [
+    {
+      "id": "AA9001R272E 000100",
+      "label": "Identity",
+      "geometry": [
+        "1",
+        "37",
+        "0",
+        "11"
+      ]
+    },
+    {
+      "id": "AA9001R272E 000200",
+      "label": "Identity",
+      "geometry": [
+        "2",
+        "35",
+        "1",
+        "9"
+      ]
+    }
+  ],
+  "columns": 2,
+  "overrideRevision": 0,
+  "metadataVersion": "796e7bf00a0ffd83d8997fd984c9ffd95785bf0215393091f0d494a996dc5721",
+  "cacheToken": "60110f78777329d7247ed0e04d55ffc439ca3f68d31959bbe4c5b4a423f5b08d",
+  "provenance": {
+    "screen": "AZ1033",
+    "fields": "AZ1333",
+    "semantics": "AZ1002",
+    "tabs": "AZ1439",
+    "containers": "AZ1633"
+  },
+  "limitations": [
+    "Legacy hook expressions are never executed.",
+    "Cross-table fields require a verified relationship binding before record hydration.",
+    "Legacy dates remain unconverted; numeric values preserve decimal strings."
+  ],
+  "callHooks": {
+    "initial": {
+      "classId": "",
+      "parameters": "",
+      "backendAvailable": false
+    },
+    "before-check": {
+      "classId": "",
+      "parameters": "",
+      "backendAvailable": false
+    },
+    "before-write": {
+      "classId": "",
+      "parameters": "",
+      "backendAvailable": false
+    },
+    "after-write": {
+      "classId": "",
+      "parameters": "",
+      "backendAvailable": false
+    },
+    "close": {
+      "classId": "",
+      "parameters": "",
+      "backendAvailable": false
+    }
+  },
+  "embeddedBrowsers": [],
+  "layout": {
+    "mode": "java-desktop",
+    "grid": {
+      "width": 8,
+      "height": 19
+    },
+    "width": 522.0,
+    "height": 233.0,
+    "panels": [
+      {
+        "javaX": 8.0,
+        "javaY": 0.0,
+        "x": 8,
+        "y": 8,
+        "absolute": true,
+        "id": "AA9001R272E 000100",
+        "title": "Identity",
+        "description": "Identity",
+        "width": 296.0,
+        "height": 209.0,
+        "rawHeight": 209.0,
+        "hidden": false,
+        "border": "",
+        "kind": "vertical",
+        "bottomTitle": "",
+        "titleAlign": "LEFT",
+        "bottomAlign": "LEFT",
+        "parent": null
+      },
+      {
+        "javaX": 16.0,
+        "javaY": 19.0,
+        "x": 16,
+        "y": 18,
+        "absolute": true,
+        "id": "AA9001R272E 000200",
+        "title": "Identity",
+        "description": "Identity",
+        "width": 280.0,
+        "height": 171.0,
+        "rawHeight": 171.0,
+        "hidden": false,
+        "border": "",
+        "kind": "horizontal",
+        "bottomTitle": "",
+        "titleAlign": "LEFT",
+        "bottomAlign": "LEFT",
+        "parent": "AA9001R272E 000100"
+      }
+    ],
+    "provenance": "AZ1333 / AZ1633"
+  }
+}

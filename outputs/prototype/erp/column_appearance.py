@@ -50,18 +50,31 @@ def _catalog(table,browser,context='browser',user=None):
   if features is not None and feature and not features.get(feature,False):continue
   if kind=='AZ1318':
    ref=next((r for r in references(row) if r['role']=='display column' and r['field']),None)
-   if not ref or ref['table']!=table:omitted+=1;continue
+   if not ref:omitted+=1;continue
    key=ref['table']+ref['field'];label=text(row,8) or text(row,1)
   else:
    code=text(row,2);target=(text(row,8) or table[:2])+(text(row,9) or table[2:])
-   if target!=table or not re.fullmatch('(?:[ACN][0-9]{3}|MD[0-9]{2})',code) or any(text(row,i) for i in [10,24,25,33]):omitted+=1;continue
-   key=table+code;label=text(row,3) or text(row,1)
+   if not re.fullmatch('(?:[ACN][0-9]{3}|MD[0-9]{2})',code) or any(text(row,i) for i in [24,25]):omitted+=1;continue
+   key=target+code;label=text(row,3) or text(row,1)
+  from .related_columns import reference
+  relation=reference(row,kind,table)
+  related=key[:6]!=table or bool(relation['key']) or (kind=='AZ1318' and relation['to']!=0)
+  if related and key not in definitions:
+   definitions.update({d['key_text']:d for d in m.records('AZ1002',prefix=key[:6])})
   d=definitions.get(key)
   if not d or key in masked or text(d,2)=='C9' or m.sensitive({'name':text(d,3),'label':label}):continue
   a=presentation(row,kind,d)
   binding=m.slot(key,d);format_=cell_spec(d,{**a,'mask':a['mask'] or text(row,5 if kind=='AZ1303' else 7) or text(d,35)})
   if binding and binding['kind']=='native':format_['storage']='iso'
-  result.append({'id':row['key_text'],'key':key,'label':label or text(d,1),'type':text(d,16),'binding':binding,'dictionary':d,'appearance':a,'format':format_,'revision':token(row),'source':kind,'native':False,'suggestedWidth':max(1,min(200,int(number(d,22) or number(d,2) or number(row,7) or 12)))})
+  result.append({**({'relation':relation} if related else {}),'id':row['key_text'],'key':key,'label':label or text(d,1),'type':text(d,16),'binding':binding,'dictionary':d,'appearance':a,'format':format_,'revision':token(row),'source':kind,'native':False,'suggestedWidth':max(1,min(200,int(number(d,22) or number(d,2) or number(row,7) or 12)))})
+ if any(c.get('relation') for c in result):
+  from .related_columns import Plan
+  plan=Plan(table,result,user);omitted+=len(plan.errors)
+  result=[c for c in result if c['id'] not in plan.errors]
+  for c in result:
+   if c.get('relation'):
+    c['binding']={'kind':'related','column':c['id']}
+    if c['format']['kind'] in ['date','datetime']:c['format']['storage']='iso'
  fallback={c['id']:i+1 for i,c in enumerate(result)};result.sort(key=lambda c:(c['appearance'].get('order') or fallback[c['id']],c['id']))
  return result,kind,omitted
 

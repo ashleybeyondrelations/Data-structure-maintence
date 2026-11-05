@@ -1,0 +1,100 @@
+- complementary:
+  - link "B BDK METADATA WORKSPACE":
+    - /url: "#"
+    - generic: B
+    - text: BDK
+    - generic: METADATA WORKSPACE
+  - generic: APPLICATIONS
+  - button "⌂ Applications"
+  - 'button "▦ Studio mode: Off"'
+  - generic "Preferences"
+  - button "BDK menus"
+  - button "Workflo"
+  - button "Design workspace"
+  - button "Design and administration"
+  - text: Local development
+  - generic: MySQL 8.4
+- banner:
+  - generic: Design workspace / Fields — MAIN
+  - generic: Flow review · TEST / MASTER
+  - button "Sign out"
+- main:
+  - region "Screen workspace":
+    - button "← Back to Tables — MAIN"
+    - generic: RECORD WORKSPACE
+    - heading "Fields — MAIN" [level=1]
+    - paragraph: Edit the record and save changes to the local database.
+    - generic: LOCAL PROTOTYPE Save writes records to the local database.
+    - button "… Open record"
+    - text: Frame mode
+    - combobox "Frame mode":
+      - option "Automatic"
+      - option "Desktop" [selected]
+      - option "Mobile"
+    - generic: Desktop frame
+    - group "Record commands":
+      - button "Save"
+      - button "Abandon changes"
+      - button "Close"
+    - region "Fields identity":
+      - generic "AZ1002C000":
+        - generic: Module ID
+        - textbox "Module ID" [disabled]: AA
+        - button "Look up Module ID" [disabled]: …
+      - generic "AZ1002C001":
+        - generic: Table ID
+        - textbox "Table ID" [disabled]: "1001"
+        - button "Look up Table ID" [disabled]: …
+      - generic "AZ1002C002":
+        - generic: Field ID
+        - textbox "Field ID"
+        - button "Look up Field ID": …
+    - navigation "Screen tabs":
+      - button "Definition"
+      - button "Relationship"
+      - button "Labels & controls"
+      - button "Behavior"
+      - button "Java options"
+    - region "Definition":
+      - generic "AZ1002A001":
+        - generic: Field Desc
+        - textbox "Field Desc"
+      - generic "AZ1002A003":
+        - generic: SQL Name
+        - textbox "SQL Name"
+      - generic "AZ1002A002":
+        - generic: Field Type ID
+        - textbox "Field Type ID": C0
+        - button "Look up Field Type ID": …
+      - generic "AZ1002A016":
+        - generic: S Q L Data Type
+        - textbox "S Q L Data Type": VARCHAR
+      - generic "AZ1002N002":
+        - generic: Maximum Length
+        - textbox "Maximum Length": "40"
+      - generic "AZ1002N005":
+        - generic: Data Precision
+        - textbox "Data Precision": "0"
+      - generic "AZ1002N034":
+        - generic: Explicit SQL type
+        - checkbox "Explicit SQL type"
+      - generic "AZ1002N035":
+        - generic: SQL required
+        - checkbox "SQL required"
+      - generic "AZ1002N036":
+        - generic: Infer SQL default
+        - checkbox "Infer SQL default" [checked]
+      - generic "AZ1002A012":
+        - generic: Default Value
+        - textbox "Default Value"
+      - generic "AZ1002N014":
+        - generic: Is Java
+        - checkbox "Is Java" [checked]
+      - generic "AZ1002N003":
+        - generic: Begin SubString
+        - textbox "Begin SubString": "0"
+      - generic "AZ1002N004":
+        - generic: Field Length
+        - textbox "Field Length": "0"
+    - generic: No record selected
+    - status: Unsaved changes.

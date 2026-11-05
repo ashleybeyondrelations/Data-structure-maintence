@@ -1,0 +1,9 @@
+{
+  "disposableAccountRemoved": true,
+  "sessionsRevoked": true,
+  "metadataRevisionBefore": "0fca0bd32bea3f8d84ff6c00d25a995307d6a8749d10b8efa481a5a3b82205f9",
+  "metadataRevisionAfter": "0fca0bd32bea3f8d84ff6c00d25a995307d6a8749d10b8efa481a5a3b82205f9",
+  "businessRecordSavesPerformed": false,
+  "uiNote": "Browser connection recovered for targeted checks; final unsaved-form navigation and tab cleanup hit browser-control timeouts. Session revoked from server.",
+  "metadataRevisionUnchanged": true
+}

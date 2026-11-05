@@ -1,0 +1,176 @@
+{
+  "scope": "APP:MAIN menu namespace only",
+  "changedExisting": [
+    {
+      "id": "APP:MAIN",
+      "fields": [
+        "parameters"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1001",
+      "fields": [
+        "parent_id"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1002",
+      "fields": [
+        "parent_id"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1003",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1004",
+      "fields": [
+        "parent_id"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1005",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1012",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1018",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1033",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1036",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1039",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1303",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1312",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1318",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1333",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1339",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1439",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1504",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1505",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1633",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:AZ1918",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:MF4017",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    },
+    {
+      "id": "APP:MAIN:MF4317",
+      "fields": [
+        "parent_id",
+        "sort_order"
+      ]
+    }
+  ],
+  "added": [
+    "APP:MAIN:ACTIONS",
+    "APP:MAIN:AREA:ACTIONS",
+    "APP:MAIN:AREA:DATA",
+    "APP:MAIN:AREA:PRODUCTION",
+    "APP:MAIN:AREA:SCREENS",
+    "APP:MAIN:AREA:VIEWS",
+    "APP:MAIN:DATA",
+    "APP:MAIN:PRODUCTION",
+    "APP:MAIN:SCREENS",
+    "APP:MAIN:VIEWS"
+  ],
+  "existingDestinationsAndAccessPreserved": true,
+  "applicationRuntimeCodeChanged": false
+}

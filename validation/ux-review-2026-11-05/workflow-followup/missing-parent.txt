@@ -1,0 +1,109 @@
+- complementary:
+  - link "B BDK METADATA WORKSPACE":
+    - /url: "#"
+    - generic: B
+    - text: BDK
+    - generic: METADATA WORKSPACE
+  - generic: APPLICATIONS
+  - button "⌂ Applications"
+  - 'button "▦ Studio mode: Off"'
+  - generic "Preferences"
+  - button "BDK menus"
+  - button "Workflo"
+  - button "Design workspace"
+  - button "Design and administration"
+  - text: Local development
+  - generic: MySQL 8.4
+- banner:
+  - generic: Design workspace / Tables — MAIN
+  - generic: Flow review · TEST / MASTER
+  - button "Sign out"
+- main:
+  - region "Screen workspace":
+    - button "← Back to records"
+    - generic: RECORD WORKSPACE
+    - heading "Tables — MAIN" [level=1]
+    - paragraph: Edit the record and save changes to the local database.
+    - generic: LOCAL PROTOTYPE Save writes records to the local database.
+    - button "… Open record"
+    - text: Frame mode
+    - combobox "Frame mode":
+      - option "Automatic"
+      - option "Desktop" [selected]
+      - option "Mobile"
+    - generic: Desktop frame
+    - group "Record commands":
+      - button "Save" [disabled]
+      - button "Setup keys" [disabled]
+      - button "Add Field" [disabled]
+      - button "Update schema" [disabled]
+      - button "Build interface" [disabled]
+      - button "Abandon changes" [disabled]
+      - button "Close" [disabled]
+    - region "Tables identity":
+      - generic "AZ1001C000":
+        - generic: Module ID
+        - textbox "Module ID" [disabled]: AA
+        - button "Look up Module ID" [disabled]: …
+      - generic "AZ1001C001":
+        - generic: Table ID
+        - textbox "Table ID" [disabled]: "1001"
+        - button "Look up Table ID" [disabled]: …
+    - navigation "Screen tabs":
+      - button "Definition"
+      - button "Labels"
+      - button "Behavior"
+      - button "Java options"
+      - button "Fields"
+      - button "Indexes"
+      - button "Lookups"
+      - button "Browsers"
+      - button "Screen containers"
+      - button "Content frames"
+      - button "Toolbars"
+      - button "Filters"
+    - region "Definition":
+      - generic "AZ1001A001":
+        - generic: Table Desc
+        - textbox "Table Desc": test parent
+      - generic "AZ1001A003":
+        - generic: SQL Name
+        - textbox "SQL Name": testParent
+      - generic "AZ1001N027":
+        - generic: Is Java
+        - checkbox "Is Java" [checked]
+      - generic "AZ1001A090":
+        - generic: SQL character set
+        - textbox "SQL character set": utf8mb4
+      - generic "AZ1001A091":
+        - generic: SQL collation
+        - textbox "SQL collation": utf8mb4_0900_ai_ci
+      - generic "AZ1001N052":
+        - generic: Key Segments
+        - textbox "Key Segments": "1"
+      - generic "AZ1001N002":
+        - generic: Key Length
+        - textbox "Key Length": "12"
+    - generic: "Record: AA1001"
+    - status
+- dialog "Add Field":
+  - heading "Add Field" [level=2]
+  - paragraph: AA1001 · test parent
+  - text: Description
+  - textbox "Description": Work Order Stops ID
+  - text: Type
+  - textbox "Type": C5 · Number Fill "001234" (inherited)
+  - button "Choose type…"
+  - button "Choose related table…" [active]
+  - text: Foreign table / key
+  - textbox "Foreign table / key": MF4051 · Work Order Stops / C001
+  - text: Immediate parent · Work Order ID · MF4050
+  - combobox "Immediate parent field":
+    - option "No complete parent field — Cancel and add or repair it first" [selected]
+  - paragraph
+  - paragraph: Choose the field linked to the immediate parent table. Earlier ancestors are inferred from its saved parent chain. If it is missing or incomplete, Cancel and add or repair the parent first. Choosing a type switches back to an ordinary field.
+  - paragraph: A fields · inherited BIGINT · metadata length 4 · precision 0
+  - paragraph: The next A/N number is assigned on Save using the type’s string/numeric flags. Is Java is enabled. Duplicate descriptions and SQL names are rejected. Use Update schema afterward, then add the field to a screen or Build interface.
+  - status: Choose the immediate parent field. Earlier ancestors are filled automatically.
+  - button "Cancel"
+  - button "Save field" [disabled]

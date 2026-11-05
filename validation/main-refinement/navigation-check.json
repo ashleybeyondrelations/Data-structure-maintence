@@ -1,0 +1,13 @@
+{
+  "mainChoices": [
+    "Tables and fields",
+    "Browsers and lookups",
+    "Screens",
+    "Toolbars and calls",
+    "Production views"
+  ],
+  "catalogsPreserved": 22,
+  "routesPreserved": true,
+  "pageParentsVerified": true,
+  "unavailable": []
+}

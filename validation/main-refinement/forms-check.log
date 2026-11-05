@@ -1,0 +1,261 @@
+{
+  "forms": {
+    "AZ1001": {
+      "title": "Tables",
+      "activeFields": 24,
+      "tabs": [
+        "Fields",
+        "Views",
+        "Screens",
+        "Rules",
+        "Actions",
+        "Storage",
+        "Presentation",
+        "Behavior",
+        "Compatibility"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1002": {
+      "title": "Fields",
+      "activeFields": 43,
+      "tabs": [
+        "Storage",
+        "Relationship",
+        "Presentation",
+        "Behavior",
+        "Legacy extraction"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1004": {
+      "title": "Indexes",
+      "activeFields": 23,
+      "tabs": [
+        "Index",
+        "Rules",
+        "Related fields"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1003": {
+      "title": "Lookups",
+      "activeFields": 36,
+      "tabs": [
+        "Lookup",
+        "Columns",
+        "Display",
+        "Behavior"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1303": {
+      "title": "Lookup columns",
+      "activeFields": 53,
+      "tabs": [
+        "Column",
+        "Appearance",
+        "Behavior",
+        "Date formatting",
+        "Compatibility"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1018": {
+      "title": "Browsers",
+      "activeFields": 56,
+      "tabs": [
+        "Browser",
+        "Columns",
+        "Actions",
+        "Query",
+        "Appearance",
+        "Behavior",
+        "Access & tools"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1318": {
+      "title": "Browser columns",
+      "activeFields": 52,
+      "tabs": [
+        "Column",
+        "Appearance",
+        "Behavior",
+        "Date formatting",
+        "Compatibility"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1039": {
+      "title": "Screen containers",
+      "activeFields": 28,
+      "tabs": [
+        "Container",
+        "Tabs",
+        "Buttons",
+        "Size & placement",
+        "Behavior"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1033": {
+      "title": "Content frames",
+      "activeFields": 24,
+      "tabs": [
+        "Content frame",
+        "Fields",
+        "Objects",
+        "Calls & defaults"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1439": {
+      "title": "Tabs",
+      "activeFields": 19,
+      "tabs": [
+        "Tab",
+        "Appearance & access"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1333": {
+      "title": "Screen fields",
+      "activeFields": 90,
+      "tabs": [
+        "Binding",
+        "Input layout",
+        "Label",
+        "Description",
+        "Defaults & behavior",
+        "Calls"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1633": {
+      "title": "Screen objects",
+      "activeFields": 30,
+      "tabs": [
+        "Binding & kind",
+        "Position & size",
+        "Titles & border"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1339": {
+      "title": "Screen buttons",
+      "activeFields": 34,
+      "tabs": [
+        "Button",
+        "Appearance",
+        "Behavior"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1012": {
+      "title": "Toolbars",
+      "activeFields": 7,
+      "tabs": [
+        "Tools",
+        "Toolbar"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1312": {
+      "title": "Toolbar tools",
+      "activeFields": 23,
+      "tabs": [
+        "Tool",
+        "Access & routing",
+        "Compatibility"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1036": {
+      "title": "Classes and calls",
+      "activeFields": 18,
+      "tabs": [
+        "Call",
+        "Frame target",
+        "Documentation"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "MF4017": {
+      "title": "Production browsers",
+      "activeFields": 6,
+      "tabs": [
+        "Items",
+        "Production browser"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "MF4317": {
+      "title": "Production browser items",
+      "activeFields": 16,
+      "tabs": [
+        "Browser item",
+        "Query",
+        "Appearance & access"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1005": {
+      "title": "Filters",
+      "activeFields": 4,
+      "tabs": [
+        "Rules"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1504": {
+      "title": "Index rules",
+      "activeFields": 15,
+      "tabs": [
+        "Rule"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1918": {
+      "title": "Browser actions",
+      "activeFields": 11,
+      "tabs": [
+        "Action"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    },
+    "AZ1505": {
+      "title": "Filter rules",
+      "activeFields": 11,
+      "tabs": [
+        "Rule"
+      ],
+      "launchable": true,
+      "hooksAndDefaultsPreserved": true
+    }
+  },
+  "legacyRecordsChecked": 111048,
+  "legacyChanges": [],
+  "failures": []
+}

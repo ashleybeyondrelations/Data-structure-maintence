@@ -196,23 +196,29 @@ def lookup(table,search='',offset=0,limit=25,browser=None,query_plan=None,contex
  if search:
   from .search import contains,pattern
   text=pattern(search);condition='('+condition+') AND ('+contains('r.key_text')+' OR '+contains('r.description')+')';args.extend([text,text])
+ browser=browser or table+'MASTER'
+ from . import column_appearance
+ configured,column_source,omitted=column_appearance.catalog(table,browser,context,user)
+ from .related_columns import Plan
+ display=[c for c in configured if c['appearance']['visible']]
+ related=Plan(table,configured,user) if any(c.get('relation') for c in display) else None
+ if related:from_sql=related.source(from_sql)
+ selection=related.selection(display) if related else ''
  total=query('SELECT COUNT(*) n FROM '+from_sql+' WHERE '+condition,args)[0]['n']
  if cap is not None:total=min(total,cap)
  page_limit=min(limit,max(0,total-offset))
- rs=query('SELECT r.key_hash,r.key_text AS `key`,r.description,r.strings,r.numbers,r.native_values FROM '+from_sql+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',args+(list(query_plan['orderArgs']) if query_plan else [])+[page_limit,offset])
- browser=browser or table+'MASTER'
- if not re.fullmatch('[A-Z0-9_-]{6,128}',browser) or not browser.startswith(table):raise ValueError('Invalid browser')
- from . import column_appearance
- configured,column_source,omitted=column_appearance.catalog(table,browser,context,user)
+ rs=query('SELECT r.key_hash,r.key_text AS `key`,r.description,r.strings,r.numbers,r.native_values'+selection+' FROM '+from_sql+' WHERE '+condition+' ORDER BY '+order+' LIMIT %s OFFSET %s',args+(list(query_plan['orderArgs']) if query_plan else [])+[page_limit,offset])
  cols=[column_appearance.public(c) for c in configured if c['appearance']['visible']]
  invalid_columns=[None]*omitted
  key_definitions=sorted((d for d in records('AZ1002',prefix=table) if re.fullmatch(table+r'C[0-9]{3}',d['key_text'])),key=lambda d:d['key_text'])
  result=[]
  for r in rs:
+  related_values={c['id']:r.get('display_'+str(i)) for i,c in enumerate(display)} if related else {}
   r=unpack(r,source_id=s['id']);cells=[]
   for col in cols:
    b=col['binding'];v=''
-   if b:
+   if col.get('relation'):v=related_values[col['id']]
+   elif b:
     if b['kind']=='native':v=r.get('native',{}).get(b['column'])
     elif b['kind']=='key':v=r['key'][b['start']:b['start']+b['length']] if b['length'] else r['key']
     else:

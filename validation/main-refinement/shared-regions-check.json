@@ -1,0 +1,21 @@
+{
+  "focusedTests": 32,
+  "result": "passed",
+  "liveViews": [
+    "MAIN navigation",
+    "table browser",
+    "table form"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "viewportReset": true,
+  "transientMetadataConflict": "cleared after tests finished and page reloaded",
+  "disposableAccountRemoved": true,
+  "noBusinessRecordEdits": true
+}

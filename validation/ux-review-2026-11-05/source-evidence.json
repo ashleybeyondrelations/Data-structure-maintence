@@ -1,0 +1,37 @@
+[
+  {
+    "path": "outputs/prototype/erp/frame_variants.py",
+    "sha256": "338c0bcb0daa9d7572de80d947c0fc3afa7613e730e076e9f10709cfec0849b4",
+    "matchesLiveCopy": true
+  },
+  {
+    "path": "outputs/prototype/web/frame_variants.js",
+    "sha256": "61caceb57d27eeddeabf81a4a1e29b25345de054735f3b3f85daf392884efd89",
+    "matchesLiveCopy": true
+  },
+  {
+    "path": "outputs/prototype/erp/positioning.py",
+    "sha256": "22ccaa68a2d25ffc0a0bd0f8429d45487861907bd87fcaf72b7214b228773e76",
+    "matchesLiveCopy": true
+  },
+  {
+    "path": "outputs/prototype/web/layout_metrics.js",
+    "sha256": "a84e2ceb748c49402b78b2ab7df53d4ad1c5c9dac95a3e17f8c267b96acc12b7",
+    "matchesLiveCopy": true
+  },
+  {
+    "path": "outputs/prototype/erp/column_appearance.py",
+    "sha256": "4edcc356b3d164ce6e11ce994cecc6debaae089154ee36ceda733caaedcfe5d5",
+    "matchesLiveCopy": true
+  },
+  {
+    "path": "outputs/prototype/erp/menu_designer.py",
+    "sha256": "48289f669a4ac372d2663529f71414884e274906633ce9d0d28ed6853aceaf01",
+    "matchesLiveCopy": true
+  },
+  {
+    "path": "outputs/prototype/web/menu_designer.js",
+    "sha256": "91bab58fa113de936fbab129e6cc41f4f76fb533ce3e5ec5a751d352c6a81933",
+    "matchesLiveCopy": true
+  }
+]

@@ -1,0 +1,144 @@
+- complementary:
+  - link "B BDK METADATA WORKSPACE":
+    - /url: "#"
+    - generic: B
+    - text: BDK
+    - generic: METADATA WORKSPACE
+  - generic: APPLICATIONS
+  - button "⌂ Applications"
+  - 'button "▦ Studio mode: Off"'
+  - generic "Preferences"
+  - button "BDK menus"
+  - button "Workflo"
+  - button "Design workspace"
+  - button "Design and administration"
+  - text: Local development
+  - generic: MySQL 8.4
+- banner:
+  - generic: Design workspace / Tables — MAIN
+  - generic: Flow review · TEST / MASTER
+  - button "Sign out"
+- main:
+  - region "Screen workspace":
+    - button "← Back to records"
+    - generic: RECORD WORKSPACE
+    - heading "Tables — MAIN" [level=1]
+    - paragraph: Edit the record and save changes to the local database.
+    - generic: LOCAL PROTOTYPE Save writes records to the local database.
+    - button "… Open record"
+    - text: Frame mode
+    - combobox "Frame mode":
+      - option "Automatic"
+      - option "Desktop" [selected]
+      - option "Mobile"
+    - generic: Desktop frame
+    - group "Record commands":
+      - button "Save" [disabled]
+      - button "Setup keys" [disabled]
+      - button "Add Field" [disabled]
+      - button "Update schema" [disabled]
+      - button "Build interface" [disabled]
+      - button "Abandon changes" [disabled]
+      - button "Close" [disabled]
+    - region "Tables identity":
+      - generic "AZ1001C000":
+        - generic: Module ID
+        - textbox "Module ID" [disabled]: AA
+        - button "Look up Module ID" [disabled]: …
+      - generic "AZ1001C001":
+        - generic: Table ID
+        - textbox "Table ID" [disabled]: "1001"
+        - button "Look up Table ID" [disabled]: …
+    - navigation "Screen tabs":
+      - button "Definition"
+      - button "Labels"
+      - button "Behavior"
+      - button "Java options"
+      - button "Fields"
+      - button "Indexes"
+      - button "Lookups"
+      - button "Browsers"
+      - button "Screen containers"
+      - button "Content frames"
+      - button "Toolbars"
+      - button "Filters"
+    - region "Definition":
+      - generic "AZ1001A001":
+        - generic: Table Desc
+        - textbox "Table Desc": test parent
+      - generic "AZ1001A003":
+        - generic: SQL Name
+        - textbox "SQL Name": testParent
+      - generic "AZ1001N027":
+        - generic: Is Java
+        - checkbox "Is Java" [checked]
+      - generic "AZ1001A090":
+        - generic: SQL character set
+        - textbox "SQL character set": utf8mb4
+      - generic "AZ1001A091":
+        - generic: SQL collation
+        - textbox "SQL collation": utf8mb4_0900_ai_ci
+      - generic "AZ1001N052":
+        - generic: Key Segments
+        - textbox "Key Segments": "1"
+      - generic "AZ1001N002":
+        - generic: Key Length
+        - textbox "Key Length": "12"
+    - generic: "Record: AA1001"
+    - status
+- dialog "Find a record":
+  - generic: RELATED RECORDS
+  - heading "Choose related table · AZ1001" [level=2]
+  - button "Close lookup": ×
+  - searchbox "Search related records" [active]: work order stop
+  - table:
+    - rowgroup:
+      - row "tabl Table Desc Strings Numerics Key Length Actions":
+        - columnheader "tabl"
+        - columnheader "Table Desc"
+        - columnheader "Strings"
+        - columnheader "Numerics"
+        - columnheader "Key Length"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "4051 Work Order Stops 140 269 12 Select":
+        - cell "4051"
+        - cell "Work Order Stops"
+        - cell "140"
+        - cell "269"
+        - cell "12"
+        - cell "Select":
+          - button "Select"
+      - row "4151 Work Order Stops Note 3 3 18 Select":
+        - cell "4151"
+        - cell "Work Order Stops Note"
+        - cell "3"
+        - cell "3"
+        - cell "18"
+        - cell "Select":
+          - button "Select"
+      - row "4251 Work Order Stops Log 6 6 24 Select":
+        - cell "4251"
+        - cell "Work Order Stops Log"
+        - cell "6"
+        - cell "6"
+        - cell "24"
+        - cell "Select":
+          - button "Select"
+  - generic: 1–3 of 3 records
+  - button "← Previous" [disabled]
+  - button "Next →" [disabled]
+- dialog "Add Field":
+  - heading "Add Field" [level=2]
+  - paragraph: AA1001 · test parent
+  - text: Description
+  - textbox "Description"
+  - text: Type
+  - textbox "Type"
+  - button "Choose type…"
+  - button "Choose related table…"
+  - paragraph
+  - paragraph: The next A/N number is assigned on Save using the type’s string/numeric flags. Is Java is enabled. Duplicate descriptions and SQL names are rejected. Use Update schema afterward, then add the field to a screen or Build interface.
+  - status
+  - button "Cancel"
+  - button "Save field" [disabled]

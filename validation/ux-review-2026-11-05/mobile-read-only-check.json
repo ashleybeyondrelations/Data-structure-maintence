@@ -1,0 +1,18 @@
+{
+  "readOnly": true,
+  "existingMobileSelected": true,
+  "existingAlternateGenerationRefusedBeforeSql": "This frame already has an alternate. Open that version to edit it.",
+  "coordinateExample": {
+    "kind": "synthetic in-memory save-loop reproduction, not live generation",
+    "reflowIntended": {
+      "x": 12,
+      "y": 35
+    },
+    "resolvedAfterCopyAssignments": {
+      "x": 500,
+      "y": 100
+    },
+    "absolutePositioningStillActive": true,
+    "staleAbsoluteCoordinatesOverrideReflow": true
+  }
+}

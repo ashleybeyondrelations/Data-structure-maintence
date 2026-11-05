@@ -2,6 +2,12 @@
 
 This is the consolidated pending-work list. Completed historical audit findings are not automatically outstanding. The current Java editor review is `outputs/java-frame-editor-gap-review.txt`, with 216 inventoried direct input slots across 23 listings and 22 review groups. Detailed evidence is in the adjacent JSON/CSV.
 
+## Current checkpoint and recommended next slice
+
+MAIN metadata refinements, shared visual regions, related display columns (G27), and mobile pinning/initial generation (G28) are implemented. Later dated checkpoints below supersede older descriptions of those specific capabilities. Validation evidence is under `validation/main-refinement`, `validation/related-columns`, `validation/mobile-pinning` and `validation/mobile-generator`.
+
+Next recommended work is U16: reproduce and repair AA1001 Build interface's duplicate toolbar business-key failure. Then validate the complete MAIN table-to-data lifecycle. Add-parent draft recovery (U02), consistent Build interface options (U15), composite selectors and remaining Java adapters have not been implemented by this checkpoint.
+
 ## Java browser toolbar-tab gap
 
 AZ1312 A090 (`toolTab`, SQL VARCHAR(16)) now separates `TOOLBAR` from `STUDIO`. Existing tool records are backfilled to `TOOLBAR`; shared Delete selected and Clone record records are `STUDIO`. Pending Java change: make the Java browser tool query/load path select **only `toolTab = 'TOOLBAR'`**. Add the field to Java’s AZ1312 bean/dictionary mapping and retain the default/backfill when importing or creating tools. Studio actions must not appear in Java’s ordinary toolbar, shortcuts or default-action selection. Update the relevant BDK emitter if it produces that query. Verify existing Java toolbars remain unchanged and exclude STUDIO and unknown categories. The web implements both categories; the Java filtering change is intentionally pending.
@@ -368,3 +374,37 @@ Two shared runtime adjustments support the new data: lookup Add/Edit honors an e
 Remaining boundaries: Java-only controls are editable metadata, not new Java execution adapters; dynamic/reflection consumers cannot be exhaustively proven by a static scan. The original visual-editor Details switcher and supporting catalogs are preserved. The new MAIN path offers independent grouped maintenance of content, fields and objects. Existing gaps in Java call conversion, arbitrary query expressions, runtime infrastructure integration and mobile presentation remain tracked here and in the scope documents; MAIN does not implicitly resolve them.
 
 Design workspace guidance and catalog sections are stored in the existing `APP:MAIN` menu parameters. The common menu renderer presents those descriptions, route links and groupings only for menu items the user can access. `install_main_guidance.py` adds this data without replacing other parameters; run it after installing the MAIN workspace. The sidebar groups the existing help and theme switches under Preferences. No additional SQL columns or tables are required.
+
+### MAIN and shared-interface design review — 2026-11-05
+
+The [design review](UX_REVIEW_2026-11-05.md) assesses partial self-referentiality, all 22 MAIN catalogs, the metadata for all 22 forms, representative live edit/lookup/editor flows and desktop/phone navigation. It proposes five ordinary submenu task areas, concise owner-aware lists, function-based form groups, specific help, and consistent navigation/context/action/content regions. Reuse existing theme/component patterns across surfaces; Java is a familiarity guide for workflows, not a visual target. Preserve the original screens and keep the new views editable through standard metadata tools. No screen-specific JSON overlays are proposed.
+
+Pending shared work includes reachable actions/tabs, record scroll reset, duplicate embedded Edit cleanup, numeric display formatting, and authoring access for menu guidance currently stored in read-only parameters. Related-table browser/lookup display columns are scoped as G27; mobile pinned geometry and initial generation refinement as G28. The review found that mobile generation's old coordinate-copy loop needs alignment with the current absolute/integer positioning helpers before layout refinement.
+
+Saved mobile variants already preserve edits and are reused. Generation is offered when an eligible desktop frame has no alternate; the server refuses an existing alternate or destination ID. No regeneration/merge feature is needed for the current flow. The existing variant suite reports 12/13 passing unmodified; its navigation fixture passes when the newer outer definition cache is isolated (13/13 for that diagnostic run). Fix the fixture's cache isolation before treating it as a clean regression result. Review evidence and limitations are linked from the design document. This update is documentation only; no application or Java implementation was changed.
+
+### Usability targets and next-pass boundaries — follow-up
+
+[USABILITY_TARGETS_2026-11-05.md](USABILITY_TARGETS_2026-11-05.md) lists 16 findings, likely value, evidence and expected status after the proposed pass. Fold only its metadata-only MAIN refinements into the design plan: task-first tabs, compact owner-aware lists, meaningful headings/help, and guidance distinguishing Add Field from the full field-definition form. A combined module/table reference selector and other new controls remain future targets. Existing custom-dialog improvements (especially creating a missing parent field while retaining the Add Field child draft, better lookup routing and a consistent Build interface review) are candidates for separate scope selection, not already approved implementation tasks.
+
+**Unresolved defect U16:** AA1001 → Build interface reports `Write failed` after a duplicate `azToolbarTool.business_key` (`AA-1001-MASTER-1`). The existing projected key is `AA1001MASTER1 `; generator allocation compares text keys and proposes zero-padded suffixes. Confirm canonical native-key handling in an isolated regression fixture. The failed live request rolled back, the metadata revision was unchanged, and no new MASTER frame/browser remained. No fix was made during review. Also assess the inconsistent preflight: a missing MASTER interface generates immediately, whereas an existing one opens a choices dialog. See the follow-up's evidence and U15/U16 scope distinction.
+
+### Implemented MAIN navigation refinement
+
+After implementation authorization, `refine_main_navigation.py` moved the 22 existing MAIN catalog links into five ordinary menu pages. The root now offers five task areas. All changes are restricted to `APP:MAIN` menu records; target and access fields are preserved. Runtime graph checks preserve all 22 routes with no unavailable reasons, and 13 unified-menu tests pass. A pre-change metadata backup and scope checks are under `validation/main-refinement/`. This checkpoint implements navigation grouping only; proposed form, list and shared shell changes remain pending. No commit was made.
+
+### MAIN refinement and shared regions completion
+
+MAIN metadata refinements are applied and validated (22 forms, 623 preserved bindings, 111,048 outside records unchanged). The separately authorized shared visual-region pass adds `web/workspace_regions.css` and semantic shell labels without changing authored coordinates or backend behavior. The focused suite passed 32 tests; representative live light/dark and phone-width checks completed. See the UX review completion checkpoint and validation artifacts. Changes remain uncommitted.
+
+### Related display columns (G27)
+
+Implemented shared LEFT JOIN resolution from existing AZ1303/AZ1318/AZ1002 metadata. Duplicate target fields retain column identities; two source customer fields can precede both description columns. Related values are read-only; joins require complete keys and target access. Browser/selection/embedded lists, designer preview and browser filter/sort share the handling. Java and metadata schema unchanged. Tests and live read evidence: `validation/related-columns/`.
+
+### Mobile pinning renderer
+
+Rendered mobile pinned fields use label above input and related description below, with runtime row clearance and wrapping. Desktop, explicit unpinned geometry, stored coordinates and the generator are unchanged. Validation: `validation/mobile-pinning/`; initial mobile generation improvements remain pending.
+
+### Initial mobile generator refinement
+
+G28 initial generation now preserves groups while pairing suitable short source-row neighbors, tightening wrappers, keeping meaningful captions, fitting the actual content width, and generating thumb-sized positioned actions. Coordinates use the shared integer positioning path, fixing stale copied absolutes. Existing mobile alternates remain protected. Verification and screenshot: `validation/mobile-generator/`; repeatable disposable SQL check: `tools/check_mobile_generation_roundtrip.py`.

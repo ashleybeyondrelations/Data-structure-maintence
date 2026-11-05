@@ -448,6 +448,49 @@
       "classRecordsChanged": false,
       "runtimeParityTested": false,
       "usageClarification": "User: Menu overrides have a single use; it is an edge case."
+    },
+    {
+      "id": "G27",
+      "area": "Related-table browser and lookup display columns",
+      "status": "implemented",
+      "priority": "P1",
+      "java": "browserAll.getJoin and lookupAll build related display joins from column metadata, aliases and ordered AZ1002 key chains.",
+      "current": "Shared metadata-driven related-column LEFT JOIN resolver is used by browsers, selection lookups, embedded lookups and actual-data designer previews. Explicit source keys/aliases keep repeated target tables independent of display order; related columns are read-only.",
+      "metadata": "Existing AZ1318/AZ1303 related display bindings and AZ1002 composite-key relationships; use ordinary editable metadata.",
+      "impact": "List users see opaque parent IDs instead of useful related descriptions; authoring coverage does not yet provide this Java behavior.",
+      "acceptance": "One shared related-column resolver for browsers, data selection lookups, embedded lookups and visual previews. Resolve complete composite keys and aliases, preserve missing-parent rows and stable root paging/counts, support applicable sort/filter paths, enforce target/masked-field access, batch reads and track cache dependencies. No per-screen overlay or related writes required.",
+      "evidence": [
+        "erp/column_appearance.py:_catalog",
+        "erp/browser_query.py",
+        "rise/browserAll.java:getJoin",
+        "rise/lookupAll.java",
+        "docs/UX_REVIEW_2026-11-05.md"
+      ],
+      "reviewDate": "2026-11-05",
+      "implementationChanged": true,
+      "validation": "60 focused regression tests; nine relationship tests cover two customer references out of order, missing target, composite mapping, alias chains/conflicts, access, filters/sorts and paging. Read-only existing SQL browser/lookup and preview/sort checks recorded under validation/related-columns."
+    },
+    {
+      "id": "G28",
+      "area": "Mobile pinned geometry and initial generated-layout refinement",
+      "status": "implemented",
+      "priority": "P1",
+      "java": "Keep existing desktop row/column and offset behavior; Java is not a phone-layout target. Do not add panel offsets.",
+      "current": "Mobile pinning and initial generation refinements implemented through shared renderer and ordinary metadata. Generation preserves meaningful groups, pairs suitable short neighbors, budgets actual canvas width, bounds list/action sizing and writes integer absolute/grid coordinates through shared positioning. Existing alternates are protected.",
+      "metadata": "Ordinary separate AZ1039/AZ1033/AZ1439/AZ1333/AZ1633 mobile records, existing links and absolute/integer coordinate fields.",
+      "impact": "Initial layouts are tall and repetitive. An in-memory copy-loop reproduction resolves old (500,100) absolutes instead of intended mobile (12,35); live generation was not run in the review.",
+      "acceptance": "First align generation with shared whole-pixel/nearest 8x19 grid helpers and verify save/reload. Shared renderer/GUI geometry stacks pinned mobile label/input/description, wraps and measures visible content, and preserves unpinned and desktop placements. Improve group spacing, empty groups, actions and embedded lists using editable metadata. Keep existing mobile reuse/refusal; no new regeneration or merge mechanism.",
+      "evidence": [
+        "erp/frame_variants.py:select/can_generate/create/reflow",
+        "erp/positioning.py",
+        "web/frame_variants.js",
+        "web/layout_metrics.js:screenFieldGeometry",
+        "validation/ux-review-2026-11-05/mobile-selection.json",
+        "validation/ux-review-2026-11-05/mobile-read-only-check.json",
+        "docs/UX_REVIEW_2026-11-05.md"
+      ],
+      "reviewDate": "2026-11-05",
+      "implementationChanged": true
     }
   ],
   "inventory": "java-screen-gap-inventory.json",
@@ -620,6 +663,33 @@
       "gap": "G26",
       "status": "Shared existing identity supported in web; Java review only; optional edge-case parity deferred",
       "note": "Read-only Java compatibility analysis added at user request. No Java changes. Menu override single-use edge case explicitly deferred."
+    },
+    {
+      "date": "2026-11-05",
+      "gaps": [
+        "G27",
+        "G28"
+      ],
+      "status": "review and design only; implementation pending",
+      "note": "MAIN/shared UI review adds related display columns and mobile refinement. Ordinary metadata and shared renderers remain preferred; Java informs familiar workflows, not visual replication. Existing saved mobile edits are already preserved. See docs/UX_REVIEW_2026-11-05.md for complete proposal and validation limitations."
+    },
+    {
+      "date": "2026-11-05",
+      "gap": "G27",
+      "status": "implemented in web; Java unchanged",
+      "note": "Existing AZ1303/AZ1318/AZ1002 fields reused; no new metadata fields. Column IDs distinguish repeated related fields. XML SQL expressions and foreign-record editing remain out of scope."
+    },
+    {
+      "date": "2026-11-05",
+      "gap": "G28",
+      "status": "mobile pinned renderer implemented; generator pending",
+      "note": "Separate user-approved renderer slice. No metadata writes or generation changes. Geometry and browser fixture checks recorded in validation/mobile-pinning/."
+    },
+    {
+      "date": "2026-11-05",
+      "gap": "G28",
+      "status": "initial mobile generation implemented",
+      "note": "No existing mobile layouts overwritten. Focused tests, native SQL round trip, representative MAIN comparisons and phone-width shared-renderer evidence under validation/mobile-generator/. Java unchanged."
     }
   ]
 }

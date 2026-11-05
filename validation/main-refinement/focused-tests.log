@@ -1,0 +1,24 @@
+test_custom_designer_is_not_a_record_editor (test_lookup_declared_editor.DeclaredLookupEditorTests.test_custom_designer_is_not_a_record_editor) ... ok
+test_explicit_edit_class_used (test_lookup_declared_editor.DeclaredLookupEditorTests.test_explicit_edit_class_used) ... ok
+test_foreign_editor_cannot_redirect (test_lookup_declared_editor.DeclaredLookupEditorTests.test_foreign_editor_cannot_redirect) ... ok
+test_invalid_browser_rejected (test_lookup_declared_editor.DeclaredLookupEditorTests.test_invalid_browser_rejected) ... ok
+test_legacy_direct_adapter_keeps_global_editor (test_lookup_declared_editor.DeclaredLookupEditorTests.test_legacy_direct_adapter_keeps_global_editor) ... ok
+test_unavailable_declared_editor_is_rejected (test_lookup_declared_editor.DeclaredLookupEditorTests.test_unavailable_declared_editor_is_rejected) ... ok
+test_cross_parent_edit_rejected (test_field_lookup.FieldLookupTests.test_cross_parent_edit_rejected) ... ok
+test_foreign_settings_have_one_active_control (test_field_lookup.FieldLookupTests.test_foreign_settings_have_one_active_control) ... ok
+test_incomplete_mapping_fails_closed (test_field_lookup.FieldLookupTests.test_incomplete_mapping_fails_closed) ... ok
+test_missing_parent_fails_closed (test_field_lookup.FieldLookupTests.test_missing_parent_fails_closed) ... ok
+test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank (test_field_lookup.FieldLookupTests.test_popup_create_inherits_only_parent_keys_and_leaves_final_key_blank) ... ok
+test_search_pagination_and_protected_parent_values (test_field_lookup.FieldLookupTests.test_search_pagination_and_protected_parent_values) ... ok
+test_stale_metadata_and_unrelated_field_rejected (test_field_lookup.FieldLookupTests.test_stale_metadata_and_unrelated_field_rejected) ... ok
+test_definition_fields_are_in_header_and_columns_is_default (test_table_editor_header.TableHeaderTests.test_definition_fields_are_in_header_and_columns_is_default) ... ok
+test_retired_definition_controls_are_preserved_inactive (test_table_editor_header.TableHeaderTests.test_retired_definition_controls_are_preserved_inactive) ... ok
+test_compact_groups_hide_unused_controls_and_keep_web_extensions (test_details_groups.DetailsGroupTests.test_compact_groups_hide_unused_controls_and_keep_web_extensions) ... ok
+test_every_property_has_one_active_group_control_and_help (test_details_groups.DetailsGroupTests.test_every_property_has_one_active_group_control_and_help) ... ok
+test_generator_help_distinguishes_web_pixels_and_java_grid (test_details_groups.DetailsGroupTests.test_generator_help_distinguishes_web_pixels_and_java_grid) ... ok
+test_selectors_and_standalone_editors_use_shared_property_tabs (test_details_groups.DetailsGroupTests.test_selectors_and_standalone_editors_use_shared_property_tabs) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 45.782s
+
+OK

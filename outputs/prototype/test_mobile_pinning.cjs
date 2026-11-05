@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+vm.runInThisContext(fs.readFileSync(__dirname+'/web/layout_metrics.js','utf8'));
+vm.runInThisContext(fs.readFileSync(__dirname+'/web/java_layout.js','utf8'));
+const first={id:'one',label:'Customer',mobileMode:true,displayLength:20,placement:{data:{x:20,y:12},label:{fontSize:13},description:{hidden:false,fontSize:13}}},second={...first,id:'two',label:'Another field',placement:{...first.placement,data:{x:20,y:50}}},free={...first,id:'free',placement:{...first.placement,unpinned:true,data:{x:50,y:200},label:{x:10,y:180},description:{x:90,y:225,hidden:false}}};
+const fields=[first,second,free],before=JSON.stringify(fields),result=mobilePinnedFields(fields,[],{one:'Magnetic Inspection Lab'}),a=screenFieldGeometry(result[0]),b=screenFieldGeometry(result[1]);
+assert(a.labelY<a.y+a.inputTop);assert(a.descY>=a.y+a.inputTop+a.inputHeight+4);assert.equal(a.labelX,a.x);assert.equal(a.descX,a.x);assert.equal(a.labelAnchor,'left');assert(b.y>=a.y+a.height+12);assert.deepEqual(screenFieldGeometry(result[2]),screenFieldGeometry(free));assert.equal(JSON.stringify(fields),before);assert.equal(screenFieldGeometry(first).labelAnchor,'right');
+const hidden={...first,placement:{...first.placement,label:{hidden:true},description:{hidden:true}}};const h=screenFieldGeometry(mobilePinnedFields([hidden],[])[0]);assert.equal(h.inputTop,0);assert.equal(h.height,32);
+const text={...first,ui:{kind:'textarea',rows:4}};const t=screenFieldGeometry(mobilePinnedFields([text],[])[0]);assert.equal(t.inputHeight,76);assert(t.height>76);
+const long=screenFieldGeometry(mobilePinnedFields([first],[],{one:'Long description '.repeat(15)})[0]);assert(long.height>a.height);
+const panels=[{id:'p',kind:'horizontal',x:0,y:0,width:300,height:250}],nested=mobilePinnedFields([first,second],panels);assert.equal(nested[0].runtimePanel,'p');const fitted=screenRenderPanels(nested,panels);assert(fitted[0].height>=screenFieldGeometry(nested[1]).y+screenFieldGeometry(nested[1]).height);
+console.log('PASS: mobile pin order, row clearance, hidden parts, textarea height, wrapped description, panel sizing, unchanged source metadata, desktop and unpinned geometry.');

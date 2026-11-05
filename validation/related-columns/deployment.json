@@ -1,0 +1,9 @@
+{
+  "running": "http://127.0.0.1:8766/",
+  "liveBrowser": "BROWSER:AA9043MASTER",
+  "visibleRelatedDescription": true,
+  "screenshot": "live-browser.png",
+  "disposableAccountRemoved": true,
+  "javaChanged": false,
+  "metadataFieldsAdded": false
+}

@@ -411,3 +411,22 @@ Screenshots are in `validation/main-workspace/`. The new definitions and menu no
 The final visual pass also confirms the Java-only label and existing hover popup on a real MAIN Browser form. MAIN preferred container height is 480 pixels in metadata; longer property groups grow with their content. Existing form dimensions remain unchanged.
 
 The Design workspace navigation pass was checked with real sign-in at 1440px and 390px: the four metadata-defined starting links, five catalog groups, search, selected sidebar section, both preference switches, opening Tables and returning to the workspace passed. The menu regression suite passed 13 tests, and a focused menu-metadata test verifies guidance and sections do not introduce new routes. See `validation/workspace-ux-tests.log` and the `workspace-ux-*.png` captures.
+
+
+## MAIN refinement and shared presentation, 2026-11-05
+
+`validation/main-refinement/forms-check.json` verifies all 22 MAIN forms, 623 preserved dictionary bindings and hooks/defaults, resolved unique list bindings, and 111,048 unchanged records outside MAIN. `ui-save-check.json` records disposable class creation, cross-tab editing, save and reopen verification; `cleanup.json` records cleanup. The shared shell pass is presentation-only and preserves authored coordinates. Related-column and mobile-generator gaps remain deferred, as does the documented AA1001 Build interface toolbar-key defect.
+
+The combined focused suite passed 32 tests. Live checks covered MAIN navigation, table browser and table form in light/dark themes and a 390 × 844 viewport; the viewport was reset afterward. A metadata-change notice during concurrent regression execution cleared after the tests completed and the page reloaded. The disposable visual-validation account was removed. Evidence: `shared-regions-check.json` and `screenshots/shared-*.png`. These checks are representative, not an exhaustive review of every legacy screen.
+
+## Related display columns, 2026-11-05
+
+The 60-test focused suite passed; a subsequent 20-test planner/presentation check passed after tightening the combined join limit and related-date formatting. Dedicated fixtures verify two customers followed by their descriptions, reordered columns, a missing customer, complete/incomplete composite mappings, chained browser aliases, conflicting aliases, access denial, per-column filtering/sorting, and stable root paging/counts. Four read-only existing metadata configurations were queried against native SQL tables. AA9043MASTER returned 18 records in related-column preview and sorted-browser checks without duplicate joins. No production business records or metadata definitions were changed for these tests. Evidence is in `validation/related-columns/`.
+
+## Mobile generator refinement, 2026-11-05
+
+Focused variant/positioning/layout tests passed; existing Node geometry checks passed. Disposable SQL generation verified reload, no-op save, unchanged desktop except alternate link, preserved defaults, manual mobile edits and overwrite refusal, followed by cleanup. The emitted SQL metadata was rendered by the shared renderer at 390 pixels with no page overflow and one visible group heading. Evidence: `validation/mobile-generator/`. Existing mobile screens were not regenerated.
+
+## Consolidated checkpoint, 2026-11-05
+
+The active `bdk` snapshot is `backups/bdk-20261105T183557Z.sql.gz` (SHA-256 `fb39f67c265a5b5c2cddbdf5085be476aa8914c68b647ca15ffcf8f7a6bd35f0`). The migration archive is excluded. This snapshot captures MAIN's SQL metadata together with the source and review evidence. The checkpoint restore result is recorded in `backups/restore-validation.json`.

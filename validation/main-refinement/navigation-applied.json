@@ -1,0 +1,58 @@
+{
+  "catalogs": 22,
+  "areas": [
+    {
+      "id": "APP:MAIN:DATA",
+      "title": "Tables and fields",
+      "catalogs": [
+        "AZ1001",
+        "AZ1002",
+        "AZ1004",
+        "AZ1005",
+        "AZ1504",
+        "AZ1505"
+      ]
+    },
+    {
+      "id": "APP:MAIN:VIEWS",
+      "title": "Browsers and lookups",
+      "catalogs": [
+        "AZ1018",
+        "AZ1003",
+        "AZ1318",
+        "AZ1303",
+        "AZ1918"
+      ]
+    },
+    {
+      "id": "APP:MAIN:SCREENS",
+      "title": "Screens",
+      "catalogs": [
+        "AZ1039",
+        "AZ1033",
+        "AZ1439",
+        "AZ1333",
+        "AZ1633",
+        "AZ1339"
+      ]
+    },
+    {
+      "id": "APP:MAIN:ACTIONS",
+      "title": "Toolbars and calls",
+      "catalogs": [
+        "AZ1012",
+        "AZ1312",
+        "AZ1036"
+      ]
+    },
+    {
+      "id": "APP:MAIN:PRODUCTION",
+      "title": "Production views",
+      "catalogs": [
+        "MF4017",
+        "MF4317"
+      ]
+    }
+  ],
+  "applied": true
+}
