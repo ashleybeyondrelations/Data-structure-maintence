@@ -97,8 +97,10 @@ def version(row):return hashlib.sha256(json.dumps({k:normal(v) for k,v in row.it
 def by_code(spec):return {c['code']:c for c in spec['columns']}
 def key_columns(spec):return [by_code(spec)[k] for k in spec['primaryKey']]
 
-def coerce(value,column):
+def coerce(value,column,*,trim_text=True):
  typ=sql_type(column['sqlType']);nullable=column['nullable'];name=column['label'];base=typ.split('(')[0].split()[0]
+ from .text_values import sql_value
+ if trim_text:value=sql_value(value,typ)
  if value is None or value=='' and (column.get('blankIsNull') or base in ['bigint','int','smallint','mediumint','tinyint','decimal','float','double','json','date','datetime','timestamp']):
   if nullable:return None
   if value is None:raise ValueError(name+' is required.')
@@ -147,7 +149,9 @@ def decode_key(spec,key):
   try:values=json.loads(key) if isinstance(key,str) else key
   except ValueError:raise ValueError('Invalid composite record key.')
   if not isinstance(values,list) or len(values)!=len(cols):raise ValueError('Incomplete composite record key.')
- return [coerce(v,c) for v,c in zip(values,cols)]
+ # Address existing identities exactly; normalization applies to authored values,
+ # not to WHERE clauses for historical keys that may contain whitespace.
+ return [coerce(v,c,trim_text=False) for v,c in zip(values,cols)]
 def record_key(spec,row):
  values=[normal(row[c['name']]) for c in key_columns(spec)]
  return str(values[0]) if len(values)==1 else json.dumps(values,separators=(',',':'))

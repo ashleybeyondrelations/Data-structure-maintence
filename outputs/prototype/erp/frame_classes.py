@@ -44,7 +44,7 @@ def before_save(q,record,changed=None):
  def assign(slot,value):
   nonlocal dirty
   if row['strings'][slot]!=value:row['strings'][slot]=value;dirty=True
- assign(0,row['key_text'])
+ assign(0,row['key_text'].strip())
  for slot,value in [(2,cid[:2]),(3,cid[2:6]),(4,cid[6:])]:
   if not row['strings'][slot].strip():assign(slot,value)
  title=s[1].strip() or cid;label=row['strings'][1].strip();old_title=old['strings'][1].strip() if old else None

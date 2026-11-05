@@ -24,6 +24,8 @@ After creating a new container, reload the page and turn Studio mode on again be
 
 **Create record** opens the table's configured editor with a blank record, even if a browser row is selected. Opening or cancelling the form inserts nothing; **Save** writes the new record. SQL-generated IDs are assigned on Save. This uses the same toolbar frame-class reference as Java. Specialized business creation commands retain their own behavior. A disabled Create explains when its editor or adapter is unavailable.
 
+Save trims leading and trailing whitespace from text fields, including tabs and whitespace at the ends of Notes. It does not pad short values to their maximum length. Spaces, tabs and line breaks inside the text are preserved. Clones apply the same cleanup to their new text values; existing records are not bulk-cleaned.
+
 
 Open a browser menu card. Use the search box, **Previous/Next**, selection checkboxes and the toolbar. Actions requiring a selection remain disabled until one is selected. Double-clicking a row runs its configured default action, which may be **Design screen** in an administration browser rather than ordinary record editing. **Preview** is a separate read-only view.
 

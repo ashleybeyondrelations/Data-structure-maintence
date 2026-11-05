@@ -99,7 +99,7 @@ def normalize(field,v):
    if field['ui']['kind']=='datetime' and field['ui'].get('dataType')=='J2':return display
    if field['ui']['kind']=='datetime' and display[10:] not in ['', 'T00:00:00']:raise ValueError(field['label']+' needs a numeric timestamp storage adapter.')
    return str(date.fromisoformat(display[:10]).toordinal()+1721425)
- return str(v).strip() if field['ui']['kind']!='textarea' else str(v)
+ return str(v).strip()
 
 def pack_key(plan,values):
  if len(plan['keys'])==1:

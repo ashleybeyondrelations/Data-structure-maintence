@@ -61,6 +61,9 @@ def validate(field,value):
   if date_display(value,spec)['encoding']=='raw':raise ValueError(label+' has an unsupported date value.')
   return value
  if not isinstance(value,str):raise ValueError(label+' must be text.')
+ # Passwords belong to dedicated authentication handling, never whitespace
+ # normalization. Authorable text is trimmed before measuring its SQL width.
+ if kind!='password' and not field.get('sensitive'):value=value.strip()
  if kind!='textarea' and field.get('maxLength',0)>0 and len(value)>field['maxLength']:raise ValueError(label+' exceeds its maximum length.')
  if spec.get('case')=='upper':return value.upper()
  if spec.get('case')=='lower':return value.lower()

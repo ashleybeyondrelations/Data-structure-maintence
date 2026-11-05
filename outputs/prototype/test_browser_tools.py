@@ -45,6 +45,15 @@ class BrowserToolTests(unittest.TestCase):
   with self.context('AZ1791'):
    body=self.body('AZ1791',[second],query={'rules':[{'field':'AZ1791A002','path':[],'op':'eq','value':'Allowed'}]})
    with self.assertRaises(PermissionError):tools.preview(USER,body)
+ def test_clone_trims_legacy_text_without_rewriting_original(self):
+  parent=self.create('AZ1791',name='Original');spec=native.definition('AZ1791');old=' \t Legacy name \t '
+  condition,args=native.where_key(spec,parent)
+  with connect() as db,db.cursor() as q:q.execute('UPDATE '+native.ident(spec['sqlName'])+' SET name=%s WHERE '+condition,[old,*args])
+  with self.context('AZ1791'):
+   result=self.run_tool(self.body('AZ1791',[parent],'clone',overrides={'A001':'TRIM-'+uuid.uuid4().hex[:12]}))
+  self.records.append(('AZ1791',result['cloned']))
+  self.assertEqual(native.get('AZ1791',result['cloned'],USER)['native']['name'],'Legacy name')
+  self.assertEqual(native.get('AZ1791',parent,USER)['native']['name'],old)
  def test_delete_is_atomic_when_one_root_is_referenced(self):
   first=self.create('AZ1791',name='Free');second=self.create('AZ1791',name='Referenced');self.create('AZ1792',parent_id=second,name='Reference')
   with self.context('AZ1791'):

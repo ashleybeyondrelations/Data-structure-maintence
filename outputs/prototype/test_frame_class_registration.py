@@ -27,6 +27,10 @@ class FrameClassRegistrationTests(unittest.TestCase):
   r=self.class_row();self.assertEqual([s.strip() for s in r['strings'][2:5]],['AZ','1791','CLTEST']);self.assertEqual(r['strings'][15].strip(),'edit'+CID+'.java');self.assertEqual(m.records('AZ1039',keys=[CID])[0]['strings'][6].strip(),CLASS)
   self.remove_class();result=designer.save(USER,{'document':self.doc,'base':self.doc['base']})
   self.assertTrue(result['saved']);self.assertEqual(self.class_row()['strings'][1].strip(),'Frame registration fixture')
+ def test_noop_save_does_not_rewrite_trimmed_class_key(self):
+  before=m.source('AZ1036')['revision']
+  designer.save(USER,{'document':self.doc,'base':self.doc['base']})
+  self.assertEqual(m.source('AZ1036')['revision'],before)
  def test_generic_frame_save_updates_registration_description(self):
   f=frames.definition('AZ1039MASTER');v=frames.run(f,USER,CID);values={**v['values'],'AZ1039A001':'Updated frame title'}
   saved=beans.save_frame(f,USER,{'key':CID,'values':values,'recordKeys':v['recordKeys'],'recordVersions':v['recordVersions'],'metadataToken':f['cacheToken'],'selectedPanel':v['selectedPanel']})

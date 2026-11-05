@@ -1,5 +1,11 @@
 # Validation
 
+## Text save normalization (2026-11-05)
+
+`validation/text-normalization-tests.log`: 78 regressions passed across SQL/native/record writes, CT/MD01 notes, width checks, clone/delete, save hooks, pre-login rendering, authentication, sessions and frame-class registration. Real disposable SQL fixtures verify trimmed VARCHAR byte lengths, whitespace-only nullable text, unchanged JSON string content/binary bytes, preserved interior line breaks/tabs and exact addressing of historical padded identities. Metadata-writer checks verify normalized named values and their written compatibility snapshots while retaining packed technical keys. Cloning cleans the new copy without rewriting the original. The existing textarea test now expects the final newline to be trimmed; interior paragraph breaks remain. A no-op frame save leaves an already-trimmed class registration's revision unchanged.
+
+`validation/text-normalization-live.log`: after deployment, a real authenticated `/api/native/save` request stores a whitespace-wrapped name as `Short value`, exactly 11 bytes, and trims its code. A dedicated password with surrounding spaces/tabs authenticates only with the exact password. Disposable records, sessions and accounts are removed. Startup warming completed without failures. The change adds no SQL schema/metadata fields and performs no historical bulk cleanup.
+
 ## Schema authoring validation (2026-11-02/03)
 
 - `validation/schema-authoring-ui.log` and `schema-authoring-result.json`: Chromium created AZ1794, four field definitions, its native schema, browser/editor and two persistent records entirely through UI controls. The verifier independently checked MySQL and dictionary/schema agreement. Disposable authentication records were removed; the demonstration remains available.

@@ -155,6 +155,7 @@ def source_sql(source,alias=''):
  return result
 
 def put(q,source,record,physical=None,changed=None):
+ from .text_values import sql_value,clean
  spec=definition(source)
  if not spec:raise ValueError('SQL table has not been published')
  if spec.get('table')=='AZ1039':
@@ -170,6 +171,11 @@ def put(q,source,record,physical=None,changed=None):
   elif b['kind']=='native':value=record.get('native',{}).get(b['column'])
   else:
    arr=record[b['kind']];value=arr[b['index']] if b['index']<len(arr) else None
+  value=sql_value(value,f['sqlType'])
+  # Keep the compatibility baseline consistent with each authored named column.
+  # The packed key itself retains its required fixed-width identity geometry.
+  if b['kind']=='native':record.setdefault('native',{})[b['column']]=value
+  elif b['kind'] in {'strings','numbers'} and b['index']<len(record[b['kind']]):record[b['kind']][b['index']]=value
   if f.get('codec',{}).get('kind')=='datetime':
    precision=f['codec'].get('precision',6);original=value;value=temporal_value(value,precision=precision)
    if precision==0 and isinstance(original,str) and '.' in original and '-' in original and value is not None:record[b['kind']][b['index']]=value.replace(' ','T')
@@ -177,7 +183,8 @@ def put(q,source,record,physical=None,changed=None):
   values[f['column']]=value if value not in ['',None] or not f['sqlType'].startswith(('decimal','bigint','int','smallint','mediumint','tinyint','bit','float','double')) else None
  for name,value in (physical or {}).items():
   if name in {'__legacy_hash','__legacy_key'}:continue
-  values[name]=value
+  field=next((f for f in spec['fields'].values() if f['column']==name),None)
+  values[name]=sql_value(value,field['sqlType']) if field else value
  for f in spec['fields'].values():
   if f['binding']['kind']=='key' and f['column'] in values and values[f['column']] in (None,''):
    raise ValueError('A complete record key is required: '+f['column'])
@@ -185,7 +192,7 @@ def put(q,source,record,physical=None,changed=None):
  old=q.fetchone() if spec['converted'] else {}
  for code in spec['converted']:
   name=spec['fields'][code]['column'];snap[code]=values.get(name,old.get(name) if old else None)
- values.update(_bdk_strings=json.dumps(record['strings']),_bdk_numbers=json.dumps(record['numbers']),_bdk_converted=json.dumps(snap,default=str),_bdk_description=record.get('description',str(record['strings'][1] or '')[:512] if len(record['strings'])>1 else key),_legacy_key=key,_legacy_key_hex=key.encode('latin1').hex().upper())
+ values.update(_bdk_strings=json.dumps(record['strings']),_bdk_numbers=json.dumps(record['numbers']),_bdk_converted=json.dumps(snap,default=str),_bdk_description=clean(record.get('description',str(record['strings'][1] or '')[:512] if len(record['strings'])>1 else key)),_legacy_key=key,_legacy_key_hex=key.encode('latin1').hex().upper())
  # The allocator/backing insert may already own this identity.
  q.execute('SELECT __legacy_hash FROM '+ident(spec['sqlName'])+' WHERE __legacy_hash=%s FOR UPDATE',[digest]);exists=q.fetchone()
  if exists:

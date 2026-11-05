@@ -46,7 +46,9 @@ def save_columns(table,key,values,expected_version,schema_token,user,operation='
     persist(q,spec['sqlName'],{},dict(zip([c['name'] for c in key_columns(spec)],decode_key(spec,key))),operation='delete');(db.commit() if not _transaction else None);return {'deleted':True,'key':key}
    if old:
     for c,v in zip(key_columns(spec),decode_key(spec,key)):
-     if c['name'] in translated and translated[c['name']]!=v:raise ValueError('An existing record key cannot be changed.')
+     if c['name'] in translated:
+      if translated[c['name']]!=coerce(v,c):raise ValueError('An existing record key cannot be changed.')
+      translated.pop(c['name'])
     translated.update({cols[c]['name']:coerce(v,cols[c]) for c,v in spec.get('onWrite',{}).items()})
     if translated:persist(q,spec['sqlName'],translated,dict(zip([c['name'] for c in key_columns(spec)],decode_key(spec,key))))
     newkey=key

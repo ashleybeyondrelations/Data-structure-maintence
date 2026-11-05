@@ -49,7 +49,7 @@ class ControlTests(unittest.TestCase):
   with self.assertRaises(ValueError):c.validate_groups([a,b],{a['key']:True,b['key']:True},{a['key']})
   c.validate_groups([a,b],{a['key']:False,b['key']:True},{b['key']})
  def test_textarea_uses_rows_not_string_display_width_as_maximum(self):
-  self.assertEqual(c.validate({**self.field('textarea'),'maxLength':2},'paragraph\n'*20),'paragraph\n'*20)
+  self.assertEqual(c.validate({**self.field('textarea'),'maxLength':2},'paragraph\n'*20),'\n'.join(['paragraph']*20))
 
  def test_explicit_list_or_static_control_takes_precedence_over_c5_text_storage(self):
   dictionary=self.record({2:'C5',29:'INPUTE'},key='AA9001C000')

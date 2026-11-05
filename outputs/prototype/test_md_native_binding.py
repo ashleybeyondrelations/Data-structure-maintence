@@ -27,10 +27,10 @@ class MdNativeBindingTests(unittest.TestCase):
      with self.assertRaisesRegex(ValueError,'undeclared record data'):ensure_available_slot('ZZ9999','A002')
      ensure_available_slot('ZZ9999','N002')
     with connect() as db,db.cursor() as q:
-     beans.write(plan,key,{'MD01':'  Notes keep whitespace\nand lines.  '},version,q)
-     after=beans.read(plan,key,q);self.assertEqual(beans.value(after,fields['MD01']),'  Notes keep whitespace\nand lines.  ');self.assertNotEqual(version,beans.version(after))
+     beans.write(plan,key,{'MD01':' \t Notes keep whitespace\nand lines. \t '},version,q)
+     after=beans.read(plan,key,q);self.assertEqual(beans.value(after,fields['MD01']),'Notes keep whitespace\nand lines.');self.assertNotEqual(version,beans.version(after))
      with self.assertRaises(native.Conflict):beans.write(plan,key,{'MD01':'stale write'},version,q)
-    physical=query('SELECT notes,_bdk_strings,_bdk_numbers FROM '+native.ident(SQL))[0];self.assertEqual(physical['notes'],'  Notes keep whitespace\nand lines.  ');self.assertEqual(json.loads(physical['_bdk_strings']),original_strings);self.assertEqual(json.loads(physical['_bdk_numbers']),[])
+    physical=query('SELECT notes,_bdk_strings,_bdk_numbers FROM '+native.ident(SQL))[0];self.assertEqual(physical['notes'],'Notes keep whitespace\nand lines.');self.assertEqual(json.loads(physical['_bdk_strings']),original_strings);self.assertEqual(json.loads(physical['_bdk_numbers']),[])
     from erp import query_adapters
     context={'tables':{SQL:['ZZ9999']},'fields':{'ZZ9999':raw},'sources':{'ZZ9999':{'id':SOURCE}}}
     adapter=query_adapters.Query('ZZ9999',context)

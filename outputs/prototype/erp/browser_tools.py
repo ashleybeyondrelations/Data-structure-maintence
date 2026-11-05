@@ -373,6 +373,9 @@ def _execute(user,body,dictionary_plan=None):
      for phase in ['insertDefaults','onWrite']:
       for code,value in spec.get(phase,{}).items():row[column(spec,code)]=native.coerce(value,next(c for c in spec['columns'] if c['code']==code))
      mirror(spec,row) if not any('auto_increment' in c.get('extra','') for c in spec['columns']) else None
+     from .text_values import columns as clean_columns
+     column_types={name:c['sqlType'] for name,c in cols.items()}
+     row.update(clean_columns({name:row[name] for name in cols if name in row},column_types))
      generated={c['column_name'] for c in spec.get('technicalColumns',[]) if c.get('generation_expression') or 'generated' in c.get('extra','').lower()}
      values={name:value for name,value in row.items() if name not in generated and (name not in cols or not cols[name].get('extra'))}
      restore={}
@@ -387,6 +390,7 @@ def _execute(user,body,dictionary_plan=None):
       old_identity={'__legacy_hash':values['__legacy_hash']};mirror(spec,row);updates={name:row[name] for name in ['__legacy_hash','__legacy_key','_bdk_strings'] if name in row}
       plan=beans.definition(spec['table'])
       if 'A000' in plan['fields']:updates[plan['fields']['A000']['name']]=row[plan['fields']['A000']['name']]
+      updates=clean_columns(updates,column_types);row.update(updates)
       persist(q,spec['sqlName'],updates,old_identity)
      newrows[nid]=row
      if restore:staged.append((spec,row,restore))

@@ -1,0 +1,3 @@
+Password whitespace remains significant.
+HTTP save: VARCHAR values trimmed, no padding; name uses 11 bytes.
+Disposable record, session and account removed.
