@@ -6,7 +6,7 @@ This is the consolidated pending-work list. Completed historical audit findings 
 
 MAIN metadata refinements, shared visual regions, related display columns (G27), and mobile pinning/initial generation (G28) are implemented. Later dated checkpoints below supersede older descriptions of those specific capabilities. Validation evidence is under `validation/main-refinement`, `validation/related-columns`, `validation/mobile-pinning` and `validation/mobile-generator`.
 
-Next recommended work is U16: reproduce and repair AA1001 Build interface's duplicate toolbar business-key failure. Then validate the complete MAIN table-to-data lifecycle. Add-parent draft recovery (U02), consistent Build interface options (U15), composite selectors and remaining Java adapters have not been implemented by this checkpoint.
+The follow-up implements U16's numeric toolbar allocation fix, U02's nested add-parent recovery and U15's consistent Build interface review. Next, validate the complete MAIN table-to-data lifecycle and review remaining picker/context friction. Composite selectors and remaining Java adapters are still future work.
 
 ## Java browser toolbar-tab gap
 
@@ -408,3 +408,9 @@ Rendered mobile pinned fields use label above input and related description belo
 ### Initial mobile generator refinement
 
 G28 initial generation now preserves groups while pairing suitable short source-row neighbors, tightening wrappers, keeping meaningful captions, fitting the actual content width, and generating thumb-sized positioned actions. Coordinates use the shared integer positioning path, fixing stale copied absolutes. Existing mobile alternates remain protected. Verification and screenshot: `validation/mobile-generator/`; repeatable disposable SQL check: `tools/check_mobile_generation_roundtrip.py`.
+
+### Authoring recovery follow-up
+
+Add Field preserves a child draft while creating its required parent, refreshes the related-key token/options and supports earlier ancestors through the same dialog. Root/ancestor cancellation semantics are explicit; saved parents remain saved. Parent dialogs inherit their required target/type. No generic writer validation was added.
+
+Build interface now always returns a preview first. It shows target IDs and existing/new state; saved designs retain append/skip choices. Under the metadata transaction lock, generation rejects stale previews. Tool allocation normalizes child IDs numerically while retaining Java-padded output and existing records. Duplicate SQL identities roll back with an operation-specific message. Unit/native-SQL and live browser checks are under `validation/authoring-recovery/`. No changes were made to AA1001 or Java source.

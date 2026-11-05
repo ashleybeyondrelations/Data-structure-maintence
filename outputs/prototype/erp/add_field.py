@@ -98,7 +98,7 @@ def create(table,description,length,type_id,precision=None,related_table=None,ke
    related=None
    if related_table is not None:
     from . import foreign_fields as foreign
-    if reference_token!=m.epoch():raise native.Conflict('Related key definitions changed. Cancel and reopen Add Field, then select the related table again.')
+    if reference_token!=m.epoch():raise native.Conflict('Related key definitions changed. Refresh the related table and parent choices before saving; keep your entered values.')
     related,key,target_spec=foreign.inspect(table,related_table)
     segments=foreign.validate_mapping(related,key_segments,parent_field)
     type_id=key['strings'][2].strip();length=int(float(key['numbers'][2] or 0));precision=int(float(key['numbers'][5] or 0))

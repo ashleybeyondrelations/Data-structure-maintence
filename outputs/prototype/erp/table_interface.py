@@ -1,8 +1,22 @@
 """Local, additive generation of ordinary BDK screens, browser columns and tools."""
 from . import metadata as m,native,dictionary_schema as ds,schema_authoring
 from .db import connect
+from pymysql.err import IntegrityError
 from register_native import Registrar
 TABLES=['AZ1033','AZ1039','AZ1333','AZ1339','AZ1018','AZ1318','AZ1012','AZ1312','AZ1036','AZ1003','AZ1004','AZ1303','AZ1439','AZ1633']
+
+def tool_number(row):
+ suffix=row['key_text'][12:].strip()
+ return int(suffix) if suffix.isdecimal() else None
+
+def tool_allocator(toolbar,tools):
+ """Java-padded output, native numeric uniqueness (1, 01 and '1 ' are one ID)."""
+ used={tool_number(r) for r in tools}
+ def allocate(preferred):
+  value=preferred if preferred not in used else next((i for i in range(1,99) if i not in used),None)
+  if value is None:raise ValueError('The toolbar has no free numeric tool IDs. Existing tools were preserved.')
+  used.add(value);return toolbar.ljust(12)+str(value).zfill(2)
+ return allocate
 
 def checked_spec(table):
  spec=ds.definition(table)
@@ -14,12 +28,16 @@ def checked_spec(table):
 def prepare(table):
  spec=checked_spec(table);cid=table+'MASTER'
  frame=m.records('AZ1039',keys=[cid]);browser=m.records('AZ1018',keys=[cid])
- if not frame and not browser:return None
+ content=table+(frame[0]['strings'][15].strip() or 'MASTER') if frame else cid
+ toolbar=table+(browser[0]['strings'][27].strip() or 'MASTER') if browser else cid
  controls=screen_controls(cid)
  bound={''.join(v.strip() for v in r['strings'][2:5]) for r in controls}
  shown={''.join(v.strip() for v in r['strings'][2:5]) for r in m.records('AZ1318',prefix=cid)}
  fields=[c for c in spec['columns'] if c['code']!='A000']
- return {'interaction':'tableInterface','table':table,'title':spec['title'],'editor':cid,'existingScreen':bool(frame),'existingBrowser':bool(browser),'screenFields':[{'id':c['code'],'label':c['label']} for c in fields if c['code']!='MD01' and c['field'] not in bound],'browserFields':[{'id':c['code'],'label':c['label']} for c in fields if c['field'] not in shown]}
+ return {'interaction':'tableInterface','table':table,'title':spec['title'],'editor':cid,'content':content,'browser':cid,'toolbar':toolbar,
+         'existingScreen':bool(frame),'existingBrowser':bool(browser),'existingContent':bool(m.records('AZ1033',keys=[content])),'existingToolbar':bool(m.records('AZ1012',keys=[toolbar])),
+         'proposalToken':m.epoch(),'screenFields':[{'id':c['code'],'label':c['label']} for c in fields if c['code']!='MD01' and c['field'] not in bound],
+         'browserFields':[{'id':c['code'],'label':c['label']} for c in fields if c['field'] not in shown]}
 
 def screen_controls(cid):
  frames=m.records('AZ1039',keys=[cid]);contents={cid}
@@ -29,7 +47,7 @@ def screen_controls(cid):
   if target:contents.add(target)
  return [r for content in sorted(contents) for r in m.records('AZ1333',prefix=content)]
 
-def generate(table,add_screen_fields=True,add_browser_fields=True):
+def generate(table,add_screen_fields=True,add_browser_fields=True,proposal_token=None):
  if type(add_screen_fields) is not bool or type(add_browser_fields) is not bool:raise ValueError('Choose whether to add new screen fields and browser columns.')
  spec=checked_spec(table)
  cid=table+'MASTER';title=spec['title'];added=[];notices=[]
@@ -42,6 +60,7 @@ def generate(table,add_screen_fields=True,add_browser_fields=True):
   db.begin()
   try:
    q.execute('SELECT revision FROM metadata_epoch WHERE id=1 FOR UPDATE');q.fetchone()
+   if proposal_token is not None and proposal_token!=m.epoch():raise native.Conflict('Definitions changed after this preview. Reopen Build interface to review the current plan.')
    reg=Registrar(q,TABLES)
    def put(t,key,s=None,n=None):
     rows=m.records(t,keys=[key])
@@ -79,17 +98,12 @@ def generate(table,add_screen_fields=True,add_browser_fields=True):
    custom=read(q,'AZ1036',frame['strings'][6].strip()) if frame['strings'][6].strip() else None
    cls=custom['key_text'].strip() if custom and class_target(custom)==cid else 'EDIT'+cid
    # The shared AZ1039 on-save hook registers this class transactionally.
-   tools=m.records('AZ1312',prefix=toolbar_id)
-   used={r['key_text'] for r in tools}
-   def tool_key(preferred):
-    key=toolbar_id+str(preferred).zfill(2)
-    if key in used:
-     key=next((toolbar_id+str(i).zfill(2) for i in range(1,99) if toolbar_id+str(i).zfill(2) not in used),None)
-    if not key:raise ValueError('The toolbar has no free tool IDs.')
-    used.add(key);return key
+   tools=[r for r in m.records('AZ1312',prefix=toolbar_id) if r['key_text'][:12].rstrip()==toolbar_id.rstrip()]
+   tool_key=tool_allocator(toolbar_id,tools)
+   used={tool_number(r) for r in tools}
    for number,label,create in [(1,'Edit record',False),(2,'Create record',True),(99,'Edit record',False)]:
-    if number==99 and toolbar_id+'99' in used:continue
-    found=any(r['strings'][9].strip()==cls and bool(float(r['numbers'][8] or 0))==create and (number!=99 or r['key_text'].endswith('99')) for r in tools)
+    if number==99 and 99 in used:continue
+    found=any(r['strings'][9].strip()==cls and bool(float(r['numbers'][8] or 0))==create and (number!=99 or tool_number(r)==99) for r in tools)
     if not found:put('AZ1312',tool_key(number),{1:label,2:label,9:cls,90:'TOOLBAR'},{0:number,8:int(create),9:int(create),10:1})
    # Keep the established Studio authorization and reviewed delete/clone flow.
    from .browser_tools import toolbar_action
@@ -109,6 +123,10 @@ def generate(table,add_screen_fields=True,add_browser_fields=True):
    child_lookup(q,reg,put,table,spec,title,notices,add_browser_fields)
    q.execute('UPDATE sql_dictionary_tables SET editor=%s WHERE table_id=%s',[cid,table])
    reg.finish();q.execute('UPDATE metadata_epoch SET revision=revision+1 WHERE id=1');db.commit()
+  except IntegrityError as error:
+   db.rollback()
+   if error.args and error.args[0]==1062:raise ValueError('Interface generation conflicted with an existing metadata ID. No changes were saved. Refresh the plan and retry.') from error
+   raise
   except BaseException:db.rollback();raise
  schema_authoring.invalidate()
  return {'table':table,'browser':cid,'editor':cid,'added':len(added),'message':title+': browser and editor ready. Existing layout edits were preserved. No menu entry was added.'+(' '+' '.join(notices) if notices else ''),'notices':notices}

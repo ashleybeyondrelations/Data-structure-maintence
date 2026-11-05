@@ -27,10 +27,9 @@ class dataMaintenance:
   table=str(execution.keys.get('AZ1001') or '').strip()
   request=getattr(execution,'input',{})
   if not request:
-   proposal=prepare(table)
-   return CallResult(value=proposal if proposal else generate(table))
+   return CallResult(value=prepare(table))
   if request.get('kind')!='tableInterface' or request.get('stage')!='build':raise ValueError('Invalid Build interface request.')
-  return CallResult(value=generate(table,request.get('addScreenFields'),request.get('addBrowserFields')))
+  return CallResult(value=generate(table,request.get('addScreenFields'),request.get('addBrowserFields'),request.get('proposalToken')))
 
 
  @staticmethod

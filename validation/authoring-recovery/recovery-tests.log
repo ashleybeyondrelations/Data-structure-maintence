@@ -1,0 +1,12 @@
+test_full_toolbar_does_not_allocate_duplicate (test_authoring_recovery.AllocationTests.test_full_toolbar_does_not_allocate_duplicate) ... ok
+test_numeric_aliases_are_one_identity_and_output_is_java_padded (test_authoring_recovery.AllocationTests.test_numeric_aliases_are_one_identity_and_output_is_java_padded) ... ok
+test_first_call_returns_review_without_running_generator (test_authoring_recovery.PreviewDispatchTests.test_first_call_returns_review_without_running_generator) ... ok
+test_01_preview_is_read_only_and_numeric_ids_do_not_collide (test_authoring_recovery.RecoverySqlTests.test_01_preview_is_read_only_and_numeric_ids_do_not_collide) ... ok
+test_02_add_missing_parent_then_refresh_and_create_child (test_authoring_recovery.RecoverySqlTests.test_02_add_missing_parent_then_refresh_and_create_child) ... ok
+test_03_existing_review_can_skip_or_append_without_moving_controls (test_authoring_recovery.RecoverySqlTests.test_03_existing_review_can_skip_or_append_without_moving_controls) ... ok
+test_missing_notes_are_not_offered_as_screen_additions (test_table_interface.InterfaceScreenFieldPolicyTests.test_missing_notes_are_not_offered_as_screen_additions) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 65.746s
+
+OK

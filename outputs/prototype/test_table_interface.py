@@ -9,7 +9,7 @@ PARENT='AZ1797';CHILD='AZ1798';USER={'username':'BUILD_TEST','studio':True,'grou
 class InterfaceScreenFieldPolicyTests(unittest.TestCase):
  def test_missing_notes_are_not_offered_as_screen_additions(self):
   columns=[{'code':'A001','field':'AA1001A001','label':'Description'},{'code':'MD01','field':'AA1001MD01','label':'Notes'}]
-  with patch.object(interface,'checked_spec',return_value={'columns':columns,'title':'Test table'}),patch.object(interface.m,'records',side_effect=lambda table,**kwargs:[] if table=='AZ1318' else [{'key_text':'AA1001MASTER'}]),patch.object(interface,'screen_controls',return_value=[]):
+  with patch.object(interface,'checked_spec',return_value={'columns':columns,'title':'Test table'}),patch.object(interface.m,'records',side_effect=lambda table,**kwargs:[] if table=='AZ1318' else [{'key_text':'AA1001MASTER','strings':['']*28}]),patch.object(interface,'screen_controls',return_value=[]):
    proposal=interface.prepare('AA1001')
   self.assertEqual(proposal['screenFields'],[{'id':'A001','label':'Description'}])
   self.assertIn({'id':'MD01','label':'Notes'},proposal['browserFields'])
@@ -50,7 +50,7 @@ class TableInterfaceTests(unittest.TestCase):
  def save(self,table,**values):
   spec=native.definition(table);return native.save(table,'',{table+c:v for c,v in values.items()},None,spec['token'],USER)['key']
  def test_build_tools_skip_additions_and_scoped_child_lookup(self):
-  self.assertIsNone(interface.prepare(PARENT))
+  self.assertFalse(interface.prepare(PARENT)['existingScreen']);self.assertFalse(interface.prepare(PARENT)['existingBrowser'])
   # An occupied default-action slot is user data, not a place to overwrite.
   with connect() as db,db.cursor() as q:
    reg=Registrar(q,['AZ1012','AZ1312']);h=reg.record('AZ1012',PARENT+'MASTER');h['strings'][0]=h['key_text'];h['strings'][1]='Custom toolbar';reg.put('AZ1012',h)

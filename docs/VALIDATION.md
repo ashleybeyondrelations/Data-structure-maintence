@@ -430,3 +430,9 @@ Focused variant/positioning/layout tests passed; existing Node geometry checks p
 ## Consolidated checkpoint, 2026-11-05
 
 The active `bdk` snapshot is `backups/bdk-20261105T183557Z.sql.gz` (SHA-256 `fb39f67c265a5b5c2cddbdf5085be476aa8914c68b647ca15ffcf8f7a6bd35f0`). The migration archive is excluded. This snapshot captures MAIN's SQL metadata together with the source and review evidence. The checkpoint restore result is recorded in `backups/restore-validation.json`.
+
+## Authoring recovery follow-up
+
+Seven focused tests passed for numeric key aliases/exhaustion, read-only first-call dispatch, stale preview rejection, transactional generation/idempotence, existing-layout append/skip preservation, parent creation/refresh and complete key mapping. Twelve Add Field/foreign-field regression cases passed in the preceding run; a test fixture missing header strings was fixed and its case rerun successfully. See the retained initial log and passing targeted log.
+
+The live browser walkthrough used disposable AZ1797/AZ1798/AZ1799 tables. It verified nested-parent Cancel retains the child, parent Save refreshes/selects the new mapping, child Save persists that mapping and description, first-build Cancel leaves frame/browser absent, confirmed Build succeeds with legacy numeric tool spellings, and the existing-interface path uses the same review. SQL verification checked preserved tool records and unique numeric IDs. Fixtures/account were removed. Evidence and screenshots: `validation/authoring-recovery/`; repeatable fixture helper: `tools/check_authoring_recovery_ui.py`.
